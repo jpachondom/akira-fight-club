@@ -4,3 +4,4 @@ render.log
 preview_*.png
 audio_v2.wav
 video_v2.mp4.part
+*.log
