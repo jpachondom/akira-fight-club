@@ -1,5 +1,5 @@
 // Capa 2D a 1080x1920 sobre el render PS1: titulares (protagonistas) y subtítulos (discretos, abajo).
-import { clamp, prog, easeOutBack } from "./ps1.js";
+import { clamp, prog, easeOutBack } from "./n64.js";
 
 export const W = 1080, H = 1920;
 export const SAFE = { top: 250, bottom: 420, right: 120, left: 60 };
@@ -24,9 +24,11 @@ export function titulares(ctx, t, items) {
     if (t < it.t0 || t >= it.t1) continue;
     const maxW = W - SAFE.left - SAFE.right - 60;
     const cx = SAFE.left + maxW / 2 + 30;
-    let y = SAFE.top + 60;
+    let y = it.center ? 760 - (it.lines.length - 1) * 70 : SAFE.top + 60;
     it.lines.forEach((ln, i) => {
-      const k = it.t0 < 0 ? 1 : easeOutBack(prog(t, it.t0 + i * .07, .32));
+      const ti = it.t0 + (it.stagger ? i * it.stagger : i * .07);
+      if (t < ti) { y += (it.size || 112) * 1.02; return; }
+      const k = it.t0 < 0 ? 1 : easeOutBack(prog(t, ti, .32));
       const size = fitFont(ctx, ln, "Titular", it.size || 112, maxW);
       ctx.save(); ctx.translate(cx, y + size * .8); ctx.scale(k, k);
       ctx.textAlign = "center"; ctx.lineJoin = "round";

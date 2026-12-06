@@ -241,6 +241,33 @@ def sfx(kind, rng=np.random.default_rng(1)):
     if kind == "type":
         n = int(0.05 * SR)
         return rng.standard_normal(n) * np.exp(-np.arange(n) / SR * 90) * 0.25
+    if kind == "wind":  # 6 s de viento (ruido filtrado con ráfagas)
+        n = int(6 * SR); x = rng.standard_normal(n); out = np.zeros(n); a = 0.0
+        gust = 0.012 + 0.01 * (np.sin(np.arange(n) / SR * 1.3) + 1)
+        for i in range(n):
+            a += gust[i] * (x[i] - a); out[i] = a
+        out /= np.abs(out).max() + 1e-9
+        return out * _env(n, 1.0, 1.0) * 0.22
+    if kind == "drone":  # 6 s de tensión grave
+        n = int(6 * SR); tt = np.arange(n) / SR
+        s = np.sin(2 * np.pi * 55 * tt) + .6 * np.sin(2 * np.pi * 58.3 * tt) + .3 * np.sin(2 * np.pi * 110.5 * tt)
+        return s * (0.6 + 0.4 * np.sin(2 * np.pi * 0.25 * tt)) * _env(n, 1.5, 1.5) * 0.12
+    if kind == "heart":
+        n = int(0.5 * SR); tt = np.arange(n) / SR
+        th = lambda d: np.where(tt >= d, np.sin(2 * np.pi * 48 * (tt - d)) * np.exp(-(tt - d) * 18), 0)
+        return (th(0) + 0.7 * th(0.22)) * 0.5
+    if kind == "riser":
+        n = int(2 * SR); tt = np.arange(n) / SR; x = rng.standard_normal(n)
+        out = np.zeros(n); a = 0.0; cut = np.linspace(0.005, 0.3, n)
+        for i in range(n):
+            a += cut[i] * (x[i] - a); out[i] = a
+        out /= np.abs(out).max() + 1e-9
+        return out * np.linspace(0, 1, n) ** 2 * 0.3
+    if kind == "axe":  # golpe seco + resonancia metálica
+        n = int(1.2 * SR); tt = np.arange(n) / SR
+        thud = (rng.standard_normal(n) * np.exp(-tt * 40) + np.sin(2 * np.pi * 70 * tt) * np.exp(-tt * 9)) * 0.7
+        ring = (np.sin(2 * np.pi * 1870 * tt) + .5 * np.sin(2 * np.pi * 2630 * tt)) * np.exp(-tt * 6) * 0.08
+        return thud + ring
     raise ValueError(kind)
 
 

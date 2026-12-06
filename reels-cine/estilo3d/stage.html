@@ -5,9 +5,10 @@
 </head><body>
 <canvas id="gl"></canvas><canvas id="out" width="1080" height="1920"></canvas>
 <script type="module">
-import { THREE, LOW_W, LOW_H, buildTextures } from "./ps1.js";
 import { loadFonts, titulares, subtitulos, buildWords } from "./overlay.js";
 const q = new URLSearchParams(location.search);
+const E = await import("./" + (q.get("engine") || "n64") + ".js");
+const { THREE, LOW_W, LOW_H, buildTextures } = E;
 await loadFonts("/estilo/fonts");
 buildTextures();
 const S = await import(q.get("scene"));
@@ -20,13 +21,14 @@ const chunks = buildWords(film.subs);
 const out = document.getElementById("out"), ctx = out.getContext("2d");
 window.DUR = film.dur; window.SFX = film.sfx;
 window.frame = (t) => {
-  const { scene, camera, flash = 0 } = film.update(t);
+  const { scene, camera, flash = 0, dark = 0 } = film.update(t);
   gl.render(scene, camera);
-  ctx.imageSmoothingEnabled = false;
+  ctx.imageSmoothingEnabled = !!E.SMOOTH; ctx.imageSmoothingQuality = "high";
   ctx.drawImage(gl.domElement, 0, 0, 1080, 1920);
   // viñeta sutil
   const g = ctx.createRadialGradient(540, 960, 500, 540, 960, 1200);
   g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.45)"); ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+  if (dark > 0) { ctx.fillStyle = `rgba(0,0,0,${dark})`; ctx.fillRect(0, 0, 1080, 1920); }
   if (flash > 0) { ctx.fillStyle = `rgba(255,255,255,${flash})`; ctx.fillRect(0, 0, 1080, 1920); }
   titulares(ctx, t, film.titles);
   subtitulos(ctx, t, chunks);
