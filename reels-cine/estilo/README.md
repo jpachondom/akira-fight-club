@@ -19,3 +19,9 @@ Fuentes en `fonts/` (licencia OFL).
 ## Componentes (estilo/kit.py)
 `figura()` roles: escritor, gerente, mesero, esposa · `hotel()` · `nieve()` · `suelo()` · `titular()` · `sello()` · `subtitulos()` (palabra a palabra, palabra activa con marcador) · `zoom()` cámara · `sfx()` efectos originales (whoosh, pop, impact, tick, type) · `render()` pipeline a FFmpeg (H.264 CRF 18 veryfast, AAC 48 kHz).
 Pipeline: Python + Pillow + FFmpeg (sin Remotion: más liviano para un MacBook 2017).
+
+## v2 — 3D estilo PS1 (estilo3d/)  ← ESTILO ACTUAL
+- `estilo3d/ps1.js`: material PS1 (vértices con snap, texturas afines, luz por vértice, niebla, dithering, color 15 bits), texturas procedurales, personajes low‑poly de referencia (escritor, esposa, niño, gemela, gerente, mesero), nieve.
+- `estilo3d/overlay.js`: titulares grandes arriba (protagonistas) y subtítulos discretos abajo (64 px, sin caja, palabra activa en amarillo, justo sobre la zona de botones). Sin logo.
+- `estilo3d/render.mjs`: render headless (Chromium + three.js) a 270×480, escalado 4× sin suavizado → 1080×1920, H.264 + efectos (kit.py).
+- Uso: `node estilo3d/render.mjs <escenas.js> <salida.mp4> [hook] [--stills=0,1,2]`
