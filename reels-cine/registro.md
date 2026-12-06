@@ -3,3 +3,4 @@
 | Fecha | Película | Formato | Hook usado | Duración | Ret. 3 s | % visto | Envíos | Seguidores |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-06 | El resplandor (1980) | DILEMA | H1 "¿ACEPTAS ESTE TRABAJO?" | 66 s | | | | |
+| 2026-12-07 | El resplandor (1980) | PELÍCULA OCULTA (N64) | H1 "ESE NO ERA EL FINAL" | 58 s | | | | |
