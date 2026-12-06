@@ -291,6 +291,28 @@ def sfx(kind, rng=np.random.default_rng(1)):
         n = int(6 * SR); tt = np.arange(n) / SR
         s = np.sin(2 * np.pi * 41 * tt) + .5 * np.sin(2 * np.pi * 82.3 * tt) + .2 * np.sin(2 * np.pi * 123 * tt)
         return s * _env(n, 1.2, 1.2) * 0.1
+    if kind == "party":  # 4 s de música de fiesta original (bombo, hi-hat, acordes)
+        n = int(4 * SR); tt = np.arange(n) / SR; out = np.zeros(n)
+        for b in np.arange(0, 4, 0.5):
+            i = int(b * SR); m = min(n - i, int(.25 * SR)); k = np.arange(m) / SR
+            out[i:i + m] += np.sin(2 * np.pi * (50 + 80 * np.exp(-k * 30)) * k) * np.exp(-k * 12) * 0.5
+            j = int((b + .25) * SR); m2 = min(n - j, int(.05 * SR))
+            if m2 > 0: out[j:j + m2] += rng.standard_normal(m2) * np.exp(-np.arange(m2) / SR * 80) * 0.12
+        for ci, f in enumerate([220, 246.9, 196, 261.6]):
+            i = int(ci * SR); m = min(n - i, SR); k = np.arange(m) / SR
+            out[i:i + m] += (np.sin(2 * np.pi * f * k) + np.sin(2 * np.pi * f * 1.26 * k) + np.sin(2 * np.pi * f * 1.5 * k)) * 0.04 * _env(m, .02, .3)
+        return out * 0.6
+    if kind == "glass":  # copa que se rompe
+        n = int(1.0 * SR); tt = np.arange(n) / SR
+        crash = rng.standard_normal(n) * np.exp(-tt * 25) * 0.4
+        tink = sum(np.where(tt > d, np.sin(2 * np.pi * f * (tt - d)) * np.exp(-(tt - d) * 18), 0) for d, f in [(0, 3200), (.05, 4100), (.12, 2700), (.2, 5200), (.31, 3700)]) * 0.12
+        return crash + tink
+    if kind == "sea":  # olas suaves (6 s)
+        n = int(6 * SR); x = rng.standard_normal(n); out = np.zeros(n); a = 0.0
+        for i in range(n):
+            a += 0.02 * (x[i] - a); out[i] = a
+        out /= np.abs(out).max() + 1e-9
+        return out * (0.5 + 0.5 * np.sin(2 * np.pi * np.arange(n) / SR / 3)) * _env(n, 1, 1) * 0.25
     raise ValueError(kind)
 
 

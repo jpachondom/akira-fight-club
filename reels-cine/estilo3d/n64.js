@@ -172,6 +172,13 @@ const KINDS = {
   tecnico: { coat: "#7a6a50", pants: "#5a4e3c", hair: "#4a3828", hl: "side", h: 1, cap: "#7a2020" },
   cientifico: { coat: "#e4e2d6", pants: "#cfcdc0", hair: "#c8b48a", hl: "receding", h: 1, skin: "#ecd0b6" },
   astronauta: { coat: "#d8d4c6", pants: "#c8c4b6", hair: "#333", hl: "side", h: 1, suit: true },
+  millonario: { coat: "#ece6d6", pants: "#c8b89a", shirt: "#f4f0e4", hair: "#3a2a1a", hl: "side", h: 1, eye: "#3a5a7a" },
+  socia: { coat: "#1c1c22", pants: "#1c1c22", shirt: "#2a2a30", hair: "#141010", hl: "part", h: .95, long: true, skin: "#b07a58" },
+  detective: { coat: "#efe6cf", lap: "#ddd0b0", shirt: "#ffffff", tie: "#c03a3a", pants: "#efe6cf", hair: "#8a7a6a", hl: "side", h: 1, eye: "#3a6a9a", hat: "#e6d8b8" },
+  influencer: { coat: "#ff7ab0", pants: "#ff9ac4", shirt: "#ffd0e4", hair: "#f0d890", hl: "part", h: .95, long: true, blush: true, lip: "#c03060" },
+  streamer: { coat: "#c8302a", pants: "#2a2a2a", hair: "#2a1a10", hl: "side", h: 1.05, mustache: "#2a1a10" },
+  politica: { coat: "#3a5a9a", lap: "#2e4a80", shirt: "#ffffff", pants: "#3a5a9a", hair: "#c8a070", hl: "part", h: .95, long: true },
+  ingeniero: { coat: "#7a9ac0", pants: "#d8d0b8", hair: "#1a1a1a", hl: "receding", h: 1.02, skin: "#6b4630", glasses: true },
   mesero: { coat: "#e9e4d8", lap: "#d4cebf", shirt: "#ffffff", tie: "#8a0f15", pants: "#1a1a1a", hair: "#4a4a4a", hl: "side", h: 1, skin: SK.b },
 };
 
@@ -220,6 +227,7 @@ export function persona(kind) {
     const vis = new THREE.Mesh(new THREE.CircleGeometry(.22, 10), mat(0x0c1218, { emis: 0x16222c })); vis.position.set(0, .22, .355); hd.add(vis);
     box(hd, .08, .08, .08, mat(0x000000, { emis: 0xfff4c0 }), .3, .32, .12);
     g.userData_visor = vis; }
+  if (P.hat) { const hm = mat(0xffffff, { map: plain(P.hat) }); box(hd, .58, .04, .58, hm, 0, .47, 0); box(hd, .38, .2, .38, hm, 0, .58, 0); box(hd, .39, .05, .39, mat(0x6a4a2a), 0, .5, 0); }
   if (P.chef) { const w = mat(0xf7f7f2); box(hd, .38, .06, .38, w, 0, .48, 0); box(hd, .34, .32, .34, w, 0, .66, 0); }
   g.userData = { visor: g.userData_visor, armL: aL, armR: aR, head: hd, face: e => { faceM.uniforms.map.value = faces[e] || faces.neutral; } };
   return g;
