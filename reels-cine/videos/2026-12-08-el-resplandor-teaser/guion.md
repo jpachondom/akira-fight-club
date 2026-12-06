@@ -2,7 +2,7 @@
 
 **Objetivo:** que quien no la ha visto **quiera verla esta noche**, y que quien ya la vio la reconozca, comente y se la mande a alguien.
 **Regla:** solo planteamiento y tensión. Nada de finales ni explicaciones. Cortamos justo cuando más quieres saber.
-**Recompensa:** el título, dónde verla y cómo verla ("de noche, con las luces apagadas").
+**Recompensa:** el título y dónde verla.
 **Comentarios:** "Comenta 237 si ya la viste" y "¿Con quién la verías?".
 **Mándaselo a…** la persona con la que la vas a ver.
 
@@ -37,7 +37,7 @@ Visual: look N64. Se reutilizan el hotel nevado, el pasillo con alfombra, las ge
 | 41–46 | Hasta que un día, su esposa se acerca a leer lo que lleva escrito… | — | La esposa camina despacio hacia la mesa vacía y toma una hoja. |
 | 46–49 | Cientos de páginas. Todas… con la misma frase. | **LA MISMA FRASE** | Primer plano de la hoja (texto ilegible, borroso a propósito); la pila de hojas. Golpe seco. |
 | 49–51 | Y eso… no es ni la mitad. | — | **Negro.** |
-| **51–56** | **La película es El resplandor, de Stanley Kubrick. Está en HBO Max. Véla de noche… y con las luces apagadas.** | **EL RESPLANDOR (1980)** · VELA EN HBO MAX | **Recompensa:** el hotel completo bajo la nieve, la cámara se aleja y se encienden las ventanas. |
+| **51–56** | **La película es El resplandor, de Stanley Kubrick. Está en HBO Max.** | **EL RESPLANDOR (1980)** · VELA EN HBO MAX | **Recompensa:** el hotel completo bajo la nieve, la cámara se aleja y se encienden las ventanas. |
 | 56–58 | Y cuando la veas… me cuentas qué hay en la 237. | ¿QUÉ HAY EN LA 237? | La puerta 237 se entreabre un centímetro: sale luz → **loop** con el hotel de noche del inicio. |
 
 **Revelación del título:** en los últimos ~12% (51–58 s). ✅
@@ -47,7 +47,7 @@ Visual: look N64. Se reutilizan el hotel nevado, el pasillo con alfombra, las ge
 
 ## 3. Lectura
 
-≈ 170 palabras → **56–60 s** con pausas. Planos de 4–6 s, cámara lenta; los cambios los dan las acciones (auto, cocinero, puerta, triciclo, gemelas, hojas).
+≈ 160 palabras → **55–58 s** con pausas. Planos de 4–6 s, cámara lenta; los cambios los dan las acciones (auto, cocinero, puerta, triciclo, gemelas, hojas).
 
 ---
 
@@ -83,8 +83,7 @@ Cientos de páginas. / Todas… / **con la misma frase.** //
 Y eso… / no es ni la mitad. //
 
 La película es **El resplandor**, / de Stanley Kubrick. /
-Está en HBO Max. /
-Véla de noche… / y con las luces apagadas. //
+Está en HBO Max. //
 
 Y cuando la veas… / me cuentas qué hay en la 237.
 ```

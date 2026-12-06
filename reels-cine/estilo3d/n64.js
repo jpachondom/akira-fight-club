@@ -140,6 +140,7 @@ function face(spec, expr) {
     if (expr === "grin") { g.fillStyle = "#3a1410"; g.beginPath(); g.moveTo(18, 49); g.quadraticCurveTo(32, 62, 46, 49); g.closePath(); g.fill(); g.fillStyle = "#f2efe6"; g.fillRect(21, 50, 22, 3); }
     else if (expr === "smile") { g.fillRect(23, 51, 18, 2); g.fillRect(21, 49, 3, 2); g.fillRect(40, 49, 3, 2); }
     else g.fillRect(24, 51, 16, 3);
+    if (spec.mustache) { g.fillStyle = "#e0e0e0"; g.fillRect(21, 45, 22, 4); }
   });
 }
 const plain = c => tex(8, g => { g.fillStyle = c; g.fillRect(0, 0, 8, 8); });
@@ -161,6 +162,7 @@ const KINDS = {
   nino: { coat: "#b8322c", pants: "#2f4a7a", hair: "#5b3a1e", hl: "bowl", h: .62, sweater: true, blush: true },
   gemela: { coat: "#9fc4e6", pants: "#f0f0f0", hair: "#6b4a2a", hl: "bangs", h: .64, dress: true, skin: SK.pale, blush: true },
   gerente: { coat: "#5a5d63", lap: "#4a4d52", shirt: "#ffffff", tie: "#7a1d2a", pants: "#4a4d52", hair: "#3a2a1f", hl: "side", h: 1, glasses: true },
+  cocinero: { coat: "#f2f2ee", lap: "#e2e2dc", shirt: "#ffffff", pants: "#efefe8", hair: "#2a2a2a", hl: "side", h: 1, skin: "#7a4e34", chef: true, mustache: true, brow: "#d8d8d8" },
   mesero: { coat: "#e9e4d8", lap: "#d4cebf", shirt: "#ffffff", tie: "#8a0f15", pants: "#1a1a1a", hair: "#4a4a4a", hl: "side", h: 1, skin: SK.b },
 };
 
@@ -200,6 +202,7 @@ export function persona(kind) {
   if (P.long) { box(hd, .4, .8, .1, hairM, 0, .05, -.2); box(hd, .05, .62, .3, hairM, -.195, .12, -.02); box(hd, .05, .62, .3, hairM, .195, .12, -.02); }
   if (P.hl === "bangs") { box(hd, .05, .36, .34, hairM, -.18 * hs, .22, 0); box(hd, .05, .36, .34, hairM, .18 * hs, .22, 0); box(hd, .36, .4, .06, hairM, 0, .22, -.18); }
   box(hd, .1 * hs, .08 * hs, .06, skinM, 0, .18 * hs, .19 * hs); // nariz
+  if (P.chef) { const w = mat(0xf7f7f2); box(hd, .38, .06, .38, w, 0, .48, 0); box(hd, .34, .32, .34, w, 0, .66, 0); }
   g.userData = { armL: aL, armR: aR, head: hd, face: e => { faceM.uniforms.map.value = faces[e] || faces.neutral; } };
   return g;
 }
