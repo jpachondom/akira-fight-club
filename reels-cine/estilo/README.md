@@ -1,4 +1,4 @@
-# Estilo de la cuenta — PENDIENTE DE ELEGIR (A o B)
+# Estilo de la cuenta — en uso: A · EXPEDIENTE (provisorio, cambiar con --style B)
 
 Frames de prueba: `prueba_A.png`, `prueba_B.png`, `comparacion.png` (rojo = fuera de zona segura, azul = tercio medio de subtítulos).
 Generador: `python3 frame_prueba.py`
@@ -15,3 +15,7 @@ Generador: `python3 frame_prueba.py`
 
 Regla de figuras: cabeza circular + cuerpo trapecio; **un rasgo por rol en color de acento** (escritor = lápiz en la oreja, mesero = bandeja, gerente = corbata, niño = escala 0,6).
 Fuentes en `fonts/` (licencia OFL).
+
+## Componentes (estilo/kit.py)
+`figura()` roles: escritor, gerente, mesero, esposa · `hotel()` · `nieve()` · `suelo()` · `titular()` · `sello()` · `subtitulos()` (palabra a palabra, palabra activa con marcador) · `zoom()` cámara · `sfx()` efectos originales (whoosh, pop, impact, tick, type) · `render()` pipeline a FFmpeg (H.264 CRF 18 veryfast, AAC 48 kHz).
+Pipeline: Python + Pillow + FFmpeg (sin Remotion: más liviano para un MacBook 2017).
