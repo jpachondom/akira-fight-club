@@ -268,6 +268,29 @@ def sfx(kind, rng=np.random.default_rng(1)):
         thud = (rng.standard_normal(n) * np.exp(-tt * 40) + np.sin(2 * np.pi * 70 * tt) * np.exp(-tt * 9)) * 0.7
         ring = (np.sin(2 * np.pi * 1870 * tt) + .5 * np.sin(2 * np.pi * 2630 * tt)) * np.exp(-tt * 6) * 0.08
         return thud + ring
+    if kind == "hiss":  # vapor / esclusa (1,4 s)
+        n = int(1.4 * SR); x = rng.standard_normal(n); out = np.zeros(n); a = 0.0
+        for i in range(n):
+            a += 0.35 * (x[i] - a); out[i] = x[i] - a
+        return out / (np.abs(out).max() + 1e-9) * _env(n, 0.05, 0.9) * 0.18
+    if kind == "beep":  # alarma corta de computadora
+        n = int(0.18 * SR); tt = np.arange(n) / SR
+        return np.sign(np.sin(2 * np.pi * 880 * tt)) * _env(n, 0.005, 0.03) * 0.07
+    if kind == "sizzle":  # ácido quemando metal (2 s)
+        n = int(2 * SR); x = rng.standard_normal(n) * (rng.random(n) < 0.08)
+        out = np.zeros(n); a = 0.0
+        for i in range(n):
+            a += 0.5 * (x[i] - a); out[i] = x[i] - a
+        return out / (np.abs(out).max() + 1e-9) * _env(n, 0.1, 0.6) * 0.3
+    if kind == "door":  # puerta pesada que se desliza
+        n = int(1.2 * SR); tt = np.arange(n) / SR
+        rum = np.sin(2 * np.pi * (40 + 10 * tt) * tt) * 0.5 + rng.standard_normal(n) * 0.15
+        clunk = np.where(tt > 1.0, np.sin(2 * np.pi * 90 * (tt - 1.0)) * np.exp(-(tt - 1.0) * 30), 0)
+        return (rum * _env(n, 0.1, 0.25) + clunk) * 0.4
+    if kind == "hum":  # zumbido de nave (6 s)
+        n = int(6 * SR); tt = np.arange(n) / SR
+        s = np.sin(2 * np.pi * 41 * tt) + .5 * np.sin(2 * np.pi * 82.3 * tt) + .2 * np.sin(2 * np.pi * 123 * tt)
+        return s * _env(n, 1.2, 1.2) * 0.1
     raise ValueError(kind)
 
 

@@ -130,7 +130,8 @@ function face(spec, expr) {
     else { g.fillRect(14, by, 14, 3); g.fillRect(36, by, 14, 3); }
     // ojos
     const ey = 28;
-    for (const ex of [21, 43]) { g.fillStyle = "#f4f1ea"; g.fillRect(ex - 6, ey - 2, 12, 6); g.fillStyle = spec.eye || "#3b2a1e"; g.fillRect(ex - 3, ey - 2, 6, 6); g.fillStyle = "#000"; g.fillRect(ex - 1, ey, 2, 2); }
+    if (expr === "closed") { g.fillStyle = "rgba(60,30,20,.8)"; g.fillRect(15, ey + 1, 12, 2); g.fillRect(37, ey + 1, 12, 2); }
+    else for (const ex of [21, 43]) { g.fillStyle = "#f4f1ea"; g.fillRect(ex - 6, ey - 2, 12, 6); g.fillStyle = spec.eye || "#3b2a1e"; g.fillRect(ex - 3, ey - 2, 6, 6); g.fillStyle = "#000"; g.fillRect(ex - 1, ey, 2, 2); }
     if (spec.glasses) { g.strokeStyle = "#1b1b1b"; g.lineWidth = 2; g.strokeRect(12, 23, 18, 12); g.strokeRect(34, 23, 18, 12); g.fillStyle = "#1b1b1b"; g.fillRect(30, 27, 4, 2); }
     // nariz y mejillas
     g.fillStyle = "rgba(90,40,20,.35)"; g.fillRect(30, 33, 5, 10); g.fillRect(28, 42, 9, 2);
@@ -140,7 +141,7 @@ function face(spec, expr) {
     if (expr === "grin") { g.fillStyle = "#3a1410"; g.beginPath(); g.moveTo(18, 49); g.quadraticCurveTo(32, 62, 46, 49); g.closePath(); g.fill(); g.fillStyle = "#f2efe6"; g.fillRect(21, 50, 22, 3); }
     else if (expr === "smile") { g.fillRect(23, 51, 18, 2); g.fillRect(21, 49, 3, 2); g.fillRect(40, 49, 3, 2); }
     else g.fillRect(24, 51, 16, 3);
-    if (spec.mustache) { g.fillStyle = "#e0e0e0"; g.fillRect(21, 45, 22, 4); }
+    if (spec.mustache) { g.fillStyle = typeof spec.mustache === "string" ? spec.mustache : "#e0e0e0"; g.fillRect(21, 45, 22, 4); }
   });
 }
 const plain = c => tex(8, g => { g.fillStyle = c; g.fillRect(0, 0, 8, 8); });
@@ -163,13 +164,21 @@ const KINDS = {
   gemela: { coat: "#9fc4e6", pants: "#f0f0f0", hair: "#6b4a2a", hl: "bangs", h: .64, dress: true, skin: SK.pale, blush: true },
   gerente: { coat: "#5a5d63", lap: "#4a4d52", shirt: "#ffffff", tie: "#7a1d2a", pants: "#4a4d52", hair: "#3a2a1f", hl: "side", h: 1, glasses: true },
   cocinero: { coat: "#f2f2ee", lap: "#e2e2dc", shirt: "#ffffff", pants: "#efefe8", hair: "#2a2a2a", hl: "side", h: 1, skin: "#7a4e34", chef: true, mustache: true, brow: "#d8d8d8" },
+  oficial: { coat: "#86805f", pants: "#6f6a50", shirt: "#d8d0b0", hair: "#3a2418", hl: "part", h: .97, curly: true, eye: "#4a3a2a" },
+  capitan: { coat: "#55584a", pants: "#4a4b40", shirt: "#c9c2a8", hair: "#5a3e22", hl: "side", h: 1, cap: "#2e3a4a" },
+  kane: { coat: "#8a8a7a", pants: "#6a6a5e", shirt: "#cfcab6", hair: "#3b2b20", hl: "receding", h: 1 },
+  piloto: { coat: "#7a6e5a", pants: "#5a5244", hair: "#d0a868", hl: "part", h: .95 },
+  mecanico: { coat: "#6a5a40", pants: "#4a4232", hair: "#1a1a1a", hl: "side", h: 1, skin: "#6b4630", cap: "#3a3a3a", mustache: "#1a1a1a" },
+  tecnico: { coat: "#7a6a50", pants: "#5a4e3c", hair: "#4a3828", hl: "side", h: 1, cap: "#7a2020" },
+  cientifico: { coat: "#e4e2d6", pants: "#cfcdc0", hair: "#c8b48a", hl: "receding", h: 1, skin: "#ecd0b6" },
+  astronauta: { coat: "#d8d4c6", pants: "#c8c4b6", hair: "#333", hl: "side", h: 1, suit: true },
   mesero: { coat: "#e9e4d8", lap: "#d4cebf", shirt: "#ffffff", tie: "#8a0f15", pants: "#1a1a1a", hair: "#4a4a4a", hl: "side", h: 1, skin: SK.b },
 };
 
 export function persona(kind) {
   const P = KINDS[kind], s = P.h, g = new THREE.Group();
   const hairM = mat(0xffffff, { map: plain(P.hair) }), skinM = mat(0xffffff, { map: plain(P.skin || SK.a) });
-  const faces = { neutral: face(P, "neutral"), smile: face(P, "smile"), grin: face(P, "grin") };
+  const faces = { neutral: face(P, "neutral"), smile: face(P, "smile"), grin: face(P, "grin"), closed: face(P, "closed") };
   const faceM = mat(0xffffff, { map: faces.neutral });
   const coatM = mat(0xffffff, { map: cloth(P.coat) });
   const frontM = mat(0xffffff, { map: cloth(P.coat, { lapels: P.lap, shirt: P.shirt, tie: P.tie, sweaterMark: P.sweater, collar: P.dress ? "#ffffff" : null }) });
@@ -202,8 +211,17 @@ export function persona(kind) {
   if (P.long) { box(hd, .4, .8, .1, hairM, 0, .05, -.2); box(hd, .05, .62, .3, hairM, -.195, .12, -.02); box(hd, .05, .62, .3, hairM, .195, .12, -.02); }
   if (P.hl === "bangs") { box(hd, .05, .36, .34, hairM, -.18 * hs, .22, 0); box(hd, .05, .36, .34, hairM, .18 * hs, .22, 0); box(hd, .36, .4, .06, hairM, 0, .22, -.18); }
   box(hd, .1 * hs, .08 * hs, .06, skinM, 0, .18 * hs, .19 * hs); // nariz
+  if (P.curly) { box(hd, .46, .34, .44, hairM, 0, .4, -.04); box(hd, .08, .4, .36, hairM, -.21, .2, -.04); box(hd, .08, .4, .36, hairM, .21, .2, -.04); }
+  if (P.cap) { const c = mat(0xffffff, { map: plain(P.cap) }); box(hd, .38, .1, .38, c, 0, .47, 0); box(hd, .3, .03, .16, c, 0, .44, .25); }
+  if (P.suit) { const sm = mat(0xffffff, { map: cloth(P.coat) });
+    box(g, .7, .5, .42, sm, 0, 1.2, -.02); box(g, .44, .4, .2, mat(0x8a8a80), 0, 1.25, -.3);
+    box(g, .1, .06, .05, mat(0x000000, { emis: 0xff4020 }), -.12, 1.32, .2); box(g, .1, .06, .05, mat(0x000000, { emis: 0x40ff60 }), .12, 1.32, .2);
+    const hel = new THREE.Mesh(new THREE.SphereGeometry(.35, 10, 8), mat(0xe8e6dc)); hel.position.y = .22; hd.add(hel);
+    const vis = new THREE.Mesh(new THREE.CircleGeometry(.22, 10), mat(0x0c1218, { emis: 0x16222c })); vis.position.set(0, .22, .355); hd.add(vis);
+    box(hd, .08, .08, .08, mat(0x000000, { emis: 0xfff4c0 }), .3, .32, .12);
+    g.userData_visor = vis; }
   if (P.chef) { const w = mat(0xf7f7f2); box(hd, .38, .06, .38, w, 0, .48, 0); box(hd, .34, .32, .34, w, 0, .66, 0); }
-  g.userData = { armL: aL, armR: aR, head: hd, face: e => { faceM.uniforms.map.value = faces[e] || faces.neutral; } };
+  g.userData = { visor: g.userData_visor, armL: aL, armR: aR, head: hd, face: e => { faceM.uniforms.map.value = faces[e] || faces.neutral; } };
   return g;
 }
 export function sepia(obj, v = 1) {
