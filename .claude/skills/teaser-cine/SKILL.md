@@ -36,6 +36,7 @@ Crea `reels-cine/videos/AAAA-MM-DD-<pelicula>-teaser/guion.md` y `fuentes.md` co
 - Sin "Hola", sin logo y sin marca.
 
 **No avances al video hasta que el usuario apruebe el guion y el hook.**
+**Excepción — modo automático:** si la sesión la inició una tarea programada o el pedido dice "modo automático" / "sin aprobación", el usuario ya aprobó el formato: escribe el guion con el hook ★ como H1, revísalo tú contra estas reglas y sigue directo al video. Toma la película de `reels-cine/cola.md`.
 
 ## 3. Video (después de la aprobación)
 Escribe `escenas.js` en la carpeta del video. API:
