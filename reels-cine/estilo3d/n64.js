@@ -179,6 +179,14 @@ const KINDS = {
   streamer: { coat: "#c8302a", pants: "#2a2a2a", hair: "#2a1a10", hl: "side", h: 1.05, mustache: "#2a1a10" },
   politica: { coat: "#3a5a9a", lap: "#2e4a80", shirt: "#ffffff", pants: "#3a5a9a", hair: "#c8a070", hl: "part", h: .95, long: true },
   ingeniero: { coat: "#7a9ac0", pants: "#d8d0b8", hair: "#1a1a1a", hl: "receding", h: 1.02, skin: "#6b4630", glasses: true },
+  evelyn: { coat: "#6e5a86", shirt: "#e8dcc8", pants: "#3a3640", hair: "#141010", hl: "part", h: .93, skin: "#d8a47c", eye: "#2a1a12" },
+  estrella: { coat: "#c01e3a", hair: "#141010", hl: "part", h: .93, dress: true, long: true, skin: "#d8a47c", lip: "#b01020", eye: "#2a1a12" },
+  evelynChef: { coat: "#f2f2ee", lap: "#e2e2dc", shirt: "#ffffff", pants: "#2a2a2a", hair: "#141010", hl: "part", h: .93, skin: "#d8a47c", chef: true },
+  waymond: { coat: "#9aa27a", lap: "#868e68", shirt: "#f2ead8", pants: "#4a4650", hair: "#141010", hl: "side", h: .98, skin: "#d8a47c", glasses: true, blush: true },
+  waymondAlfa: { coat: "#9aa27a", lap: "#868e68", shirt: "#f2ead8", pants: "#4a4650", hair: "#141010", hl: "side", h: .98, skin: "#d8a47c", glasses: true, angry: true },
+  auditora: { coat: "#8a7e70", shirt: "#e8e0d0", pants: "#5a5248", hair: "#7a5638", hl: "bangs", h: 1.02, curly: true, skin: "#efd2bd", eye: "#4a5a6a" },
+  guardia: { coat: "#26324e", lap: "#1e2840", shirt: "#d8dce4", tie: "#1a1a1a", pants: "#26324e", hair: "#2a1a10", hl: "side", h: 1.06, cap: "#1a2238" },
+  fotografo: { coat: "#2a2a2e", pants: "#1e1e22", hair: "#3a2a1a", hl: "side", h: 1 },
   mesero: { coat: "#e9e4d8", lap: "#d4cebf", shirt: "#ffffff", tie: "#8a0f15", pants: "#1a1a1a", hair: "#4a4a4a", hl: "side", h: 1, skin: SK.b },
 };
 

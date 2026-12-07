@@ -124,5 +124,41 @@ Y también llega el mejor detective del mundo. [pause] El millonario lo mira y d
 
 ---
 
+## 4. Todo en todas partes al mismo tiempo — "Su marido es de otro universo"
+
+Tono general: asombrado y divertido, como "no sabes lo loca que es esta película". Se pone serio solo al final.
+
+```
+[amazed] Una mujer va a pagar sus impuestos… [pause] y descubre que su marido es de otro universo. [long pause]
+
+[tired] Evelyn tiene una lavandería que se cae a pedazos, [pause] una hija con la que no puede hablar… [pause] y hoy, una auditoría de impuestos. [long pause]
+
+[softly] Su marido, el hombre más bueno del mundo, lleva todo el día escondiendo unos papeles. [pause] [whispers] De divorcio. [long pause]
+
+[serious] En el ascensor, camino a la auditoría, él se queda quieto. [pause] Y cuando la mira… [whispers] ya no es él. [long pause]
+
+[serious] "No soy tu marido. [pause] Vengo de otro universo. [pause] Y necesito tu ayuda." [long pause]
+
+[curious] Para saltar a otro universo, le explica, hay que hacer algo absurdo. [pause] Lo más absurdo posible. [long pause]
+
+[mischievously] Frente a la auditora, con todos mirando… [pause] se pone los zapatos al revés. [long pause]
+
+[excited] Y de golpe, está en otra vida. [pause] Una donde es una estrella de cine. [long pause]
+
+[laughs] Mientras, en la oficina, su marido pelea contra los guardias… [pause] con una riñonera. [long pause]
+
+[serious] Porque algo la está buscando en todos los universos. [pause] [whispers] Y ya la encontró. [long pause]
+
+[softly] Y eso… no es ni la mitad. [long pause]
+
+[excited] La película es Todo en todas partes al mismo tiempo. [pause] Ganó siete Óscar. [pause] Está en Je Be O Max. [pause]
+
+[curious] ¿Qué cosa absurda harías tú para saltar?
+```
+
+> "HBO Max" va escrito "Je Be O Max" para que lo lea como se dice en Chile; si suena raro, prueba "HBO Max" tal cual.
+
+---
+
 ### Si no tienes Eleven v3
 Con **Multilingual v2** las etiquetas no funcionan (las lee en voz alta). En ese caso borra todo lo que está entre corchetes. Para las pausas, usa los `…` y puntos que ya tiene el texto, o el tag `<break time="1.0s" />` donde dice `[long pause]`.

@@ -313,6 +313,22 @@ def sfx(kind, rng=np.random.default_rng(1)):
             a += 0.02 * (x[i] - a); out[i] = a
         out /= np.abs(out).max() + 1e-9
         return out * (0.5 + 0.5 * np.sin(2 * np.pi * np.arange(n) / SR / 3)) * _env(n, 1, 1) * 0.25
+    if kind == "washer":  # lavadoras girando (6 s): zumbido + golpeteo del tambor
+        n = int(6 * SR); tt = np.arange(n) / SR
+        s = np.sin(2 * np.pi * 60 * tt) * .5 + np.sin(2 * np.pi * 120.4 * tt) * .2
+        thump = np.maximum(0, np.sin(2 * np.pi * 1.6 * tt)) ** 8 * np.sin(2 * np.pi * 45 * tt)
+        return (s * (0.7 + 0.3 * np.sin(2 * np.pi * 0.5 * tt)) + thump * .8 + rng.standard_normal(n) * .05) * _env(n, 1, 1) * 0.12
+    if kind == "jump":  # salto de universo: barrido que sube + brillo
+        n = int(1.1 * SR); tt = np.arange(n) / SR
+        f = 200 * np.exp(tt * 2.6)
+        sweep = np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, .05, .3)
+        shim = sum(np.sin(2 * np.pi * h * tt) for h in (1760, 2217, 2637, 3520)) * np.exp(-((tt - .8) ** 2) * 40) * .25
+        return (sweep * .25 + shim * .5) * 0.6
+    if kind == "camera":  # obturador + flash
+        n = int(0.25 * SR); tt = np.arange(n) / SR
+        clk = rng.standard_normal(n) * (np.exp(-tt * 200) + np.where(tt > .06, np.exp(-(tt - .06) * 160), 0)) * .5
+        whine = np.sin(2 * np.pi * (3000 + 4000 * tt) * tt) * np.exp(-tt * 10) * .05
+        return (clk + whine) * 0.5
     raise ValueError(kind)
 
 
