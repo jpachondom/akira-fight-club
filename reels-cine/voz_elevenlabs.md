@@ -124,5 +124,40 @@ Y también llega el mejor detective del mundo. [pause] El millonario lo mira y d
 
 ---
 
+## 4. Coco — "En su familia la música está prohibida"
+
+Tono general: cálido, con asombro, cercano. Es luminosa y emotiva; solo se pone seria en "antes del amanecer".
+
+```
+[warmly] En la familia de Miguel hay una sola regla: [pause] nada de música. [pause] Y él solo quiere… tocar guitarra. [long pause]
+
+[playfully] Su familia hace zapatos… [pause] y odia la música desde hace cuatro generaciones. [long pause]
+
+[softly] Así que él toca a escondidas, [pause] en el entretecho, [pause] con una guitarra que se armó solo. [long pause]
+
+[excited] Su ídolo es el músico más famoso de México… [pause] [softly] que murió hace muchos años. [long pause]
+
+[curious] En el altar de muertos de su familia encuentra una foto vieja, [pause] con la cara rota… [pause] y la misma guitarra de su ídolo. [long pause]
+
+[sad] Su abuela lo descubre. [pause] Y le rompe la guitarra. [long pause]
+
+[serious] Esa noche, [pause] en pleno Día de Muertos, [pause] se mete al mausoleo de su ídolo… [pause] y toca su guitarra. [pause] [whispers] Una sola vez. [long pause]
+
+[amazed] Y de repente, [pause] nadie lo puede ver. [pause] Pero él sí puede verlos a ellos: [pause] a los muertos. [long pause]
+
+[warmly] Un puente de pétalos lo lleva al mundo de los muertos. [pause]
+[serious] Pero si no vuelve antes del amanecer… [pause] [whispers] se queda ahí para siempre. [long pause]
+
+[softly] Y eso… es solo el comienzo. [long pause]
+
+[excited] La película es Coco, de Pixar. [pause] Ganó dos Óscar. [pause] Está en Disney Plus. [pause]
+
+[warmly] ¿A quién pondrías tú en tu altar?
+```
+
+> "Disney Plus" va escrito con palabras para que no lea "Disney más". Si dice "Óscar" con acento raro, prueba "Oscar" sin tilde.
+
+---
+
 ### Si no tienes Eleven v3
 Con **Multilingual v2** las etiquetas no funcionan (las lee en voz alta). En ese caso borra todo lo que está entre corchetes. Para las pausas, usa los `…` y puntos que ya tiene el texto, o el tag `<break time="1.0s" />` donde dice `[long pause]`.

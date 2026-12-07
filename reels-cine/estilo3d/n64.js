@@ -123,6 +123,14 @@ function face(spec, expr) {
     if (spec.hl === "bangs") { g.fillRect(0, 0, 64, 17); g.fillRect(0, 0, 8, 40); g.fillRect(56, 0, 8, 40); }
     if (spec.hl === "side") { g.fillRect(0, 0, 64, 11); g.fillRect(0, 0, 22, 14); }
     if (spec.hl === "bowl") { g.fillRect(0, 0, 64, 18); }
+    if (spec.skull) { // calavera pintada (Día de Muertos): cuencas, nariz, dientes y adornos de color
+      g.fillStyle = "#1a1220"; for (const ex of [21, 43]) { g.beginPath(); g.arc(ex, 29, 8, 0, 7); g.fill(); }
+      g.fillStyle = spec.deco || "#ff4fa0"; for (const ex of [21, 43]) for (let a = 0; a < 6; a++) g.fillRect(ex - 1 + Math.cos(a) * 11, 28 + Math.sin(a) * 11, 3, 3);
+      if (expr !== "closed") { g.fillStyle = "#ffe08a"; g.fillRect(19, 27, 4, 4); g.fillRect(41, 27, 4, 4); }
+      g.fillStyle = "#1a1220"; g.beginPath(); g.moveTo(32, 36); g.lineTo(28, 43); g.lineTo(36, 43); g.fill();
+      g.fillRect(18, 50, 28, 2); for (let x = 20; x < 46; x += 4) g.fillRect(x, 47, 1, 8);
+      g.fillStyle = spec.deco2 || "#3ad0ff"; g.fillRect(29, 12, 6, 6); g.fillRect(26, 15, 12, 1);
+      return; }
     // cejas
     g.fillStyle = spec.brow || "#2a1a12";
     const by = spec.hl === "bangs" ? 19 : 21;
@@ -179,6 +187,12 @@ const KINDS = {
   streamer: { coat: "#c8302a", pants: "#2a2a2a", hair: "#2a1a10", hl: "side", h: 1.05, mustache: "#2a1a10" },
   politica: { coat: "#3a5a9a", lap: "#2e4a80", shirt: "#ffffff", pants: "#3a5a9a", hair: "#c8a070", hl: "part", h: .95, long: true },
   ingeniero: { coat: "#7a9ac0", pants: "#d8d0b8", hair: "#1a1a1a", hl: "receding", h: 1.02, skin: "#6b4630", glasses: true },
+  miguel: { coat: "#c62a24", lap: "#a81e1a", pants: "#3a3a52", shirt: "#f2f2f2", hair: "#140e0c", hl: "bowl", h: .62, skin: "#b9784f", eye: "#2a1a10", blush: true },
+  abuela: { coat: "#3e2c4a", pants: "#3e2c4a", hair: "#cfcac4", hl: "part", h: .9, dress: true, skin: "#a86c48", glasses: true, eye: "#2a1a10" },
+  idolo: { coat: "#f4f0e6", lap: "#d8d0c0", shirt: "#ffffff", tie: "#b02020", pants: "#f4f0e6", hair: "#1a1410", hl: "side", h: 1.05, mustache: "#1a1410", hat: "#f4f0e6" },
+  calavera: { coat: "#7a3ad0", pants: "#4a2a8a", shirt: "#ffd84a", lap: "#5a2aa8", hair: "#1a1020", hl: "side", h: 1, skin: "#f2eee2", skull: true, deco: "#ff4fa0", deco2: "#3ad0ff" },
+  calavera2: { coat: "#ff6a2a", pants: "#ff6a2a", hair: "#2a1020", hl: "part", h: .95, dress: true, long: true, skin: "#f2eee2", skull: true, deco: "#3ad0ff", deco2: "#ffd84a" },
+  calavera3: { coat: "#1fa88a", lap: "#147a64", shirt: "#ffffff", pants: "#1a3a40", hair: "#1a1020", hl: "receding", h: 1.02, skin: "#f2eee2", skull: true, deco: "#ffd84a", deco2: "#ff4fa0", hat: "#e8d0a0" },
   mesero: { coat: "#e9e4d8", lap: "#d4cebf", shirt: "#ffffff", tie: "#8a0f15", pants: "#1a1a1a", hair: "#4a4a4a", hl: "side", h: 1, skin: SK.b },
 };
 

@@ -313,6 +313,20 @@ def sfx(kind, rng=np.random.default_rng(1)):
             a += 0.02 * (x[i] - a); out[i] = a
         out /= np.abs(out).max() + 1e-9
         return out * (0.5 + 0.5 * np.sin(2 * np.pi * np.arange(n) / SR / 3)) * _env(n, 1, 1) * 0.25
+    if kind == "strum":  # rasgueo de guitarra original (cuerdas por Karplus-Strong, acorde de La menor)
+        n = int(2.5 * SR); out = np.zeros(n)
+        for k, f in enumerate([110, 164.8, 220, 261.6, 329.6]):
+            p = int(SR / f); buf = rng.uniform(-1, 1, p); d = int(k * 0.018 * SR); y = np.zeros(n - d)
+            for i in range(len(y)):
+                y[i] = buf[i % p]; buf[i % p] = 0.996 * 0.5 * (buf[i % p] + buf[(i + 1) % p])
+            out[d:] += y
+        return out / (np.abs(out).max() + 1e-9) * _env(n, 0.002, 0.8) * 0.4
+    if kind == "sparkle":  # destellos mágicos (campanitas agudas al azar, 2 s)
+        n = int(2 * SR); tt = np.arange(n) / SR; out = np.zeros(n)
+        for j in range(14):
+            d = rng.uniform(0, 1.5); f = rng.choice([1568, 1760, 2093, 2349, 2637, 3136])
+            out += np.where(tt > d, np.sin(2 * np.pi * f * (tt - d)) * np.exp(-(tt - d) * 7), 0) * 0.05
+        return out
     raise ValueError(kind)
 
 
