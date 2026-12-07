@@ -1,0 +1,282 @@
+// Teaser "¿Dejarías a tus hijos para salvar el mundo?" — Interestelar (2014) · ~58 s · look N64
+import { mat, setWorld, TX, tex, box, prism, cone, persona, nieve, prog, easeInOut, easeOut, lerp, clamp } from "/estilo3d/n64.js";
+
+export const HOOKS = {
+  H1: [["¿DEJARÍAS", "A TUS HIJOS PARA", "SALVAR EL MUNDO?"], "Te piden salvar a la humanidad. Pero para eso tienes que dejar a tus hijos… y quizás no volver a verlos."],
+  H2: [["UN FANTASMA LE", "DEJA COORDENADAS"], "Una niña dice que hay un fantasma en su pieza. Y un día, el fantasma le deja unas coordenadas."],
+  H3: [["1 HORA AQUÍ =", "7 AÑOS EN LA TIERRA"], "En ese planeta, cada hora que pasas… son siete años en la Tierra."],
+  H4: [["LA TIERRA YA", "NO DA COMIDA"], "En el futuro, la Tierra ya no da comida. Y la única salida está junto a Saturno."],
+};
+
+export function build(THREE, hook = "H1") {
+  const [hookLines, hookVoice] = HOOKS[hook] || HOOKS.H1;
+  const cam = new THREE.PerspectiveCamera(50, 320 / 568, 0.05, 900);
+  const R = (i, m) => ((i * 9301 + 49297) % 233280) / 233280 * m;
+  const glow = c => mat(0x000000, { emis: c });
+  const roomGeo = (w, h, d) => new THREE.BoxGeometry(w, h, d).scale(-1, -1, -1);
+  const uvScale = (geo, su, sv) => { const a = geo.attributes.uv.array; for (let i = 0; i < a.length; i += 2) { a[i] *= su; a[i + 1] *= sv; } return geo; };
+  const gradT = (stops) => tex(8, (g, s, h) => { const gr = g.createLinearGradient(0, 0, 0, h); stops.forEach(([k, c]) => gr.addColorStop(k, c)); g.fillStyle = gr; g.fillRect(0, 0, s, h); }, 64);
+  const walk = (p, lt, s = 5) => { const sw = Math.sin(lt * s) * .3; p.userData.armL.rotation.x = sw; p.userData.armR.rotation.x = -sw; };
+  const still = p => { p.userData.armL.rotation.set(0, 0, 0); p.userData.armR.rotation.set(0, 0, 0); };
+
+  // ---------- texturas ----------
+  const dirtT = tex(32, g => { g.fillStyle = "#9a7a56"; g.fillRect(0, 0, 32, 32); for (let i = 0; i < 70; i++) { g.fillStyle = ["#8a6c4a", "#ae8c64", "#7a6044"][i % 3]; g.fillRect(R(i, 32) | 0, R(i + 40, 32) | 0, 3, 2); } });
+  const cornT = tex(32, (g, s, h) => { g.clearRect(0, 0, s, h);
+    for (let x = 1; x < 32; x += 5) { g.fillStyle = "#6e8a2e"; g.fillRect(x, 10, 2, 54); g.fillStyle = "#8aa63a"; g.fillRect(x - 2, 22 + (x % 3) * 6, 4, 2); g.fillRect(x + 1, 34 + (x % 4) * 4, 4, 2);
+      g.fillStyle = "#c8a848"; g.fillRect(x - 1, 4 + (x % 2) * 3, 4, 8); g.fillStyle = "#e0c060"; g.fillRect(x, 0 + (x % 2) * 3, 2, 5); }
+    g.fillStyle = "#5e7a26"; for (let i = 0; i < 40; i++) g.fillRect(R(i, 32) | 0, 16 + R(i + 9, 46) | 0, 3, 2); }, 64);
+  const dustT = tex(32, g => { g.fillStyle = "#8a6440"; g.fillRect(0, 0, 32, 32); for (let i = 0; i < 60; i++) { g.fillStyle = ["#7a5636", "#a07a52", "#6a4a30"][i % 3]; g.fillRect(R(i, 32) | 0, R(i + 21, 32) | 0, 8, 3); } });
+  const sidingT = tex(32, g => { g.fillStyle = "#e8e0cc"; g.fillRect(0, 0, 32, 32); g.fillStyle = "#c8c0aa"; for (let y = 0; y < 32; y += 4) g.fillRect(0, y, 32, 1); });
+  const roofT = tex(16, g => { g.fillStyle = "#5a4a44"; g.fillRect(0, 0, 16, 16); g.fillStyle = "#4a3c36"; for (let y = 0; y < 16; y += 3) g.fillRect(0, y, 16, 1); });
+  const paperT = tex(32, g => { g.fillStyle = "#9ab0b8"; g.fillRect(0, 0, 32, 32); g.fillStyle = "#8aa0a8"; for (let x = 0; x < 32; x += 8) g.fillRect(x, 0, 3, 32); g.fillStyle = "#b8c8cc"; for (let y = 4; y < 32; y += 8) for (let x = 5; x < 32; x += 8) g.fillRect(x, y, 2, 2); });
+
+  // ---------- piezas ----------
+  function truck() {
+    const t = new THREE.Group(), body = mat(0x6a8aa8), dk = mat(0x2a2a2e);
+    box(t, 1.5, .55, 3.4, body, 0, .75, 0); box(t, 1.45, .6, 1.3, body, 0, 1.3, .5); box(t, 1.3, .4, .05, mat(0x1a2a3a, { emis: 0x101820 }), 0, 1.35, 1.16);
+    box(t, 1.5, .4, 1.8, mat(0x4a6278), 0, 1.05, -.8);
+    for (const [x, z] of [[-.75, 1.1], [.75, 1.1], [-.75, -1.1], [.75, -1.1]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(.36, .36, .26, 8), dk); w.rotation.z = Math.PI / 2; w.position.set(x, .36, z); t.add(w); }
+    const hl = [box(t, .26, .16, .05, glow(0x000000), -.5, .85, 1.72), box(t, .26, .16, .05, glow(0x000000), .5, .85, 1.72)];
+    t.userData.lights = on => hl.forEach(h => h.material.uniforms.uEmis.value.set(on ? 0xfff2c0 : 0x3a3a30));
+    return t;
+  }
+  function rocket() {
+    const r = new THREE.Group(), w = mat(0xeeeeea), k = mat(0x2a2a2e);
+    const seg = (rad, h, y, m) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, h, 10), m); c.position.y = y; r.add(c); return c; };
+    seg(1.1, 6, 3.4, w); seg(1.12, .3, 6.5, k); seg(.9, 4, 8.6, w); seg(.92, .25, 10.7, k); seg(.7, 2.2, 11.9, w);
+    cone(r, .7, 1.8, 10, w, 0, 13, 0);
+    for (const a of [0, Math.PI]) { const b = new THREE.Group(); b.rotation.y = a; r.add(b); const bc = new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, 5, 8), w); bc.position.set(1.55, 2.9, 0); b.add(bc); cone(b, .45, .9, 8, w, 1.55, 5.4, 0); }
+    for (let i = 0; i < 4; i++) { const f = box(r, .1, 1.2, .9, k, 0, .9, 0); f.rotation.y = i * Math.PI / 2 + .78; f.position.set(Math.sin(i * Math.PI / 2 + .78) * 1.1, .9, Math.cos(i * Math.PI / 2 + .78) * 1.1); }
+    const flame = cone(r, .8, 3, 8, glow(0xffa030), 0, -3.2, 0); flame.rotation.x = Math.PI; flame.position.y = -1.2;
+    r.userData.flame = flame; return r;
+  }
+  function ringShip() {
+    const s = new THREE.Group(), w = mat(0xe6e6e0), g = mat(0x8a8a86);
+    const tor = new THREE.Mesh(new THREE.TorusGeometry(1.6, .07, 6, 24), g); s.add(tor);
+    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; const m = box(s, .5, .4, .32, i % 3 ? w : mat(0xd0c8b0), Math.cos(a) * 1.6, Math.sin(a) * 1.6, 0); m.rotation.z = a;
+      box(m, .3, .08, .34, glow(0xffe8b0), 0, -.08, 0); }
+    for (let i = 0; i < 4; i++) { const sp = box(s, 3.1, .05, .05, g, 0, 0, 0); sp.rotation.z = i * Math.PI / 4; }
+    box(s, .45, .45, .6, w, 0, 0, 0); box(s, .2, .2, .2, glow(0x9ac8ff), 0, 0, -.35);
+    return s;
+  }
+
+  // ================= GRANJA (atardecer / noche / día) =================
+  const farm = new THREE.Scene();
+  const skyDusk = gradT([[0, "#5a6a9a"], [.45, "#d88a5a"], [.75, "#e8a868"], [1, "#e0b080"]]);
+  const skyNight = gradT([[0, "#06081a"], [.6, "#18204a"], [1, "#2a3258"]]);
+  const skyDay = gradT([[0, "#7a98b8"], [.6, "#c8b090"], [1, "#d8b88c"]]);
+  const gnd = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), mat(0xffffff, { map: dirtT, repeat: 90 })); gnd.rotation.x = -Math.PI / 2; farm.add(gnd);
+  const roadM = new THREE.Mesh(uvScale(new THREE.PlaneGeometry(3, 120), 1, 30), mat(0xd8c4a0, { map: dirtT })); roadM.rotation.x = -Math.PI / 2; roadM.position.set(6, .02, -40); farm.add(roadM);
+  const cornM = mat(0xffffff, { map: cornT, side: THREE.DoubleSide });
+  for (let z = -1.4, i = 0; z > -70; z -= .75, i++) {
+    const h = 2.3 + R(i, .5);
+    for (const [x0, x1] of [[-60, 4.6], [7.4, 60]]) { const w = x1 - x0; const p = new THREE.Mesh(uvScale(new THREE.PlaneGeometry(w, h), w / 1.1, 1), cornM); p.position.set((x0 + x1) / 2 + R(i + 3, .4), h / 2, z); farm.add(p); }
+  }
+  const house = new THREE.Group(); farm.add(house); house.position.set(-6, 0, 4.5); house.rotation.y = .5;
+  box(house, 5, 3, 4, mat(0xffffff, { map: sidingT, repeat: 3 }), 0, 1.5, 0);
+  const rf = prism(house, 5.6, 1.6, 4.4, mat(0xffffff, { map: roofT, repeat: 3 }), 0, 3, 0); rf.rotation.y = Math.PI / 2; rf.scale.set(.8, 1, 1.3);
+  box(house, 5, .15, 1.6, mat(0xffffff, { map: TX.wood }), 0, 2.4, 2.8); for (const x of [-2.3, 0, 2.3]) box(house, .12, 2.4, .12, mat(0xf0ece0), x, 1.2, 3.5);
+  box(house, 5, .25, 1.6, mat(0xffffff, { map: TX.wood }), 0, .12, 2.8);
+  const winM = glow(0x000000); for (const x of [-1.4, 1.4]) box(house, .8, .8, .05, winM, x, 1.7, 2.02); box(house, .8, 1.6, .05, mat(0x5a4030), 0, .9, 2.02);
+  const truck1 = truck(); farm.add(truck1);
+  const coop = persona("granjero"), murph = persona("hija"); farm.add(coop, murph);
+  const dustWall = new THREE.Mesh(uvScale(new THREE.PlaneGeometry(260, 40), 8, 1.2), mat(0xffffff, { map: dustT })); farm.add(dustWall);
+  const motes = nieve(farm, 500, [40, 10, 40], 2); const motesM = farm.children[farm.children.length - 1].material; motesM.color.set(0xe0c090);
+  // reja + reflectores (noche)
+  const gate = new THREE.Group(); farm.add(gate); gate.position.set(6, 0, -30);
+  const fenceM = mat(0x8a8a88);
+  for (let x = -14; x <= 14; x += 2) if (Math.abs(x) > 1.5) { box(gate, .12, 2.2, .12, fenceM, x, 1.1, 0); }
+  for (const y of [.6, 1.3, 2.0]) { box(gate, 12.5, .04, .04, fenceM, -7.8, y, 0); box(gate, 12.5, .04, .04, fenceM, 7.8, y, 0); }
+  const floods = [];
+  for (const x of [-5, 5]) { box(gate, .25, 6, .25, fenceM, x, 3, -1.5); const f = box(gate, 1.1, .5, .3, glow(0x000000), x, 6.1, -1.3); f.rotation.x = .35; floods.push(f); }
+  box(gate, 3.2, .3, .3, mat(0xc8a020), 0, 1.0, .1);
+  const farmLight = mode => {
+    if (mode === "dusk") { farm.background = skyDusk; setWorld({ amb: 0xb8a090, sunDir: [-.5, -.45, -.7], sunCol: 0xffd0a0, ptCol: 0x000000, fogNear: 30, fogFar: 150, fogCol: 0xe0aa78 }); winM.uniforms.uEmis.value.set(0xffc870); }
+    if (mode === "day") { farm.background = skyDay; setWorld({ amb: 0xa8a090, sunDir: [-.3, -.8, -.4], sunCol: 0xe8d8b8, ptCol: 0x000000, fogNear: 15, fogFar: 90, fogCol: 0xd8b88c }); winM.uniforms.uEmis.value.set(0x504030); }
+  };
+  const nightLight = (tx, tz, flood) => { farm.background = skyNight;
+    setWorld({ amb: flood ? 0x98a2b8 : 0x6a76a0, sunDir: [.2, -1, .3], sunCol: 0x3a4468, ptPos: flood ? [6, 7, -31] : [tx, 1.4, tz - 3.5], ptCol: flood ? 0xfff4e0 : 0xffe8b0, ptFall: flood ? .004 : .05, fogNear: 6, fogFar: 55, fogCol: 0x1a2240 }); };
+
+  // ================= PIEZA DE MURPH =================
+  const room = new THREE.Scene(); room.background = new THREE.Color(0x2a2a30);
+  const rm = new THREE.Mesh(roomGeo(4.6, 2.8, 4.6), mat(0xffffff, { map: paperT, repeat: 4 })); rm.position.y = 1.4; room.add(rm);
+  const rfl = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6), mat(0xe8d8c0, { map: TX.wood, repeat: 4 })); rfl.rotation.x = -Math.PI / 2; rfl.position.y = .01; room.add(rfl);
+  const win = box(room, .05, 1.1, 1.0, glow(0xffe0b0), -2.28, 1.6, .4); box(room, .08, .06, 1.1, mat(0xf0ece0), -2.26, 1.6, .4); box(room, .08, 1.2, .06, mat(0xf0ece0), -2.26, 1.6, .4);
+  box(room, 1.1, .45, 2.0, mat(0xd8c0a0, { map: TX.wood }), 1.6, .22, .9); box(room, 1.1, .14, 2.0, mat(0xe8eef4), 1.6, .52, .9); box(room, 1.12, .16, 1.4, mat(0x7a9ac0), 1.6, .6, 1.2); box(room, .7, .14, .4, mat(0xf4f4f0), 1.6, .66, .15);
+  const shelf = new THREE.Group(); room.add(shelf); shelf.position.set(.6, 0, -2.05);
+  const shW = mat(0xffffff, { map: TX.wood });
+  box(shelf, 1.7, .06, .38, shW, 0, 2.0, 0); box(shelf, .06, 2.0, .38, shW, -.85, 1.0, 0); box(shelf, .06, 2.0, .38, shW, .85, 1.0, 0); box(shelf, 1.7, 2.0, .04, mat(0x6a4a30), 0, 1.0, -.17);
+  const bookCols = [0xa83a2a, 0x3a5a8a, 0xd8b048, 0x4a7a4a, 0x8a5a9a, 0xe0d8c0, 0x2a2a2a, 0xc06a30];
+  for (let s = 0; s < 4; s++) { const y = .05 + s * .5; box(shelf, 1.6, .05, .36, shW, 0, y, 0);
+    let x = -.76; for (let i = 0; x < .7; i++) { const w = .07 + R(s * 13 + i, .07), h = .28 + R(s * 7 + i, .14); if (!(s === 2 && i === 4)) box(shelf, w, h, .26, mat(bookCols[(s * 3 + i) % 8]), x + w / 2, y + .025 + h / 2, .02); x += w + .01; } }
+  const fallBook = box(room, .12, .38, .28, mat(0xc8302a), 0, 0, 0);
+  const lines = [], pattern = [[1.6, 0], [.5, .9], [1.2, .25], [.3, 1.1], [1.6, 0], [.9, .5], [.4, .3], [1.6, 0]];
+  pattern.forEach(([w, off], i) => { const l = new THREE.Group(); l.position.set(-1.0 + off, .015, -.4 + i * .17); room.add(l); box(l, w, .01, .07, mat(0xc8a070), w / 2, 0, 0); lines.push(l);
+    if (w < 1) { const l2 = new THREE.Group(); l2.position.set(-1.0 + off + w + .2, .015, -.4 + i * .17); room.add(l2); box(l2, .35, .01, .07, mat(0xc8a070), .175, 0, 0); lines.push(l2); } });
+  const rMurph = persona("hija"), rCoop = persona("granjero"); room.add(rMurph, rCoop);
+  const watch = new THREE.Group(); room.add(watch); { const c = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .02, 10), mat(0xc0c0b8)); c.rotation.x = Math.PI / 2; watch.add(c);
+    const f = new THREE.Mesh(new THREE.CircleGeometry(.04, 10), mat(0xf4f0e0)); f.position.z = .011; watch.add(f); box(watch, .005, .03, .003, mat(0x1a1a1a), 0, .012, .013); box(watch, .04, .14, .01, mat(0x3a2a1a), 0, 0, -.012); }
+  const roomDust = nieve(room, 260, [3, 2.6, 3], 1.6); room.children[room.children.length - 1].material.color.set(0xf0d8a8);
+  const roomLight = (warm = 1) => setWorld({ amb: warm ? 0xc8b4a0 : 0xa8acb8, sunDir: [1, -.5, -.2], sunCol: 0xffd8a0, ptPos: [-1.8, 1.6, .4], ptCol: 0xffe0b0, ptFall: .25, fogNear: 4, fogFar: 14, fogCol: 0x2a2a30 });
+
+  // ================= BASE SECRETA (hangar) =================
+  const base = new THREE.Scene(); base.background = new THREE.Color(0x0e1014);
+  const concT = tex(32, g => { g.fillStyle = "#8a8c8e"; g.fillRect(0, 0, 32, 32); for (let i = 0; i < 50; i++) { g.fillStyle = ["#7a7c7e", "#9a9c9e"][i % 2]; g.fillRect(R(i, 32) | 0, R(i + 5, 32) | 0, 4, 2); } g.fillStyle = "#6a6c6e"; g.fillRect(0, 0, 32, 1); g.fillRect(0, 0, 1, 32); });
+  const hg = new THREE.Mesh(roomGeo(28, 22, 34), mat(0xffffff, { map: concT, repeat: 10 })); hg.position.set(0, 11, -2); base.add(hg);
+  const hf = new THREE.Mesh(new THREE.PlaneGeometry(28, 34), mat(0xc8c8c4, { map: concT, repeat: 14 })); hf.rotation.x = -Math.PI / 2; hf.position.set(0, .01, -2); base.add(hf);
+  const rk1 = rocket(); base.add(rk1); rk1.position.set(0, 0, -6); rk1.userData.flame.visible = false; rk1.scale.setScalar(1.2);
+  for (let i = 0; i < 8; i++) { box(base, .25, 18, .25, mat(0xb84a2a), -3.6, 9, -7.5 + (i % 2) * 2.6); if (i < 7) box(base, 2.6, .18, .18, mat(0xb84a2a), -3.6, 2 + i * 2.2, -6.2); }
+  for (const x of [-9, -3, 3, 9]) box(base, 1.6, .2, 1.6, glow(0xe8f0ff), x, 21.8, -4);
+  for (let i = 0; i < 14; i++) box(base, .8 + R(i, 1.4), .6 + R(i + 2, 1.2), .8 + R(i + 4, 1), mat(0x6a7078), (i % 2 ? 1 : -1) * (6 + R(i, 6)), .4, -14 + R(i + 6, 22));
+  const bCoop = persona("granjero"), prof = persona("profesor"); base.add(bCoop, prof);
+  bCoop.position.set(.7, 0, 1.6); prof.position.set(-.5, 0, 1.2); bCoop.rotation.y = Math.PI - .25; prof.rotation.y = .9;
+  const baseLight = () => setWorld({ amb: 0x9098a4, sunDir: [0, -1, -.2], sunCol: 0x8890a0, ptPos: [0, 9, -1], ptCol: 0xd0d8e8, ptFall: .01, fogNear: 14, fogFar: 46, fogCol: 0x0e1014 });
+
+  // ================= ESPACIO =================
+  const space = new THREE.Scene(); space.background = new THREE.Color(0x010206);
+  const starG = new THREE.BufferGeometry(), sp = [];
+  for (let i = 0; i < 1200; i++) { const a = R(i, 6.283), b = Math.acos(R(i + 333, 2) - 1), r = 600; sp.push(r * Math.sin(b) * Math.cos(a), r * Math.cos(b), r * Math.sin(b) * Math.sin(a)); }
+  starG.setAttribute("position", new THREE.Float32BufferAttribute(sp, 3));
+  space.add(new THREE.Points(starG, new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false })));
+  const satT = tex(64, (g, s) => { for (let y = 0; y < 64; y++) { const k = Math.sin(y * .7) * .5 + Math.sin(y * .23) * .5; g.fillStyle = `rgb(${200 + k * 30 | 0},${170 + k * 26 | 0},${118 + k * 20 | 0})`; g.fillRect(0, y, 64, 1); } });
+  const saturn = new THREE.Mesh(new THREE.SphereGeometry(20, 24, 16), mat(0xffffff, { map: satT })); space.add(saturn);
+  const ringT = tex(64, g => { g.clearRect(0, 0, 64, 64); for (let r = 32; r > 19; r -= 1) { g.beginPath(); g.arc(32, 32, r, 0, 6.283); g.fillStyle = r === 26 ? "rgba(0,0,0,0)" : ["#d8c8a0", "#c0ac84", "#e8dcbc", "#a8987a"][r % 4]; if (r === 26) { g.save(); g.globalCompositeOperation = "destination-out"; g.fillStyle = "#000"; g.fill(); g.restore(); } else g.fill(); }
+    g.save(); g.globalCompositeOperation = "destination-out"; g.beginPath(); g.arc(32, 32, 19, 0, 6.283); g.fill(); g.restore(); });
+  const ring = new THREE.Mesh(new THREE.RingGeometry(24, 44, 48, 1), mat(0xffffff, { map: ringT, side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2 + .35; ring.rotation.y = .2; space.add(ring);
+  const holeT = tex(64, g => { g.fillStyle = "#0a1020"; g.fillRect(0, 0, 64, 64); for (let i = 0; i < 160; i++) { g.fillStyle = ["#ffffff", "#a8c8ff", "#ffe0b0", "#6a88c8"][i % 4]; g.fillRect(R(i, 64) | 0, R(i + 77, 64) | 0, 2 + R(i + 5, 10) | 0, 1); }
+    g.fillStyle = "rgba(160,200,255,.35)"; g.fillRect(0, 28, 64, 8); });
+  const hole = new THREE.Group(); space.add(hole); hole.position.set(46, 8, 44);
+  const holeS = new THREE.Mesh(new THREE.SphereGeometry(6, 20, 14), mat(0x000000, { map: holeT, emis: 0xffffff, repeat: 2 })); hole.add(holeS);
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(6.4, .25, 6, 32), glow(0x9ac0ff)); hole.add(halo);
+  const halo2 = new THREE.Mesh(new THREE.TorusGeometry(7.2, .12, 6, 32), glow(0x4a6aa8)); hole.add(halo2);
+  const ship = ringShip(); space.add(ship);
+  const spaceLight = () => setWorld({ amb: 0x5a5e6a, sunDir: [-1, -.2, -.6], sunCol: 0xfff4e0, ptPos: [46, 8, 44], ptCol: 0x6a88c0, ptFall: .002, fogNear: 700, fogFar: 900, fogCol: 0x010206 });
+
+  // ================= DESPEGUE =================
+  const launch = new THREE.Scene(); launch.background = gradT([[0, "#3a5a8a"], [.6, "#d8a078"], [1, "#e8c098"]]);
+  const lg = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), mat(0xc8a880, { map: dirtT, repeat: 120 })); lg.rotation.x = -Math.PI / 2; launch.add(lg);
+  const rk2 = rocket(); launch.add(rk2);
+  for (let i = 0; i < 8; i++) box(launch, .3, 20, .3, mat(0xb84a2a), -3.4, 10, (i % 2) * 2.4 - 1.2);
+  box(launch, 10, .6, 10, mat(0x8a8a88), 0, .3, 0);
+  const smokeG = new THREE.BufferGeometry(), smokeP = new Float32Array(400 * 3); smokeG.setAttribute("position", new THREE.BufferAttribute(smokeP, 3));
+  launch.add(new THREE.Points(smokeG, new THREE.PointsMaterial({ color: 0xe8e0d8, size: 22, sizeAttenuation: false, transparent: true, opacity: .55 })));
+  const launchLight = (y) => setWorld({ amb: 0xa89a8a, sunDir: [.4, -.5, -.6], sunCol: 0xffd0a0, ptPos: [0, y - 2, 2], ptCol: 0xffa040, ptFall: .01, fogNear: 30, fogFar: 160, fogCol: 0xe0b890 });
+
+  // ================= PLANETA DE AGUA =================
+  const sea = new THREE.Scene(); sea.background = gradT([[0, "#8a9aa8"], [1, "#c8d4d8"]]);
+  const waterT = tex(32, g => { g.fillStyle = "#7a98a8"; g.fillRect(0, 0, 32, 32); for (let i = 0; i < 50; i++) { g.fillStyle = ["#8aa8b8", "#9ab8c4", "#6a8898"][i % 3]; g.fillRect(R(i, 32) | 0, R(i + 9, 32) | 0, 6, 1); } });
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), mat(0xffffff, { map: waterT, repeat: 120 })); water.rotation.x = -Math.PI / 2; sea.add(water);
+  const lander = new THREE.Group(); sea.add(lander); lander.position.set(1.6, 0, -7); lander.rotation.y = .5;
+  box(lander, 3, 1.4, 5, mat(0xe0e0da), 0, 1.0, 0); box(lander, 2.4, .5, 1.2, mat(0x2a3038, { emis: 0x101820 }), 0, 1.2, 2.5); box(lander, 4.4, .15, 1.6, mat(0xc8c8c0), 0, 1.0, -1.2);
+  for (const [x, z] of [[-1.2, -2], [1.2, -2], [-1.2, 2], [1.2, 2]]) box(lander, .15, .8, .15, mat(0x5a5a5a), x, .2, z);
+  const crew = [0, 1, 2].map(() => { const p = persona("astronauta"); sea.add(p); return p; });
+  const seaLight = () => setWorld({ amb: 0xa8b4bc, sunDir: [.2, -1, -.3], sunCol: 0x9aa8b0, ptCol: 0x000000, fogNear: 6, fogFar: 70, fogCol: 0xb8c6cc });
+
+  // ================= TOMAS =================
+  const farmHook = (lt, d = 3) => { farmLight("dusk"); motes(lt + 3, .4, [0, 0, -4]); truck1.position.set(6, 0, 3); truck1.rotation.y = 0; truck1.userData.lights(false); dustWall.position.set(0, 18, -85); gate.visible = false;
+    coop.position.set(.45, 0, -.55); murph.position.set(1.15, 0, -.6); coop.rotation.y = murph.rotation.y = Math.PI; still(coop); still(murph);
+    coop.userData.armR.rotation.z = .25; murph.userData.armL.rotation.z = -.25; // se toman de la mano
+    const k = easeInOut(lt / d); cam.position.set(lerp(1.6, 1.4, k), lerp(2.3, 2.1, k), lerp(5.6, 4.4, k)); cam.lookAt(.8, 1.2, -6); };
+  const smoke = (lt, y) => { for (let i = 0; i < 400; i++) { const life = (R(i, 1) + lt * .5) % 1, a = R(i + 7, 6.283), sp = 2 + R(i + 3, 9);
+    smokeP[i * 3] = Math.cos(a) * sp * life * (lt > .3 ? 1 : 0); smokeP[i * 3 + 1] = .5 + life * 3 + (i % 3 === 0 ? Math.max(0, y - 2) * (1 - life) : 0); smokeP[i * 3 + 2] = Math.sin(a) * sp * life; } smokeG.attributes.position.needsUpdate = true; };
+
+  const SH = [
+    [0, 3, t => { farmHook(t); return farm; }],
+    [3, 8, t => { const lt = t - 3, k = easeInOut(lt / 5); farmHook(3); motes(t, 1.2, [0, 0, -4]);
+      dustWall.position.set(0, 14, lerp(-55, -30, k));
+      cam.position.set(lerp(3.5, 3, k), lerp(6.5, 5.5, k), lerp(17, 14, k)); cam.lookAt(-1, 2.5, -20); return farm; }],
+    [8, 13, t => { const lt = t - 8, k = easeInOut(lt / 5); roomLight(); roomDust(t, .15, [0, 0, 0]); fallBook.visible = true; fallBook.position.set(.6 - .76 + .62, .05 + 2 * .5 + .22, -2.03); fallBook.rotation.set(0, 0, 0);
+      lines.forEach(l => l.visible = false); rCoop.visible = false; watch.visible = false;
+      rMurph.position.set(.35, 0, -.7); rMurph.rotation.y = Math.PI; still(rMurph); rMurph.userData.head.rotation.x = -.15;
+      cam.position.set(lerp(-.25, -.1, k), lerp(1.25, 1.2, k), lerp(2.0, 1.5, k)); cam.lookAt(.4, .85, -2); return room; }],
+    [13, 15.6, t => { const lt = t - 13; roomLight(); roomDust(t, .15, [0, 0, 0]); rMurph.position.set(.35, 0, -.7); rMurph.rotation.y = Math.PI; rMurph.userData.head.rotation.x = -.1 + .3 * prog(lt, .9, .4);
+      const p = prog(lt, .4, .45), f = prog(lt, .85, .45);
+      fallBook.position.set(.46 + .0, lerp(1.27, 1.27, p) - 1.1 * f * f, lerp(-2.03, -1.75, p) + .25 * f); fallBook.rotation.set(lerp(0, .5, p) + 1.1 * f, 0, .3 * f);
+      if (f >= 1) { fallBook.position.y = .06; fallBook.rotation.set(Math.PI / 2, 0, .5); }
+      cam.position.set(lerp(.9, .95, lt / 2.6), 1.15, lerp(.4, .2, lt / 2.6)); cam.lookAt(.4, .9, -1.9); return room; }],
+    [15.6, 18, t => { const lt = t - 15.6; roomLight(0); roomDust(t, .35, [0, 0, 0]); rMurph.position.set(-.2, 0, -1.25); rMurph.rotation.y = 0; rMurph.userData.head.rotation.x = .5;
+      lines.forEach((l, i) => { l.visible = true; l.scale.x = Math.max(.001, easeOut(prog(lt, .2 + (i % 6) * .18, .6))); });
+      cam.position.set(-.1, lerp(2.5, 2.3, lt / 2.4), .85); cam.lookAt(-.1, 0, .25); return room; }],
+    [18, 23, t => { const lt = t - 18, tz = lerp(4, -23, easeOut(clamp(lt / 4.2))); const flood = lt > 3.5; nightLight(6, tz, flood); dustWall.position.set(0, -60, 0); gate.visible = true;
+      coop.visible = murph.visible = false; truck1.position.set(6, 0, tz); truck1.rotation.y = Math.PI; truck1.userData.lights(true);
+      floods.forEach(f => f.material.uniforms.uEmis.value.set(flood ? 0xffffff : 0x1a1a1a));
+      cam.position.set(6.3, 2.6, tz + 6.5 - lt * .2); cam.lookAt(6, 2.0, tz - 8); return farm; }],
+    [23, 28, t => { const lt = t - 23, k = easeInOut(lt / 5); spaceLight(); ship.visible = false; holeS.rotation.y = t * .25; halo.rotation.z = t * .1;
+      cam.position.set(lerp(-30, 10, k), lerp(14, 16, k), lerp(110, 118, k)); cam.lookAt(lerp(0, 40, k), lerp(0, 7, k), lerp(0, 40, k)); return space; }],
+    [28, 33, t => { const lt = t - 28, k = easeInOut(lt / 5); baseLight(); still(bCoop); still(prof); prof.userData.armR.rotation.x = -.8 * prog(lt, 1, .6);
+      cam.position.set(lerp(.4, 1.6, k), lerp(1.6, 3.6, k), lerp(6.6, 10, k)); cam.lookAt(0, lerp(1.8, 5.5, k), -6); return base; }],
+    [33, 39, t => { const lt = t - 33, k = easeInOut(lt / 6); roomLight(); roomDust(t, .1, [0, 0, 0]); lines.forEach(l => l.visible = false); fallBook.visible = false;
+      rCoop.visible = true; watch.visible = true;
+      rMurph.position.set(0, 0, -1.3); rCoop.position.set(.62, -.5, -1.3); rCoop.rotation.y = -Math.PI / 2; rMurph.userData.head.rotation.x = 0;
+      const turn = easeInOut(prog(lt, 3.6, .8)); rMurph.rotation.y = lerp(Math.PI / 2, -Math.PI / 2 + .3, turn); rMurph.userData.face(lt > 2.6 ? "closed" : "neutral");
+      const off = easeInOut(prog(lt, .4, 1)), back = easeInOut(prog(lt, 4.8, .9));
+      rCoop.userData.armL.rotation.x = -1.2 * off * (1 - back) - .6 * back; rCoop.userData.armR.rotation.x = 0; rCoop.userData.head.rotation.x = .1;
+      rCoop.rotation.y = lerp(-Math.PI / 2, -Math.PI * .85, back);
+      watch.position.set(lerp(.52, .2, off), lerp(.55, .86, off), -1.12); watch.rotation.set(0, Math.PI / 2 * (1 - off) + .2, 0);
+      if (back > 0) { watch.position.set(lerp(.2, .62, back), lerp(.86, .58, back), lerp(-1.12, -1.84, back)); watch.rotation.set(lerp(0, -1.2, back), 0, 0); }
+      cam.position.set(lerp(-.15, -.05, k), lerp(1.2, 1.15, k), lerp(1.2, .8, k)); cam.lookAt(.35, .95, -1.4); return room; }],
+    [39, 42, t => { const lt = t - 39, tz = lerp(2, -24, easeInOut(lt / 3) * .8 + lt / 3 * .2); farmLight("day"); gate.visible = false; dustWall.position.set(0, 18, -70);
+      coop.visible = murph.visible = false; truck1.position.set(6, 0, tz); truck1.rotation.y = Math.PI; truck1.userData.lights(false); motes(t * 2, 1, [6, 0, tz - 18]);
+      cam.position.set(6.4, 2.3, 7); cam.lookAt(6, 1.2, tz - 4); return farm; }],
+    [42, 45, t => { const lt = t - 42, y = Math.max(0, lt - .6) ** 2 * 2.2; launchLight(y); rk2.position.y = .6 + y; rk2.userData.flame.scale.setScalar(.8 + Math.sin(t * 40) * .15 + Math.min(1, lt) * .6); smoke(lt, y);
+      cam.position.set(4, 3, 34); cam.lookAt(0, lerp(9, 16, easeInOut(lt / 3)) + y * .6, 0); return launch; }],
+    [45, 47, t => { const lt = t - 45, k = easeIn2(lt / 2); spaceLight(); ship.visible = true; holeS.rotation.y = t * .25;
+      ship.position.set(46, 8, lerp(78, 47, k)); ship.rotation.set(0, 0, t * .4);
+      cam.position.set(47.5, 9.2, ship.position.z + 7); cam.lookAt(46, 8, 40); return space; }],
+    [47, 50, t => { const lt = t - 47, k = easeInOut(lt / 3); seaLight(); crew.forEach((p, i) => { p.position.set(-.9 + i * .9, -.3, lerp(-2.6, -4.2, lt / 3) - (i === 1 ? .7 : 0)); p.rotation.y = Math.PI; walk(p, lt * 1.3 + i, 3); });
+      cam.position.set(lerp(-1.2, -.9, k), lerp(1.3, 1.2, k), lerp(3.4, 2.6, k)); cam.lookAt(.6, 1.0, -8); return sea; }],
+    [50, 52, t => sea],
+    [52, 56, t => { const lt = t - 52, k = easeInOut(lt / 4); spaceLight(); ship.visible = true; ship.position.set(30, 6, 60); ship.rotation.set(-.3, .5, t * .35);
+      cam.position.set(lerp(32, 36, k), lerp(6.8, 10, k), lerp(65, 78, k)); cam.lookAt(lerp(30, 20, k), lerp(6, 4, k), lerp(60, 30, k)); return space; }],
+    [56, 57.4, t => { const lt = t - 56; roomLight(); roomDust(t, .1, [0, 0, 0]); rCoop.visible = rMurph.visible = false; lines.forEach(l => l.visible = false); fallBook.visible = false;
+      watch.visible = true; watch.position.set(.62, .58, -1.84); watch.rotation.set(-1.2, 0, 0);
+      cam.position.set(.7, lerp(.78, .74, lt / 1.4), lerp(-1.28, -1.42, lt / 1.4)); cam.lookAt(.62, .56, -1.86); return room; }],
+    [57.4, 58.1, t => { coop.visible = murph.visible = true; gate.visible = false; farmHook(0); return farm; }],
+  ];
+  function easeIn2(x) { x = clamp(x); return x * x; }
+
+  return {
+    dur: 58,
+    titles: [
+      { t0: -1, t1: 3, lines: hookLines },
+      { t0: 14.4, t1: 18, lines: ["UN MENSAJE", "EN EL POLVO"] },
+      { t0: 23.6, t1: 28, lines: ["JUNTO A", "SATURNO"] },
+      { t0: 30.8, t1: 33, lines: ["NECESITAN", "UN PILOTO"] },
+      { t0: 35.6, t1: 39, lines: ["VOY A VOLVER"], accent: true, size: 120 },
+      { t0: 48.3, t1: 50, lines: ["1 HORA =", "7 AÑOS EN LA TIERRA"], accent: true, size: 104 },
+      { t0: 50.2, t1: 52, lines: ["Y ESO…", "NO ES NI LA MITAD."], center: true, stagger: .6, size: 110 },
+      { t0: 52.6, t1: 56, lines: ["INTERESTELAR"], accent: true, size: 130, sello: "(2014) · VELA EN HBO MAX", selloT: 54 },
+      { t0: 56, t1: 58.1, lines: ["¿TE HABRÍAS", "IDO?"] },
+    ],
+    subs: [
+      [0, 3, hookVoice],
+      [3.1, 8, "En el futuro, la Tierra se está muriendo. Tormentas de polvo… y las cosechas se pudren. Ya solo queda maíz."],
+      [8.2, 13, "Cooper era piloto. Ahora es granjero, como todos. Y su hija dice que hay un fantasma en su pieza."],
+      [13.1, 18, "Los libros se caen solos del estante. Y después de una tormenta, el polvo cae en el piso… en líneas."],
+      [18.2, 23, "Él se da cuenta de que son coordenadas. Las siguen de noche… hasta una base secreta."],
+      [23.2, 28, "Es la NASA. Escondida. Y le cuentan algo imposible: junto a Saturno apareció un agujero. Nadie sabe quién lo puso ahí."],
+      [28.2, 33, "Es una puerta a otra galaxia. A planetas donde podríamos vivir. Y necesitan un piloto."],
+      [33.2, 39, "Su hija le ruega que no vaya. Él le deja un reloj… y le promete que va a volver."],
+      [39.2, 42, "Ella no sale a despedirlo."],
+      [42.2, 45, "Y despega."],
+      [45.1, 50, "Cruzan el agujero. El primer planeta es puro océano. Pero hay un detalle: cada hora ahí… son siete años en la Tierra."],
+      [50.2, 52, "Y eso… no es ni la mitad."],
+      [52.4, 56, "La película es Interestelar, de Christopher Nolan. Está en HBO Max."],
+      [56.1, 58, "¿Tú te habrías ido?"],
+    ],
+    sfx: [[0, "wind"], [0, "pad"], [3, "whoosh"], [3, "drone"], [5, "wind"], [8, "whoosh"], [8, "hum"], [11, "wind"], [13.85, "tick"], [14.3, "impact"], [14.4, "pop"],
+      [15.6, "whoosh"], [15.8, "riser"], ...[16, 16.4, 16.8, 17.2].map(x => [x, "tick"]), [18, "whoosh"], [18, "drone"], [18.2, "hum"], [20.4, "heart"], [21, "heart"], [21.5, "axe"],
+      [23, "whoosh"], [23, "hum"], [23.6, "pop"], [24, "drone"], [28, "whoosh"], [28, "hum"], [30.8, "pop"], [33, "whoosh"], [33, "pad"], [34.4, "tick"], [35, "tick"], [35.6, "impact"], [37, "pad"],
+      [39, "whoosh"], [39, "wind"], [42, "rocket"], [43.5, "riser"], [45, "whoosh"], [45, "riser"], [47, "impact"], [47, "sea"], [48.3, "impact"], [49, "heart"], [49.5, "heart"],
+      [50, "axe"], [52, "whoosh"], [52, "pad"], [52.6, "impact"], [54, "pop"], [52, "hum"], [56, "whoosh"], ...[56.2, 56.7, 57.2].map(x => [x, "tick"]), [57.4, "wind"]],
+    update(t) {
+      const s = SH.find(([a, b]) => t >= a && t < b) || SH[SH.length - 1];
+      coop.visible = murph.visible = (t < 18 || t >= 57.4); rCoop.visible = (t >= 33 && t < 39); rMurph.visible = (t >= 8 && t < 39);
+      const scene = s[2](t);
+      let dark = (t >= 50 && t < 52) ? 1 : 0;
+      dark = Math.max(dark, t >= 52 && t < 52.3 ? 1 - (t - 52) / .3 : 0);
+      const flash = Math.max(0, 1 - Math.abs(t - 21.5) * 5) * .45 + Math.max(0, 1 - Math.abs(t - 47) * 3) * .9 + Math.max(0, 1 - Math.abs(t - 52.6) * 6) * .35 + Math.max(0, 1 - Math.abs(t - 35.6) * 6) * .15;
+      return { scene, camera: cam, dark, flash };
+    },
+  };
+}

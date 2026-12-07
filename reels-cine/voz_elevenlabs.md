@@ -122,6 +122,45 @@ Y también llega el mejor detective del mundo. [pause] El millonario lo mira y d
 
 > Si pronuncia raro "Glass Onion" o "Knives Out", prueba escribirlo como se dice: "Glas Ónion" y "Naivs Aut".
 
+
+---
+
+## 4. Interestelar — "¿Dejarías a tus hijos para salvar el mundo?"
+
+Tono general: cálido, bajo, íntimo. Ciencia ficción, pero lo que importa es el papá y la hija. Se quiebra un poco en la parte del reloj.
+
+```
+[serious] Te piden salvar a la humanidad. [pause] Pero para eso tienes que dejar a tus hijos… [pause] [softly] y quizás no volver a verlos. [long pause]
+
+En el futuro, la Tierra se está muriendo. [pause] Tormentas de polvo… [pause] y las cosechas se pudren. [pause] Ya solo queda maíz. [long pause]
+
+Cooper era piloto. [pause] Ahora es granjero, como todos. [pause] [curious] Y su hija dice que hay un fantasma en su pieza. [long pause]
+
+[softly] Los libros se caen solos del estante. [pause] Y después de una tormenta, el polvo cae en el piso… [pause] [whispers] en líneas. [long pause]
+
+Él se da cuenta de que son coordenadas. [pause] Las siguen de noche… [pause] hasta una base secreta. [long pause]
+
+[serious] Es la NASA. [pause] Escondida. [pause] Y le cuentan algo imposible: [pause] junto a Saturno apareció un agujero. [pause] Nadie sabe quién lo puso ahí. [long pause]
+
+Es una puerta a otra galaxia. [pause] A planetas donde podríamos vivir. [pause] Y necesitan un piloto. [long pause]
+
+[softly] Su hija le ruega que no vaya. [pause] Él le deja un reloj… [pause] y le promete que va a volver. [long pause]
+
+[sad] Ella no sale a despedirlo. [long pause]
+
+[serious] Y despega. [long pause]
+
+Cruzan el agujero. [pause] El primer planeta es puro océano. [pause] Pero hay un detalle: [pause] cada hora ahí… [pause] [whispers] son siete años en la Tierra. [long pause]
+
+[softly] Y eso… no es ni la mitad. [long pause]
+
+La película es Interestelar, de Christopher Nolan. Está en HBO Max. [pause]
+
+[softly] ¿Tú te habrías ido?
+```
+
+> Si pronuncia raro "Nolan", escríbelo "Nólan". Si la película ya no está en HBO Max, cambia la frase por "Está en Prime Video".
+
 ---
 
 ### Si no tienes Eleven v3
