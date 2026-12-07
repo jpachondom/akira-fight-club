@@ -313,6 +313,34 @@ def sfx(kind, rng=np.random.default_rng(1)):
             a += 0.02 * (x[i] - a); out[i] = a
         out /= np.abs(out).max() + 1e-9
         return out * (0.5 + 0.5 * np.sin(2 * np.pi * np.arange(n) / SR / 3)) * _env(n, 1, 1) * 0.25
+    if kind == "static":  # estática de radio AM (3 s, sintética)
+        n = int(3 * SR); x = rng.standard_normal(n); out = np.zeros(n); a = 0.0
+        for i in range(n):
+            a += 0.45 * (x[i] - a); out[i] = a
+        crack = (rng.random(n) < 0.002) * rng.standard_normal(n) * 3
+        mod = 0.6 + 0.4 * np.sin(2 * np.pi * np.arange(n) / SR * 0.7)
+        return (out / (np.abs(out).max() + 1e-9) * mod + crack * 0.2) * _env(n, 0.2, 0.6) * 0.14
+    if kind == "signal":  # la frecuencia extraña: pulso que sube y baja (3 s, original)
+        n = int(3 * SR); tt = np.arange(n) / SR
+        f = 620 + 180 * np.sin(2 * np.pi * 0.6 * tt) + 40 * np.sin(2 * np.pi * 7 * tt)
+        tone = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.4 * np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR)
+        gate = (np.sin(2 * np.pi * 3.2 * tt) > -0.2).astype(float)
+        out = np.zeros(n); a = 0.0
+        for i in range(0, n):
+            a += 0.02 * (gate[i] - a); out[i] = a
+        return tone * out * _env(n, 0.3, 0.8) * 0.11
+    if kind == "ring":  # timbre de central telefónica (1 s)
+        n = int(1.0 * SR); tt = np.arange(n) / SR
+        bell = np.sin(2 * np.pi * 950 * tt) * (np.sin(2 * np.pi * 22 * tt) > 0)
+        return bell * _env(n, 0.01, 0.2) * 0.08
+    if kind == "plug":  # clavija que entra en el tablero
+        n = int(0.12 * SR); tt = np.arange(n) / SR
+        return (rng.standard_normal(n) * np.exp(-tt * 90) * 0.5 + np.sin(2 * np.pi * 320 * tt) * np.exp(-tt * 50) * 0.4) * 0.6
+    if kind == "crickets":  # grillos de noche (6 s)
+        n = int(6 * SR); tt = np.arange(n) / SR
+        chirp = np.sin(2 * np.pi * 4300 * tt) * (np.sin(2 * np.pi * 28 * tt) > 0.3) * (np.sin(2 * np.pi * 1.1 * tt) > 0)
+        chirp2 = np.sin(2 * np.pi * 3900 * tt) * (np.sin(2 * np.pi * 31 * tt + 1) > 0.3) * (np.sin(2 * np.pi * 0.8 * tt + 2) > 0.2)
+        return (chirp + chirp2 * 0.7) * _env(n, 1, 1) * 0.018
     raise ValueError(kind)
 
 

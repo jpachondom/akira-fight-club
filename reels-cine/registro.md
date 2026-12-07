@@ -7,3 +7,4 @@
 | 2026-12-08 | El resplandor (1980) | TEASER / PELÍCULA OCULTA (N64) | H1 "TE PAGAN POR ESTAR SOLO" | 58 s | | | | |
 | 2026-12-09 | Alien (1979) | TEASER / PELÍCULA OCULTA (N64) | H1 "NO ERA UNA LLAMADA DE AUXILIO" | 58 s | | | | |
 | 2026-12-10 | Glass Onion (2022) | TEASER / PELÍCULA OCULTA (N64) | H1 "TE INVITAN A UN ASESINATO" | 58 s | | | | |
+| 2026-12-11 | The Vast of Night / La inmensidad de la noche (2019) | TEASER / PELÍCULA OCULTA (N64) | H1 "CASI NADIE VIO ESTA PELÍCULA" | 58 s | | | | |

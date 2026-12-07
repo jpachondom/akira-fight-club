@@ -124,5 +124,41 @@ Y también llega el mejor detective del mundo. [pause] El millonario lo mira y d
 
 ---
 
+## 4. The Vast of Night (La inmensidad de la noche) — "Casi nadie vio esta película"
+
+Voz: grave, cercana, como locutor de radio de madrugada. Ritmo lento.
+
+```
+[serious] Casi nadie vio esta película. [pause] Y empieza con un sonido en la radio… [whispers] que nadie sabe explicar. [long pause]
+
+[softly] Años cincuenta. [pause] Un pueblo chico de Nuevo México. [pause] Esta noche hay partido de básquetbol… [pause] y casi todo el pueblo está en el gimnasio. [long pause]
+
+Afuera quedan dos. [pause] Fay, de dieciséis, que atiende la central telefónica… [pause] y Everett, el locutor de la radio. [long pause]
+
+Fay escucha el programa mientras trabaja. [pause] Y de pronto, [pause] la radio se corta. [pause] [whispers] Entra un sonido. [long pause]
+
+Entra una llamada. [pause] Nadie habla. [pause] Solo ese sonido. [pause] Otra vez. [long pause]
+
+[curious] Fay corre a la radio. [pause] Everett graba el sonido… [pause] y hace algo que nadie haría: [pause] lo pone al aire. [long pause]
+
+Y le pide a todo el pueblo: [pause] si alguien sabe qué es esto, [pause] que llame. [long pause]
+
+[serious] Suena el teléfono. [pause] Un hombre dice que ya oyó ese sonido. [pause] Hace años. [pause] En el ejército. [long pause]
+
+[whispers] Y que le ordenaron no hablar nunca de eso. [long pause]
+
+[softly] Afuera, el cielo sigue en silencio… [pause] por ahora. [long pause]
+
+Y eso… [pause] es solo el comienzo. [long pause]
+
+Se llama The Vast of Night. [pause] La inmensidad de la noche. [pause] Está en Prime Video. [pause]
+
+[curious] ¿Tú habrías puesto ese sonido al aire?
+```
+
+> Si pronuncia raro "The Vast of Night", escríbelo como se dice: "De Vast of Nait".
+
+---
+
 ### Si no tienes Eleven v3
 Con **Multilingual v2** las etiquetas no funcionan (las lee en voz alta). En ese caso borra todo lo que está entre corchetes. Para las pausas, usa los `…` y puntos que ya tiene el texto, o el tag `<break time="1.0s" />` donde dice `[long pause]`.

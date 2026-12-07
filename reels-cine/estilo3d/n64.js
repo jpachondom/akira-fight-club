@@ -179,6 +179,9 @@ const KINDS = {
   streamer: { coat: "#c8302a", pants: "#2a2a2a", hair: "#2a1a10", hl: "side", h: 1.05, mustache: "#2a1a10" },
   politica: { coat: "#3a5a9a", lap: "#2e4a80", shirt: "#ffffff", pants: "#3a5a9a", hair: "#c8a070", hl: "part", h: .95, long: true },
   ingeniero: { coat: "#7a9ac0", pants: "#d8d0b8", hair: "#1a1a1a", hl: "receding", h: 1.02, skin: "#6b4630", glasses: true },
+  telefonista: { coat: "#e6d2a0", pants: "#4a5a7a", shirt: "#f4ecd8", hair: "#4a2e1c", hl: "part", h: .9, glasses: true, long: true, eye: "#3a2a1e", blush: true },
+  locutor: { coat: "#3a3e48", lap: "#2e323a", shirt: "#f0ece0", tie: "#2a2a2a", pants: "#5a5650", hair: "#1e1612", hl: "side", h: 1, glasses: true },
+  vecino: { coat: "#7a5a3a", pants: "#4a4034", hair: "#5a4a3a", hl: "receding", h: 1, hat: "#6a5a44" },
   mesero: { coat: "#e9e4d8", lap: "#d4cebf", shirt: "#ffffff", tie: "#8a0f15", pants: "#1a1a1a", hair: "#4a4a4a", hl: "side", h: 1, skin: SK.b },
 };
 
