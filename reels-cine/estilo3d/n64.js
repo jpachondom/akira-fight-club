@@ -179,6 +179,16 @@ const KINDS = {
   streamer: { coat: "#c8302a", pants: "#2a2a2a", hair: "#2a1a10", hl: "side", h: 1.05, mustache: "#2a1a10" },
   politica: { coat: "#3a5a9a", lap: "#2e4a80", shirt: "#ffffff", pants: "#3a5a9a", hair: "#c8a070", hl: "part", h: .95, long: true },
   ingeniero: { coat: "#7a9ac0", pants: "#d8d0b8", hair: "#1a1a1a", hl: "receding", h: 1.02, skin: "#6b4630", glasses: true },
+  kiwoo: { coat: "#d6d2c2", pants: "#3a3e48", hair: "#141414", hl: "bowl", h: 1, skin: "#d8a882" },
+  kijung: { coat: "#26262e", pants: "#26262e", shirt: "#3a3a44", hair: "#101010", hl: "part", h: .93, long: true, skin: "#e0b48e" },
+  kitaek: { coat: "#6e6a52", pants: "#4a4638", hair: "#1a1a1a", hl: "side", h: 1.02, skin: "#c8946c" },
+  chofer: { coat: "#1e2026", lap: "#15161a", shirt: "#ffffff", tie: "#2a2a30", pants: "#1e2026", hair: "#1a1a1a", hl: "side", h: 1.02, skin: "#c8946c" },
+  chungsook: { coat: "#8a5664", pants: "#3a3038", hair: "#241812", hl: "bowl", h: .95, skin: "#d4a07c" },
+  ama: { coat: "#4a4a52", shirt: "#ffffff", collar: true, pants: "#3a3a42", hair: "#241812", hl: "bowl", h: .95, skin: "#d4a07c" },
+  senora: { coat: "#f2e8da", lap: "#e4d8c4", shirt: "#fbf6ee", pants: "#efe4d2", hair: "#5a3a22", hl: "part", h: .95, long: true, skin: SK.pale, lip: "#b0505a" },
+  dahye: { coat: "#f4f4f2", shirt: "#ffffff", tie: "#2a3a6a", pants: "#2a3a6a", hair: "#1a1410", hl: "bangs", h: .92, long: true, skin: SK.pale },
+  dasong: { coat: "#e8b830", pants: "#3a5a9a", hair: "#1a1410", hl: "bowl", h: .62, blush: true, skin: SK.pale },
+  amigo: { coat: "#2a3a5a", lap: "#22304a", shirt: "#f0f0f0", pants: "#c8c0a8", hair: "#1a1410", hl: "side", h: 1.03, glasses: true, skin: "#e0b48e" },
   mesero: { coat: "#e9e4d8", lap: "#d4cebf", shirt: "#ffffff", tie: "#8a0f15", pants: "#1a1a1a", hair: "#4a4a4a", hl: "side", h: 1, skin: SK.b },
 };
 

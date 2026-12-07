@@ -124,5 +124,41 @@ Y también llega el mejor detective del mundo. [pause] El millonario lo mira y d
 
 ---
 
+## 4. Parásitos — "Nadie puede saber que son familia"
+
+Tono general: cómplice y con picardía, como quien cuenta un golpe perfecto. Se enfría en "todavía".
+
+```
+[mischievously] Cuatro empleados nuevos en una mansión… [pause] y nadie puede saber que son familia. [long pause]
+
+[softly] Los Kim viven medio enterrados bajo la calle. [pause] Doblan cajas de pizza… [pause] y roban el wifi del vecino. [long pause]
+
+Un día, un amigo le deja al hijo su trabajo: [pause] profesor de inglés de una chica rica. [long pause]
+
+[serious] Pero él nunca fue a la universidad. [pause] [mischievously] Su hermana… le falsifica el diploma. [long pause]
+
+[softly] Sube hasta la mansión… [pause] y entra a otro mundo. [long pause]
+
+La señora de la casa es amable. [pause] Y cree… todo lo que le dicen. [long pause]
+
+Su hijo menor necesita profesora de arte. [pause] Y él conoce a la persona perfecta: [pause] [mischievously] "una tal Jessica". [long pause]
+
+[serious] Ella no dice que es su hermana. [pause] Y ahí nace el plan: [pause] reemplazar a los demás empleados… [whispers] uno por uno. [pause]
+Con trucos tan simples… [pause] como un durazno. [long pause]
+
+El papá termina de chofer. [pause] La mamá, de ama de llaves. [pause]
+[serious] Y los ricos no sospechan nada… [whispers] todavía. [long pause]
+
+[softly] Y eso… no es ni la mitad. [long pause]
+
+[excited] La película es Parásitos, de Bong Joon-ho. [pause] Ganó el Óscar a Mejor Película. [pause] Está en Netflix. [pause]
+
+[curious] ¿Tú mentirías por un trabajo así?
+```
+
+> Si pronuncia raro "Bong Joon-ho", prueba escribirlo "Bong Yun-jo".
+
+---
+
 ### Si no tienes Eleven v3
 Con **Multilingual v2** las etiquetas no funcionan (las lee en voz alta). En ese caso borra todo lo que está entre corchetes. Para las pausas, usa los `…` y puntos que ya tiene el texto, o el tag `<break time="1.0s" />` donde dice `[long pause]`.

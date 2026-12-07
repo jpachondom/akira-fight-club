@@ -4,7 +4,7 @@ Cada sesión toma **la primera película de la lista que todavía no tenga rama*
 
 Si al verificar la película no está en ninguna plataforma de streaming en Chile, anótalo en `registro.md` con "SALTADA: no disponible" y toma la siguiente.
 
-Ya hechas: El resplandor, Alien, Glass Onion.
+Ya hechas: El resplandor, Alien, Glass Onion, Parásitos.
 
 | # | slug | Película | Tono | Plataforma probable (verificar) |
 |---|---|---|---|---|
