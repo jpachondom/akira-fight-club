@@ -18,6 +18,7 @@ Escríbele al usuario en español, corto y al grano.
 - Que esté en una plataforma de streaming en Chile (Netflix, HBO Max, Disney+, Prime Video). Verifícalo con búsqueda.
 - Que tenga una premisa que se pueda contar sin spoilers y 2–3 momentos inquietantes o sorprendentes del primer acto.
 - Varía el tono respecto a los últimos reels de `reels-cine/registro.md`.
+- **Línea editorial:** películas interesantes pero **poco conocidas** (nada de ganadoras del Oscar a mejor película ni de grandes éxitos que todos vieron). El canal es para descubrir joyas.
 - Propón 1 recomendada + 2 alternativas de una línea.
 
 ## 2. Guion — PARA Y PIDE APROBACIÓN
