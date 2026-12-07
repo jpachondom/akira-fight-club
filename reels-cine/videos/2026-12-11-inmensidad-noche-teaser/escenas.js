@@ -1,5 +1,6 @@
 // Teaser "Casi nadie vio esta película" — The Vast of Night (2019) · ~58 s · look N64 nocturno
 import { mat, setWorld, TX, tex, box, prism, cone, persona, prog, easeInOut, easeOut, lerp, clamp } from "/estilo3d/n64.js";
+import { VOZ } from "./voz_tiempos.js";
 
 export const HOOKS = {
   H1: [["CASI NADIE VIO", "ESTA PELÍCULA"], "Casi nadie vio esta película. Y empieza con un sonido en la radio que nadie sabe explicar."],
@@ -10,6 +11,10 @@ export const HOOKS = {
 
 export function build(THREE, hook = "H1") {
   const [hookLines, hookVoice] = HOOKS[hook] || HOOKS.H1;
+  // La animación está escrita en el tiempo "original" O; la voz real define los cortes N. fw: O→N, inv: N→O.
+  const V = VOZ[hook] || VOZ.H1, O = [0, 3, 8, 13, 18, 24, 30, 35, 41, 47, 50, 52, 56, 58], N = V.N;
+  const fw = x => { for (let k = 0; k < 13; k++) if (x < O[k + 1] || k === 12) return N[k] + (x - O[k]) / (O[k + 1] - O[k]) * (N[k + 1] - N[k]); };
+  const inv = t => { for (let k = 0; k < 13; k++) if (t < N[k + 1] || k === 12) return O[k] + (t - N[k]) / (N[k + 1] - N[k]) * (O[k + 1] - O[k]); };
   const cam = new THREE.PerspectiveCamera(50, 320 / 568, 0.05, 900);
   const R = (i, m) => ((i * 9301 + 49297) % 233280) / 233280 * m;
   const glow = c => mat(0x000000, { emis: c });
@@ -218,7 +223,7 @@ export function build(THREE, hook = "H1") {
     [57.4, 58.1, t => tvShot(t, 0, 3)],
   ];
 
-  return {
+  const OUT = {
     dur: 58,
     titles: [
       { t0: -1, t1: 3, lines: hookLines },
@@ -262,4 +267,9 @@ export function build(THREE, hook = "H1") {
       return { scene, camera: cam, dark, flash };
     },
   };
+  OUT.titles = OUT.titles.map(x => ({ ...x, t0: x.t0 < 0 ? x.t0 : fw(x.t0), t1: fw(x.t1), selloT: x.selloT != null ? fw(x.selloT) : undefined }));
+  OUT.sfx = OUT.sfx.map(([t, k]) => [+fw(t).toFixed(3), k]);
+  OUT.subs = V.subs.map((r, i) => i === 0 ? [r[0], r[1], hookVoice] : r);
+  const upd = OUT.update; OUT.update = t => upd(inv(t));
+  return OUT;
 }
