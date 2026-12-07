@@ -313,6 +313,17 @@ def sfx(kind, rng=np.random.default_rng(1)):
             a += 0.02 * (x[i] - a); out[i] = a
         out /= np.abs(out).max() + 1e-9
         return out * (0.5 + 0.5 * np.sin(2 * np.pi * np.arange(n) / SR / 3)) * _env(n, 1, 1) * 0.25
+    if kind == "prop":  # 6 s de motor de hélice lejano (bimotor)
+        n = int(6 * SR); tt = np.arange(n) / SR
+        s = np.sin(2 * np.pi * 62 * tt) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 21 * tt))) + .4 * np.sin(2 * np.pi * 124.5 * tt)
+        return s * _env(n, 0.8, 1.0) * 0.08
+    if kind == "static":  # 2,5 s de estática de radio con tono que va y viene
+        n = int(2.5 * SR); tt = np.arange(n) / SR; x = rng.standard_normal(n); out = np.zeros(n); a = 0.0
+        for i in range(n):
+            a += 0.6 * (x[i] - a); out[i] = x[i] - a
+        out /= np.abs(out).max() + 1e-9
+        tone = np.sin(2 * np.pi * (600 + 300 * np.sin(2 * np.pi * .7 * tt)) * tt) * 0.15
+        return (out * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 1.3 * tt))) + tone) * _env(n, 0.05, 0.4) * 0.12
     raise ValueError(kind)
 
 

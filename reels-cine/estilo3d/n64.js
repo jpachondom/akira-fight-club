@@ -180,6 +180,12 @@ const KINDS = {
   politica: { coat: "#3a5a9a", lap: "#2e4a80", shirt: "#ffffff", pants: "#3a5a9a", hair: "#c8a070", hl: "part", h: .95, long: true },
   ingeniero: { coat: "#7a9ac0", pants: "#d8d0b8", hair: "#1a1a1a", hl: "receding", h: 1.02, skin: "#6b4630", glasses: true },
   mesero: { coat: "#e9e4d8", lap: "#d4cebf", shirt: "#ffffff", tie: "#8a0f15", pants: "#1a1a1a", hair: "#4a4a4a", hl: "side", h: 1, skin: SK.b },
+  // La sociedad de la nieve: chicos de los 70, ropa de media estación, sin logos
+  rugbyA: { coat: "#2e3e6a", pants: "#5a5040", shirt: "#e8e1cf", hair: "#2a1a10", hl: "part", h: 1, curly: true },
+  rugbyB: { coat: "#9a3a2a", pants: "#3a3a44", hair: "#c89a58", hl: "part", h: 1, sweater: false },
+  rugbyC: { coat: "#4a6a3a", pants: "#6a5a44", hair: "#5a3a22", hl: "side", h: 1.02 },
+  rugbyD: { coat: "#c8a040", pants: "#4a4238", hair: "#1a1410", hl: "bowl", h: .98, mustache: "#1a1410" },
+  rugbyE: { coat: "#7a7a80", pants: "#3a3a40", shirt: "#e8e1cf", hair: "#3a2a1a", hl: "side", h: 1, glasses: true },
 };
 
 export function persona(kind) {

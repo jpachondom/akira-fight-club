@@ -124,5 +124,39 @@ Y también llega el mejor detective del mundo. [pause] El millonario lo mira y d
 
 ---
 
+## 4. La sociedad de la nieve — "Esto pasó de verdad"
+
+Tono general: sereno, bajo y respetuoso. Es una historia real: nada de voz de tráiler ni dramatismo exagerado. Un poco de calidez en "no se rinden" y en el final.
+
+```
+[serious] Un avión con cuarenta y cinco personas… cae en la cordillera de los Andes. [pause] [softly] Y esto pasó de verdad. [long pause]
+
+Octubre de mil novecientos setenta y dos. [pause] Un equipo de rugby de Uruguay viaja a Chile a jugar un partido. [pause] Van amigos, [pause] familias, [pause] risas. [long pause]
+
+[serious] Pero sobre la cordillera, [pause] entre las nubes, [pause] el avión baja demasiado pronto. [long pause]
+
+[softly] Cuando abren los ojos, están en un glaciar, [pause] a más de tres mil metros. [pause] Sin abrigo. [pause] Sin comida. [long pause]
+
+De noche, el frío llega a treinta grados bajo cero. [pause] [softly] Se abrazan para no congelarse. [long pause]
+
+[warmly] Pero no se rinden. [pause] Hacen un muro con las maletas. [pause] E inventan cómo derretir nieve al sol… para tener agua. [long pause]
+
+Se organizan. [pause] Los que estudiaban medicina cuidan a los heridos. [pause] Y todos miran al cielo… [pause] esperando un avión. [long pause]
+
+Entre los asientos encuentran una pequeña radio. [long pause]
+
+[serious] Y escuchan la noticia: [pause] [whispers] la búsqueda… se suspende. [long pause]
+
+[softly] Y eso… es solo el comienzo. [long pause]
+
+La película es La sociedad de la nieve, de J. A. Bayona. [pause] Una historia real. [pause] Está en Netflix. [pause]
+
+[softly] ¿Conocías esta historia?
+```
+
+> Si pronuncia raro "Bayona" o "J. A.", escríbelo como se dice: "Jota A Bayona".
+
+---
+
 ### Si no tienes Eleven v3
 Con **Multilingual v2** las etiquetas no funcionan (las lee en voz alta). En ese caso borra todo lo que está entre corchetes. Para las pausas, usa los `…` y puntos que ya tiene el texto, o el tag `<break time="1.0s" />` donde dice `[long pause]`.
