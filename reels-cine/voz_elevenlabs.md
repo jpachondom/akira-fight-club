@@ -124,5 +124,39 @@ Y también llega el mejor detective del mundo. [pause] El millonario lo mira y d
 
 ---
 
+## 4. Perdí mi cuerpo — "Casi nadie vio esta película"
+
+Tono general: bajo, cálido y melancólico, como quien cuenta un secreto. Misterio, no miedo.
+
+```
+[softly] Casi nadie vio esta película. [pause] Y empieza con una mano… [whispers] dentro de un refrigerador. [long pause]
+
+En un laboratorio de París, [pause] la mano despierta. [pause] Empuja la puerta… [pause] y se escapa. [long pause]
+
+[softly] No tiene ojos. [pause] No tiene cuerpo. [pause] Pero tiene un solo objetivo: [pause] volver con su dueño. [long pause]
+
+Para una mano, [pause] París es enorme. [pause] Abajo, en el metro… [whispers] las ratas. [long pause]
+
+Arriba, en los techos… [pause] las palomas. [pause] Y la mano [pause] no se rinde. [long pause]
+
+[softly] Su dueño se llama Naoufel. [pause] De niño grababa los sonidos del mundo [pause] en una cassette. [long pause]
+
+Ahora reparte pizzas en París. [pause] Y una noche de lluvia, [pause] llega tarde… [pause] otra vez. [long pause]
+
+[softly] Por el citófono contesta una chica. [pause] No la ve. [pause] Pero hablan bajo la lluvia… [pause] y él no se quiere ir. [long pause]
+
+La mano lo busca a él. [pause] Él la busca a ella. [pause] [serious] Y en algún momento… [whispers] perdió su mano. [long pause]
+
+[softly] Y eso… [pause] es solo el comienzo. [long pause]
+
+La película es Perdí mi cuerpo. [pause] Francesa, [pause] nominada al Óscar. [pause] Está en Netflix. [pause]
+
+[softly] ¿Sabías que existía?
+```
+
+> Si pronuncia raro "Naoufel", escríbelo como se dice: "Nau-fél".
+
+---
+
 ### Si no tienes Eleven v3
 Con **Multilingual v2** las etiquetas no funcionan (las lee en voz alta). En ese caso borra todo lo que está entre corchetes. Para las pausas, usa los `…` y puntos que ya tiene el texto, o el tag `<break time="1.0s" />` donde dice `[long pause]`.

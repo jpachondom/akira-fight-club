@@ -179,6 +179,8 @@ const KINDS = {
   streamer: { coat: "#c8302a", pants: "#2a2a2a", hair: "#2a1a10", hl: "side", h: 1.05, mustache: "#2a1a10" },
   politica: { coat: "#3a5a9a", lap: "#2e4a80", shirt: "#ffffff", pants: "#3a5a9a", hair: "#c8a070", hl: "part", h: .95, long: true },
   ingeniero: { coat: "#7a9ac0", pants: "#d8d0b8", hair: "#1a1a1a", hl: "receding", h: 1.02, skin: "#6b4630", glasses: true },
+  naoufel: { coat: "#4e6e5a", pants: "#2a2e36", shirt: "#c8c0b0", hair: "#16110d", hl: "side", h: 1, skin: "#b07a58", eye: "#2a1a12" },
+  naoufel_nino: { coat: "#d8c89a", pants: "#6a5a44", hair: "#16110d", hl: "bowl", h: .62, skin: "#b07a58", blush: true },
   mesero: { coat: "#e9e4d8", lap: "#d4cebf", shirt: "#ffffff", tie: "#8a0f15", pants: "#1a1a1a", hair: "#4a4a4a", hl: "side", h: 1, skin: SK.b },
 };
 
