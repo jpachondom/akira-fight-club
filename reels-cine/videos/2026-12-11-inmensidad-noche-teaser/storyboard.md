@@ -1,6 +1,8 @@
-# Storyboard — "Casi nadie vio esta película" · teaser · 58 s · 1080×1920 · 30 fps · look N64
+# Storyboard — "Casi nadie vio esta película" · teaser · ~66 s con voz · 1080×1920 · 30 fps · look N64
 
 Titulares arriba, subtítulos chicos abajo, sin logo. Planos de 3–6 s con cámara lenta. Nunca se ve qué hay en el cielo.
+
+> Tiempos de la tabla = versión sin voz (58 s). Con la voz IA los planos se estiran o encogen para seguir la lectura real (ver `voz_tiempos.js`).
 
 | Tiempo | Plano | Cámara | Acción / elementos | Texto | SFX |
 |---|---|---|---|---|---|

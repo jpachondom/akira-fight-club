@@ -1,9 +1,10 @@
-# Arma voz_H1..H4.wav (58 s) a partir de los clips recortados y escribe los tiempos en voz_tiempos.js
+# Arma voz_H1..H4.wav a partir de audio/clips/*.wav (ElevenLabs, voz "Juan", silencios recortados)
+# y escribe voz_tiempos.js con los cortes reales (N), la duración total (T) y los subtítulos.
 import json, subprocess, sys, wave, numpy as np
-D = sys.argv[1]
-SR = 48000
+D = sys.argv[1]; A = 1.15; SR = 48000
 def load(p):
-    with wave.open(p) as w: return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", p, "-af", f"atempo={A}", "-ar", str(SR), "-ac", "1", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 TEXTS = ["", "Años cincuenta. Un pueblo chico de Nuevo México. Esta noche hay partido de básquetbol… y casi todo el pueblo está en el gimnasio.",
  "Afuera quedan dos. Fay, de dieciséis, que atiende la central telefónica… y Everett, el locutor de la radio.",
  "Fay escucha el programa mientras trabaja. Y de pronto, la radio se corta. Entra un sonido.",
@@ -17,15 +18,20 @@ out = {}
 for h in ["H1", "H2", "H3", "H4"]:
     clips = [load(f"{D}/clips/{'seg00' if h == 'H1' else 'hook' + h}.wav")] + [load(f"{D}/clips/seg{k:02d}.wav") for k in range(1, 13)]
     L = [len(c) / SR for c in clips]
-    slack = 49.7 - 0.1 - sum(L[:10]); extra = min(1.0, slack * .4); g = (slack - extra) / 9
     st = [0.1]
-    for k in range(1, 10): st.append(st[-1] + L[k - 1] + g + (extra if k == 9 else 0))
-    st += [49.97, 52.05, 56.05]
-    assert st[9] + L[9] <= 49.75 and st[12] + L[12] <= 58, (h, st)
-    buf = np.zeros(58 * SR, np.float32)
+    for k in range(1, 10): st.append(st[-1] + L[k - 1] + .25 + (.8 if k == 9 else 0))
+    dark = st[9] + L[9] + .35
+    st.append(dark + .05)                       # "Y eso… es solo el comienzo." en negro
+    title = max(dark + 2.4, st[10] + L[10] + .2)
+    st.append(title + .1)                       # recompensa
+    st.append(max(title + 5.0, st[11] + L[11] + .25))  # pregunta final
+    T = round(st[12] + L[12] + .35, 2)
+    buf = np.zeros(int(T * SR) + SR, np.float32)
     for s, c in zip(st, clips): i = int(s * SR); buf[i:i + len(c)] += c
+    buf = buf[: int(T * SR)]
     pcm = (np.clip(buf, -1, 1) * 32767).astype(np.int16)
     with wave.open(f"{D}/voz_{h}.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
-    out[h] = {"N": [0] + [round(s - .15, 3) for s in st[1:10]] + [50, 52, 56, 58], "subs": [[round(s, 2), round(s + l, 2), TEXTS[k]] for k, (s, l) in enumerate(zip(st, L))]}
-    print(h, "gap", round(g, 2), "extra", round(extra, 2), [round(s, 2) for s in st])
-open(f"{D}/../voz_tiempos.js", "w").write("// Generado por audio/armar_voz.py: tiempos reales de la voz (Higgsfield, voz Juan)\nexport const VOZ = " + json.dumps(out, ensure_ascii=False) + ";\n")
+    N = [0] + [round(s - .15, 3) for s in st[1:10]] + [round(dark, 3), round(title, 3), round(st[12] - .1, 3), T]
+    out[h] = {"T": T, "N": N, "subs": [[round(s, 2), round(s + l, 2), TEXTS[k]] for k, (s, l) in enumerate(zip(st, L))]}
+    print(h, "T", T, "N", N)
+open(f"{D}/../voz_tiempos.js", "w").write("// Generado por audio/armar_voz.py: tiempos reales de la voz (ElevenLabs vía Higgsfield, voz Juan, atempo 1.15)\nexport const VOZ = " + json.dumps(out, ensure_ascii=False) + ";\n")

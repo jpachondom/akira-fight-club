@@ -224,7 +224,7 @@ export function build(THREE, hook = "H1") {
   ];
 
   const OUT = {
-    dur: 58,
+    dur: V.T,
     titles: [
       { t0: -1, t1: 3, lines: hookLines },
       { t0: 15.7, t1: 18, lines: ["UN SONIDO"] },
