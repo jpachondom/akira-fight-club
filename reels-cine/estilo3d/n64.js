@@ -180,6 +180,15 @@ const KINDS = {
   politica: { coat: "#3a5a9a", lap: "#2e4a80", shirt: "#ffffff", pants: "#3a5a9a", hair: "#c8a070", hl: "part", h: .95, long: true },
   ingeniero: { coat: "#7a9ac0", pants: "#d8d0b8", hair: "#1a1a1a", hl: "receding", h: 1.02, skin: "#6b4630", glasses: true },
   mesero: { coat: "#e9e4d8", lap: "#d4cebf", shirt: "#ffffff", tie: "#8a0f15", pants: "#1a1a1a", hair: "#4a4a4a", hl: "side", h: 1, skin: SK.b },
+  // Coherence (2013): ocho amigos en una cena
+  em: { coat: "#2a2a34", pants: "#2a2a34", shirt: "#3a3a46", hair: "#1a120c", hl: "part", h: .95, long: true, eye: "#3a2a1e" },
+  kevin: { coat: "#5a6a7a", pants: "#2e3440", hair: "#3a2a1a", hl: "side", h: 1.02 },
+  mike: { coat: "#7a3a30", pants: "#2a2a2a", hair: "#5a4a3a", hl: "receding", h: 1, mustache: "#4a3a2a" },
+  lee: { coat: "#d8c49a", pants: "#4a4a5a", hair: "#e0c080", hl: "part", h: .95, long: true, lip: "#a04050" },
+  hugh: { coat: "#4a6a4a", pants: "#3a3a30", hair: "#2a2018", hl: "receding", h: 1, glasses: true, mustache: "#2a2018" },
+  beth: { coat: "#a03a5a", pants: "#2a2a30", hair: "#8a3a1a", hl: "part", h: .93, curly: true, blush: true },
+  amir: { coat: "#c8c0b0", pants: "#3a4a6a", hair: "#141010", hl: "side", h: 1.02, skin: "#a8744e" },
+  laurie: { coat: "#6a8ac0", pants: "#e8e0d0", hair: "#6a4a2a", hl: "part", h: .93, long: true },
 };
 
 export function persona(kind) {

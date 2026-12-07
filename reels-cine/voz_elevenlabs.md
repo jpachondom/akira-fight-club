@@ -124,5 +124,41 @@ Y también llega el mejor detective del mundo. [pause] El millonario lo mira y d
 
 ---
 
+## 4. Coherence — "Casi nadie vio esta película"
+
+Tono general: bajo, cercano, intrigado. Misterio, no terror: como cuando cuentas algo raro que te pasó de noche.
+
+```
+[softly] Casi nadie vio esta película. [pause] Y empieza con una cena… [pause] la noche que pasa un cometa. [long pause]
+
+Ocho amigos se juntan a cenar. [pause] Esa noche… un cometa pasa muy cerca de la Tierra. [long pause]
+
+[curious] En el camino, a una de ellas se le trizó la pantalla del celular. [pause] [whispers] Sola. [long pause]
+
+Comen, [pause] toman vino, [pause] se ríen del cometa. [pause] Y de pronto… [long pause]
+
+[serious] Se corta la luz. [pause] En toda la cuadra. [long pause]
+
+[softly] Pero al fondo de la calle… [pause] hay una casa con las luces prendidas. [long pause]
+
+Dos de ellos van a pedir un teléfono. [pause] Llevan barras de luz azules… para no perderse. [long pause]
+
+[serious] Vuelven. [pause] Uno con un golpe en la cabeza. [pause] Y traen una caja. [long pause]
+
+[curious] Adentro hay fotos. [pause] Fotos de ellos ocho. [pause] Con números escritos atrás. [long pause]
+
+[whispers] ¿Quién vive en esa casa? [long pause]
+
+[softly] Y eso… no es ni la mitad. [long pause]
+
+La película es Coherence, de dos mil trece. [pause] Está en Prime Video. [pause]
+
+[curious] ¿Tú habrías ido a esa casa?
+```
+
+> Si pronuncia raro "Coherence", prueba escribirlo como se dice: "Cojírens".
+
+---
+
 ### Si no tienes Eleven v3
 Con **Multilingual v2** las etiquetas no funcionan (las lee en voz alta). En ese caso borra todo lo que está entre corchetes. Para las pausas, usa los `…` y puntos que ya tiene el texto, o el tag `<break time="1.0s" />` donde dice `[long pause]`.
