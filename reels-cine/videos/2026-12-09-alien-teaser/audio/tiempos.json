@@ -1,0 +1,371 @@
+[
+ {
+  "t0": 0.0,
+  "t1": 2.03,
+  "text": "Una nave recibe una llamada de auxilio…",
+  "orig": [
+   0.07,
+   2.0
+  ]
+ },
+ {
+  "t0": 2.35,
+  "t1": 3.1,
+  "text": "y van a ayudar.",
+  "orig": [
+   2.69,
+   3.34
+  ]
+ },
+ {
+  "t0": 3.65,
+  "t1": 5.54,
+  "text": "Pero no era una llamada de auxilio.",
+  "orig": [
+   4.55,
+   6.34
+  ]
+ },
+ {
+  "t0": 6.09,
+  "t1": 8.23,
+  "text": "Siete tripulantes vuelven a la Tierra,",
+  "orig": [
+   7.25,
+   9.29
+  ]
+ },
+ {
+  "t0": 8.55,
+  "t1": 9.34,
+  "text": "dormidos.",
+  "orig": [
+   9.79,
+   10.48
+  ]
+ },
+ {
+  "t0": 9.66,
+  "t1": 11.15,
+  "text": "Pero la computadora de la nave…",
+  "orig": [
+   11.34,
+   12.73
+  ]
+ },
+ {
+  "t0": 11.47,
+  "t1": 13.21,
+  "text": "los despierta antes de tiempo.",
+  "orig": [
+   13.18,
+   14.82
+  ]
+ },
+ {
+  "t0": 13.76,
+  "t1": 15.75,
+  "text": "Una señal viene de un planeta cercano.",
+  "orig": [
+   15.74,
+   17.63
+  ]
+ },
+ {
+  "t0": 16.07,
+  "t1": 18.36,
+  "text": "Y las reglas dicen que tienen que ir a ver.",
+  "orig": [
+   18.29,
+   20.48
+  ]
+ },
+ {
+  "t0": 18.91,
+  "t1": 20.09,
+  "text": "Tres salen a buscarla.",
+  "orig": [
+   21.59,
+   22.67
+  ]
+ },
+ {
+  "t0": 20.41,
+  "t1": 22.06,
+  "text": "Encuentran una nave abandonada…",
+  "orig": [
+   23.24,
+   24.79
+  ]
+ },
+ {
+  "t0": 22.38,
+  "t1": 23.05,
+  "text": "y debajo,",
+  "orig": [
+   25.37,
+   25.94
+  ]
+ },
+ {
+  "t0": 23.37,
+  "t1": 25.34,
+  "text": "una cueva llena de huevos.",
+  "orig": [
+   26.56,
+   28.43
+  ]
+ },
+ {
+  "t0": 25.89,
+  "t1": 27.28,
+  "text": "Uno se acerca demasiado.",
+  "orig": [
+   29.4,
+   30.69
+  ]
+ },
+ {
+  "t0": 27.6,
+  "t1": 28.73,
+  "text": "El huevo se abre.",
+  "orig": [
+   31.35,
+   32.38
+  ]
+ },
+ {
+  "t0": 29.28,
+  "t1": 31.25,
+  "text": "Vuelven a la nave con él inconsciente…",
+  "orig": [
+   33.33,
+   35.2
+  ]
+ },
+ {
+  "t0": 31.57,
+  "t1": 33.03,
+  "text": "y algo pegado a la cara.",
+  "orig": [
+   35.67,
+   37.03
+  ]
+ },
+ {
+  "t0": 33.58,
+  "t1": 34.81,
+  "text": "Una oficial dice que no.",
+  "orig": [
+   37.8,
+   38.93
+  ]
+ },
+ {
+  "t0": 35.13,
+  "t1": 36.06,
+  "text": "Que hay cuarentena.",
+  "orig": [
+   39.41,
+   40.24
+  ]
+ },
+ {
+  "t0": 36.38,
+  "t1": 37.46,
+  "text": "Que no pueden entrar.",
+  "orig": [
+   40.64,
+   41.62
+  ]
+ },
+ {
+  "t0": 38.01,
+  "t1": 39.68,
+  "text": "Pero alguien abre la puerta igual.",
+  "orig": [
+   42.3,
+   43.87
+  ]
+ },
+ {
+  "t0": 40.23,
+  "t1": 42.06,
+  "text": "En la enfermería intentan sacárselo.",
+  "orig": [
+   44.72,
+   46.45
+  ]
+ },
+ {
+  "t0": 42.38,
+  "t1": 43.38,
+  "text": "Cortan una pata…",
+  "orig": [
+   46.9,
+   47.8
+  ]
+ },
+ {
+  "t0": 43.7,
+  "t1": 45.43,
+  "text": "y su sangre derrite el metal.",
+  "orig": [
+   48.17,
+   49.8
+  ]
+ },
+ {
+  "t0": 45.75,
+  "t1": 46.9,
+  "text": "Atraviesa un piso.",
+  "orig": [
+   50.28,
+   51.33
+  ]
+ },
+ {
+  "t0": 47.21,
+  "t1": 47.8,
+  "text": "Y otro.",
+  "orig": [
+   51.64,
+   52.13
+  ]
+ },
+ {
+  "t0": 48.35,
+  "t1": 49.26,
+  "text": "Días después,",
+  "orig": [
+   52.84,
+   53.65
+  ]
+ },
+ {
+  "t0": 49.58,
+  "t1": 50.99,
+  "text": "la cosa se suelta sola.",
+  "orig": [
+   53.98,
+   55.29
+  ]
+ },
+ {
+  "t0": 51.31,
+  "t1": 52.1,
+  "text": "Está muerta.",
+  "orig": [
+   55.79,
+   56.48
+  ]
+ },
+ {
+  "t0": 52.42,
+  "t1": 53.94,
+  "text": "Y él despierta como si nada.",
+  "orig": [
+   57.09,
+   58.51
+  ]
+ },
+ {
+  "t0": 54.26,
+  "t1": 54.92,
+  "text": "Con hambre.",
+  "orig": [
+   59.0,
+   59.56
+  ]
+ },
+ {
+  "t0": 55.47,
+  "t1": 56.7,
+  "text": "Todos se sientan a comer.",
+  "orig": [
+   60.21,
+   61.34
+  ]
+ },
+ {
+  "t0": 57.02,
+  "t1": 57.76,
+  "text": "Se ríen.",
+  "orig": [
+   61.73,
+   62.37
+  ]
+ },
+ {
+  "t0": 58.08,
+  "t1": 58.76,
+  "text": "Por fin…",
+  "orig": [
+   62.87,
+   63.45
+  ]
+ },
+ {
+  "t0": 59.08,
+  "t1": 60.09,
+  "text": "todo está bien.",
+  "orig": [
+   63.94,
+   64.85
+  ]
+ },
+ {
+  "t0": 60.64,
+  "t1": 61.22,
+  "text": "Y eso…",
+  "orig": [
+   65.59,
+   66.07
+  ]
+ },
+ {
+  "t0": 61.54,
+  "t1": 62.91,
+  "text": "es solo el comienzo.",
+  "orig": [
+   66.57,
+   67.84
+  ]
+ },
+ {
+  "t0": 63.76,
+  "t1": 66.51,
+  "text": "La película es Alien, el octavo pasajero,",
+  "orig": [
+   68.69,
+   71.34
+  ]
+ },
+ {
+  "t0": 66.81,
+  "t1": 67.85,
+  "text": "de Ridley Scott.",
+  "orig": [
+   71.64,
+   72.58
+  ]
+ },
+ {
+  "t0": 68.17,
+  "t1": 69.43,
+  "text": "Está en Disney Plus.",
+  "orig": [
+   73.0,
+   74.16
+  ]
+ },
+ {
+  "t0": 69.75,
+  "t1": 71.08,
+  "text": "¿Tú habrías abierto la puerta?",
+  "orig": [
+   74.79,
+   76.02
+  ]
+ }
+]

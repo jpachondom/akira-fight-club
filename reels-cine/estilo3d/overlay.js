@@ -2,7 +2,7 @@
 import { clamp, prog, easeOutBack } from "./n64.js";
 
 export const W = 1080, H = 1920;
-export const SAFE = { top: 250, bottom: 420, right: 120, left: 60 };
+export const SAFE = { top: 250, bottom: 420, right: 120, left: 120 }; // simétrico: textos centrados en x=540
 const ACCENT = "#FFD400";
 
 export async function loadFonts(base) {

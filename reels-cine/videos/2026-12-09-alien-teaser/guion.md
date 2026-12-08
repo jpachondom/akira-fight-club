@@ -93,3 +93,9 @@ Está en Disney+. //
 ```
 
 Tono: cercano, bajo, como cuando le recomiendas una película a un amigo y no le quieres contar nada.
+
+## Versión con voz (render/principal_voz.mp4)
+- Voz: ElevenLabs "David – Deep, Attractive, Mysterious" (audio/voz_original.mp3, 76,2 s → audio/voz.wav 71,1 s con silencios recortados).
+- Escenas, títulos y subtítulos re-sincronizados con `escenas_voz.js` (tiempos en audio/tiempos.json).
+- Sin SFX de fondo (zumbidos, pitidos, siseos, viento, drone); solo impactos y golpe del corte a negro.
+- Textos centrados en x=540 (márgenes simétricos en overlay.js).
