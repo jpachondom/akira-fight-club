@@ -89,3 +89,9 @@ Y cuando la veas… / me cuentas qué hay en la 237.
 ```
 
 Tono: cercano, bajo, como cuando le recomiendas una película a un amigo y no le quieres contar nada.
+
+## Versión con voz (render/principal_voz.mp4)
+- Voz: ElevenLabs "David – Deep, Attractive, Mysterious" (audio/voz_original.mp3, 72,6 s).
+- Silencios recortados a 0,32 s (pausa corta) / 0,55 s (pausa larga) / 0,85 s antes de "No entres…" y "La película es…" → audio/voz.wav (67,5 s).
+- Escenas, títulos y subtítulos re-sincronizados a la voz con `escenas_voz.js` (mapa por tramos; tiempos en audio/tiempos.json).
+- SFX de fondo eliminados (viento, drone, tecleo, ticks, whoosh, latidos). Solo quedan 3 impactos y el hachazo, bajo la voz.

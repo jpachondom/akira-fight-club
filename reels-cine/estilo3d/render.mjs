@@ -27,8 +27,12 @@ if (stills) {
   const sfx = await page.evaluate("window.SFX");
   const wav = outPath.replace(/\.mp4$/, ".wav");
   execFileSync("python3", ["-c", `import sys,json;sys.path.insert(0,'${ROOT}/estilo');from kit import write_audio;write_audio('${wav}',${dur},json.loads(sys.argv[1]))`, JSON.stringify(sfx)]);
+  const voice = await page.evaluate("window.VOICE");
+  const aud = voice
+    ? ["-i", path.join(ROOT, voice), "-filter_complex", "[1:a]volume=0.35[s];[2:a]aresample=48000,highpass=f=70,apad[v];[v][s]amix=inputs=2:duration=shortest:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[a]", "-map", "0:v", "-map", "[a]"]
+    : ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11"];
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-r", "30", "-i", "-", "-i", wav,
-    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+    ...aud, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
     "-c:a", "aac", "-ar", "48000", "-b:a", "192k", "-shortest", "-movflags", "+faststart", outPath], { stdio: ["pipe", "inherit", "inherit"] });
   const n = Math.round(dur * 30);
   for (let i = 0; i < n; i++) { const b = await grab(i / 30); if (!ff.stdin.write(b)) await new Promise(r => ff.stdin.once("drain", r)); }
