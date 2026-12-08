@@ -313,6 +313,18 @@ def sfx(kind, rng=np.random.default_rng(1)):
             a += 0.02 * (x[i] - a); out[i] = a
         out /= np.abs(out).max() + 1e-9
         return out * (0.5 + 0.5 * np.sin(2 * np.pi * np.arange(n) / SR / 3)) * _env(n, 1, 1) * 0.25
+    if kind == "pad":  # base ambiental cálida (12 s): acorde menor suave con vibrato lento, sin ruido
+        n = int(12 * SR); tt = np.arange(n) / SR; out = np.zeros(n)
+        for f, a in [(55, .5), (110, .35), (130.8, .22), (164.8, .2), (196, .12), (261.6, .06)]:
+            out += a * np.sin(2 * np.pi * f * tt + .002 * f * np.sin(2 * np.pi * .13 * tt))
+        swell = .75 + .25 * np.sin(2 * np.pi * tt / 12 - 1.57)
+        return out * swell * _env(n, 3.0, 3.5) * 0.05
+    if kind == "signal_soft":  # la frecuencia extraña, más limpia y baja (3 s): un tono que ondula, sin cortes duros
+        n = int(3 * SR); tt = np.arange(n) / SR
+        f = 520 + 120 * np.sin(2 * np.pi * 0.45 * tt)
+        tone = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.3 * np.sin(2 * np.pi * np.cumsum(f * 2.01) / SR)
+        trem = 0.65 + 0.35 * np.sin(2 * np.pi * 2.2 * tt)
+        return tone * trem * _env(n, 0.6, 1.2) * 0.05
     if kind == "static":  # estática de radio AM (3 s, sintética)
         n = int(3 * SR); x = rng.standard_normal(n); out = np.zeros(n); a = 0.0
         for i in range(n):

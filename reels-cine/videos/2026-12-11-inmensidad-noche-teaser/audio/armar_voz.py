@@ -1,9 +1,11 @@
 # Arma voz_H1..H4.wav a partir de audio/clips/*.wav (ElevenLabs, voz "Juan", silencios recortados)
 # y escribe voz_tiempos.js con los cortes reales (N), la duración total (T) y los subtítulos.
 import json, subprocess, sys, wave, numpy as np
-D = sys.argv[1]; A = 1.15; SR = 48000
+# Uso: python3 armar_voz.py <dir_audio> [carpeta_clips=clips] [atempo=1.15] [hooks=H1,H2,H3,H4]
+D = sys.argv[1]; CL = sys.argv[2] if len(sys.argv) > 2 else "clips"; A = float(sys.argv[3]) if len(sys.argv) > 3 else 1.15
+HOOKS = (sys.argv[4] if len(sys.argv) > 4 else "H1,H2,H3,H4").split(","); SR = 48000
 def load(p):
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", p, "-af", f"atempo={A}", "-ar", str(SR), "-ac", "1", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", p, "-af", f"atempo={A}" if A != 1 else "anull", "-ar", str(SR), "-ac", "1", "-f", "s16le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 TEXTS = ["", "Años cincuenta. Un pueblo chico de Nuevo México. Esta noche hay partido de básquetbol… y casi todo el pueblo está en el gimnasio.",
  "Afuera quedan dos. Fay, de dieciséis, que atiende la central telefónica… y Everett, el locutor de la radio.",
@@ -14,9 +16,11 @@ TEXTS = ["", "Años cincuenta. Un pueblo chico de Nuevo México. Esta noche hay 
  "Suena el teléfono. Un hombre dice que ya oyó ese sonido. Hace años. En el ejército.",
  "Y que le ordenaron no hablar nunca de eso.", "Afuera, el cielo sigue en silencio… por ahora.", "Y eso… es solo el comienzo.",
  "Se llama The Vast of Night. La inmensidad de la noche. Está en Prime Video.", "¿Tú habrías puesto ese sonido al aire?"]
-out = {}
-for h in ["H1", "H2", "H3", "H4"]:
-    clips = [load(f"{D}/clips/{'seg00' if h == 'H1' else 'hook' + h}.wav")] + [load(f"{D}/clips/seg{k:02d}.wav") for k in range(1, 13)]
+import os, re
+VT = f"{D}/../voz_tiempos.js"
+out = json.loads(re.search(r"VOZ = (.*);", open(VT).read()).group(1)) if os.path.exists(VT) else {}
+for h in HOOKS:
+    clips = [load(f"{D}/{CL}/{'seg00' if h == 'H1' else 'hook' + h}.wav")] + [load(f"{D}/{CL}/seg{k:02d}.wav") for k in range(1, 13)]
     L = [len(c) / SR for c in clips]
     st = [0.1]
     for k in range(1, 10): st.append(st[-1] + L[k - 1] + .25 + (.8 if k == 9 else 0))
@@ -34,4 +38,4 @@ for h in ["H1", "H2", "H3", "H4"]:
     N = [0] + [round(s - .15, 3) for s in st[1:10]] + [round(dark, 3), round(title, 3), round(st[12] - .1, 3), T]
     out[h] = {"T": T, "N": N, "subs": [[round(s, 2), round(s + l, 2), TEXTS[k]] for k, (s, l) in enumerate(zip(st, L))]}
     print(h, "T", T, "N", N)
-open(f"{D}/../voz_tiempos.js", "w").write("// Generado por audio/armar_voz.py: tiempos reales de la voz (ElevenLabs vía Higgsfield, voz Juan, atempo 1.15)\nexport const VOZ = " + json.dumps(out, ensure_ascii=False) + ";\n")
+open(VT, "w").write("// Generado por audio/armar_voz.py: tiempos reales de la voz de cada versión (H1 = voz David de ElevenLabs que subió el usuario)\nexport const VOZ = " + json.dumps(out, ensure_ascii=False) + ";\n")

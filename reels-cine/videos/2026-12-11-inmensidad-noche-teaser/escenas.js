@@ -250,14 +250,15 @@ export function build(THREE, hook = "H1") {
       [52.3, 56, "Se llama The Vast of Night. La inmensidad de la noche. Está en Prime Video."],
       [56.1, 58, "¿Tú habrías puesto ese sonido al aire?"],
     ],
-    sfx: [[0, "static"], [0, "drone"], [1.6, "signal"], [3, "whoosh"], [3, "crickets"], [6, "drone"],
-      [8, "whoosh"], [8, "hum"], [9.2, "plug"], [10.6, "whoosh"], [10.8, "static"], [13, "hum"], [14.5, "static"], [15.6, "signal"], [15.7, "pop"], [16.5, "heart"], [17.2, "heart"],
-      [18, "ring"], [19, "ring"], [19.6, "plug"], [20.4, "signal"], [21, "impact"], [22.5, "heart"], [23.2, "heart"],
-      [24, "whoosh"], [24, "crickets"], ...[24.3, 24.7, 25.1, 25.5, 25.9, 26.3, 26.7].map(x => [x, "tick"]), [27, "whoosh"], [28.2, "tick"], [28.4, "signal"], [28.4, "static"],
-      [30, "whoosh"], [30, "crickets"], [30.5, "signal"], [31.5, "pop"], [33, "signal"], [33, "drone"],
-      [35.1, "ring"], [35.9, "ring"], [36.7, "tick"], [37, "hum"], [39, "drone"],
-      [41, "whoosh"], [41.3, "impact"], ...[42.5, 43.4, 44.3, 45.1, 45.9, 46.6].map(x => [x, "heart"]), [44, "static"],
-      [47, "whoosh"], [47, "crickets"], [48, "riser"], [50, "impact"], [52, "whoosh"], [52, "crickets"], [52.6, "impact"], [54, "pop"], [53, "signal"], [56, "static"], [56.2, "signal"]],
+    // Fondo: base ambiental cálida + grillos; "la señal" solo en los 4 momentos de la historia; casi sin estática.
+    sfx: [...Array.from({ length: 7 }, (_, i) => [i * 8.5, "pad"]), [0, "drone"], [1.6, "signal_soft"], [3, "whoosh"], [3, "crickets"], [9, "crickets"],
+      [8, "whoosh"], [9.2, "plug"], [10.6, "whoosh"], [15.3, "static"], [15.6, "signal_soft"], [15.7, "pop"], [16.5, "heart"], [17.2, "heart"],
+      [18, "ring"], [19, "ring"], [19.6, "plug"], [20.4, "signal_soft"], [21, "impact"], [22.5, "heart"], [23.2, "heart"],
+      [24, "whoosh"], [24, "crickets"], ...[24.3, 24.7, 25.1, 25.5, 25.9, 26.3, 26.7].map(x => [x, "tick"]), [27, "whoosh"], [28.2, "tick"], [28.4, "signal_soft"],
+      [30, "whoosh"], [30, "crickets"], [31.5, "pop"], [33, "drone"],
+      [35.1, "ring"], [35.9, "ring"], [36.7, "tick"],
+      [41, "whoosh"], [41.3, "impact"], ...[42.5, 43.4, 44.3, 45.1, 45.9, 46.6].map(x => [x, "heart"]),
+      [47, "whoosh"], [47, "crickets"], [48, "riser"], [50, "impact"], [52, "whoosh"], [52, "crickets"], [52.6, "impact"], [54, "pop"], [56, "whoosh"]],
     update(t) {
       const s = SH.find(([a, b]) => t >= a && t < b) || SH[SH.length - 1];
       const scene = s[2](t);
