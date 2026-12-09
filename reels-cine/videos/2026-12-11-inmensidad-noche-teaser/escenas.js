@@ -9,7 +9,9 @@ export const HOOKS = {
   H4: [["LE ORDENARON", "NO HABLAR"], "Un hombre llama a la radio. Dice que ya oyó ese sonido… y que le ordenaron no hablar nunca de eso."],
 };
 
-export function build(THREE, hook = "H1") {
+// hook = "H1".."H4" para Instagram (@videoclub_64); con sufijo "yt" ("H1yt") es la versión de YouTube (@videoclub64).
+export function build(THREE, hookArg = "H1") {
+  const yt = /yt$/.test(hookArg), hook = hookArg.replace(/yt$/, ""), HANDLE = yt ? "@VIDEOCLUB64" : "@VIDEOCLUB_64";
   const [hookLines, hookVoice] = HOOKS[hook] || HOOKS.H1;
   // La animación está escrita en el tiempo "original" O; la voz real define los cortes N. fw: O→N, inv: N→O.
   const V = VOZ[hook] || VOZ.H1, O = [0, 3, 8, 13, 18, 24, 30, 35, 41, 47, 50, 52, 54.8, 56, 58], N = V.N, M = O.length - 2;
@@ -234,7 +236,7 @@ export function build(THREE, hook = "H1") {
       { t0: 50.2, t1: 52, lines: ["Y ESO…", "ES SOLO EL COMIENZO."], center: true, stagger: .6, size: 110 },
       { t0: 52.6, t1: 54.8, lines: ["LA INMENSIDAD", "DE LA NOCHE"], accent: true, size: 120, sello: "THE VAST OF NIGHT (2019) · PRIME VIDEO", selloT: 53.5 },
       // invitación a seguir la cuenta (después de la recompensa, antes de la pregunta + loop)
-      { t0: 54.85, t1: 56, lines: ["SÍGUEME EN", "@VIDEOCLUB64"], accent: true, size: 110, sello: "MÁS JOYAS QUE CASI NADIE VIO", selloT: 55.05 },
+      { t0: 54.85, t1: 56, lines: ["SÍGUEME EN", HANDLE], accent: true, size: 110, sello: "MÁS JOYAS QUE CASI NADIE VIO", selloT: 55.05 },
       { t0: 56, t1: 58.1, lines: ["¿LO HABRÍAS PUESTO", "AL AIRE?"] },
     ],
     subs: [
