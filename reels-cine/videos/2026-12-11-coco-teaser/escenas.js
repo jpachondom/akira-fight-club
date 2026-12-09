@@ -1,5 +1,6 @@
 // Teaser "En su familia la música está prohibida" — Coco (2017) · ~60,5 s · look N64 luminoso (cempasúchil, papel picado)
 import { mat, setWorld, tex, box, prism, cone, persona, prog, easeInOut, easeOut, lerp, clamp } from "/estilo3d/n64.js";
+import { VOZ } from "./voz_tiempos.js";
 
 export const HOOKS = {
   H1: [["EN SU FAMILIA", "LA MÚSICA", "ESTÁ PROHIBIDA"], "En la familia de Miguel hay una sola regla: nada de música. Y él solo quiere tocar guitarra."],
@@ -10,6 +11,10 @@ export const HOOKS = {
 
 export function build(THREE, hook = "H1") {
   const [hookLines, hookVoice] = HOOKS[hook] || HOOKS.H1;
+  // La animación está escrita en el tiempo "original" O; la voz real (audio/armar_voz.py) define los cortes N. fw: O→N, inv: N→O.
+  const V = VOZ.H1, O = [0, 3, 8, 13, 18, 23, 28, 34, 40, 45, 49, 51, 55.6, 58.1, 60.5], N = V.N, M = O.length - 2;
+  const fw = x => { for (let k = 0; k <= M; k++) if (x < O[k + 1] || k === M) return N[k] + (x - O[k]) / (O[k + 1] - O[k]) * (N[k + 1] - N[k]); };
+  const inv = t => { for (let k = 0; k <= M; k++) if (t < N[k + 1] || k === M) return O[k] + (t - N[k]) / (N[k + 1] - N[k]) * (O[k + 1] - O[k]); };
   const cam = new THREE.PerspectiveCamera(50, 320 / 568, 0.05, 900);
   const R = (i, m) => ((i * 9301 + 49297) % 233280) / 233280 * m;
   const glow = c => mat(0x000000, { emis: c });
@@ -303,8 +308,8 @@ export function build(THREE, hook = "H1") {
     [59.5, 60.6, t => { hookShot(t, 0); return calle; }],
   ];
 
-  return {
-    dur: 60.5,
+  const OUT = {
+    dur: V.T,
     titles: [
       { t0: -1, t1: 3, lines: hookLines },
       { t0: 20, t1: 23, lines: ["LA MISMA", "GUITARRA"] },
@@ -332,11 +337,11 @@ export function build(THREE, hook = "H1") {
       [55.7, 58, "Más joyas que casi nadie vio… en Videoclub 64."],
       [58.2, 60.5, "¿A quién pondrías tú en tu altar?"],
     ],
-    sfx: [[0, "wind"], [.3, "strum"], [3, "whoosh"], ...[3.5, 4.1, 4.7, 5.3, 5.9, 6.5, 7.1].map(x => [x, "tick"]),
-      [8, "whoosh"], [8.6, "strum"], [10.4, "strum"], [12, "strum"], [13, "whoosh"], [13, "wind"], [15, "riser"], [17, "pop"],
+    sfx: [[0, "brisa"], [.3, "strum"], [3, "whoosh"], ...[3.5, 4.1, 4.7, 5.3, 5.9, 6.5, 7.1].map(x => [x, "tick"]),
+      [8, "whoosh"], [8.6, "strum"], [10.4, "strum"], [12, "strum"], [13, "whoosh"], [13, "brisa"], [15, "riser"], [17, "pop"],
       [18, "whoosh"], [18.4, "drone"], [20, "pop"], [21.5, "heart"], [22.1, "heart"], [23, "whoosh"], [23.6, "axe"], [24.2, "impact"],
       [28, "whoosh"], [28, "drone"], [29.2, "tick"], [31.6, "riser"], [31.6, "strum"], [31.65, "sparkle"], [31.7, "impact"],
-      [34, "whoosh"], [34, "wind"], [35.5, "heart"], [36, "pop"], [36.1, "sparkle"], [37.2, "heart"],
+      [34, "whoosh"], [34, "brisa"], [35.5, "heart"], [36, "pop"], [36.1, "sparkle"], [37.2, "heart"],
       [40, "whoosh"], [40, "sparkle"], [41.5, "strum"], [42.5, "sparkle"], [44, "riser"], [45, "whoosh"], [45, "drone"], [45.6, "tick"], [46.1, "tick"], [46.2, "impact"], [46.6, "tick"], [47.1, "tick"], [47.6, "tick"], [48.1, "heart"],
       [51, "whoosh"], [51, "sparkle"], [51.6, "impact"], [51.7, "strum"], [53, "pop"], [53.5, "sparkle"], [55.8, "pop"], [58.1, "whoosh"], [58.4, "strum"]],
     update(t) {
@@ -348,4 +353,9 @@ export function build(THREE, hook = "H1") {
       return { scene, camera: cam, dark, flash };
     },
   };
+  OUT.titles = OUT.titles.map(x => ({ ...x, t0: x.t0 < 0 ? x.t0 : fw(x.t0), t1: fw(x.t1), selloT: x.selloT != null ? fw(x.selloT) : undefined }));
+  OUT.sfx = OUT.sfx.map(([t, k]) => [+fw(t).toFixed(3), k]);
+  OUT.subs = V.subs.map((r, i) => i === 0 ? [r[0], r[1], hookVoice] : r);
+  const upd = OUT.update; OUT.update = t => upd(inv(t));
+  return OUT;
 }

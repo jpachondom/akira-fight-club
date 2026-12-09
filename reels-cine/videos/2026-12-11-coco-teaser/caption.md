@@ -46,7 +46,7 @@ Suscríbete a @videoclub64 para más joyas que casi nadie vio 🎞️
 
 ---
 - Antes de publicar: confirma en la app que *Coco* sigue en Disney+ Chile (la ficha de Disney+ Chile existe, pero es de marzo de 2025).
-- Un solo video: `render/principal.mp4` (hook H1, 60,5 s). Ya no hay variantes H2/H3/H4.
-- Invitación a seguir: 55,6–58,1 s, después del título y antes de la pregunta final, en el mismo plano de la ciudad.
-- Audio: el video trae efectos originales (rasgueos sintéticos, destellos, viento) y todavía no tiene voz. Si agregas música desde Instagram, déjala baja (10–15 %) y que no sea la banda sonora de la película.
-- Voz: cuando la generes en ElevenLabs (guion en `reels-cine/voz_elevenlabs.md`, ya con la línea de Videoclub 64), hazlo en **una sola toma completa** y súbela a `audio/voz.wav`; ajusto los cortes y subtítulos a tu lectura.
+- Un solo video: `render/principal.mp4` (hook H1, 76,6 s con voz). Ya no hay variantes H2/H3/H4.
+- Invitación a seguir: ≈69,1–73,6 s, después del título y antes de la pregunta final, en el mismo plano de la ciudad.
+- Audio: el video trae la voz y efectos originales (rasgueos sintéticos, destellos). El viento de fondo (el ruido tipo radio) quedó ~60 % más bajo y sin siseo agudo (`brisa`). No le agregues música de Instagram; si quieres, muy baja (5–10 %) y que no sea la banda sonora de la película.
+- Voz: "David – Deep, Attractive, Mysterious" de ElevenLabs, una sola toma subida por el usuario (`audio/voz_usuario_david.mp3`). Cortada por frases con `audio/armar_voz.py` (pausas internas ≤0,45 s, sin acelerar); los planos y subtítulos siguen la lectura real (`voz_tiempos.js`). Render: `node estilo3d/render.mjs <escenas.js> <salida.mp4> H1 --voice=videos/2026-12-11-coco-teaser/audio/voz_H1.wav`.

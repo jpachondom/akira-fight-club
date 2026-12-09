@@ -1,4 +1,4 @@
-# Storyboard — "En su familia la música está prohibida" · teaser · 60,5 s · 1080×1920 · 30 fps · look N64 luminoso
+# Storyboard — "En su familia la música está prohibida" · teaser · 76,6 s con voz (tiempos de la tabla = corte original de 60,5 s, estirados a la voz) · 1080×1920 · 30 fps · look N64 luminoso
 
 | Tiempo | Plano | Cámara | Acción / elementos | Texto | SFX |
 |---|---|---|---|---|---|

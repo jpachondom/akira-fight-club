@@ -327,6 +327,11 @@ def sfx(kind, rng=np.random.default_rng(1)):
             d = rng.uniform(0, 1.5); f = rng.choice([1568, 1760, 2093, 2349, 2637, 3136])
             out += np.where(tt > d, np.sin(2 * np.pi * f * (tt - d)) * np.exp(-(tt - d) * 7), 0) * 0.05
         return out
+    if kind == "brisa":  # viento suave (6 s): como "wind" pero ~60 % más bajo y sin el siseo agudo de radio
+        w = sfx("wind", np.random.default_rng(1)); out = np.zeros_like(w); a = 0.0
+        for i in range(len(w)):
+            a += 0.08 * (w[i] - a); out[i] = a
+        return out / (np.abs(out).max() + 1e-9) * np.abs(w).max() * 0.4
     raise ValueError(kind)
 
 
@@ -338,6 +343,11 @@ def write_audio(path, dur, events, voice=None):
         s = cache.setdefault(kind, sfx(kind))
         i = int(t * SR); buf[i:i + len(s)] += s[: len(buf) - i]
     buf = buf[: int(dur * SR)]
+    if voice:  # voz grabada (cualquier formato que lea ffmpeg), mezclada encima de los efectos
+        import subprocess
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", voice, "-ar", str(SR), "-ac", "1", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+        v = np.frombuffer(raw, np.int16).astype(np.float64) / 32768
+        n = min(len(v), len(buf)); buf[:n] += v[:n] * 1.0
     buf = np.clip(buf, -1, 1)
     pcm = (buf * 32767 * 0.9).astype(np.int16)
     with wave.open(path, "wb") as w:

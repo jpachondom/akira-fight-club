@@ -1,4 +1,4 @@
-# Guion — "En su familia la música está prohibida" · formato TEASER (película oculta) · ~60,5 s
+# Guion — "En su familia la música está prohibida" · formato TEASER (película oculta) · 76,6 s con la voz real
 
 **Objetivo:** que quien no la ha visto (o la vio hace años) **quiera verla esta noche**: aventura luminosa y emotiva, nada de terror.
 **Regla:** solo el primer acto, hasta que cruza al mundo de los muertos. Nunca decimos quién es de verdad el tatarabuelo, qué pasó con él ni nada sobre el ídolo más allá de que es su ídolo.
@@ -49,7 +49,7 @@ Visual: look N64 con **colores vivos**: calle de pueblo con casas pintadas, pape
 
 ## 3. Lectura
 
-≈ 178 palabras → **58–60 s** con pausas.
+≈ 178 palabras. Con la voz David de ElevenLabs (velocidad natural, sin acelerar) el video dura **76,6 s**: los planos se estiran a la lectura real (`audio/armar_voz.py` → `voz_tiempos.js`). Los tiempos de la tabla de arriba son los del corte original de 60,5 s.
 
 ---
 
