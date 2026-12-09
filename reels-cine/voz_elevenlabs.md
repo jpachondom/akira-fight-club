@@ -151,7 +151,9 @@ Y le pide a todo el pueblo: [pause] si alguien sabe qué es esto, [pause] que ll
 
 Y eso… [pause] es solo el comienzo. [long pause]
 
-Se llama The Vast of Night. [pause] La inmensidad de la noche. [pause] Está en Prime Video. [pause]
+Se llama The Vast of Night. [pause] La inmensidad de la noche. [pause] Está en Prime Video. [long pause]
+
+[softly] Más joyas que casi nadie vio… [pause] en Videoclub 64. [long pause]
 
 [curious] ¿Tú habrías puesto ese sonido al aire?
 ```

@@ -12,9 +12,9 @@ export const HOOKS = {
 export function build(THREE, hook = "H1") {
   const [hookLines, hookVoice] = HOOKS[hook] || HOOKS.H1;
   // La animación está escrita en el tiempo "original" O; la voz real define los cortes N. fw: O→N, inv: N→O.
-  const V = VOZ[hook] || VOZ.H1, O = [0, 3, 8, 13, 18, 24, 30, 35, 41, 47, 50, 52, 56, 58], N = V.N;
-  const fw = x => { for (let k = 0; k < 13; k++) if (x < O[k + 1] || k === 12) return N[k] + (x - O[k]) / (O[k + 1] - O[k]) * (N[k + 1] - N[k]); };
-  const inv = t => { for (let k = 0; k < 13; k++) if (t < N[k + 1] || k === 12) return O[k] + (t - N[k]) / (N[k + 1] - N[k]) * (O[k + 1] - O[k]); };
+  const V = VOZ[hook] || VOZ.H1, O = [0, 3, 8, 13, 18, 24, 30, 35, 41, 47, 50, 52, 54.8, 56, 58], N = V.N, M = O.length - 2;
+  const fw = x => { for (let k = 0; k <= M; k++) if (x < O[k + 1] || k === M) return N[k] + (x - O[k]) / (O[k + 1] - O[k]) * (N[k + 1] - N[k]); };
+  const inv = t => { for (let k = 0; k <= M; k++) if (t < N[k + 1] || k === M) return O[k] + (t - N[k]) / (N[k + 1] - N[k]) * (O[k + 1] - O[k]); };
   const cam = new THREE.PerspectiveCamera(50, 320 / 568, 0.05, 900);
   const R = (i, m) => ((i * 9301 + 49297) % 233280) / 233280 * m;
   const glow = c => mat(0x000000, { emis: c });
@@ -232,7 +232,9 @@ export function build(THREE, hook = "H1") {
       { t0: 31.5, t1: 35, lines: ["¿ALGUIEN SABE", "QUÉ ES?"] },
       { t0: 41.3, t1: 47, lines: ["NO HABLES", "DE ESTO"], accent: true, size: 130 },
       { t0: 50.2, t1: 52, lines: ["Y ESO…", "ES SOLO EL COMIENZO."], center: true, stagger: .6, size: 110 },
-      { t0: 52.6, t1: 56, lines: ["LA INMENSIDAD", "DE LA NOCHE"], accent: true, size: 120, sello: "THE VAST OF NIGHT (2019) · PRIME VIDEO", selloT: 54 },
+      { t0: 52.6, t1: 54.8, lines: ["LA INMENSIDAD", "DE LA NOCHE"], accent: true, size: 120, sello: "THE VAST OF NIGHT (2019) · PRIME VIDEO", selloT: 53.5 },
+      // invitación a seguir la cuenta (después de la recompensa, antes de la pregunta + loop)
+      { t0: 54.85, t1: 56, lines: ["SÍGUEME EN", "@VIDEOCLUB64"], accent: true, size: 110, sello: "MÁS JOYAS QUE CASI NADIE VIO", selloT: 55.05 },
       { t0: 56, t1: 58.1, lines: ["¿LO HABRÍAS PUESTO", "AL AIRE?"] },
     ],
     subs: [
@@ -258,7 +260,7 @@ export function build(THREE, hook = "H1") {
       [30, "whoosh"], [30, "crickets"], [31.5, "pop"], [33, "drone"],
       [35.1, "ring"], [35.9, "ring"], [36.7, "tick"],
       [41, "whoosh"], [41.3, "impact"], ...[42.5, 43.4, 44.3, 45.1, 45.9, 46.6].map(x => [x, "heart"]),
-      [47, "whoosh"], [47, "crickets"], [48, "riser"], [50, "impact"], [52, "whoosh"], [52, "crickets"], [52.6, "impact"], [54, "pop"], [56, "whoosh"]],
+      [47, "whoosh"], [47, "crickets"], [48, "riser"], [50, "impact"], [52, "whoosh"], [52, "crickets"], [52.6, "impact"], [53.5, "pop"], [55.05, "pop"], [56, "whoosh"]],
     update(t) {
       const s = SH.find(([a, b]) => t >= a && t < b) || SH[SH.length - 1];
       const scene = s[2](t);

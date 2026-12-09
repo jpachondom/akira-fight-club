@@ -17,6 +17,7 @@ TEXTS = ["", "Años cincuenta. Un pueblo chico de Nuevo México. Esta noche hay 
  "Y que le ordenaron no hablar nunca de eso.", "Afuera, el cielo sigue en silencio… por ahora.", "Y eso… es solo el comienzo.",
  "Se llama The Vast of Night. La inmensidad de la noche. Está en Prime Video.", "¿Tú habrías puesto ese sonido al aire?"]
 import os, re
+CTA_TXT = "Más joyas que casi nadie vio, en Videoclub 64."
 VT = f"{D}/../voz_tiempos.js"
 out = json.loads(re.search(r"VOZ = (.*);", open(VT).read()).group(1)) if os.path.exists(VT) else {}
 for h in HOOKS:
@@ -28,14 +29,21 @@ for h in HOOKS:
     st.append(dark + .05)                       # "Y eso… es solo el comienzo." en negro
     title = max(dark + 2.4, st[10] + L[10] + .2)
     st.append(title + .1)                       # recompensa
-    st.append(max(title + 5.0, st[11] + L[11] + .25))  # pregunta final
+    # Invitación a seguir la cuenta: audio/<clips>/cta.wav si existe; si no, un espacio de 2,3 s solo con el texto en pantalla
+    cp = f"{D}/{CL}/cta.wav"; cta_clip = load(cp) if os.path.exists(cp) else np.zeros(int(2.3 * SR), np.float32)
+    Lc = len(cta_clip) / SR
+    cta = max(title + 4.2, st[11] + L[11] + .3)
+    final = cta + max(2.6, Lc + .45)
+    st.append(final + .1)                       # pregunta final
     T = round(st[12] + L[12] + .35, 2)
     buf = np.zeros(int(T * SR) + SR, np.float32)
-    for s, c in zip(st, clips): i = int(s * SR); buf[i:i + len(c)] += c
+    for s, c in zip(st + [cta + .1], clips + [cta_clip]): i = int(s * SR); buf[i:i + len(c)] += c
     buf = buf[: int(T * SR)]
     pcm = (np.clip(buf, -1, 1) * 32767).astype(np.int16)
     with wave.open(f"{D}/voz_{h}.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
-    N = [0] + [round(s - .15, 3) for s in st[1:10]] + [round(dark, 3), round(title, 3), round(st[12] - .1, 3), T]
-    out[h] = {"T": T, "N": N, "subs": [[round(s, 2), round(s + l, 2), TEXTS[k]] for k, (s, l) in enumerate(zip(st, L))]}
+    N = [0] + [round(s - .15, 3) for s in st[1:10]] + [round(dark, 3), round(title, 3), round(cta, 3), round(final, 3), T]
+    subs = [[round(s, 2), round(s + l, 2), TEXTS[k]] for k, (s, l) in enumerate(zip(st, L))]
+    if os.path.exists(cp): subs.insert(12, [round(cta + .1, 2), round(cta + .1 + Lc, 2), CTA_TXT])
+    out[h] = {"T": T, "N": N, "subs": subs}
     print(h, "T", T, "N", N)
 open(VT, "w").write("// Generado por audio/armar_voz.py: tiempos reales de la voz de cada versión (H1 = voz David de ElevenLabs que subió el usuario)\nexport const VOZ = " + json.dumps(out, ensure_ascii=False) + ";\n")
