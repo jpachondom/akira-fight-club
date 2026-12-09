@@ -22,8 +22,9 @@ function fitFont(ctx, txt, family, size, maxW) {
 export function titulares(ctx, t, items) {
   for (const it of items) {
     if (t < it.t0 || t >= it.t1) continue;
-    const maxW = W - SAFE.left - SAFE.right - 60;
-    const cx = SAFE.left + maxW / 2 + 30;
+    const M = Math.max(SAFE.left, SAFE.right);   // márgenes iguales: el texto queda al centro exacto
+    const maxW = W - 2 * M - 60;
+    const cx = W / 2;
     let y = it.center ? 760 - (it.lines.length - 1) * 70 : SAFE.top + 60;
     it.lines.forEach((ln, i) => {
       const ti = it.t0 + (it.stagger ? i * it.stagger : i * .07);
@@ -73,9 +74,10 @@ export function subtitulos(ctx, t, chunks, y = H - SAFE.bottom - 70) {
   if (!ch) return;
   ctx.save(); ctx.textBaseline = "alphabetic"; ctx.lineJoin = "round";
   const txt = ch.map(w => w.w).join(" ");
-  const size = fitFont(ctx, txt, "Sub", 64, W - SAFE.left - SAFE.right - 80);
+  const M = Math.max(SAFE.left, SAFE.right);
+  const size = fitFont(ctx, txt, "Sub", 64, W - 2 * M - 80);
   const sp = ctx.measureText(" ").width;
-  let x = SAFE.left + 40 + (W - SAFE.left - SAFE.right - 80 - ctx.measureText(txt).width) / 2;
+  let x = (W - ctx.measureText(txt).width) / 2;
   for (const w of ch) {
     const active = t >= w.a && t < w.b + .05;
     ctx.lineWidth = 10; ctx.strokeStyle = "rgba(0,0,0,.85)"; ctx.strokeText(w.w, x, y);
