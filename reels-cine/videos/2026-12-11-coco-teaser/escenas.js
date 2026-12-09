@@ -1,4 +1,4 @@
-// Teaser "En su familia la música está prohibida" — Coco (2017) · ~58 s · look N64 luminoso (cempasúchil, papel picado)
+// Teaser "En su familia la música está prohibida" — Coco (2017) · ~60,5 s · look N64 luminoso (cempasúchil, papel picado)
 import { mat, setWorld, tex, box, prism, cone, persona, prog, easeInOut, easeOut, lerp, clamp } from "/estilo3d/n64.js";
 
 export const HOOKS = {
@@ -293,18 +293,18 @@ export function build(THREE, hook = "H1") {
       cam.position.set(.12, 1.65, 6.0); cam.lookAt(0, 1.6, 4.0); return mundo; }],
     [49, 51, t => mundo],
     // recompensa: la ciudad de los muertos de noche
-    [51, 56, t => { const lt = t - 51; mundoLight(); sparkle(t); wPet.upd(t); hand.visible = false; wMig.visible = wDog.visible = true;
+    [51, 58.1, t => { const lt = t - 51; mundoLight(); sparkle(t); wPet.upd(t); hand.visible = false; wMig.visible = wDog.visible = true;
       const z = -1 - lt * .25; wMig.position.set(-.3, bridgeY(z), z); wMig.rotation.y = Math.PI; still(wMig); wDog.position.set(.45, bridgeY(z - .4), z - .4); wDog.rotation.y = Math.PI;
       cityLights.forEach((l, i) => l.visible = (i / cityLights.length) < lt / 2.5);
-      const k = easeInOut(lt / 5); cam.position.set(lerp(2, 5, k), lerp(2.5, 8, k), lerp(6, 14, k)); cam.lookAt(0, lerp(4, 6, k), -45); return mundo; }],
+      const k = easeInOut(lt / 7.1); cam.position.set(lerp(2, 6, k), lerp(2.5, 9.5, k), lerp(6, 17, k)); cam.lookAt(0, lerp(4, 6.5, k), -45); return mundo; }],
     // cierre: la ofrenda
-    [56, 57.4, t => { const lt = t - 56; casaLight(); flick(casaFlames, t); broken.visible = false; casaMig.position.set(0, 0, 9); abuela.position.set(0, 0, 9);
+    [58.1, 59.5, t => { const lt = t - 58.1; casaLight(); flick(casaFlames, t); broken.visible = false; casaMig.position.set(0, 0, 9); abuela.position.set(0, 0, 9);
       cam.position.set(lerp(-1.2, -1.6, lt / 1.4), 1.6, lerp(1.4, 1.2, lt / 1.4)); cam.lookAt(-4.0, 1.25, 0); return casa; }],
-    [57.4, 58.1, t => { hookShot(t, 0); return calle; }],
+    [59.5, 60.6, t => { hookShot(t, 0); return calle; }],
   ];
 
   return {
-    dur: 58,
+    dur: 60.5,
     titles: [
       { t0: -1, t1: 3, lines: hookLines },
       { t0: 20, t1: 23, lines: ["LA MISMA", "GUITARRA"] },
@@ -312,8 +312,9 @@ export function build(THREE, hook = "H1") {
       { t0: 36, t1: 40, lines: ["LOS PUEDE", "VER"], accent: true, size: 130 },
       { t0: 46.2, t1: 49, lines: ["ANTES DEL", "AMANECER"], accent: true, size: 130 },
       { t0: 49.2, t1: 51, lines: ["Y ESO…", "ES SOLO EL COMIENZO."], center: true, stagger: .6, size: 110 },
-      { t0: 51.6, t1: 56, lines: ["COCO"], accent: true, size: 170, sello: "(2017) · 2 ÓSCAR · VELA EN DISNEY+", selloT: 53 },
-      { t0: 56, t1: 58.1, lines: ["¿A QUIÉN PONDRÍAS", "EN TU ALTAR?"] },
+      { t0: 51.6, t1: 55.6, lines: ["COCO"], accent: true, size: 170, sello: "(2017) · 2 ÓSCAR · VELA EN DISNEY+", selloT: 53 },
+      { t0: 55.6, t1: 58.1, lines: ["SÍGUEME EN", "VIDEOCLUB 64"], accent: true, size: 110, sello: "MÁS JOYAS QUE CASI NADIE VIO", selloT: 55.8 },
+      { t0: 58.1, t1: 60.6, lines: ["¿A QUIÉN PONDRÍAS", "EN TU ALTAR?"] },
     ],
     subs: [
       [0, 3, hookVoice],
@@ -327,8 +328,9 @@ export function build(THREE, hook = "H1") {
       [40.2, 45, "Un puente de pétalos lo lleva al mundo de los muertos."],
       [45.2, 49, "Pero si no vuelve antes del amanecer… se queda ahí para siempre."],
       [49.2, 51, "Y eso… es solo el comienzo."],
-      [51.4, 56, "La película es Coco, de Pixar. Ganó dos Óscar. Está en Disney Plus."],
-      [56.1, 58, "¿A quién pondrías tú en tu altar?"],
+      [51.4, 55.6, "La película es Coco, de Pixar. Ganó dos Óscar. Está en Disney Plus."],
+      [55.7, 58, "Más joyas que casi nadie vio… en Videoclub 64."],
+      [58.2, 60.5, "¿A quién pondrías tú en tu altar?"],
     ],
     sfx: [[0, "wind"], [.3, "strum"], [3, "whoosh"], ...[3.5, 4.1, 4.7, 5.3, 5.9, 6.5, 7.1].map(x => [x, "tick"]),
       [8, "whoosh"], [8.6, "strum"], [10.4, "strum"], [12, "strum"], [13, "whoosh"], [13, "wind"], [15, "riser"], [17, "pop"],
@@ -336,7 +338,7 @@ export function build(THREE, hook = "H1") {
       [28, "whoosh"], [28, "drone"], [29.2, "tick"], [31.6, "riser"], [31.6, "strum"], [31.65, "sparkle"], [31.7, "impact"],
       [34, "whoosh"], [34, "wind"], [35.5, "heart"], [36, "pop"], [36.1, "sparkle"], [37.2, "heart"],
       [40, "whoosh"], [40, "sparkle"], [41.5, "strum"], [42.5, "sparkle"], [44, "riser"], [45, "whoosh"], [45, "drone"], [45.6, "tick"], [46.1, "tick"], [46.2, "impact"], [46.6, "tick"], [47.1, "tick"], [47.6, "tick"], [48.1, "heart"],
-      [51, "whoosh"], [51, "sparkle"], [51.6, "impact"], [51.7, "strum"], [53, "pop"], [53.5, "sparkle"], [56, "whoosh"], [56.3, "strum"]],
+      [51, "whoosh"], [51, "sparkle"], [51.6, "impact"], [51.7, "strum"], [53, "pop"], [53.5, "sparkle"], [55.8, "pop"], [58.1, "whoosh"], [58.4, "strum"]],
     update(t) {
       const s = SH.find(([a, b]) => t >= a && t < b) || SH[SH.length - 1];
       const scene = s[2](t);

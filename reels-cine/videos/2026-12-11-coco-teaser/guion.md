@@ -1,4 +1,4 @@
-# Guion — "En su familia la música está prohibida" · formato TEASER (película oculta) · ~58 s
+# Guion — "En su familia la música está prohibida" · formato TEASER (película oculta) · ~60,5 s
 
 **Objetivo:** que quien no la ha visto (o la vio hace años) **quiera verla esta noche**: aventura luminosa y emotiva, nada de terror.
 **Regla:** solo el primer acto, hasta que cruza al mundo de los muertos. Nunca decimos quién es de verdad el tatarabuelo, qué pasó con él ni nada sobre el ídolo más allá de que es su ídolo.
@@ -36,10 +36,12 @@ Visual: look N64 con **colores vivos**: calle de pueblo con casas pintadas, pape
 | 40–45 | Un puente de pétalos lo lleva al mundo de los muertos. | — | Puente brillante de cempasúchil hacia una ciudad vertical de luces; Miguel y su perro cruzan. |
 | 45–49 | Pero si no vuelve antes del amanecer… se queda ahí para siempre. | **ANTES DEL AMANECER** | Primer plano de su mano: los dedos se vuelven hueso, uno por uno. |
 | 49–51 | Y eso… es solo el comienzo. | — | **Negro.** |
-| **51–56** | **La película es Coco, de Pixar. Ganó dos Óscar. Está en Disney Plus.** | **COCO** · (2017) · VELA EN DISNEY+ | **Recompensa:** la ciudad de los muertos de noche, el puente encendido, pétalos flotando. |
-| 56–58 | ¿A quién pondrías tú en tu altar? | ¿A QUIÉN PONDRÍAS EN TU ALTAR? | La ofrenda con velas → **loop** a la calle del inicio. |
+| **51–55,6** | **La película es Coco, de Pixar. Ganó dos Óscar. Está en Disney Plus.** | **COCO** · (2017) · VELA EN DISNEY+ | **Recompensa:** la ciudad de los muertos de noche, el puente encendido, pétalos flotando. |
+| 55,6–58,1 | Más joyas que casi nadie vio… en Videoclub 64. | **SÍGUEME EN VIDEOCLUB 64** · MÁS JOYAS QUE CASI NADIE VIO | **Invitación a seguir:** el mismo plano de la recompensa; la cámara sigue alejándose. |
+| 58,1–60,5 | ¿A quién pondrías tú en tu altar? | ¿A QUIÉN PONDRÍAS EN TU ALTAR? | La ofrenda con velas → **loop** a la calle del inicio. |
 
-**Revelación del título:** en los últimos ~12% (51–58 s). ✅
+**Revelación del título:** en los últimos ~15% (51–60,5 s). ✅
+**Invitación a seguir:** justo después del título y antes de la pregunta final (55,6–58,1 s). En pantalla va "VIDEOCLUB 64" sin arroba: el mismo video va a Instagram (@videoclub_64) y YouTube (@videoclub64).
 **Golpes con caja amarilla (accent):** LOS PUEDE VER · ANTES DEL AMANECER · título.
 **Cierre por escrito (caption):** "¿A quién pondrías tú en tu altar? 👇"
 
@@ -47,7 +49,7 @@ Visual: look N64 con **colores vivos**: calle de pueblo con casas pintadas, pape
 
 ## 3. Lectura
 
-≈ 170 palabras → **55–58 s** con pausas.
+≈ 178 palabras → **58–60 s** con pausas.
 
 ---
 
@@ -82,6 +84,8 @@ Pero si no vuelve antes del amanecer… / **se queda ahí para siempre.** //
 Y eso… / es solo el comienzo. //
 
 La película es **Coco**, de Pixar. / Ganó dos Óscar. / Está en Disney Plus. //
+
+Más joyas que casi nadie vio… / en Videoclub 64. //
 
 ¿A quién pondrías tú / en tu altar?
 ```

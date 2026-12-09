@@ -1,4 +1,4 @@
-# Storyboard — "En su familia la música está prohibida" · teaser · 58 s · 1080×1920 · 30 fps · look N64 luminoso
+# Storyboard — "En su familia la música está prohibida" · teaser · 60,5 s · 1080×1920 · 30 fps · look N64 luminoso
 
 | Tiempo | Plano | Cámara | Acción / elementos | Texto | SFX |
 |---|---|---|---|---|---|
@@ -13,6 +13,7 @@
 | 40–45 | Puente de pétalos | sigue desde atrás, sube | Miguel y su perro cruzan hacia una ciudad vertical de luces | — | destellos, rasgueo, riser |
 | 45–49 | Primer plano de la mano | fija | los dedos se vuelven hueso, uno por uno; al final la palma | ANTES DEL AMANECER (acento) | drone, tic-tac, latido |
 | 49–51 | **Negro** | — | — | Y ESO… ES SOLO EL COMIENZO. | — |
-| 51–56 | Ciudad de los muertos de noche | grúa que se aleja | el puente brilla; se encienden las luces de la ciudad; pétalos flotando | **COCO** + sello (2017) · 2 ÓSCAR · VELA EN DISNEY+ | impacto + flash, rasgueo |
-| 56–57,4 | Ofrenda | push suave | velas parpadeando | ¿A QUIÉN PONDRÍAS EN TU ALTAR? | rasgueo |
-| 57,4–58 | Calle (frame 0) | — | **loop** | — | — |
+| 51–55,6 | Ciudad de los muertos de noche | grúa que se aleja | el puente brilla; se encienden las luces de la ciudad; pétalos flotando | **COCO** + sello (2017) · 2 ÓSCAR · VELA EN DISNEY+ | impacto + flash, rasgueo |
+| 55,6–58,1 | Ciudad de los muertos (mismo plano) | la grúa sigue alejándose | invitación a seguir la cuenta | **SÍGUEME EN VIDEOCLUB 64** (acento) + sello MÁS JOYAS QUE CASI NADIE VIO | pop |
+| 58,1–59,5 | Ofrenda | push suave | velas parpadeando | ¿A QUIÉN PONDRÍAS EN TU ALTAR? | rasgueo |
+| 59,5–60,5 | Calle (frame 0) | — | **loop** | — | — |

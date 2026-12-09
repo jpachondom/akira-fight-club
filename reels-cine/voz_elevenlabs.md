@@ -150,7 +150,9 @@ Tono general: cálido, con asombro, cercano. Es luminosa y emotiva; solo se pone
 
 [softly] Y eso… es solo el comienzo. [long pause]
 
-[excited] La película es Coco, de Pixar. [pause] Ganó dos Óscar. [pause] Está en Disney Plus. [pause]
+[excited] La película es Coco, de Pixar. [pause] Ganó dos Óscar. [pause] Está en Disney Plus. [long pause]
+
+[softly] Más joyas que casi nadie vio… [pause] en Videoclub 64. [long pause]
 
 [warmly] ¿A quién pondrías tú en tu altar?
 ```
