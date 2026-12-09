@@ -1,4 +1,4 @@
-# Storyboard — "Casi nadie vio esta película" · teaser · 68 s con voz · 1080×1920 · 30 fps · look N64
+# Storyboard — "Casi nadie vio esta película" · teaser · 76 s con voz · 1080×1920 · 30 fps · look N64
 
 Titulares arriba, subtítulos chicos abajo, sin logo. Planos de 3–6 s con cámara lenta. Nunca se ve qué hay en el cielo.
 
@@ -20,4 +20,5 @@ Titulares arriba, subtítulos chicos abajo, sin logo. Planos de 3–6 s con cám
 | 47–50 | Calle | tilt hacia el cielo | un farol parpadea; estrellas | — | riser |
 | 50–52 | **Negro** | — | — | Y ESO… ES SOLO EL COMIENZO. | impacto |
 | 52–56 | Pueblo diminuto bajo el cielo | grúa que se aleja y sube | torre con baliza | **LA INMENSIDAD DE LA NOCHE** + sello THE VAST OF NIGHT (2019) · PRIME VIDEO | impacto, pop, señal |
+| — | Pueblo bajo el cielo (sigue la grúa) | se aleja y sube | invitación a seguir la cuenta | **SÍGUEME EN @VIDEOCLUB_64** (IG) / **@VIDEOCLUB64** (YT) + sello MÁS JOYAS QUE CASI NADIE VIO | pop |
 | 56–58 | Televisor con estática | igual al inicio | **loop** al plano 0 | ¿LO HABRÍAS PUESTO AL AIRE? | estática + señal |
