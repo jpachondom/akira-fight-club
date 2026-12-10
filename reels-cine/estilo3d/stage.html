@@ -5,7 +5,7 @@
 </head><body>
 <canvas id="gl"></canvas><canvas id="out" width="1080" height="1920"></canvas>
 <script type="module">
-import { loadFonts, titulares, subtitulos, buildWords } from "./overlay.js";
+import { loadFonts, titulares, subtitulos, buildWords, marcaAgua } from "./overlay.js";
 const q = new URLSearchParams(location.search);
 const E = await import("./" + (q.get("engine") || "n64") + ".js");
 const { THREE, LOW_W, LOW_H, buildTextures } = E;
@@ -17,21 +17,22 @@ gl.setPixelRatio(1); gl.setSize(LOW_W, LOW_H, false);
 gl.outputColorSpace = THREE.SRGBColorSpace;
 const hook = q.get("hook") || "H1";
 const film = S.build(THREE, hook);
-const chunks = buildWords(film.subs);
+const chunks = buildWords(film.subs, film.subStyle?.maxWords || 4);
 const out = document.getElementById("out"), ctx = out.getContext("2d");
 window.DUR = film.dur; window.SFX = film.sfx;
 window.frame = (t) => {
-  const { scene, camera, flash = 0, dark = 0 } = film.update(t);
+  const { scene, camera, flash = 0, dark = 0, zoom = 1 } = film.update(t);
   gl.render(scene, camera);
   ctx.imageSmoothingEnabled = !!E.SMOOTH; ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(gl.domElement, 0, 0, 1080, 1920);
+  ctx.drawImage(gl.domElement, 540 - 540 * zoom, 960 - 960 * zoom, 1080 * zoom, 1920 * zoom);
   // viñeta sutil
   const g = ctx.createRadialGradient(540, 960, 500, 540, 960, 1200);
   g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.45)"); ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
   if (dark > 0) { ctx.fillStyle = `rgba(0,0,0,${dark})`; ctx.fillRect(0, 0, 1080, 1920); }
   if (flash > 0) { ctx.fillStyle = `rgba(255,255,255,${flash})`; ctx.fillRect(0, 0, 1080, 1920); }
   titulares(ctx, t, film.titles);
-  subtitulos(ctx, t, chunks);
+  subtitulos(ctx, t, chunks, undefined, film.subStyle || null);
+  if (film.watermark) marcaAgua(ctx, film.watermark);
   return out.toDataURL("image/jpeg", 0.95);
 };
 window.READY = true;

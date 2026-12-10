@@ -1,21 +1,41 @@
-# Storyboard — "¿Dejarías a tus hijos para salvar el mundo?" · teaser · 58 s · 1080×1920 · 30 fps · look N64
+# Storyboard v2 — "¿Quién tira estos libros?" · 47 s · 1080×1920 · 30 fps · formato Videoclub64
 
-| Tiempo | Plano | Cámara | Acción / elementos | Texto | SFX |
+| Tiempo | Plano | Cámara | Acción | Texto | SFX |
 |---|---|---|---|---|---|
-| 0–3 | Maizal al atardecer | push lento por detrás | padre e hija de espaldas, de la mano, frente al maíz | **HOOK** (H1 ¿DEJARÍAS A TUS HIJOS PARA SALVAR EL MUNDO?) | viento, acorde |
-| 3–8 | Plano general de la granja | baja y se acerca | una muralla de polvo avanza en el horizonte; partículas de polvo | — | drone, viento |
-| 8–13 | Pieza de la niña | push por detrás de ella | la niña mira el estante de libros; polvo en el aire | — | zumbido |
-| 13–15,6 | Estante | lateral | un libro rojo se cae solo | UN MENSAJE EN EL POLVO | tic + golpe |
-| 15,6–18 | Piso, cenital | baja lento | el polvo dibuja líneas largas y cortas | UN MENSAJE EN EL POLVO | riser + tics |
-| 18–23 | Camino de tierra de noche | sigue a la camioneta | camioneta con focos hasta una reja; se encienden reflectores | — | latidos + golpe + flash |
-| 23–28 | Espacio | paneo de Saturno al agujero | Saturno con anillos; esfera brillante que gira | JUNTO A SATURNO | zumbido, drone |
-| 28–33 | Hangar | grúa que sube | él y el profesor frente al cohete | NECESITAN UN PILOTO | zumbido |
-| 33–39 | Pieza | push lateral | él, de rodillas, le ofrece el reloj; ella se da vuelta; él deja el reloj en el estante | **VOY A VOLVER** (acento) | acorde, tic-tac, golpe suave |
-| 39–42 | Camino de día | fija detrás | la camioneta se aleja entre el maíz | — | viento |
-| 42–45 | Plataforma de lanzamiento | tilt hacia arriba | el cohete despega con fuego y humo | — | despegue + riser |
-| 45–47 | Espacio | detrás de la nave | la nave anillo entra en el agujero → flash blanco | — | riser + impacto |
-| 47–50 | Planeta de agua | detrás de los astronautas | tres astronautas caminan en agua hasta los tobillos, niebla | **1 HORA = 7 AÑOS EN LA TIERRA** (acento) | mar, latidos |
-| 50–52 | **Negro** | — | — | Y ESO… NO ES NI LA MITAD. | golpe |
-| 52–56 | Espacio | se aleja | la nave anillo gira frente a Saturno | **INTERESTELAR** + sello (2014) · VELA EN HBO MAX | impacto + flash, acorde |
-| 56–57,4 | Reloj en el estante | push muy lento | — | ¿TE HABRÍAS IDO? | tic-tac |
-| 57,4–58 | Maizal (frame 0) | — | **loop** | — | viento |
+| 0–1,6 | Estante, primer plano | baja siguiendo el libro | libro rojo grande cae al piso | **¿QUIÉN TIRA ESTOS LIBROS?** | **golpe** + pop + cama musical |
+| 1,6–3,2 | Cara de la niña | push | ojos abiertos, mueve la cabeza | (sigue el gancho) | latido |
+| 3,2–5,6 | Sobre el hombro del papá | push | ella apunta al estante | — | whoosh, zumbido |
+| 5,6–8 | Piso, cenital | baja | aparecen las líneas de polvo · punch-in 7,0 | — | tics + riser, viento |
+| 8–10,2 | Él de rodillas (contrapicado) | push | levanta la cabeza · punch-in 9,0 | **SON COORDENADAS** | **STING**: golpe + hacha |
+| 10,2–12,3 | Camino de noche | sigue a la camioneta | llega a la reja; reflectores (flash) · punch-in 11,0 | — | latidos + golpe |
+| 12,3–14,6 | Hangar | push | el profesor gesticula; él cierra los ojos | placa: INTERESTELAR (2014) · HBO MAX | zumbido |
+| 14,6–17 | Granja, general | baja | muralla de polvo | — | viento |
+| 17–18,6 | Saturno | se aleja (escala) | — | — | riser |
+| 18,6–20 | Agujero | push | gira · punch-in 19,2 | UNA PUERTA A OTRA GALAXIA | golpe + pop |
+| 20–23 | Nave anillo | órbita | gira frente al agujero | **VIDEOCLUB64** + sello JOYITAS DEL CINE · SÍGUEME | zumbido + pop |
+| 23–25,5 | Hangar | grúa arriba | él mira el cohete | — | whoosh |
+| 25,5–28 | Cara de la hija | push | cierra los ojos, baja la cabeza | — | cama musical |
+| 28–31 | Pieza | push | le ofrece el reloj; ella se da vuelta · punch-in 29,6 | **VOY A VOLVER** | tic-tac + golpe |
+| 31–33,4 | Camino de día | sube | la camioneta se aleja | — | viento |
+| 33,4–35,6 | Plataforma | tilt arriba | despegue | — | despegue |
+| 35,6–37,6 | Espacio | detrás de la nave | entra al agujero → flash | — | riser + golpe |
+| 37,6–39,4 | Planeta de agua | dolly | el módulo y los astronautas | — | mar |
+| 39,4–41,2 | Astronautas | push | caminan en el agua · punch-in 40,1 | **1 HORA = 7 AÑOS EN LA TIERRA** | golpe + latido |
+| 41,2–43 | Nave y Saturno | se aleja | — | [OPINIÓN JOTA] | zumbido |
+| 43–44,6 | Maizal | push | padre e hija de la mano | [OPINIÓN JOTA] | viento |
+| 44,6–46,2 | Reloj en el estante | push | — | ¿TE HABRÍAS IDO? | tic-tac |
+| 46,2–47 | Estante (= cuadro 1) | — | **loop** | Videoclub64 | golpe |
+
+Marca de agua "Videoclub64" arriba a la izquierda, todo el video. Subtítulos grandes al centro, 3 palabras máx., palabra clave en amarillo.
+
+## Efectos de sonido por momento clave
+- 0 s gancho: golpe grave + "pop" del libro al caer.
+- Cada cambio de escena: whoosh.
+- 6–7,4 s: tics (el polvo cae) + riser hacia el giro.
+- 8 s giro: **sting** (golpe + hacha) y flash suave.
+- 11 s reflectores: hacha + golpe + flash.
+- 18,6 s wow: golpe al aparecer el agujero.
+- 28–29,6 s: tic-tac del reloj + golpe en "volver".
+- 33,4 s: despegue. 37,6 s: golpe + flash al cruzar; mar en el planeta.
+- 44,7 s: tic-tac del reloj (cierre). 46,2 s: golpe en la placa final.
+- Fondo: cama musical original continua (acorde + tono grave), bajita, sin silencios.

@@ -1,11 +1,8 @@
-// Teaser "¿Dejarías a tus hijos para salvar el mundo?" — Interestelar (2014) · ~58 s · look N64
+// Teaser "¿Quién tira estos libros?" — Interestelar (2014) · 47 s · look N64 · formato Videoclub64 v2
 import { mat, setWorld, TX, tex, box, prism, cone, persona, nieve, prog, easeInOut, easeOut, lerp, clamp } from "/estilo3d/n64.js";
 
 export const HOOKS = {
-  H1: [["¿DEJARÍAS", "A TUS HIJOS PARA", "SALVAR EL MUNDO?"], "Te piden salvar a la humanidad. Pero para eso tienes que dejar a tus hijos… y quizás no volver a verlos."],
-  H2: [["UN FANTASMA LE", "DEJA COORDENADAS"], "Una niña dice que hay un fantasma en su pieza. Y un día, el fantasma le deja unas coordenadas."],
-  H3: [["1 HORA AQUÍ =", "7 AÑOS EN LA TIERRA"], "En ese planeta, cada hora que pasas… son siete años en la Tierra."],
-  H4: [["LA TIERRA YA", "NO DA COMIDA"], "En el futuro, la Tierra ya no da comida. Y la única salida está junto a Saturno."],
+  H1: [["¿QUIÉN TIRA", "ESTOS LIBROS?"], "¿Quién está tirando estos *libros*? Su hija dice que es un *fantasma*."],
 };
 
 export function build(THREE, hook = "H1") {
@@ -88,7 +85,7 @@ export function build(THREE, hook = "H1") {
   for (let x = -14; x <= 14; x += 2) if (Math.abs(x) > 1.5) { box(gate, .12, 2.2, .12, fenceM, x, 1.1, 0); }
   for (const y of [.6, 1.3, 2.0]) { box(gate, 12.5, .04, .04, fenceM, -7.8, y, 0); box(gate, 12.5, .04, .04, fenceM, 7.8, y, 0); }
   const floods = [];
-  for (const x of [-5, 5]) { box(gate, .25, 6, .25, fenceM, x, 3, -1.5); const f = box(gate, 1.1, .5, .3, glow(0x000000), x, 6.1, -1.3); f.rotation.x = .35; floods.push(f); }
+  for (const x of [-2.6, 2.6]) { box(gate, .25, 6, .25, fenceM, x, 3, -1.5); const f = box(gate, 1.1, .5, .3, glow(0x000000), x, 6.1, -1.3); f.rotation.x = .35; floods.push(f); }
   box(gate, 3.2, .3, .3, mat(0xc8a020), 0, 1.0, .1);
   const farmLight = mode => {
     if (mode === "dusk") { farm.background = skyDusk; setWorld({ amb: 0xb8a090, sunDir: [-.5, -.45, -.7], sunCol: 0xffd0a0, ptCol: 0x000000, fogNear: 30, fogFar: 150, fogCol: 0xe0aa78 }); winM.uniforms.uEmis.value.set(0xffc870); }
@@ -109,7 +106,7 @@ export function build(THREE, hook = "H1") {
   const bookCols = [0xa83a2a, 0x3a5a8a, 0xd8b048, 0x4a7a4a, 0x8a5a9a, 0xe0d8c0, 0x2a2a2a, 0xc06a30];
   for (let s = 0; s < 4; s++) { const y = .05 + s * .5; box(shelf, 1.6, .05, .36, shW, 0, y, 0);
     let x = -.76; for (let i = 0; x < .7; i++) { const w = .07 + R(s * 13 + i, .07), h = .28 + R(s * 7 + i, .14); if (!(s === 2 && i === 4)) box(shelf, w, h, .26, mat(bookCols[(s * 3 + i) % 8]), x + w / 2, y + .025 + h / 2, .02); x += w + .01; } }
-  const fallBook = box(room, .12, .38, .28, mat(0xc8302a), 0, 0, 0);
+  const fallBook = box(room, .12, .38, .28, mat(0xe0382a, { emis: 0x3a0a06 }), 0, 0, 0); fallBook.scale.setScalar(1.5);
   const lines = [], pattern = [[1.6, 0], [.5, .9], [1.2, .25], [.3, 1.1], [1.6, 0], [.9, .5], [.4, .3], [1.6, 0]];
   pattern.forEach(([w, off], i) => { const l = new THREE.Group(); l.position.set(-1.0 + off, .015, -.4 + i * .17); room.add(l); box(l, w, .01, .07, mat(0xc8a070), w / 2, 0, 0); lines.push(l);
     if (w < 1) { const l2 = new THREE.Group(); l2.position.set(-1.0 + off + w + .2, .015, -.4 + i * .17); room.add(l2); box(l2, .35, .01, .07, mat(0xc8a070), .175, 0, 0); lines.push(l2); } });
@@ -172,111 +169,165 @@ export function build(THREE, hook = "H1") {
   const crew = [0, 1, 2].map(() => { const p = persona("astronauta"); sea.add(p); return p; });
   const seaLight = () => setWorld({ amb: 0xa8b4bc, sunDir: [.2, -1, -.3], sunCol: 0x9aa8b0, ptCol: 0x000000, fogNear: 6, fogFar: 70, fogCol: 0xb8c6cc });
 
-  // ================= TOMAS =================
+  // ================= TOMAS (formato Videoclub64 v2: cortes de 2–3 s, cámara siempre en movimiento) =================
   const farmHook = (lt, d = 3) => { farmLight("dusk"); motes(lt + 3, .4, [0, 0, -4]); truck1.position.set(6, 0, 3); truck1.rotation.y = 0; truck1.userData.lights(false); dustWall.position.set(0, 18, -85); gate.visible = false;
-    coop.position.set(.45, 0, -.55); murph.position.set(1.15, 0, -.6); coop.rotation.y = murph.rotation.y = Math.PI; still(coop); still(murph);
+    coop.visible = murph.visible = true; coop.position.set(.45, 0, -.55); murph.position.set(1.15, 0, -.6); coop.rotation.y = murph.rotation.y = Math.PI; still(coop); still(murph);
     coop.userData.armR.rotation.z = .25; murph.userData.armL.rotation.z = -.25; // se toman de la mano
     const k = easeInOut(lt / d); cam.position.set(lerp(1.6, 1.4, k), lerp(2.3, 2.1, k), lerp(5.6, 4.4, k)); cam.lookAt(.8, 1.2, -6); };
   const smoke = (lt, y) => { for (let i = 0; i < 400; i++) { const life = (R(i, 1) + lt * .5) % 1, a = R(i + 7, 6.283), sp = 2 + R(i + 3, 9);
     smokeP[i * 3] = Math.cos(a) * sp * life * (lt > .3 ? 1 : 0); smokeP[i * 3 + 1] = .5 + life * 3 + (i % 3 === 0 ? Math.max(0, y - 2) * (1 - life) : 0); smokeP[i * 3 + 2] = Math.sin(a) * sp * life; } smokeG.attributes.position.needsUpdate = true; };
+  const roomReset = t => { roomLight(); roomDust(t, .15, [0, 0, 0]); lines.forEach(l => l.visible = false); fallBook.visible = false; watch.visible = false; rCoop.visible = false; rMurph.visible = true;
+    still(rMurph); still(rCoop); rMurph.userData.face("neutral"); rCoop.userData.face("neutral"); rMurph.userData.head.rotation.set(0, 0, 0); rCoop.userData.head.rotation.set(0, 0, 0); };
+  // libro que se cae solo: lt0 = segundos desde que empieza a inclinarse
+  const bookFall = lt0 => { fallBook.visible = true; const p = prog(lt0, 0, .5), f = prog(lt0, .45, .55);
+    fallBook.position.set(.46, 1.36 - 1.25 * f * f, lerp(-2.0, -1.72, p) + .3 * f); fallBook.rotation.set(lerp(.08, .7, p) + 1.0 * f, 0, .3 * f);
+    if (f >= 1) { fallBook.position.set(.46, .1, -1.42); fallBook.rotation.set(Math.PI / 2, 0, .5); } };
+  const shelfShot = (lt, d) => { const k = easeInOut(lt / d), dn = easeInOut(prog(lt, .5, .8)); cam.position.set(lerp(.8, .72, k), lerp(1.5, 1.3, dn), lerp(-.95, -.8, k)); cam.lookAt(.46, lerp(1.3, .45, dn), lerp(-2, -1.5, dn)); };
 
   const SH = [
-    [0, 3, t => { farmHook(t); return farm; }],
-    [3, 8, t => { const lt = t - 3, k = easeInOut(lt / 5); farmHook(3); motes(t, 1.2, [0, 0, -4]);
-      dustWall.position.set(0, 14, lerp(-55, -30, k));
-      cam.position.set(lerp(3.5, 3, k), lerp(6.5, 5.5, k), lerp(17, 14, k)); cam.lookAt(-1, 2.5, -20); return farm; }],
-    [8, 13, t => { const lt = t - 8, k = easeInOut(lt / 5); roomLight(); roomDust(t, .15, [0, 0, 0]); fallBook.visible = true; fallBook.position.set(.6 - .76 + .62, .05 + 2 * .5 + .22, -2.03); fallBook.rotation.set(0, 0, 0);
-      lines.forEach(l => l.visible = false); rCoop.visible = false; watch.visible = false;
-      rMurph.position.set(.35, 0, -.7); rMurph.rotation.y = Math.PI; still(rMurph); rMurph.userData.head.rotation.x = -.15;
-      cam.position.set(lerp(-.25, -.1, k), lerp(1.25, 1.2, k), lerp(2.0, 1.5, k)); cam.lookAt(.4, .85, -2); return room; }],
-    [13, 15.6, t => { const lt = t - 13; roomLight(); roomDust(t, .15, [0, 0, 0]); rMurph.position.set(.35, 0, -.7); rMurph.rotation.y = Math.PI; rMurph.userData.head.rotation.x = -.1 + .3 * prog(lt, .9, .4);
-      const p = prog(lt, .4, .45), f = prog(lt, .85, .45);
-      fallBook.position.set(.46 + .0, lerp(1.27, 1.27, p) - 1.1 * f * f, lerp(-2.03, -1.75, p) + .25 * f); fallBook.rotation.set(lerp(0, .5, p) + 1.1 * f, 0, .3 * f);
-      if (f >= 1) { fallBook.position.y = .06; fallBook.rotation.set(Math.PI / 2, 0, .5); }
-      cam.position.set(lerp(.9, .95, lt / 2.6), 1.15, lerp(.4, .2, lt / 2.6)); cam.lookAt(.4, .9, -1.9); return room; }],
-    [15.6, 18, t => { const lt = t - 15.6; roomLight(0); roomDust(t, .35, [0, 0, 0]); rMurph.position.set(-.2, 0, -1.25); rMurph.rotation.y = 0; rMurph.userData.head.rotation.x = .5;
-      lines.forEach((l, i) => { l.visible = true; l.scale.x = Math.max(.001, easeOut(prog(lt, .2 + (i % 6) * .18, .6))); });
-      cam.position.set(-.1, lerp(2.5, 2.3, lt / 2.4), .85); cam.lookAt(-.1, 0, .25); return room; }],
-    [18, 23, t => { const lt = t - 18, tz = lerp(4, -23, easeOut(clamp(lt / 4.2))); const flood = lt > 3.5; nightLight(6, tz, flood); dustWall.position.set(0, -60, 0); gate.visible = true;
+    // GANCHO — el estante, el libro ya se está cayendo desde el cuadro 1
+    [0, 1.6, t => { roomReset(t); rMurph.visible = false; bookFall(t + .05); shelfShot(t, 1.6); return room; }],
+    // la niña reacciona (ojos abiertos, mira el libro en el piso)
+    [1.6, 3.2, t => { const lt = t - 1.6; roomReset(t); bookFall(2); rMurph.position.set(.35, 0, -.7); rMurph.rotation.y = Math.PI;
+      rMurph.userData.head.rotation.set(.3 - .15 * easeOut(prog(lt, .7, .4)), .25 * Math.sin(lt * 1.5), 0);
+      cam.position.set(lerp(.15, .25, lt / 1.6), lerp(1.12, 1.16, lt / 1.6), lerp(-1.55, -1.4, lt / 1.6)); cam.lookAt(.35, 1.16, -.7); return room; }],
+    // el papá en la puerta, de brazos cruzados; ella apunta al estante
+    [3.2, 5.6, t => { const lt = t - 3.2, k = easeInOut(lt / 2.4); roomReset(t); bookFall(2); rCoop.visible = true;
+      rCoop.position.set(-.5, 0, 1.0); rCoop.rotation.y = Math.atan2(.85, -1.7); rCoop.userData.armL.rotation.set(-.9, 0, .5); rCoop.userData.armR.rotation.set(-.9, 0, -.5);
+      rCoop.userData.head.rotation.set(0, -.25 * Math.sin(lt * 2.2), 0);
+      rMurph.position.set(.35, 0, -.7); rMurph.rotation.y = Math.atan2(-.85, 1.7); rMurph.userData.armR.rotation.x = -1.3 * easeOut(prog(lt, .3, .4)); rMurph.userData.armR.rotation.z = -.4;
+      cam.position.set(lerp(.05, .15, k), lerp(1.7, 1.6, k), lerp(2.1, 1.9, k)); cam.lookAt(.05, .85, -.6); return room; }],
+    // cenital: el polvo dibuja líneas
+    [5.6, 8, t => { const lt = t - 5.6; roomReset(t); roomLight(0); roomDust(t, .35, [0, 0, 0]); rMurph.visible = false;
+      lines.forEach((l, i) => { l.visible = true; l.scale.x = Math.max(.001, easeOut(prog(lt, .1 + (i % 6) * .17, .55))); });
+      cam.position.set(-.1, lerp(2.55, 2.25, lt / 2.4), lerp(.95, .8, lt / 2.4)); cam.lookAt(-.1, 0, .25); return room; }],
+    // GIRO — él de rodillas frente a las líneas: son coordenadas
+    [8, 10.2, t => { const lt = t - 8; roomReset(t); roomLight(0); rMurph.visible = false; rCoop.visible = true; lines.forEach(l => { l.visible = true; l.scale.x = 1; });
+      rCoop.position.set(-.1, -.5, 1.35); rCoop.rotation.y = Math.PI; rCoop.userData.head.rotation.x = lerp(.55, .25, easeInOut(prog(lt, .6, .8))); rCoop.userData.armR.rotation.x = -.7;
+      cam.position.set(lerp(.5, .3, lt / 2.2), lerp(.6, .65, lt / 2.2), lerp(-1.1, -.85, lt / 2.2)); cam.lookAt(-.1, .5, 1.1); return room; }],
+    // de noche, la camioneta llega a la reja; se encienden los reflectores (sting)
+    [10.2, 12.3, t => { const lt = t - 10.2, tz = lerp(-9, -23, easeOut(clamp(lt / 1.6))); const flood = t > 11.0; nightLight(6, tz, flood); dustWall.position.set(0, -60, 0); gate.visible = true;
       coop.visible = murph.visible = false; truck1.position.set(6, 0, tz); truck1.rotation.y = Math.PI; truck1.userData.lights(true);
       floods.forEach(f => f.material.uniforms.uEmis.value.set(flood ? 0xffffff : 0x1a1a1a));
-      cam.position.set(6.3, 2.6, tz + 6.5 - lt * .2); cam.lookAt(6, 2.0, tz - 8); return farm; }],
-    [23, 28, t => { const lt = t - 23, k = easeInOut(lt / 5); spaceLight(); ship.visible = false; holeS.rotation.y = t * .25; halo.rotation.z = t * .1;
-      cam.position.set(lerp(-30, 10, k), lerp(14, 16, k), lerp(110, 118, k)); cam.lookAt(lerp(0, 40, k), lerp(0, 7, k), lerp(0, 40, k)); return space; }],
-    [28, 33, t => { const lt = t - 28, k = easeInOut(lt / 5); baseLight(); still(bCoop); still(prof); prof.userData.armR.rotation.x = -.8 * prog(lt, 1, .6);
-      cam.position.set(lerp(.4, 1.6, k), lerp(1.6, 3.6, k), lerp(6.6, 10, k)); cam.lookAt(0, lerp(1.8, 5.5, k), -6); return base; }],
-    [33, 39, t => { const lt = t - 33, k = easeInOut(lt / 6); roomLight(); roomDust(t, .1, [0, 0, 0]); lines.forEach(l => l.visible = false); fallBook.visible = false;
-      rCoop.visible = true; watch.visible = true;
-      rMurph.position.set(0, 0, -1.3); rCoop.position.set(.62, -.5, -1.3); rCoop.rotation.y = -Math.PI / 2; rMurph.userData.head.rotation.x = 0;
-      const turn = easeInOut(prog(lt, 3.6, .8)); rMurph.rotation.y = lerp(Math.PI / 2, -Math.PI / 2 + .3, turn); rMurph.userData.face(lt > 2.6 ? "closed" : "neutral");
-      const off = easeInOut(prog(lt, .4, 1)), back = easeInOut(prog(lt, 4.8, .9));
-      rCoop.userData.armL.rotation.x = -1.2 * off * (1 - back) - .6 * back; rCoop.userData.armR.rotation.x = 0; rCoop.userData.head.rotation.x = .1;
-      rCoop.rotation.y = lerp(-Math.PI / 2, -Math.PI * .85, back);
+      cam.position.set(6.3, 2.6, tz + 6.5 - lt * .3); cam.lookAt(6, 2.4, tz - 8); return farm; }],
+    // la NASA escondida: el profesor le explica
+    [12.3, 14.6, t => { const lt = t - 12.3, k = easeInOut(lt / 2.3); baseLight(); still(bCoop); still(prof);
+      prof.userData.armR.rotation.x = -.9 + .25 * Math.sin(lt * 4); prof.userData.head.rotation.y = .15 * Math.sin(lt * 2);
+      bCoop.userData.face(lt > 1.2 ? "closed" : "neutral"); bCoop.userData.head.rotation.x = lt > 1.2 ? .2 : 0;
+      cam.position.set(lerp(.9, .5, k), lerp(1.75, 1.65, k), lerp(4.6, 3.9, k)); cam.lookAt(0, 1.45, 1.3); return base; }],
+    // la Tierra se muere: muralla de polvo sobre el maizal
+    [14.6, 17, t => { const lt = t - 14.6, k = easeInOut(lt / 2.4); farmHook(3); motes(t, 1.4, [0, 0, -4]); dustWall.position.set(0, 14, lerp(-50, -34, k));
+      cam.position.set(lerp(3.5, 3, k), lerp(6.5, 5.6, k), lerp(16, 13.5, k)); cam.lookAt(-1, 2.5, -20); return farm; }],
+    // WOW — Saturno, a escala
+    [17, 18.6, t => { const lt = t - 17, k = easeOut(lt / 1.6); spaceLight(); ship.visible = false;
+      cam.position.set(lerp(-14, -32, k), lerp(4, 14, k), lerp(42, 110, k)); cam.lookAt(0, 0, 0); return space; }],
+    // ...y al lado, el agujero
+    [18.6, 20, t => { const lt = t - 18.6; spaceLight(); ship.visible = false; holeS.rotation.y = t * .35; halo.rotation.z = t * .15;
+      cam.position.set(lerp(70, 62, lt / 1.4), lerp(12, 10, lt / 1.4), lerp(78, 68, lt / 1.4)); cam.lookAt(46, 8, 44); return space; }],
+    // LLAMADO A SEGUIR — la nave anillo gira frente al agujero
+    [20, 23, t => { const lt = t - 20; spaceLight(); ship.visible = true; ship.position.set(40, 7, 62); ship.rotation.set(-.2, .4, t * .5); holeS.rotation.y = t * .35;
+      const a = lerp(-.5, .2, lt / 3); cam.position.set(40 + Math.sin(a) * 6, 8.2, 62 + Math.cos(a) * 6); cam.lookAt(42, 7.3, 55); return space; }],
+    // necesitan un piloto: es él (grúa hacia el cohete)
+    [23, 25.5, t => { const lt = t - 23, k = easeInOut(lt / 2.5); baseLight(); still(bCoop); still(prof); bCoop.userData.face("neutral"); bCoop.userData.head.rotation.x = -.35 * k;
+      cam.position.set(lerp(.6, 1.6, k), lerp(1.4, 3.4, k), lerp(5.2, 8.8, k)); cam.lookAt(0, lerp(1.8, 6, k), -6); return base; }],
+    // la hija, triste
+    [25.5, 28, t => { const lt = t - 25.5; roomReset(t); roomLight(); rMurph.position.set(.35, 0, -.7); rMurph.rotation.y = 0; rMurph.userData.face(lt > .7 ? "closed" : "neutral");
+      rMurph.userData.head.rotation.x = .3 * easeInOut(prog(lt, .5, 1));
+      cam.position.set(lerp(.55, .45, lt / 2.5), lerp(1.2, 1.17, lt / 2.5), lerp(.35, .1, lt / 2.5)); cam.lookAt(.35, 1.12, -.7); return room; }],
+    // el reloj: "voy a volver"
+    [28, 31, t => { const lt = t - 28, k = easeInOut(lt / 3); roomReset(t); rCoop.visible = true; watch.visible = true;
+      rMurph.position.set(0, 0, -1.3); rCoop.position.set(.62, -.5, -1.3); rCoop.rotation.y = -Math.PI / 2;
+      const turn = easeInOut(prog(lt, 1.9, .7)); rMurph.rotation.y = lerp(Math.PI / 2, -Math.PI / 2 + .3, turn); rMurph.userData.face(lt > 1.4 ? "closed" : "neutral");
+      const off = easeInOut(prog(lt, .1, .7)); rCoop.userData.armL.rotation.x = -1.2 * off; rCoop.userData.head.rotation.x = .1; rCoop.userData.face(lt > 2.2 ? "closed" : "neutral");
       watch.position.set(lerp(.52, .2, off), lerp(.55, .86, off), -1.12); watch.rotation.set(0, Math.PI / 2 * (1 - off) + .2, 0);
-      if (back > 0) { watch.position.set(lerp(.2, .62, back), lerp(.86, .58, back), lerp(-1.12, -1.84, back)); watch.rotation.set(lerp(0, -1.2, back), 0, 0); }
-      cam.position.set(lerp(-.15, -.05, k), lerp(1.2, 1.15, k), lerp(1.2, .8, k)); cam.lookAt(.35, .95, -1.4); return room; }],
-    [39, 42, t => { const lt = t - 39, tz = lerp(2, -24, easeInOut(lt / 3) * .8 + lt / 3 * .2); farmLight("day"); gate.visible = false; dustWall.position.set(0, 18, -70);
+      cam.position.set(lerp(-.15, -.05, k), lerp(1.2, 1.15, k), lerp(1.15, .8, k)); cam.lookAt(.35, .95, -1.4); return room; }],
+    // se va; ella no sale
+    [31, 33.4, t => { const lt = t - 31, tz = lerp(2, -18, easeInOut(lt / 2.4) * .8 + lt / 2.4 * .2); farmLight("day"); gate.visible = false; dustWall.position.set(0, 18, -70);
       coop.visible = murph.visible = false; truck1.position.set(6, 0, tz); truck1.rotation.y = Math.PI; truck1.userData.lights(false); motes(t * 2, 1, [6, 0, tz - 18]);
-      cam.position.set(6.4, 2.3, 7); cam.lookAt(6, 1.2, tz - 4); return farm; }],
-    [42, 45, t => { const lt = t - 42, y = Math.max(0, lt - .6) ** 2 * 2.2; launchLight(y); rk2.position.y = .6 + y; rk2.userData.flame.scale.setScalar(.8 + Math.sin(t * 40) * .15 + Math.min(1, lt) * .6); smoke(lt, y);
-      cam.position.set(4, 3, 34); cam.lookAt(0, lerp(9, 16, easeInOut(lt / 3)) + y * .6, 0); return launch; }],
-    [45, 47, t => { const lt = t - 45, k = easeIn2(lt / 2); spaceLight(); ship.visible = true; holeS.rotation.y = t * .25;
+      cam.position.set(6.4, lerp(2.3, 2.6, lt / 2.4), lerp(7, 6, lt / 2.4)); cam.lookAt(6, 1.2, tz - 4); return farm; }],
+    // despegue
+    [33.4, 35.6, t => { const lt = t - 33.4 + .5, y = Math.max(0, lt - .6) ** 2 * 2.6; launchLight(y); rk2.position.y = .6 + y; rk2.userData.flame.scale.setScalar(.8 + Math.sin(t * 40) * .15 + Math.min(1, lt) * .6); smoke(lt, y);
+      cam.position.set(lerp(5, 3, lt / 2.7), 3, 34); cam.lookAt(0, lerp(9, 16, easeInOut(lt / 2.7)) + y * .6, 0); return launch; }],
+    // cruzan el agujero (flash)
+    [35.6, 37.6, t => { const lt = t - 35.6, k = (clamp(lt / 2)) ** 2; spaceLight(); ship.visible = true; holeS.rotation.y = t * .35;
       ship.position.set(46, 8, lerp(78, 47, k)); ship.rotation.set(0, 0, t * .4);
       cam.position.set(47.5, 9.2, ship.position.z + 7); cam.lookAt(46, 8, 40); return space; }],
-    [47, 50, t => { const lt = t - 47, k = easeInOut(lt / 3); seaLight(); crew.forEach((p, i) => { p.position.set(-.9 + i * .9, -.3, lerp(-2.6, -4.2, lt / 3) - (i === 1 ? .7 : 0)); p.rotation.y = Math.PI; walk(p, lt * 1.3 + i, 3); });
-      cam.position.set(lerp(-1.2, -.9, k), lerp(1.3, 1.2, k), lerp(3.4, 2.6, k)); cam.lookAt(.6, 1.0, -8); return sea; }],
-    [50, 52, t => sea],
-    [52, 56, t => { const lt = t - 52, k = easeInOut(lt / 4); spaceLight(); ship.visible = true; ship.position.set(30, 6, 60); ship.rotation.set(-.3, .5, t * .35);
-      cam.position.set(lerp(32, 36, k), lerp(6.8, 10, k), lerp(65, 78, k)); cam.lookAt(lerp(30, 20, k), lerp(6, 4, k), lerp(60, 30, k)); return space; }],
-    [56, 57.4, t => { const lt = t - 56; roomLight(); roomDust(t, .1, [0, 0, 0]); rCoop.visible = rMurph.visible = false; lines.forEach(l => l.visible = false); fallBook.visible = false;
-      watch.visible = true; watch.position.set(.62, .58, -1.84); watch.rotation.set(-1.2, 0, 0);
-      cam.position.set(.7, lerp(.78, .74, lt / 1.4), lerp(-1.28, -1.42, lt / 1.4)); cam.lookAt(.62, .56, -1.86); return room; }],
-    [57.4, 58.1, t => { coop.visible = murph.visible = true; gate.visible = false; farmHook(0); return farm; }],
+    // planeta de agua: el módulo
+    [37.6, 39.4, t => { const lt = t - 37.6; seaLight(); crew.forEach((p, i) => { p.position.set(-.9 + i * .9 + 1.6, -.3, -4.2 - (i === 1 ? .7 : 0)); p.rotation.y = Math.PI; walk(p, lt * 1.3 + i, 3); });
+      cam.position.set(lerp(-4, -3.2, lt / 1.8), lerp(2.4, 2.1, lt / 1.8), lerp(4, 3.2, lt / 1.8)); cam.lookAt(1.2, 1, -6); return sea; }],
+    // los tres astronautas, agua a los tobillos (1 hora = 7 años)
+    [39.4, 41.2, t => { const lt = t - 39.4, k = easeInOut(lt / 1.8); seaLight(); crew.forEach((p, i) => { p.position.set(-.9 + i * .9, -.3, lerp(-2.6, -3.6, lt / 1.8) - (i === 1 ? .7 : 0)); p.rotation.y = Math.PI; walk(p, lt * 1.3 + i, 3); });
+      cam.position.set(lerp(-1.2, -.9, k), lerp(1.3, 1.2, k), lerp(3.2, 2.5, k)); cam.lookAt(.6, 1.0, -8); return sea; }],
+    // [OPINIÓN JOTA] — 1: la nave frente a Saturno
+    [41.2, 43, t => { const lt = t - 41.2, k = easeInOut(lt / 1.8); spaceLight(); ship.visible = true; ship.position.set(30, 6, 60); ship.rotation.set(-.3, .5, t * .35);
+      cam.position.set(lerp(32, 35, k), lerp(6.8, 9, k), lerp(65, 74, k)); cam.lookAt(lerp(30, 22, k), lerp(6, 4, k), lerp(60, 36, k)); return space; }],
+    // [OPINIÓN JOTA] — 2: padre e hija frente al maizal
+    [43, 44.6, t => { farmHook(t - 43, 1.6); return farm; }],
+    // CIERRE — el reloj en el estante
+    [44.6, 46.2, t => { const lt = t - 44.6; roomReset(t); rMurph.visible = false; watch.visible = true; watch.position.set(.62, .58, -1.84); watch.rotation.set(-1.2, 0, 0);
+      cam.position.set(.7, lerp(.8, .72, lt / 1.6), lerp(-1.2, -1.42, lt / 1.6)); cam.lookAt(.62, .56, -1.86); return room; }],
+    // placa final + empalme con el inicio (mismo estante del cuadro 1)
+    [46.2, 47.1, t => { roomReset(t); rMurph.visible = false; bookFall(-1); fallBook.visible = true; fallBook.position.set(.46, 1.27, -2.03); fallBook.rotation.set(0, 0, 0); shelfShot(0, 1.6); return room; }],
   ];
-  function easeIn2(x) { x = clamp(x); return x * x; }
+
+  // punch-in: [desde, hasta] → zoom de golpe en la palabra fuerte
+  const PUNCH = [[7.0, 8], [9.0, 10.2], [11.0, 12.3], [19.2, 20], [29.6, 31], [40.1, 41.2]];
+  const zoomAt = t => { const p = PUNCH.find(([a, b]) => t >= a && t < b); return p ? 1 + .12 * easeOut(prog(t, p[0], .18)) : 1; };
+  const DUR = 47;
+  const cuts = SH.slice(1).map(s => s[0]);
 
   return {
-    dur: 58,
+    dur: DUR,
+    watermark: "Videoclub64",
+    subStyle: { y: 1130, size: 92, maxWords: 3 },
     titles: [
-      { t0: -1, t1: 3, lines: hookLines },
-      { t0: 14.4, t1: 18, lines: ["UN MENSAJE", "EN EL POLVO"] },
-      { t0: 23.6, t1: 28, lines: ["JUNTO A", "SATURNO"] },
-      { t0: 30.8, t1: 33, lines: ["NECESITAN", "UN PILOTO"] },
-      { t0: 35.6, t1: 39, lines: ["VOY A VOLVER"], accent: true, size: 120 },
-      { t0: 48.3, t1: 50, lines: ["1 HORA =", "7 AÑOS EN LA TIERRA"], accent: true, size: 104 },
-      { t0: 50.2, t1: 52, lines: ["Y ESO…", "NO ES NI LA MITAD."], center: true, stagger: .6, size: 110 },
-      { t0: 52.6, t1: 56, lines: ["INTERESTELAR"], accent: true, size: 130, sello: "(2014) · VELA EN HBO MAX", selloT: 54 },
-      { t0: 56, t1: 58.1, lines: ["¿TE HABRÍAS", "IDO?"] },
+      { t0: -1, t1: 3.2, lines: hookLines },
+      { t0: 8.2, t1: 10.2, lines: ["SON", "COORDENADAS"], accent: true, size: 120 },
+      { t0: 12.4, t1: 14.6, lines: [], sello: "INTERESTELAR (2014) · HBO MAX", selloT: 12.4 },
+      { t0: 18.7, t1: 20, lines: ["UNA PUERTA A", "OTRA GALAXIA"] },
+      { t0: 20, t1: 23, lines: ["VIDEOCLUB64"], center: true, size: 130, sello: "JOYITAS DEL CINE · SÍGUEME", selloT: 20.5 },
+      { t0: 29.4, t1: 31, lines: ["VOY A VOLVER"], accent: true, size: 120 },
+      { t0: 39.6, t1: 41.2, lines: ["1 HORA =", "7 AÑOS EN LA TIERRA"], accent: true, size: 104 },
+      { t0: 44.6, t1: 46.2, lines: ["¿TE HABRÍAS", "IDO?"] },
+      { t0: 46.2, t1: 47.2, lines: ["Videoclub64"], center: true, size: 120 },
     ],
     subs: [
-      [0, 3, hookVoice],
-      [3.1, 8, "En el futuro, la Tierra se está muriendo. Tormentas de polvo… y las cosechas se pudren. Ya solo queda maíz."],
-      [8.2, 13, "Cooper era piloto. Ahora es granjero, como todos. Y su hija dice que hay un fantasma en su pieza."],
-      [13.1, 18, "Los libros se caen solos del estante. Y después de una tormenta, el polvo cae en el piso… en líneas."],
-      [18.2, 23, "Él se da cuenta de que son coordenadas. Las siguen de noche… hasta una base secreta."],
-      [23.2, 28, "Es la NASA. Escondida. Y le cuentan algo imposible: junto a Saturno apareció un agujero. Nadie sabe quién lo puso ahí."],
-      [28.2, 33, "Es una puerta a otra galaxia. A planetas donde podríamos vivir. Y necesitan un piloto."],
-      [33.2, 39, "Su hija le ruega que no vaya. Él le deja un reloj… y le promete que va a volver."],
-      [39.2, 42, "Ella no sale a despedirlo."],
-      [42.2, 45, "Y despega."],
-      [45.1, 50, "Cruzan el agujero. El primer planeta es puro océano. Pero hay un detalle: cada hora ahí… son siete años en la Tierra."],
-      [50.2, 52, "Y eso… no es ni la mitad."],
-      [52.4, 56, "La película es Interestelar, de Christopher Nolan. Está en HBO Max."],
-      [56.1, 58, "¿Tú te habrías ido?"],
+      [0, 3.2, hookVoice],
+      [3.3, 5.6, "Su papá no le *cree*…"],
+      [5.7, 8, "hasta que el polvo cae al piso… en *líneas*."],
+      [8.05, 12.3, "Pero no es un fantasma: son *coordenadas*. Y llevan a una base secreta… de la *NASA*."],
+      [12.4, 17, "Ahí le cuentan que la Tierra se *muere*. Ya solo queda *maíz*."],
+      [17.05, 20, "Pero junto a *Saturno* apareció un agujero: una puerta a otra *galaxia*."],
+      [20.05, 23, "Esto es *Videoclub64*: joyitas del cine. *Sígueme*."],
+      [23.05, 25.5, "Necesitan un piloto. Y es *él*."],
+      [25.6, 28, "Pero tiene que dejar a sus hijos… quizás para *siempre*."],
+      [28.05, 31, "Le deja un *reloj*… y le promete que va a *volver*."],
+      [31.05, 33.4, "Ella no sale a *despedirlo*."],
+      [33.5, 35.6, "Y *despega*."],
+      [35.7, 37.6, "Cruzan el *agujero*."],
+      [37.65, 41.2, "El primer planeta tiene un problema: cada hora ahí… son *siete años* en la Tierra."],
+      [44.65, 46.2, "¿Tú te habrías *ido*?"],
     ],
-    sfx: [[0, "wind"], [0, "pad"], [3, "whoosh"], [3, "drone"], [5, "wind"], [8, "whoosh"], [8, "hum"], [11, "wind"], [13.85, "tick"], [14.3, "impact"], [14.4, "pop"],
-      [15.6, "whoosh"], [15.8, "riser"], ...[16, 16.4, 16.8, 17.2].map(x => [x, "tick"]), [18, "whoosh"], [18, "drone"], [18.2, "hum"], [20.4, "heart"], [21, "heart"], [21.5, "axe"],
-      [23, "whoosh"], [23, "hum"], [23.6, "pop"], [24, "drone"], [28, "whoosh"], [28, "hum"], [30.8, "pop"], [33, "whoosh"], [33, "pad"], [34.4, "tick"], [35, "tick"], [35.6, "impact"], [37, "pad"],
-      [39, "whoosh"], [39, "wind"], [42, "rocket"], [43.5, "riser"], [45, "whoosh"], [45, "riser"], [47, "impact"], [47, "sea"], [48.3, "impact"], [49, "heart"], [49.5, "heart"],
-      [50, "axe"], [52, "whoosh"], [52, "pad"], [52.6, "impact"], [54, "pop"], [52, "hum"], [56, "whoosh"], ...[56.2, 56.7, 57.2].map(x => [x, "tick"]), [57.4, "wind"]],
+    sfx: [
+      // cama musical bajita, continua (sin silencios)
+      ...[0, 5, 10, 15, 20, 25, 30, 35, 40].map(x => [x, "pad"]), ...[0, 6, 12, 18, 24, 30, 36].map(x => [x, "drone"]),
+      // golpe en el gancho + libro que cae
+      [0, "impact"], [.85, "pop"], [1.6, "heart"],
+      // whoosh en cada cambio de escena
+      ...cuts.filter(c => ![1.6, 46.2].includes(c)).map(c => [c - .1, "whoosh"]),
+      // ambiente
+      [3.2, "hum"], [5.6, "wind"], [6.5, "riser"], ...[6.2, 6.6, 7.0, 7.4].map(x => [x, "tick"]),
+      // STING del giro
+      [8.05, "impact"], [8.05, "axe"], [10.2, "hum"], [10.4, "heart"], [10.8, "heart"], [11.0, "axe"], [11.0, "impact"],
+      [12.3, "hum"], [14.6, "wind"], [17, "riser"], [18.6, "impact"], [19.2, "pop"], [20, "hum"], [20.5, "pop"], [23, "hum"],
+      [28.3, "tick"], [28.8, "tick"], [29.3, "tick"], [29.6, "impact"], [31, "wind"], [33.4, "rocket"], [35.6, "riser"], [37.6, "impact"], [37.6, "sea"],
+      [40.1, "impact"], [40.6, "heart"], [41.2, "hum"], [43, "wind"], ...[44.7, 45.2, 45.7].map(x => [x, "tick"]), [46.2, "impact"],
+    ],
     update(t) {
       const s = SH.find(([a, b]) => t >= a && t < b) || SH[SH.length - 1];
-      coop.visible = murph.visible = (t < 18 || t >= 57.4); rCoop.visible = (t >= 33 && t < 39); rMurph.visible = (t >= 8 && t < 39);
       const scene = s[2](t);
-      let dark = (t >= 50 && t < 52) ? 1 : 0;
-      dark = Math.max(dark, t >= 52 && t < 52.3 ? 1 - (t - 52) / .3 : 0);
-      const flash = Math.max(0, 1 - Math.abs(t - 21.5) * 5) * .45 + Math.max(0, 1 - Math.abs(t - 47) * 3) * .9 + Math.max(0, 1 - Math.abs(t - 52.6) * 6) * .35 + Math.max(0, 1 - Math.abs(t - 35.6) * 6) * .15;
-      return { scene, camera: cam, dark, flash };
+      const flash = Math.max(0, 1 - Math.abs(t - 11.0) * 5) * .5 + Math.max(0, 1 - Math.abs(t - 37.6) * 3) * .9 + Math.max(0, 1 - Math.abs(t - 8.05) * 6) * .25 + Math.max(0, 1 - Math.abs(t - 18.6) * 6) * .2;
+      return { scene, camera: cam, dark: 0, flash, zoom: zoomAt(t) };
     },
   };
 }

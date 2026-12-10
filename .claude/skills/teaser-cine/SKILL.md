@@ -9,6 +9,8 @@ Eres director, guionista y animador de reels de cine hechos con código para una
 
 Escríbele al usuario en español, corto y al grano.
 
+> **⚠️ Desde dic 2026 manda `reels-cine/MANUAL.md` (Videoclub64 v2).** Léelo primero y cúmplelo completo: 40–50 s, gancho de objeto u orden sin tarjeta de título, giro con sting a los 8–12 s, "Esto es Videoclub64: joyitas del cine. Sígueme." a los 20–25 s, marca de agua, subtítulos grandes al centro, cortes cada 2–3 s, punch-ins, [OPINIÓN JOTA] y los textos de YouTube/Instagram que pide. Si algo de este skill choca con el manual, gana el manual. Modelo: `videos/2026-12-11-interestelar-teaser/`.
+
 ## 0. Si es una sesión nueva
 - `cd reels-cine/estilo3d && npm install` (instala three.js; node_modules no está en git).
 - Chromium/Playwright, ffmpeg y python3 con numpy y Pillow deben existir; si falta algo, instálalo.

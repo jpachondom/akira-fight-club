@@ -1,111 +1,72 @@
-# Guion — "¿Dejarías a tus hijos para salvar el mundo?" · formato TEASER (película oculta) · ~58 s
+# Guion v2 — "¿Quién tira estos libros?" · Interestelar (2014) · 47 s · formato Videoclub64 (Manual v2)
 
-**Objetivo:** que quien no la ha visto **quiera verla esta noche**, y que quien ya la vio comente y se la mande a alguien.
-**Regla:** solo planteamiento y tensión. Cortamos al llegar al primer planeta, antes de que pase nada ahí.
-**Recompensa:** el título y dónde verla.
-**Comentarios:** "¿Tú te habrías ido?" y "Comenta ⏳ si ya la viste".
-**Mándaselo a…** tu papá, o a quien te hizo llorar con esta película.
+Concepto: un objeto que se mueve solo (el libro) abre una historia enorme. Joyita con historia y opinión.
+Variable que cambia en este video (para medir): **gancho de pregunta sobre un objeto** (vs. advertencia/orden).
 
-Tono: distinto a los últimos (terror, terror, misterio divertido) → **ciencia ficción emotiva**, voz cálida y baja.
+| Tiempo | Bloque | Voz | Texto en pantalla | Imagen / escena (N64) |
+|---|---|---|---|---|
+| **0–3,2** | **GANCHO** | ¿Quién está tirando estos libros? Su hija dice que es un fantasma. | **¿QUIÉN TIRA ESTOS LIBROS?** | Primer plano del estante: un libro rojo grande ya se está inclinando en el cuadro 1 y cae al piso (cámara lo sigue). A los 1,6 s: la niña lo mira, con los ojos muy abiertos. |
+| 3,2–5,6 | Respuesta a medias | Su papá no le cree… | — | Sobre el hombro del papá: la niña apunta al estante. |
+| 5,6–8 | Respuesta a medias | …hasta que el polvo cae al piso… en líneas. | — | Cenital: el polvo dibuja líneas en el piso. **Punch-in** en "líneas". |
+| **8–12,3** | **GIRO** (sting) | Pero no es un fantasma: son coordenadas. Y llevan a una base secreta… de la NASA. | **SON COORDENADAS** | Él, de rodillas frente a las líneas (punch-in). De noche, la camioneta llega a una reja; se encienden los reflectores (flash + punch-in en "NASA"). |
+| 12,3–17 | Historia | Ahí le cuentan que la Tierra se muere. Ya solo queda maíz. | Placa pequeña: INTERESTELAR (2014) · HBO MAX | Hangar: el profesor le explica (gestos), él cierra los ojos. Muralla de polvo sobre el maizal. |
+| 17–20 | **MOMENTO WOW** | Pero junto a Saturno apareció un agujero: una puerta a otra galaxia. | UNA PUERTA A OTRA GALAXIA | Saturno a escala (la cámara se aleja); luego el agujero que gira (punch-in en "galaxia"). |
+| **20–23** | **LLAMADO A SEGUIR** | Esto es Videoclub64: joyitas del cine. Sígueme. | **VIDEOCLUB64** · JOYITAS DEL CINE · SÍGUEME | La nave anillo gira frente al agujero; la cámara la rodea. |
+| 23–25,5 | Historia | Necesitan un piloto. Y es él. | — | Grúa del hangar: él mira hacia arriba el cohete. |
+| 25,5–28 | Historia | Pero tiene que dejar a sus hijos… quizás para siempre. | — | Primer plano de la hija: cierra los ojos y baja la cabeza. |
+| 28–31 | Historia | Le deja un reloj… y le promete que va a volver. | **VOY A VOLVER** | Él, de rodillas, le ofrece el reloj; ella se da vuelta (punch-in). |
+| 31–33,4 | Historia | Ella no sale a despedirlo. | — | La camioneta se aleja por el camino entre el maíz. |
+| 33,4–37,6 | Historia | Y despega. / Cruzan el agujero. | — | Despegue con fuego y humo; la nave entra al agujero → flash blanco. |
+| 37,6–41,2 | Historia | El primer planeta tiene un problema: cada hora ahí… son siete años en la Tierra. | **1 HORA = 7 AÑOS EN LA TIERRA** | Planeta de agua: el módulo; tres astronautas con agua a los tobillos (punch-in en "siete años"). |
+| 41,2–44,6 | **[OPINIÓN JOTA]** | *(≈3 s, Jota graba su opinión aquí: por qué es una joyita / qué le pasó a él viéndola)* | — | La nave frente a Saturno; padre e hija de la mano frente al maizal. |
+| **44,6–46,2** | **CIERRE** (suspenso) | ¿Tú te habrías ido? | ¿TE HABRÍAS IDO? | El reloj en el estante, cámara se acerca. |
+| 46,2–47 | Placa final | — | **Videoclub64** (0,8 s) | El mismo estante del cuadro 1 → **loop** al libro que cae. |
 
-Visual: look N64. Maizal al atardecer con una casa de campo y una camioneta; muralla de polvo en el horizonte; pieza de la niña con un estante de libros; camino de tierra de noche; base secreta con un cohete; Saturno y una esfera brillante (el agujero de gusano); una nave en forma de anillo; un planeta cubierto de agua poco profunda.
+Marca de agua "Videoclub64" chica en la esquina superior izquierda todo el video. El nombre **no** aparece en los primeros 3 s.
 
----
-
-## 1. Cuatro hooks (0–3 s)
-
-| # | Mecanismo | Texto en pantalla | Voz |
-|---|---|---|---|
-| **H1 ★** | Dilema | **¿DEJARÍAS A TUS HIJOS PARA SALVAR EL MUNDO?** | "Te piden salvar a la humanidad. Pero para eso tienes que dejar a tus hijos… y quizás no volver a verlos." |
-| H2 | Situación absurda | **UN FANTASMA LE DEJA COORDENADAS** | "Una niña dice que hay un fantasma en su pieza. Y un día, el fantasma le deja unas coordenadas." |
-| H3 | Dato imposible | **1 HORA AQUÍ = 7 AÑOS EN LA TIERRA** | "En ese planeta, cada hora que pasas… son siete años en la Tierra." |
-| H4 | Prohibición / amenaza | **LA TIERRA YA NO DA COMIDA** | "En el futuro, la Tierra ya no da comida. Y la única salida está junto a Saturno." |
-
----
-
-## 2. Cuerpo (con H1)
-
-| Seg | Voz | Texto en pantalla | Qué se ve (N64) |
-|---|---|---|---|
-| 0–3 | Te piden salvar a la humanidad. Pero para eso tienes que dejar a tus hijos… y quizás no volver a verlos. | **¿DEJARÍAS A TUS HIJOS / PARA SALVAR EL MUNDO?** | Padre e hija de espaldas al borde del maizal, al atardecer. La cámara se acerca lento. |
-| 3–8 | En el futuro, la Tierra se está muriendo. Tormentas de polvo… y las cosechas se pudren. Ya solo queda maíz. | — | Plano general: la casa, la camioneta, el maizal; una muralla de polvo avanza en el horizonte. |
-| 8–13 | Cooper era piloto. Ahora es granjero, como todos. Y su hija dice que hay un fantasma en su pieza. | — | Pieza de la niña: cama, ventana, estante de libros. Ella mira el estante. |
-| 13–18 | Los libros se caen solos del estante. Y después de una tormenta, el polvo cae en el piso… en líneas. | UN MENSAJE EN EL POLVO | Un libro cae solo. Luego, plano cenital: el polvo dibuja líneas en el piso. |
-| 18–23 | Él se da cuenta de que son coordenadas. Las siguen de noche… hasta una base secreta. | — | Camioneta con focos por un camino de tierra; reja; se encienden reflectores (flash). |
-| 23–28 | Es la NASA. Escondida. Y le cuentan algo imposible: junto a Saturno apareció un agujero. Nadie sabe quién lo puso ahí. | JUNTO A SATURNO | Saturno con sus anillos; al lado, una esfera brillante que deforma las estrellas. |
-| 28–33 | Es una puerta a otra galaxia. A planetas donde podríamos vivir. Y necesitan un piloto. | NECESITAN UN PILOTO | Hangar con un cohete enorme; él y un profesor, chiquitos, frente a la nave. Cámara sube. |
-| 33–39 | Su hija le ruega que no vaya. Él le deja un reloj… y le promete que va a volver. | **VOY A VOLVER** | La pieza: él agachado frente a ella, le da el reloj. Ella le da la espalda. |
-| 39–42 | Ella no sale a despedirlo. | — | La camioneta se aleja por el maizal levantando polvo; la ventana de la casa. |
-| 42–45 | Y despega. | — | El cohete sube sobre la llanura, con humo y fuego. |
-| 45–47 | Cruzan el agujero. | — | La nave anillo entra en la esfera brillante. |
-| 47–50 | El primer planeta es puro océano. Pero hay un detalle: cada hora ahí… son siete años en la Tierra. | **1 HORA = 7 AÑOS EN LA TIERRA** | Módulo aterrizado en agua hasta los tobillos; tres astronautas; horizonte con niebla. |
-| 50–52 | Y eso… no es ni la mitad. | — | **Negro.** |
-| **52–56** | **La película es Interestelar, de Christopher Nolan. Está en HBO Max.** | **INTERESTELAR (2014)** · VELA EN HBO MAX | **Recompensa:** la nave anillo gira lenta frente a Saturno. |
-| 56–58 | ¿Tú te habrías ido? | ¿TE HABRÍAS IDO? | El reloj sobre el estante → **loop** al maizal del inicio. |
-
-**Revelación del título:** en los últimos ~10% (52–58 s). ✅
-**Cierre por escrito (caption):** "¿Tú te habrías ido? 👇"
+Sugerencia para [OPINIÓN JOTA] (cámbiala por la tuya, máx. 8–9 palabras para que quepa): *"Para mí, la mejor película de papás e hijos."*
 
 ---
 
-## 3. Lectura
+## Guion limpio para grabar
 
-≈ 170 palabras → **55–58 s** con pausas. Planos de 3–6 s; los cambios los dan las acciones (polvo, libro, reflectores, reloj, despegue, cruce).
-
-Revisión contra las reglas: hook ★ = dilema ✅ · premisa como a un amigo ✅ · 3 golpes (mensaje en el polvo, "voy a volver", 1 hora = 7 años) ✅ · corte a negro antes de lo que pasa en el planeta ✅ · recompensa 52–56 ✅ · pregunta + loop ✅ · sin "Hola", sin logo ✅ · nada del final ni de quién es el "fantasma" ✅.
-
----
-
-## 4. Guion limpio para grabar
-
-`/` = pausa corta · `//` = pausa larga · **negrita** = énfasis
+`/` = pausa corta · `//` = pausa larga · **negrita** = palabra fuerte (coincide con el punch-in)
 
 ```
-Te piden salvar a la humanidad. /
-Pero para eso tienes que dejar a tus hijos… /
-**y quizás no volver a verlos.** //
+¿Quién está tirando estos **libros**? /
+Su hija dice que es un **fantasma**. //
 
-En el futuro, / la Tierra se está muriendo. /
-Tormentas de polvo… / y las cosechas se pudren. /
-Ya solo queda maíz. //
+Su papá no le cree… /
+hasta que el polvo cae al piso… / en **líneas**. //
 
-Cooper era piloto. / Ahora es granjero, / como todos. /
-Y su hija dice / que hay un fantasma en su pieza. //
+Pero no es un fantasma: / son **coordenadas**. /
+Y llevan a una base secreta… / de la **NASA**. //
 
-Los libros se caen solos del estante. /
-Y después de una tormenta, / el polvo cae en el piso… / **en líneas.** //
+Ahí le cuentan que la Tierra se muere. / Ya solo queda maíz. //
 
-Él se da cuenta de que son coordenadas. /
-Las siguen de noche… / hasta una base secreta. //
+Pero junto a Saturno apareció un agujero: /
+una puerta a otra **galaxia**. //
 
-Es la NASA. / Escondida. /
-Y le cuentan algo imposible: /
-junto a Saturno apareció un agujero. /
-Nadie sabe quién lo puso ahí. //
+Esto es Videoclub64: / joyitas del cine. / Sígueme. //
 
-Es una puerta a otra galaxia. /
-A planetas donde podríamos vivir. /
-Y necesitan un piloto. //
+Necesitan un piloto. / Y es **él**. /
+Pero tiene que dejar a sus hijos… / quizás para siempre. //
 
-Su hija le ruega que no vaya. /
-Él le deja un reloj… /
-y le promete **que va a volver.** //
-
+Le deja un reloj… / y le promete que va a **volver**. /
 Ella no sale a despedirlo. //
 
-Y despega. //
+Y despega. / Cruzan el agujero. /
+El primer planeta tiene un problema: /
+cada hora ahí… / son **siete años** en la Tierra. //
 
-Cruzan el agujero. /
-El primer planeta es puro océano. /
-Pero hay un detalle: /
-cada hora ahí… / **son siete años en la Tierra.** //
-
-Y eso… / no es ni la mitad. //
-
-La película es **Interestelar**, / de Christopher Nolan. /
-Está en HBO Max. //
+[OPINIÓN JOTA] //
 
 ¿Tú te habrías ido?
 ```
 
-Tono: cálido, bajo, con un nudo en la garganta en la parte del reloj.
+Voz limpia, sin filtros, al frente. Tono cercano, como recomendándole la película a un amigo.
+
+---
+
+## Spoilers
+Solo el primer acto. No se dice quién es el "fantasma", qué pasa en el planeta de agua ni cómo termina.

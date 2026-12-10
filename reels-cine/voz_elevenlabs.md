@@ -125,41 +125,39 @@ Y también llega el mejor detective del mundo. [pause] El millonario lo mira y d
 
 ---
 
-## 4. Interestelar — "¿Dejarías a tus hijos para salvar el mundo?"
+## 4. Interestelar — "¿Quién tira estos libros?" (formato Videoclub64 v2, 47 s)
 
-Tono general: cálido, bajo, íntimo. Ciencia ficción, pero lo que importa es el papá y la hija. Se quiebra un poco en la parte del reloj.
+Voz limpia, al frente, sin filtros. Tono cercano; rápido en el gancho, más lento en la parte del reloj.
 
 ```
-[serious] Te piden salvar a la humanidad. [pause] Pero para eso tienes que dejar a tus hijos… [pause] [softly] y quizás no volver a verlos. [long pause]
+[curious] ¿Quién está tirando estos libros? [pause] Su hija dice que es un fantasma.
 
-En el futuro, la Tierra se está muriendo. [pause] Tormentas de polvo… [pause] y las cosechas se pudren. [pause] Ya solo queda maíz. [long pause]
+Su papá no le cree… [pause] hasta que el polvo cae al piso… [whispers] en líneas.
 
-Cooper era piloto. [pause] Ahora es granjero, como todos. [pause] [curious] Y su hija dice que hay un fantasma en su pieza. [long pause]
+[serious] Pero no es un fantasma: [pause] son coordenadas. Y llevan a una base secreta… de la NASA.
 
-[softly] Los libros se caen solos del estante. [pause] Y después de una tormenta, el polvo cae en el piso… [pause] [whispers] en líneas. [long pause]
+Ahí le cuentan que la Tierra se muere. [pause] Ya solo queda maíz.
 
-Él se da cuenta de que son coordenadas. [pause] Las siguen de noche… [pause] hasta una base secreta. [long pause]
+[excited] Pero junto a Saturno apareció un agujero: [pause] una puerta a otra galaxia.
 
-[serious] Es la NASA. [pause] Escondida. [pause] Y le cuentan algo imposible: [pause] junto a Saturno apareció un agujero. [pause] Nadie sabe quién lo puso ahí. [long pause]
+Esto es Videoclub sesenta y cuatro: joyitas del cine. Sígueme.
 
-Es una puerta a otra galaxia. [pause] A planetas donde podríamos vivir. [pause] Y necesitan un piloto. [long pause]
+Necesitan un piloto. [pause] Y es él.
+[softly] Pero tiene que dejar a sus hijos… quizás para siempre.
 
-[softly] Su hija le ruega que no vaya. [pause] Él le deja un reloj… [pause] y le promete que va a volver. [long pause]
+Le deja un reloj… [pause] y le promete que va a volver. [pause]
+[sad] Ella no sale a despedirlo.
 
-[sad] Ella no sale a despedirlo. [long pause]
+[serious] Y despega. [pause] Cruzan el agujero.
+El primer planeta tiene un problema: [pause] cada hora ahí… [whispers] son siete años en la Tierra.
 
-[serious] Y despega. [long pause]
-
-Cruzan el agujero. [pause] El primer planeta es puro océano. [pause] Pero hay un detalle: [pause] cada hora ahí… [pause] [whispers] son siete años en la Tierra. [long pause]
-
-[softly] Y eso… no es ni la mitad. [long pause]
-
-La película es Interestelar, de Christopher Nolan. Está en HBO Max. [pause]
+[long pause]
 
 [softly] ¿Tú te habrías ido?
 ```
 
-> Si pronuncia raro "Nolan", escríbelo "Nólan". Si la película ya no está en HBO Max, cambia la frase por "Está en Prime Video".
+> El `[long pause]` antes del cierre es el espacio de **[OPINIÓN JOTA]** (≈3 s): ahí va tu voz, grabada aparte.
+> Si pronuncia raro "Videoclub", escríbelo "Video club".
 
 ---
 

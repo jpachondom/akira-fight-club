@@ -55,22 +55,40 @@ export function titulares(ctx, t, items) {
 }
 
 // subtítulos: palabras con tiempos -> bloques de máx 4 palabras, una línea, abajo y chicos.
-export function buildWords(rows) {
+// Palabras clave: se marcan con *asteriscos* en el texto del subtítulo (van en amarillo con subStyle).
+export function buildWords(rows, maxWords = 4) {
   const out = [];
   for (const [t0, t1, txt] of rows) {
     const ws = txt.split(/\s+/).filter(Boolean); const wt = ws.map(w => w.length + 3); const sum = wt.reduce((a, b) => a + b, 0);
     let acc = t0 + .05; const span = (t1 - .15) - (t0 + .05);
-    ws.forEach((w, i) => { const d = span * wt[i] / sum; out.push({ a: acc, b: acc + d, w, end: /[.,:?!…"]$/.test(w) }); acc += d; });
+    ws.forEach((w, i) => { const d = span * wt[i] / sum; const key = w.includes("*"); w = w.replace(/\*/g, "");
+      out.push({ a: acc, b: acc + d, w, key, end: /[.,:?!…"]$/.test(w) }); acc += d; });
   }
   const chunks = []; let cur = [];
-  for (const w of out) { cur.push(w); if (cur.length === 4 || w.end) { chunks.push(cur); cur = []; } }
+  for (const w of out) { cur.push(w); if (cur.length === maxWords || w.end) { chunks.push(cur); cur = []; } }
   if (cur.length) chunks.push(cur);
   return chunks;
 }
 
-export function subtitulos(ctx, t, chunks, y = H - SAFE.bottom - 70) {
+// style (opcional, formato Videoclub64): { y, size } → grandes al centro, clave en amarillo, sin karaoke.
+export function subtitulos(ctx, t, chunks, y = H - SAFE.bottom - 70, style = null) {
   const ch = chunks.find(c => t >= c[0].a && t < c[c.length - 1].b + .1);
   if (!ch) return;
+  if (style) {
+    ctx.save(); ctx.textBaseline = "alphabetic"; ctx.lineJoin = "round";
+    const txt = ch.map(w => w.w).join(" ");
+    const size = fitFont(ctx, txt, "Titular", style.size || 92, W - SAFE.left - SAFE.right - 40);
+    const sp = ctx.measureText(" ").width;
+    const k = easeOutBack(prog(t, ch[0].a, .18), 1.4);
+    ctx.translate(W / 2 - (SAFE.right - SAFE.left) / 2, style.y || 1130); ctx.scale(k, k);
+    let x = -ctx.measureText(txt).width / 2;
+    for (const w of ch) {
+      ctx.lineWidth = 16; ctx.strokeStyle = "#0b0b0b"; ctx.strokeText(w.w, x, 0);
+      ctx.fillStyle = w.key ? ACCENT : "#ffffff"; ctx.fillText(w.w, x, 0);
+      x += ctx.measureText(w.w).width + sp;
+    }
+    ctx.restore(); return;
+  }
   ctx.save(); ctx.textBaseline = "alphabetic"; ctx.lineJoin = "round";
   const txt = ch.map(w => w.w).join(" ");
   const size = fitFont(ctx, txt, "Sub", 64, W - SAFE.left - SAFE.right - 80);
@@ -83,4 +101,11 @@ export function subtitulos(ctx, t, chunks, y = H - SAFE.bottom - 70) {
     x += ctx.measureText(w.w).width + sp;
   }
   ctx.restore();
+}
+
+// Marca de agua pequeña en la esquina superior izquierda (dentro de la zona segura).
+export function marcaAgua(ctx, txt) {
+  ctx.save(); ctx.font = "34px Titular"; ctx.textAlign = "left"; ctx.globalAlpha = .6;
+  ctx.lineWidth = 6; ctx.lineJoin = "round"; ctx.strokeStyle = "#000"; ctx.strokeText(txt, SAFE.left + 6, SAFE.top + 34);
+  ctx.fillStyle = "#fff"; ctx.fillText(txt, SAFE.left + 6, SAFE.top + 34); ctx.restore();
 }
