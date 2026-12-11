@@ -8,4 +8,4 @@
 | 2026-12-09 | Alien (1979) | TEASER / PELÍCULA OCULTA (N64) | H1 "NO ERA UNA LLAMADA DE AUXILIO" | 58 s | | | | |
 | 2026-12-10 | Glass Onion (2022) | TEASER / PELÍCULA OCULTA (N64) | H1 "TE INVITAN A UN ASESINATO" | 58 s | | | | |
 | 2026-12-11 | Interestelar (2014) | VIDEOCLUB64 v2 (N64) | "¿QUIÉN TIRA ESTOS LIBROS?" (pregunta sobre objeto) | 51 s | | | | |
-| 2026-12-13 | Coherence (2013) | TEASER / PELÍCULA OCULTA (N64) | H1 "CASI NADIE VIO ESTA PELÍCULA" | 58 s | | | | |
+| 2026-12-13 | Coherence (2013) | VIDEOCLUB64 v3 (N64) | G1 "¿QUIÉN SACÓ ESTAS FOTOS?" (objeto, película poco conocida) | 44 s | | | | |

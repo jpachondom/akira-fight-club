@@ -30,7 +30,7 @@ if (stills) {
   const wav = outPath.replace(/\.mp4$/, ".wav");
   execFileSync("python3", ["-c", `import sys,json;sys.path.insert(0,'${ROOT}/estilo');from kit import write_audio;write_audio('${wav}',${dur},json.loads(sys.argv[1]),${voiceArg})`, JSON.stringify(sfx)]);
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-r", "30", "-i", "-", "-i", wav,
-    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+    "-af", "loudnorm=I=-14:TP=-1:LRA=11", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
     "-c:a", "aac", "-ar", "48000", "-b:a", "192k", "-shortest", "-movflags", "+faststart", outPath], { stdio: ["pipe", "inherit", "inherit"] });
   const n = Math.round(dur * 30);
   for (let i = 0; i < n; i++) { const b = await grab(i / 30); if (!ff.stdin.write(b)) await new Promise(r => ff.stdin.once("drain", r)); }

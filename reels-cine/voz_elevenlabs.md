@@ -161,39 +161,52 @@ El primer planeta tiene un problema: [pause] cada hora ahí… [whispers] son si
 
 ---
 
-## 4. Coherence — "Casi nadie vio esta película"
+## 5. Coherence — "¿Quién sacó estas fotos?" (Videoclub64 v3)
 
-Tono general: bajo, cercano, intrigado. Misterio, no terror: como cuando cuentas algo raro que te pasó de noche.
+**Voz:** David (la misma de Interestelar) · **Modelo:** Eleven v3 · **Stability:** Natural.
+Tono: bajo, cercano, intrigado. Misterio, no terror. Apunta a **~40 s** para el cuerpo (el video dura 43,8 s con el espacio de [OPINIÓN JOTA]).
+
+**Cómo entregarlo (para que yo sincronice):**
+1. Genera el **cuerpo con H1** (bloque A) y guárdalo como `videos/2026-12-13-coherence-teaser/audio/voz.mp3` (o `.wav`).
+2. Genera los **ganchos H2, H3 y H4** (bloque B) por separado: `audio/hook_H2.mp3`, `hook_H3.mp3`, `hook_H4.mp3`. Cada uno debe durar ≤ 3 s.
+3. Deja un silencio de ~3 s donde dice [OPINIÓN JOTA] (o graba tu opinión ahí con tu voz).
+4. Yo mido cada frase en el audio, ajusto los subtítulos y los cortes, y vuelvo a renderizar las 4 versiones.
+
+### A · Cuerpo con gancho H1
 
 ```
-[softly] Casi nadie vio esta película. [pause] Y empieza con una cena… [pause] la noche que pasa un cometa. [long pause]
+[curious] ¿Quién les sacó estas fotos? [pause] Estaban en una casa vecina.
 
-Ocho amigos se juntan a cenar. [pause] Esa noche… un cometa pasa muy cerca de la Tierra. [long pause]
+Ocho amigos cenan la noche… que pasa un cometa.
+En el camino, a una se le rompe la pantalla del celular. [pause] [whispers] Sola.
 
-[curious] En el camino, a una de ellas se le trizó la pantalla del celular. [pause] [whispers] Sola. [long pause]
+[serious] Hasta que se corta la luz… en todo el barrio. [pause] Menos en una casa. [long pause]
 
-Comen, [pause] toman vino, [pause] se ríen del cometa. [pause] Y de pronto… [long pause]
+Dos de ellos van a pedir un teléfono. Con barras de luz azules, para no perderse.
+[softly] Arriba, el cometa cruza todo el cielo.
 
-[serious] Se corta la luz. [pause] En toda la cuadra. [long pause]
+[excited] Esto es Videoclub sesenta y cuatro: joyitas del cine. Sígueme.
 
-[softly] Pero al fondo de la calle… [pause] hay una casa con las luces prendidas. [long pause]
+[serious] Pero vuelven con un golpe en la cabeza… y con una caja de esa casa.
+Adentro hay fotos. [pause] Fotos de ellos ocho. [pause] Con números escritos atrás.
 
-Dos de ellos van a pedir un teléfono. [pause] Llevan barras de luz azules… para no perderse. [long pause]
-
-[serious] Vuelven. [pause] Uno con un golpe en la cabeza. [pause] Y traen una caja. [long pause]
-
-[curious] Adentro hay fotos. [pause] Fotos de ellos ocho. [pause] Con números escritos atrás. [long pause]
-
-[whispers] ¿Quién vive en esa casa? [long pause]
-
+[curious] Y ahí empiezan las preguntas. ¿Quién vive en esa casa? [pause] ¿Y por qué tiene fotos suyas?
 [softly] Y eso… no es ni la mitad. [long pause]
 
-La película es Coherence, de dos mil trece. [pause] Está en Prime Video. [pause]
+[OPINIÓN JOTA — 3 segundos de silencio, o tu voz]
 
 [curious] ¿Tú habrías ido a esa casa?
 ```
 
-> Si pronuncia raro "Coherence", prueba escribirlo como se dice: "Cojírens".
+### B · Ganchos alternativos (uno por archivo, ≤ 3 s)
+
+```
+H2: [serious] Se corta la luz. [pause] Pero no es un apagón normal.
+H3: [whispers] Si solo esa casa tiene luz… no vayas.
+H4: [softly] Ocho amigos se quedan a oscuras… bajo un cometa.
+```
+
+> Si pronuncia raro "Videoclub64", déjalo escrito como arriba ("Videoclub sesenta y cuatro"). La película no se nombra en la voz: va solo en la placa.
 
 ---
 
