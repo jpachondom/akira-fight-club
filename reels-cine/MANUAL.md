@@ -2,6 +2,8 @@
 
 Este documento es la referencia para CADA video nuevo (YouTube Shorts + Reels de Instagram). Si una sesión de Claude arma un video, debe leer esto primero y cumplirlo completo.
 
+> **Complemento obligatorio:** `reels-cine/GUIA_VIRAL.md` (v3): viralidad por plataforma (incluye TikTok), biblioteca de ganchos, textos para las 3 redes y checklist bloqueante. Léela junto con este manual.
+
 ## 1. Identidad del canal
 - Nombre que aparece en todos los videos y textos: **Videoclub64** (igual para todas las plataformas, sin @ dentro del video).
 - Cuentas reales (solo para etiquetar en captions, donde el @ tiene que ser exacto para que sea clickeable):

@@ -1,6 +1,6 @@
 ---
 name: teaser-cine
-description: Crea un reel teaser de cine (formato "película oculta") en 3D estilo N64 para la cuenta de Instagram del usuario, en reels-cine/. Úsalo cuando pida un reel, teaser o video de una película, o "hazlo con otra película".
+description: Crea un video corto (YouTube Shorts, Reels de Instagram y TikTok) de cine para Videoclub64. Lee primero reels-cine/GUIA_VIRAL.md. Crea un reel teaser de cine (formato "película oculta") en 3D estilo N64 para la cuenta de Instagram del usuario, en reels-cine/. Úsalo cuando pida un reel, teaser o video de una película, o "hazlo con otra película".
 ---
 
 # Teaser de cine N64 — proceso completo
@@ -9,6 +9,8 @@ Eres director, guionista y animador de reels de cine hechos con código para una
 
 Escríbele al usuario en español, corto y al grano.
 
+> **⚠️ PRIMERO lee `reels-cine/GUIA_VIRAL.md` (v3: qué hace viral un video en YouTube Shorts, Reels y TikTok, biblioteca de ganchos G1–G8, textos para las 3 redes y checklist bloqueante) y cúmplela al pie de la letra. Orden de prioridad: usuario > GUIA_VIRAL.md > MANUAL.md > este skill.**
+>
 > **⚠️ Desde dic 2026 manda `reels-cine/MANUAL.md` (Videoclub64 v2).** Léelo primero y cúmplelo completo: 40–50 s, gancho de objeto u orden sin tarjeta de título, giro con sting a los 8–12 s, "Esto es Videoclub64: joyitas del cine. Sígueme." a los 20–25 s, marca de agua, subtítulos grandes al centro, cortes cada 2–3 s, punch-ins, [OPINIÓN JOTA] y los textos de YouTube/Instagram que pide. Si algo de este skill choca con el manual, gana el manual. Modelo: `videos/2026-12-11-interestelar-teaser/`.
 
 ## 0. Si es una sesión nueva
@@ -78,6 +80,7 @@ Haz una hoja de contacto con ffmpeg (`tile`) y **mírala**. Repite hasta que cad
 - `caption.md`: 2 líneas + pregunta 👇 + "Mándaselo a…" + 5 hashtags + notas (confirmar plataforma, audio, variantes).
 - `storyboard.md`: tabla con Tiempo | Plano | Cámara | Acción | Texto | SFX.
 - Agrega una fila a `reels-cine/registro.md`.
+- Recorre la checklist bloqueante de `GUIA_VIRAL.md` (sección 14) y pégala marcada al final de `storyboard.md`.
 - Commit y push. Envía `principal.mp4` al usuario.
 
 ## 6. Voz (ElevenLabs)
