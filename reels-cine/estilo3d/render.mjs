@@ -25,8 +25,10 @@ if (stills) {
   for (const s of stills.split(",")) fs.writeFileSync(path.join(outPath, `${hook}_${(+s).toFixed(1).padStart(5, "0")}.jpg`), await grab(+s));
 } else {
   const sfx = await page.evaluate("window.SFX");
+  const voice = await page.evaluate("window.VOICE");
+  const voiceArg = voice ? `'${path.join(ROOT, voice)}'` : "None";
   const wav = outPath.replace(/\.mp4$/, ".wav");
-  execFileSync("python3", ["-c", `import sys,json;sys.path.insert(0,'${ROOT}/estilo');from kit import write_audio;write_audio('${wav}',${dur},json.loads(sys.argv[1]))`, JSON.stringify(sfx)]);
+  execFileSync("python3", ["-c", `import sys,json;sys.path.insert(0,'${ROOT}/estilo');from kit import write_audio;write_audio('${wav}',${dur},json.loads(sys.argv[1]),${voiceArg})`, JSON.stringify(sfx)]);
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-r", "30", "-i", "-", "-i", wav,
     "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
     "-c:a", "aac", "-ar", "48000", "-b:a", "192k", "-shortest", "-movflags", "+faststart", outPath], { stdio: ["pipe", "inherit", "inherit"] });

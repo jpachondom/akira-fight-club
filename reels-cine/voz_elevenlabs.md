@@ -122,6 +122,43 @@ Y también llega el mejor detective del mundo. [pause] El millonario lo mira y d
 
 > Si pronuncia raro "Glass Onion" o "Knives Out", prueba escribirlo como se dice: "Glas Ónion" y "Naivs Aut".
 
+
+---
+
+## 4. Interestelar — "¿Quién tira estos libros?" (formato Videoclub64 v2, 47 s)
+
+Voz limpia, al frente, sin filtros. Tono cercano; rápido en el gancho, más lento en la parte del reloj.
+
+```
+[curious] ¿Quién está tirando estos libros? [pause] Su hija dice que es un fantasma.
+
+Su papá no le cree… [pause] hasta que el polvo cae al piso… [whispers] en líneas.
+
+[serious] Pero no es un fantasma: [pause] son coordenadas. Y llevan a una base secreta… de la NASA.
+
+Ahí le cuentan que la Tierra se muere. [pause] Ya solo queda maíz.
+
+[excited] Pero junto a Saturno apareció un agujero: [pause] una puerta a otra galaxia.
+
+Esto es Videoclub sesenta y cuatro: joyitas del cine. Sígueme.
+
+Necesitan un piloto. [pause] Y es él.
+[softly] Pero tiene que dejar a sus hijos… quizás para siempre.
+
+Le deja un reloj… [pause] y le promete que va a volver. [pause]
+[sad] Ella no sale a despedirlo.
+
+[serious] Y despega. [pause] Cruzan el agujero.
+El primer planeta tiene un problema: [pause] cada hora ahí… [whispers] son siete años en la Tierra.
+
+[long pause]
+
+[softly] ¿Tú te habrías ido?
+```
+
+> El `[long pause]` antes del cierre es el espacio de **[OPINIÓN JOTA]** (≈3 s): ahí va tu voz, grabada aparte.
+> Si pronuncia raro "Videoclub", escríbelo "Video club".
+
 ---
 
 ## 4. Coherence — "Casi nadie vio esta película"

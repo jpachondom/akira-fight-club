@@ -6,7 +6,7 @@ Cada sesión toma **la primera película de la lista que todavía no tenga rama*
 
 Si al verificar la película no está en ninguna plataforma de streaming en Chile, anótalo en `registro.md` con "SALTADA: no disponible" y toma la siguiente.
 
-Ya hechas o en curso: El resplandor, Alien, Glass Onion, La sociedad de la nieve, Interestelar, Parásitos, Coco, Todo en todas partes al mismo tiempo.
+Ya hechas o en curso: El resplandor, Alien, Glass Onion, La sociedad de la nieve, Interestelar, Parásitos, Coco, Todo en todas partes al mismo tiempo, Coherence.
 
 | # | slug | Película | País | Tono | Plataforma probable (verificar) |
 |---|---|---|---|---|---|

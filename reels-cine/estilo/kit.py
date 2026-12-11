@@ -313,6 +313,17 @@ def sfx(kind, rng=np.random.default_rng(1)):
             a += 0.02 * (x[i] - a); out[i] = a
         out /= np.abs(out).max() + 1e-9
         return out * (0.5 + 0.5 * np.sin(2 * np.pi * np.arange(n) / SR / 3)) * _env(n, 1, 1) * 0.25
+    if kind == "pad":  # 6 s de acorde cálido sostenido (original: tónica + quinta + novena, lento)
+        n = int(6 * SR); tt = np.arange(n) / SR
+        s = sum(a * np.sin(2 * np.pi * f * tt + .4 * np.sin(2 * np.pi * .2 * tt)) for f, a in [(110, .5), (164.8, .35), (220, .3), (246.9, .18), (329.6, .12)])
+        return s * (0.75 + 0.25 * np.sin(2 * np.pi * 0.15 * tt)) * _env(n, 2.0, 2.0) * 0.09
+    if kind == "rocket":  # 5 s de despegue: rugido grave + ruido que crece
+        n = int(5 * SR); tt = np.arange(n) / SR; x = rng.standard_normal(n); out = np.zeros(n); a = 0.0
+        for i in range(n):
+            a += 0.03 * (x[i] - a); out[i] = a
+        out /= np.abs(out).max() + 1e-9
+        rum = np.sin(2 * np.pi * (32 + 6 * tt) * tt) * 0.5
+        return (out * 0.8 + rum) * np.minimum(1, tt / 1.2) * _env(n, 0.0, 1.5) * 0.45
     raise ValueError(kind)
 
 
@@ -324,6 +335,14 @@ def write_audio(path, dur, events, voice=None):
         s = cache.setdefault(kind, sfx(kind))
         i = int(t * SR); buf[i:i + len(s)] += s[: len(buf) - i]
     buf = buf[: int(dur * SR)]
+    if voice:  # voz al frente; música/efectos bajan bajo la voz y suben en las pausas
+        with wave.open(voice) as w:
+            assert w.getframerate() == SR and w.getnchannels() == 1, "voz: wav mono 48 kHz"
+            v = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32768
+        v = np.pad(v, (0, max(0, len(buf) - len(v))))[: len(buf)]
+        k = int(.12 * SR); env = np.convolve(np.abs(v), np.ones(k) / k, "same")
+        env = np.convolve((env > .01).astype(float), np.ones(int(.25 * SR)) / int(.25 * SR), "same")
+        buf = buf * (0.55 - 0.3 * np.clip(env, 0, 1)) + v * 1.0
     buf = np.clip(buf, -1, 1)
     pcm = (buf * 32767 * 0.9).astype(np.int16)
     with wave.open(path, "wb") as w:

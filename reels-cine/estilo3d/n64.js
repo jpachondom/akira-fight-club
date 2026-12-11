@@ -179,6 +179,9 @@ const KINDS = {
   streamer: { coat: "#c8302a", pants: "#2a2a2a", hair: "#2a1a10", hl: "side", h: 1.05, mustache: "#2a1a10" },
   politica: { coat: "#3a5a9a", lap: "#2e4a80", shirt: "#ffffff", pants: "#3a5a9a", hair: "#c8a070", hl: "part", h: .95, long: true },
   ingeniero: { coat: "#7a9ac0", pants: "#d8d0b8", hair: "#1a1a1a", hl: "receding", h: 1.02, skin: "#6b4630", glasses: true },
+  granjero: { coat: "#6a7a8a", pants: "#4a5060", shirt: "#c8b898", hair: "#5a4430", hl: "side", h: 1.02, collar: "#8a6a4a" },
+  hija: { coat: "#7a8a5a", pants: "#3e4a5e", hair: "#6a4426", hl: "part", h: .64, long: true, blush: true, eye: "#4a3a2a" },
+  profesor: { coat: "#4a4a50", lap: "#3a3a40", shirt: "#e8e4d8", tie: "#5a2a2a", pants: "#3a3a40", hair: "#d8d4cc", hl: "receding", h: .98, glasses: true, brow: "#bdb8b0" },
   mesero: { coat: "#e9e4d8", lap: "#d4cebf", shirt: "#ffffff", tie: "#8a0f15", pants: "#1a1a1a", hair: "#4a4a4a", hl: "side", h: 1, skin: SK.b },
   // Coherence (2013): ocho amigos en una cena
   em: { coat: "#2a2a34", pants: "#2a2a34", shirt: "#3a3a46", hair: "#1a120c", hl: "part", h: .95, long: true, eye: "#3a2a1e" },
