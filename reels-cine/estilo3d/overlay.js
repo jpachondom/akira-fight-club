@@ -22,8 +22,8 @@ function fitFont(ctx, txt, family, size, maxW) {
 export function titulares(ctx, t, items) {
   for (const it of items) {
     if (t < it.t0 || t >= it.t1) continue;
-    const maxW = W - SAFE.left - SAFE.right - 60;
-    const cx = SAFE.left + maxW / 2 + 30;
+    const maxW = W - 2 * SAFE.right - 40;   // márgenes iguales a ambos lados
+    const cx = W / 2;                         // centrado exacto
     let y = it.center ? 760 - (it.lines.length - 1) * 70 : SAFE.top + 60;
     it.lines.forEach((ln, i) => {
       const ti = it.t0 + (it.stagger ? i * it.stagger : i * .07);
@@ -77,11 +77,11 @@ export function subtitulos(ctx, t, chunks, y = H - SAFE.bottom - 70, style = nul
   if (style) {
     ctx.save(); ctx.textBaseline = "alphabetic"; ctx.lineJoin = "round";
     const txt = ch.map(w => w.w).join(" ");
-    const size = fitFont(ctx, txt, "Titular", style.size || 92, W - SAFE.left - SAFE.right - 40);
+    const size = fitFont(ctx, txt, "Titular", style.size || 92, W - 2 * SAFE.right - 40);
     const sp = ctx.measureText(" ").width;
     const k = easeOutBack(prog(t, ch[0].a, .18), 1.4);
-    ctx.translate(W / 2 - (SAFE.right - SAFE.left) / 2, style.y || 1130); ctx.scale(k, k);
-    let x = -ctx.measureText(txt).width / 2;
+    ctx.translate(W / 2, style.y || 1130); ctx.scale(k, k);
+    ctx.textAlign = "left"; let x = -ctx.measureText(txt).width / 2;
     for (const w of ch) {
       ctx.lineWidth = 16; ctx.strokeStyle = "#0b0b0b"; ctx.strokeText(w.w, x, 0);
       ctx.fillStyle = w.key ? ACCENT : "#ffffff"; ctx.fillText(w.w, x, 0);

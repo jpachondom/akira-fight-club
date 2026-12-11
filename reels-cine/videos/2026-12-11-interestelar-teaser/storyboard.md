@@ -39,3 +39,22 @@ Marca de agua "Videoclub64" arriba a la izquierda, todo el video. Subtítulos gr
 - 33,4 s: despegue. 37,6 s: golpe + flash al cruzar; mar en el planeta.
 - 44,7 s: tic-tac del reloj (cierre). 46,2 s: golpe en la placa final.
 - Fondo: cama musical original continua (acorde + tono grave), bajita, sin silencios.
+
+
+---
+
+## Tiempos finales (sincronizados con la voz de ElevenLabs)
+La voz original (54,4 s) se editó en `audio/voz_editada.wav`: pausas recortadas a ~0,25 s (0,4 s entre bloques), velocidad ×1,05 y un hueco de 2,6 s para [OPINIÓN JOTA]. Cada plano se estira o se acorta para calzar con su frase. Duración final: **51,1 s**.
+
+| Bloque | Tiempo |
+|---|---|
+| Gancho (libro + "¿QUIÉN TIRA ESTOS LIBROS?") | 0–3,9 |
+| Respuesta a medias (papá, líneas de polvo) | 3,9–9,0 |
+| **Giro** ("Pero no es un fantasma… son coordenadas") + sting | 9,0–15,0 (sting 9,0, reflectores 14,1) |
+| Placa INTERESTELAR (2014) · HBO MAX | 15,0–17,3 |
+| Wow (Saturno + agujero) | 18,9–23,5 |
+| **Llamado a seguir** (Videoclub64) | 23,5–28,0 |
+| Historia (piloto, hija, reloj, despegue, planeta) | 28,0–46,6 |
+| **[OPINIÓN JOTA]** (hueco sin voz) | 46,6–48,7 |
+| **Cierre** "¿Tú te habrías ido?" | 48,7–50,3 |
+| Placa "Videoclub64" → loop | 50,3–51,1 |

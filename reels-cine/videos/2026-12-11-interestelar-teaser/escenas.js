@@ -1,4 +1,4 @@
-// Teaser "¿Quién tira estos libros?" — Interestelar (2014) · 47 s · look N64 · formato Videoclub64 v2
+// Teaser "¿Quién tira estos libros?" — Interestelar (2014) · ~51 s · sincronizado con la voz · look N64 · formato Videoclub64 v2
 import { mat, setWorld, TX, tex, box, prism, cone, persona, nieve, prog, easeInOut, easeOut, lerp, clamp } from "/estilo3d/n64.js";
 
 export const HOOKS = {
@@ -184,6 +184,7 @@ export function build(THREE, hook = "H1") {
     if (f >= 1) { fallBook.position.set(.46, .1, -1.42); fallBook.rotation.set(Math.PI / 2, 0, .5); } };
   const shelfShot = (lt, d) => { const k = easeInOut(lt / d), dn = easeInOut(prog(lt, .5, .8)); cam.position.set(lerp(.8, .72, k), lerp(1.5, 1.3, dn), lerp(-.95, -.8, k)); cam.lookAt(.46, lerp(1.3, .45, dn), lerp(-2, -1.5, dn)); };
 
+  let FLOOD_OLD = 11.0;
   const SH = [
     // GANCHO — el estante, el libro ya se está cayendo desde el cuadro 1
     [0, 1.6, t => { roomReset(t); rMurph.visible = false; bookFall(t + .05); shelfShot(t, 1.6); return room; }],
@@ -206,7 +207,7 @@ export function build(THREE, hook = "H1") {
       rCoop.position.set(-.1, -.5, 1.35); rCoop.rotation.y = Math.PI; rCoop.userData.head.rotation.x = lerp(.55, .25, easeInOut(prog(lt, .6, .8))); rCoop.userData.armR.rotation.x = -.7;
       cam.position.set(lerp(.5, .3, lt / 2.2), lerp(.6, .65, lt / 2.2), lerp(-1.1, -.85, lt / 2.2)); cam.lookAt(-.1, .5, 1.1); return room; }],
     // de noche, la camioneta llega a la reja; se encienden los reflectores (sting)
-    [10.2, 12.3, t => { const lt = t - 10.2, tz = lerp(-9, -23, easeOut(clamp(lt / 1.6))); const flood = t > 11.0; nightLight(6, tz, flood); dustWall.position.set(0, -60, 0); gate.visible = true;
+    [10.2, 12.3, t => { const lt = t - 10.2, tz = lerp(-9, -23, easeOut(clamp(lt / 1.6))); const flood = t > FLOOD_OLD; nightLight(6, tz, flood); dustWall.position.set(0, -60, 0); gate.visible = true;
       coop.visible = murph.visible = false; truck1.position.set(6, 0, tz); truck1.rotation.y = Math.PI; truck1.userData.lights(true);
       floods.forEach(f => f.material.uniforms.uEmis.value.set(flood ? 0xffffff : 0x1a1a1a));
       cam.position.set(6.3, 2.6, tz + 6.5 - lt * .3); cam.lookAt(6, 2.4, tz - 8); return farm; }],
@@ -270,63 +271,59 @@ export function build(THREE, hook = "H1") {
     [46.2, 47.1, t => { roomReset(t); rMurph.visible = false; bookFall(-1); fallBook.visible = true; fallBook.position.set(.46, 1.27, -2.03); fallBook.rotation.set(0, 0, 0); shelfShot(0, 1.6); return room; }],
   ];
 
-  // punch-in: [desde, hasta] → zoom de golpe en la palabra fuerte
-  const PUNCH = [[7.0, 8], [9.0, 10.2], [11.0, 12.3], [19.2, 20], [29.6, 31], [40.1, 41.2]];
+  // ===== sincronía con la voz (audio/voz_editada.wav): [inicio, fin] de cada frase, medidos en el audio =====
+  const V = [[0.076, 1.743], [2.0, 3.762], [4.019, 5.305], [5.562, 7.514], [7.771, 8.752], [9.152, 10.667], [10.924, 12.029], [12.286, 13.81], [14.067, 14.762], [15.162, 17.162], [17.419, 18.695], [19.095, 21.152], [21.41, 23.314], [23.714, 25.686], [25.943, 27.067], [27.324, 27.781], [28.181, 29.238], [29.495, 30.067], [30.467, 32.267], [32.524, 33.0], [33.257, 33.876], [34.276, 35.19], [35.448, 37.076], [37.333, 38.762], [39.162, 39.838], [40.095, 41.086], [41.343, 43.209], [43.467, 44.333], [44.59, 46.333], [48.857, 50.133]];
+  const TXT = ["¿Quién está tirando estos *libros*?", "Su hija dice que es un *fantasma*.", "Su papá no le *cree*…", "hasta que el polvo cae al piso…", "en *líneas*.",
+    "Pero no es un fantasma:", "son *coordenadas*.", "Y llevan a una base secreta…", "de la *NASA*.", "Ahí le cuentan que la Tierra se *muere*.", "Ya solo queda *maíz*.",
+    "Pero junto a *Saturno* apareció un agujero:", "una puerta a otra *galaxia*.", "Esto es *Videoclub64*:", "joyitas del cine.", "*Sígueme*.", "Necesitan un piloto.", "Y es *él*.",
+    "Pero tiene que dejar a sus hijos…", "quizás", "para *siempre*.", "Le deja un *reloj*…", "y le promete que va a *volver*.", "Ella no sale a *despedirlo*.", "Y *despega*.",
+    "Cruzan el *agujero*.", "El primer planeta tiene un problema:", "cada hora ahí…", "son *siete años* en la Tierra.", "¿Tú te habrías *ido*?"];
+  const mid = i => (V[i - 1][1] + V[i][0]) / 2;
+  const OPA = V[28][1] + .25, CL = V[29][0] - .15, OPB = (OPA + CL) / 2, PL = V[29][1] + .2, DUR = PL + .8;
+  // inicio de cada toma en el tiempo nuevo (mismo orden que SH); cada toma se estira/encoge para calzar con su frase
+  const NEW = [0, mid(1), mid(2), mid(3), mid(5), mid(7), mid(9), mid(10), mid(11), mid(12), mid(13), mid(16), mid(18), mid(21), mid(23), mid(24), mid(25), mid(26), mid(27), OPA, OPB, CL, PL, DUR];
+  const n2o = t => { let i = NEW.findIndex((s, k) => k < SH.length && t >= s && t < NEW[k + 1]); if (i < 0) i = SH.length - 1;
+    const [a, b] = SH[i]; return [i, a + (t - NEW[i]) * (b - a) / (NEW[i + 1] - NEW[i])]; };
+  FLOOD_OLD = n2o(V[8][0])[1];
+
+  const PUNCH = [[V[4][0], NEW[4]], [V[6][0], NEW[5]], [V[8][0], NEW[6]], [V[12][1] - .55, NEW[10]], [V[22][1] - .5, NEW[14]], [V[28][0], NEW[19]]];
   const zoomAt = t => { const p = PUNCH.find(([a, b]) => t >= a && t < b); return p ? 1 + .12 * easeOut(prog(t, p[0], .18)) : 1; };
-  const DUR = 47;
-  const cuts = SH.slice(1).map(s => s[0]);
+  const range = (a, b, st) => { const r = []; for (let x = a; x < b; x += st) r.push(x); return r; };
 
   return {
     dur: DUR,
+    voice: "videos/2026-12-11-interestelar-teaser/audio/voz_editada.wav",
     watermark: "Videoclub64",
     subStyle: { y: 1130, size: 92, maxWords: 3 },
     titles: [
-      { t0: -1, t1: 3.2, lines: hookLines },
-      { t0: 8.2, t1: 10.2, lines: ["SON", "COORDENADAS"], accent: true, size: 120 },
-      { t0: 12.4, t1: 14.6, lines: [], sello: "INTERESTELAR (2014) · HBO MAX", selloT: 12.4 },
-      { t0: 18.7, t1: 20, lines: ["UNA PUERTA A", "OTRA GALAXIA"] },
-      { t0: 20, t1: 23, lines: ["VIDEOCLUB64"], center: true, size: 130, sello: "JOYITAS DEL CINE · SÍGUEME", selloT: 20.5 },
-      { t0: 29.4, t1: 31, lines: ["VOY A VOLVER"], accent: true, size: 120 },
-      { t0: 39.6, t1: 41.2, lines: ["1 HORA =", "7 AÑOS EN LA TIERRA"], accent: true, size: 104 },
-      { t0: 44.6, t1: 46.2, lines: ["¿TE HABRÍAS", "IDO?"] },
-      { t0: 46.2, t1: 47.2, lines: ["Videoclub64"], center: true, size: 120 },
+      { t0: -1, t1: NEW[2], lines: hookLines },
+      { t0: V[6][0], t1: NEW[5], lines: ["SON", "COORDENADAS"], accent: true, size: 120 },
+      { t0: NEW[6] + .1, t1: NEW[7], lines: [], sello: "INTERESTELAR (2014) · HBO MAX", selloT: NEW[6] + .1 },
+      { t0: V[12][0], t1: NEW[10], lines: ["UNA PUERTA A", "OTRA GALAXIA"] },
+      { t0: NEW[10], t1: NEW[11], lines: ["VIDEOCLUB64"], center: true, size: 130, sello: "JOYITAS DEL CINE · SÍGUEME", selloT: NEW[10] + .4 },
+      { t0: V[22][0], t1: NEW[14], lines: ["VOY A VOLVER"], accent: true, size: 120 },
+      { t0: V[27][0], t1: OPA, lines: ["1 HORA =", "7 AÑOS EN LA TIERRA"], accent: true, size: 104 },
+      { t0: CL, t1: PL, lines: ["¿TE HABRÍAS", "IDO?"] },
+      { t0: PL, t1: DUR + .2, lines: ["Videoclub64"], center: true, size: 120 },
     ],
-    subs: [
-      [0, 3.2, hookVoice],
-      [3.3, 5.6, "Su papá no le *cree*…"],
-      [5.7, 8, "hasta que el polvo cae al piso… en *líneas*."],
-      [8.05, 12.3, "Pero no es un fantasma: son *coordenadas*. Y llevan a una base secreta… de la *NASA*."],
-      [12.4, 17, "Ahí le cuentan que la Tierra se *muere*. Ya solo queda *maíz*."],
-      [17.05, 20, "Pero junto a *Saturno* apareció un agujero: una puerta a otra *galaxia*."],
-      [20.05, 23, "Esto es *Videoclub64*: joyitas del cine. *Sígueme*."],
-      [23.05, 25.5, "Necesitan un piloto. Y es *él*."],
-      [25.6, 28, "Pero tiene que dejar a sus hijos… quizás para *siempre*."],
-      [28.05, 31, "Le deja un *reloj*… y le promete que va a *volver*."],
-      [31.05, 33.4, "Ella no sale a *despedirlo*."],
-      [33.5, 35.6, "Y *despega*."],
-      [35.7, 37.6, "Cruzan el *agujero*."],
-      [37.65, 41.2, "El primer planeta tiene un problema: cada hora ahí… son *siete años* en la Tierra."],
-      [44.65, 46.2, "¿Tú te habrías *ido*?"],
-    ],
+    subs: V.map(([a, b], i) => [a - .05, Math.min(b + .15, i < V.length - 1 ? V[i + 1][0] - .02 : b + .3), TXT[i]]),
     sfx: [
-      // cama musical bajita, continua (sin silencios)
-      ...[0, 5, 10, 15, 20, 25, 30, 35, 40].map(x => [x, "pad"]), ...[0, 6, 12, 18, 24, 30, 36].map(x => [x, "drone"]),
-      // golpe en el gancho + libro que cae
-      [0, "impact"], [.85, "pop"], [1.6, "heart"],
-      // whoosh en cada cambio de escena
-      ...cuts.filter(c => ![1.6, 46.2].includes(c)).map(c => [c - .1, "whoosh"]),
-      // ambiente
-      [3.2, "hum"], [5.6, "wind"], [6.5, "riser"], ...[6.2, 6.6, 7.0, 7.4].map(x => [x, "tick"]),
-      // STING del giro
-      [8.05, "impact"], [8.05, "axe"], [10.2, "hum"], [10.4, "heart"], [10.8, "heart"], [11.0, "axe"], [11.0, "impact"],
-      [12.3, "hum"], [14.6, "wind"], [17, "riser"], [18.6, "impact"], [19.2, "pop"], [20, "hum"], [20.5, "pop"], [23, "hum"],
-      [28.3, "tick"], [28.8, "tick"], [29.3, "tick"], [29.6, "impact"], [31, "wind"], [33.4, "rocket"], [35.6, "riser"], [37.6, "impact"], [37.6, "sea"],
-      [40.1, "impact"], [40.6, "heart"], [41.2, "hum"], [43, "wind"], ...[44.7, 45.2, 45.7].map(x => [x, "tick"]), [46.2, "impact"],
+      // cama musical bajita y continua (el mezclador la baja bajo la voz y la sube en las pausas)
+      ...range(0, DUR - 2, 5).map(x => [x, "pad"]), ...range(0, DUR - 3, 6).map(x => [x, "drone"]),
+      [0, "impact"], [.85, "pop"], [NEW[1], "heart"],
+      ...NEW.slice(2, -2).map(c => [c - .1, "whoosh"]),
+      [NEW[2], "hum"], [NEW[3], "wind"], [V[4][0] - 1.3, "riser"], ...[.5, .9, 1.3, 1.7].map(x => [NEW[3] + x, "tick"]),
+      [NEW[4] + .05, "impact"], [NEW[4] + .05, "axe"],                       // STING del giro
+      [NEW[5], "hum"], [V[8][0] - .8, "heart"], [V[8][0] - .4, "heart"], [V[8][0], "axe"], [V[8][0], "impact"],
+      [NEW[6], "hum"], [NEW[7], "wind"], [NEW[8], "riser"], [NEW[9], "impact"], [V[12][1] - .55, "pop"], [NEW[10], "hum"], [NEW[10] + .4, "pop"], [NEW[11], "hum"],
+      ...[.3, .8, 1.3].map(x => [NEW[13] + x, "tick"]), [V[22][1] - .5, "impact"], [NEW[14], "wind"], [NEW[15], "rocket"], [NEW[16], "riser"], [NEW[17], "impact"], [NEW[17], "sea"],
+      [V[28][0], "impact"], [V[28][0] + .5, "heart"], [OPA, "hum"], [OPB, "wind"], ...[.1, .6, 1.1].map(x => [CL + x, "tick"]), [PL, "impact"],
     ],
     update(t) {
-      const s = SH.find(([a, b]) => t >= a && t < b) || SH[SH.length - 1];
-      const scene = s[2](t);
-      const flash = Math.max(0, 1 - Math.abs(t - 11.0) * 5) * .5 + Math.max(0, 1 - Math.abs(t - 37.6) * 3) * .9 + Math.max(0, 1 - Math.abs(t - 8.05) * 6) * .25 + Math.max(0, 1 - Math.abs(t - 18.6) * 6) * .2;
+      const [i, o] = n2o(t);
+      const scene = SH[i][2](o);
+      const fl = (x, w, a) => Math.max(0, 1 - Math.abs(t - x) * w) * a;
+      const flash = fl(V[8][0], 5, .5) + fl(NEW[17], 3, .9) + fl(NEW[4] + .05, 6, .25) + fl(NEW[9], 6, .2);
       return { scene, camera: cam, dark: 0, flash, zoom: zoomAt(t) };
     },
   };

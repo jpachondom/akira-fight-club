@@ -19,7 +19,7 @@ const hook = q.get("hook") || "H1";
 const film = S.build(THREE, hook);
 const chunks = buildWords(film.subs, film.subStyle?.maxWords || 4);
 const out = document.getElementById("out"), ctx = out.getContext("2d");
-window.DUR = film.dur; window.SFX = film.sfx;
+window.DUR = film.dur; window.SFX = film.sfx; window.VOICE = film.voice || null;
 window.frame = (t) => {
   const { scene, camera, flash = 0, dark = 0, zoom = 1 } = film.update(t);
   gl.render(scene, camera);
