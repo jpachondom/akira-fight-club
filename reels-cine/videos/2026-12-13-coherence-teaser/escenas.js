@@ -26,11 +26,12 @@ const V = [
   [26.7, 27.6, "Adentro hay *fotos*."], [27.7, 28.8, "Fotos de ellos *ocho*."], [29.0, 30.4, "Con *números* escritos atrás."],
   [30.8, 32.2, "Y ahí empiezan las preguntas."], [32.4, 33.7, "¿Quién vive en esa *casa*?"], [33.9, 35.4, "¿Y por qué tiene fotos *suyas*?"],
   [35.7, 37.3, "Y eso… no es ni la *mitad*."],
-  [41.2, 42.8, "¿Tú habrías ido a esa *casa*?"],
+  [38.1, 39.3, "Se llama *Coherence*."],
+  [42.5, 44.1, "¿Tú habrías ido a esa *casa*?"],
 ];
 const BLACK = [37.45, 38.0];          // única pausa dramática (0,55 s)
-const OP = [38.0, 41.0];               // [OPINIÓN JOTA]
-const PL = 43.0, DUR = 43.8;           // placa final + loop
+const OP = [39.4, 42.3];               // [OPINIÓN JOTA]
+const PL = 44.3, DUR = 45.1;           // placa final + loop
 
 export function build(THREE, hook = "H1") {
   const [hookLines, hookVoice] = HOOKS[hook] || HOOKS.H1;
@@ -272,21 +273,24 @@ export function build(THREE, hook = "H1") {
     [35.8, 37.45, t => { const lt = t - 35.8; streetLit(false); castOff(); const k = easeInOut(lt / 1.65);
       cam.position.set(.3, lerp(2.2, 3.2, k), lerp(-18, -6, k)); cam.lookAt(0, 2.8, -46); return street; }],
     [37.45, 38.0, t => street], // negro
-    // OPINIÓN JOTA · 1: barrio y cometa desde arriba
-    [38.0, 39.5, t => { const lt = t - 38; streetLit(false); castOff(); const k = easeInOut(lt / 1.5);
-      cam.position.set(lerp(-3, -1, k), lerp(13, 14, k), lerp(24, 21, k)); cam.lookAt(5, 15, -60); return street; }],
-    // OPINIÓN JOTA · 2: los ocho a la luz de las velas
-    [39.5, 41.0, t => { const lt = t - 39.5; dineOff(t); seatAll(); showBox(false); Object.values(dCast).forEach((p, i) => p.userData.head.rotation.y = Math.sin(t * .6 + i) * .25);
+    // NOMBRE: "Se llama Coherence" · barrio y cometa desde arriba
+    [38.0, 39.4, t => { const lt = t - 38; streetLit(false); castOff(); const k = easeInOut(lt / 1.4);
+      cam.position.set(lerp(-3, -1.5, k), lerp(13, 14, k), lerp(24, 21.5, k)); cam.lookAt(5, 15, -60); return street; }],
+    // OPINIÓN JOTA · 1: los ocho a la luz de las velas
+    [39.4, 40.9, t => { const lt = t - 39.4; dineOff(t); seatAll(); showBox(false); Object.values(dCast).forEach((p, i) => p.userData.head.rotation.y = Math.sin(t * .6 + i) * .25);
       const k = easeInOut(lt / 1.5); cam.position.set(lerp(4.6, 4.2, k), lerp(2.4, 2.25, k), lerp(.3, .1, k)); cam.lookAt(-1.4, .9, 0); return dine; }],
+    // OPINIÓN JOTA · 2: la calle negra con la casa al fondo, desde lo alto
+    [40.9, 42.3, t => { const lt = t - 40.9; streetLit(false); castOff(); const k = easeInOut(lt / 1.4);
+      cam.position.set(lerp(2, 1, k), lerp(7, 6, k), lerp(6, 2, k)); cam.lookAt(0, 2, -46); return street; }],
     // CIERRE: la casa encendida, la cámara se acerca
-    [41.0, 43.0, t => { const lt = t - 41; streetLit(false); castOff(); const k = easeInOut(lt / 2);
+    [42.3, 44.3, t => { const lt = t - 42.3; streetLit(false); castOff(); const k = easeInOut(lt / 2);
       cam.position.set(.3, lerp(2.0, 2.1, k), lerp(-20, -27, k)); cam.lookAt(0, 3.0, -46); return street; }],
     // placa final + LOOP: mismo encuadre del cuadro 1
-    [43.0, 99, t => hookShot(0)],
+    [44.3, 99, t => hookShot(0)],
   ];
 
   // punch-ins (máx. 1 cada 3 s) en las palabras fuertes
-  const PUNCH = [[8.0, 8.7], [11.2, 12.2], [24.3, 24.9], [29.3, 30.8], [42.2, 43.0]];
+  const PUNCH = [[8.0, 8.7], [11.2, 12.2], [24.3, 24.9], [29.3, 30.8], [38.5, 39.4], [43.5, 44.3]];
   const zoomAt = t => { const p = PUNCH.find(([a, b]) => t >= a && t < b); return p ? 1 + .12 * easeOut(prog(t, p[0], .15)) : 1; };
   const range = (a, b, st) => { const r = []; for (let x = a; x < b; x += st) r.push(x); return r; };
   const cuts = SH.slice(1, -1).map(s => s[0]).filter(c => c !== 37.45 && c !== 38.0);
@@ -299,11 +303,12 @@ export function build(THREE, hook = "H1") {
     titles: [
       { t0: -1, t1: 3.0, lines: hookLines },
       { t0: 11.1, t1: 12.2, lines: ["MENOS", "UNA CASA"], accent: true, size: 130 },
-      { t0: 12.4, t1: 15.4, lines: [], sello: `COHERENCE (2013) · ${PLATAFORMA}`, selloT: 12.4 },
+      { t0: 12.4, t1: 15.6, lines: ["COHERENCE"], size: 150, sello: `(2013) · VELA EN ${PLATAFORMA}`, selloT: 12.8 },
       { t0: 19.9, t1: 23.0, lines: ["VIDEOCLUB64"], center: true, size: 130, sello: "JOYITAS DEL CINE · SÍGUEME", selloT: 20.4 },
       { t0: 27.7, t1: 30.8, lines: ["FOTOS", "DE ELLOS"], accent: true, size: 130 },
       { t0: 32.4, t1: 35.8, lines: ["¿QUIÉN VIVE", "EN ESA CASA?"] },
-      { t0: 41.1, t1: PL, lines: ["¿HABRÍAS IDO?"] },
+      { t0: 38.0, t1: 42.3, lines: ["COHERENCE"], accent: true, size: 170, sello: `(2013) · VELA EN ${PLATAFORMA}`, selloT: 38.4 },
+      { t0: 42.4, t1: PL, lines: ["¿HABRÍAS IDO?"] },
       { t0: PL, t1: DUR + .2, lines: ["Videoclub64"], center: true, size: 120 },
     ],
     subs: [...hookVoice, ...V].map(([a, b, s], i, all) => [a - .05, Math.min(b + .15, i < all.length - 1 ? all[i + 1][0] - .02 : b + .3), s]),
@@ -317,7 +322,7 @@ export function build(THREE, hook = "H1") {
       [12.2, "wind"], [12.6, "tick"], [13.0, "tick"], [16.6, "hum"], [16.6, "riser"], [17.4, "drone"], [19.9, "pop"], [20.4, "pop"],
       [23.0, "door"], [24.3, "pop"], [25.6, "impact"], ...[26.7, 26.9, 27.1, 27.3, 27.5, 27.7].map(x => [x, "tick"]), [29.3, "pop"], [29.4, "heart"],
       [31.0, "heart"], [31.6, "heart"], [32.4, "wind"], [34.0, "drone"], [35.0, "heart"], [35.6, "heart"], [37.45, "axe"],
-      [38.0, "hum"], [39.5, "wind"], [41.0, "riser"], [42.2, "tick"], [PL, "impact"],
+      [38.0, "impact"], [38.0, "hum"], [38.4, "pop"], [39.4, "wind"], [40.9, "hum"], [42.3, "riser"], [43.5, "tick"], [PL, "impact"],
     ],
     update(t) {
       const s = SH.find(([a, b]) => t >= a && t < b) || SH[SH.length - 1];

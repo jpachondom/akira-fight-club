@@ -62,5 +62,6 @@ Sigue a @videoclub_64 para más joyitas
 - Sube el `principal.mp4` limpio y nativo en cada red (nada descargado de TikTok ni con marcas de agua de otras apps).
 - **Etiqueta de IA:** si usas la voz de ElevenLabs (sintética), contesta **sí** cuando la plataforma pregunte por contenido alterado/sintético o generado por IA (YouTube, TikTok, Instagram). No baja el alcance; ocultarlo sí puede costar el video.
 - **La voz falta:** este render no tiene voz todavía (subtítulos con tiempos estimados). Cuando subas `audio/voz.mp3` y los ganchos, resincronizo y vuelvo a renderizar. **No lo publiques sin voz.**
-- [OPINIÓN JOTA] en 38–41 s. Sugerencia: *"Para mí, el mejor misterio hecho con casi nada."*
+- El nombre ahora pesa más: **COHERENCE** grande a los 12,4 s, dicho en voz alta y en caja amarilla de 38 a 42,3 s.
+- [OPINIÓN JOTA] en 39,4–42,3 s. Sugerencia: *"Para mí, el mejor misterio hecho con casi nada."*
 - Variantes: `variante_H2` NO ERA UN APAGÓN NORMAL (G4) · `variante_H3` NO VAYAS A ESA CASA (G2) · `variante_H4` A OSCURAS BAJO UN COMETA (G8).

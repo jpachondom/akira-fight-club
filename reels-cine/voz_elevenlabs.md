@@ -164,7 +164,7 @@ El primer planeta tiene un problema: [pause] cada hora ahí… [whispers] son si
 ## 5. Coherence — "¿Quién sacó estas fotos?" (Videoclub64 v3)
 
 **Voz:** David (la misma de Interestelar) · **Modelo:** Eleven v3 · **Stability:** Natural.
-Tono: bajo, cercano, intrigado. Misterio, no terror. Apunta a **~40 s** para el cuerpo (el video dura 43,8 s con el espacio de [OPINIÓN JOTA]).
+Tono: bajo, cercano, intrigado. Misterio, no terror. Apunta a **~41 s** para el cuerpo (el video dura 45,1 s con el espacio de [OPINIÓN JOTA]).
 
 **Cómo entregarlo (para que yo sincronice):**
 1. Genera el **cuerpo con H1** (bloque A) y guárdalo como `videos/2026-12-13-coherence-teaser/audio/voz.mp3` (o `.wav`).
@@ -193,6 +193,8 @@ Adentro hay fotos. [pause] Fotos de ellos ocho. [pause] Con números escritos at
 [curious] Y ahí empiezan las preguntas. ¿Quién vive en esa casa? [pause] ¿Y por qué tiene fotos suyas?
 [softly] Y eso… no es ni la mitad. [long pause]
 
+[serious] Se llama Coherence.
+
 [OPINIÓN JOTA — 3 segundos de silencio, o tu voz]
 
 [curious] ¿Tú habrías ido a esa casa?
@@ -206,7 +208,7 @@ H3: [whispers] Si solo esa casa tiene luz… no vayas.
 H4: [softly] Ocho amigos se quedan a oscuras… bajo un cometa.
 ```
 
-> Si pronuncia raro "Videoclub64", déjalo escrito como arriba ("Videoclub sesenta y cuatro"). La película no se nombra en la voz: va solo en la placa.
+> Si pronuncia raro "Videoclub64", déjalo escrito como arriba ("Videoclub sesenta y cuatro"). Si pronuncia raro "Coherence", escríbelo como suena: "Cojírens". La plataforma no se dice en la voz: va solo en la placa.
 
 ---
 
