@@ -4,7 +4,45 @@ import { mat, setWorld, tex, box, prism, cone, persona, prog, easeInOut, easeOut
 
 // Plataforma en Chile (⚠️ confirmar en la app). Solo aparece en la placa, nunca en la voz.
 const PLATAFORMA = "PRIME VIDEO";
-const VOICE = null; // "videos/2026-12-13-coherence-teaser/audio/voz.wav" cuando exista (wav mono 48 kHz)
+// Voz David (ElevenLabs) · audio/voz.mp3 → voz_editada.wav (pausas recortadas + 12 % más rápida).
+// Las variantes H2–H4 usan voz_cuerpo.wav (sin el gancho H1) hasta que existan sus ganchos grabados.
+const VOICE = { H1: "videos/2026-12-13-coherence-teaser/audio/voz_editada.wav" };
+const VOICE_CUERPO = "videos/2026-12-13-coherence-teaser/audio/voz_cuerpo.wav";
+// Frases MEDIDAS en voz_editada.wav [inicio, fin, texto]
+const VOZ = [
+  [0.0, 1.43, "¿Quién les sacó estas *fotos*?"],
+  [1.56, 3.01, "Estaban en una casa *vecina*."],
+  [3.14, 4.62, "Ocho amigos cenan la noche…"],
+  [4.76, 5.79, "que pasa un *cometa*."],
+  [5.92, 9.15, "En el camino, a una se le rompe la pantalla del celular."],
+  [9.28, 9.85, "*Sola*."],
+  [9.98, 12.76, "Hasta que se corta la *luz*… en todo el barrio."],
+  [12.89, 14.48, "Menos en *una casa*."],
+  [14.97, 16.77, "Dos de ellos van a pedir un *teléfono*."],
+  [16.9, 18.26, "Con barras de luz *azules*,"],
+  [18.4, 19.26, "para no perderse."],
+  [19.39, 22.1, "Arriba, el *cometa* cruza todo el cielo."],
+  [22.23, 24.15, "Esto es *Videoclub64*:"],
+  [24.28, 25.4, "joyitas del cine."],
+  [25.54, 26.0, "*Sígueme*."],
+  [26.13, 27.99, "Pero vuelven con un golpe en la *cabeza*…"],
+  [28.13, 29.79, "y con una caja de esa casa."],
+  [29.92, 31.51, "Adentro hay *fotos*."],
+  [31.65, 32.95, "Fotos de ellos *ocho*."],
+  [33.08, 34.66, "Con *números* escritos atrás."],
+  [34.79, 36.36, "Y ahí empiezan las preguntas."],
+  [36.5, 37.73, "¿Quién vive en esa *casa*?"],
+  [37.87, 39.48, "¿Y por qué tiene fotos *suyas*?"],
+  [39.62, 41.46, "Y eso… no es ni la *mitad*."],
+  [42.13, 43.69, "Se llama *Coherence*."],
+  [43.96, 45.29, "¿Tú habrías ido a esa *casa*?"],
+];
+// Mapa de tiempos: el montaje se diseñó sobre una lectura estimada (OLD); la voz real manda (NEW).
+const ANCHOR = [[0, 0], [3.0, 3.06], [3.1, 3.14], [4.4, 4.76], [5.6, 5.92], [8.0, 9.28], [8.8, 9.98], [9.4, 10.95], [9.9, 11.27], [10.0, 11.45], [11.0, 12.89],
+  [12.3, 14.97], [14.3, 16.9], [15.5, 18.4], [16.7, 19.39], [19.9, 22.23], [21.1, 24.28], [22.0, 25.54], [23.0, 26.13], [24.9, 28.13], [26.7, 29.92], [27.7, 31.65],
+  [29.0, 33.08], [30.8, 34.79], [32.4, 36.5], [33.9, 37.87], [35.7, 39.62], [37.45, 41.5], [38.0, 42.05], [38.1, 42.13], [39.6, 43.96], [41.4, 45.4], [42.2, 46.2], [99, 103]];
+const lin = (t, A, i, j) => { for (let k = 1; k < A.length; k++) if (t <= A[k][i]) { const [a, b] = [A[k - 1], A[k]]; return a[j] + (t - a[i]) * (b[j] - a[j]) / (b[i] - a[i]); } return t; };
+const fwd = t => lin(t, ANCHOR, 0, 1), inv = t => lin(t, ANCHOR, 1, 0);
 
 // [texto en pantalla, frases de la voz [[t0,t1,texto]]]
 export const HOOKS = {
@@ -288,12 +326,7 @@ export function build(THREE, hook = "H1") {
   const range = (a, b, st) => { const r = []; for (let x = a; x < b; x += st) r.push(x); return r; };
   const cuts = SH.slice(1, -1).map(s => s[0]).filter(c => c !== 37.45 && c !== 38.0);
 
-  return {
-    dur: DUR,
-    voice: VOICE,
-    watermark: "Videoclub64",
-    subStyle: { y: 1130, size: 92, maxWords: 3 },
-    titles: [
+  const TITLES = [
       { t0: -1, t1: 3.0, lines: hookLines },
       { t0: 11.1, t1: 12.2, lines: ["MENOS", "UNA CASA"], accent: true, size: 130 },
       { t0: 12.4, t1: 15.6, lines: ["COHERENCE"], size: 150, sello: `(2013) · VELA EN ${PLATAFORMA}`, selloT: 12.8 },
@@ -302,9 +335,8 @@ export function build(THREE, hook = "H1") {
       { t0: 32.4, t1: 35.8, lines: ["¿QUIÉN VIVE", "EN ESA CASA?"] },
       { t0: 38.0, t1: PL, lines: ["COHERENCE"], accent: true, size: 170, sello: `(2013) · VELA EN ${PLATAFORMA}`, selloT: 38.4 },
       { t0: PL, t1: DUR + .2, lines: ["Videoclub64"], center: true, size: 120 },
-    ],
-    subs: [...hookVoice, ...V].map(([a, b, s], i, all) => [a - .05, Math.min(b + .15, i < all.length - 1 ? all[i + 1][0] - .02 : b + .3), s]),
-    sfx: [
+    ];
+  const SFX = [
       // cama musical bajita y continua (se baja sola bajo la voz)
       ...range(0, DUR - 2, 5).map(x => [x, "pad"]), ...range(0, DUR - 3, 6).map(x => [x, "drone"]),
       [0, "impact"], ...(hook === "H1" ? [[.1, "whoosh"]] : hook === "H2" ? [.25, .69, 1.13, 1.57].map(x => [x, "tick"]) : hook === "H3" ? [[.4, "heart"], [1.2, "heart"]] : [[.2, "wind"]]),
@@ -315,8 +347,18 @@ export function build(THREE, hook = "H1") {
       [23.0, "door"], [24.3, "pop"], [25.6, "impact"], ...[26.7, 26.9, 27.1, 27.3, 27.5, 27.7].map(x => [x, "tick"]), [29.3, "pop"], [29.4, "heart"],
       [31.0, "heart"], [31.6, "heart"], [32.4, "wind"], [34.0, "drone"], [35.0, "heart"], [35.6, "heart"], [37.45, "axe"],
       [38.0, "impact"], [38.0, "hum"], [38.4, "pop"], [39.5, "riser"], [40.6, "tick"], [PL, "impact"],
-    ],
+    ];
+
+  return {
+    dur: fwd(DUR),
+    voice: VOICE[hook] || VOICE_CUERPO,
+    watermark: "Videoclub64",
+    subStyle: { y: 1130, size: 92, maxWords: 3 },
+    titles: TITLES.map(x => ({ ...x, t0: x.t0 < 0 ? x.t0 : fwd(x.t0), t1: fwd(x.t1), selloT: x.selloT === undefined ? undefined : fwd(x.selloT) })),
+    subs: (hook === "H1" ? VOZ : VOZ.slice(2)).map(([a, b, s], i, all) => [a - .05, Math.min(b + .15, i < all.length - 1 ? all[i + 1][0] - .02 : b + .3), s]),
+    sfx: SFX.map(([t, k]) => [fwd(t), k]),
     update(t) {
+      const tn = t; t = inv(t);
       const s = SH.find(([a, b]) => t >= a && t < b) || SH[SH.length - 1];
       const scene = s[2](t);
       const dark = (t >= BLACK[0] && t < BLACK[1]) || (t >= 9.4 && t < 9.55) ? 1 : 0;

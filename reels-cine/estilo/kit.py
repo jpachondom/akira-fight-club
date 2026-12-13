@@ -340,8 +340,12 @@ def write_audio(path, dur, events, voice=None):
             assert w.getframerate() == SR and w.getnchannels() == 1, "voz: wav mono 48 kHz"
             v = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32768
         v = np.pad(v, (0, max(0, len(buf) - len(v))))[: len(buf)]
-        k = int(.12 * SR); env = np.convolve(np.abs(v), np.ones(k) / k, "same")
-        env = np.convolve((env > .01).astype(float), np.ones(int(.25 * SR)) / int(.25 * SR), "same")
+        def movavg(y, k):  # promedio móvil centrado (igual a np.convolve(..., "same") pero O(n))
+            c = np.concatenate(([0.0], np.cumsum(y))); h = k // 2
+            i = np.arange(len(y)); lo = np.clip(i - h, 0, len(y)); hi = np.clip(i - h + k, 0, len(y))
+            return (c[hi] - c[lo]) / k
+        env = movavg(np.abs(v), int(.12 * SR))
+        env = movavg((env > .01).astype(float), int(.25 * SR))
         buf = buf * (0.55 - 0.3 * np.clip(env, 0, 1)) + v * 1.0
     buf = np.clip(buf, -1, 1)
     pcm = (buf * 32767 * 0.9).astype(np.int16)

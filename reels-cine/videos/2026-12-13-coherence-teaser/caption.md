@@ -61,6 +61,6 @@ Sigue a @videoclub_64 para más joyitas
 ## Notas para las tres
 - Sube el `principal.mp4` limpio y nativo en cada red (nada descargado de TikTok ni con marcas de agua de otras apps).
 - **Etiqueta de IA:** si usas la voz de ElevenLabs (sintética), contesta **sí** cuando la plataforma pregunte por contenido alterado/sintético o generado por IA (YouTube, TikTok, Instagram). No baja el alcance; ocultarlo sí puede costar el video.
-- **La voz falta:** este render no tiene voz todavía (subtítulos con tiempos estimados). Cuando subas `audio/voz.mp3` y los ganchos, resincronizo y vuelvo a renderizar. **No lo publiques sin voz.**
-- El nombre pesa más: **COHERENCE** grande a los 12,4 s, dicho en voz alta a los 38 s y en caja amarilla hasta el loop.
+- **Voz:** David (ElevenLabs), sincronizada. Las variantes H2–H4 tienen voz desde los 3 s; su gancho va solo en texto hasta que grabes `hook_H2/H3/H4.mp3` (ver `voz_elevenlabs.md`).
+- El nombre pesa más: **COHERENCE** grande a los 15,0 s, dicho en voz alta a los 42,1 s y en caja amarilla hasta el loop.
 - Variantes: `variante_H2` NO ERA UN APAGÓN NORMAL (G4) · `variante_H3` NO VAYAS A ESA CASA (G2) · `variante_H4` A OSCURAS BAJO UN COMETA (G8).
