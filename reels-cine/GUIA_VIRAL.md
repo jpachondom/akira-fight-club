@@ -119,7 +119,7 @@ Lo que más funciona en FilmTok, Reels y Shorts de cine en 2026, y cómo lo usa 
 | **17–20 s** | MOMENTO WOW | La imagen más espectacular del video (escala, revelación, susto). DEBE estar antes de la mitad. | Sube la música en la pausa. |
 | **20–23 s** | LLAMADO A SEGUIR | "Esto es Videoclub64: joyitas del cine. Sígueme." (máx. 3 s; se pega a la historia, no la corta). Visual: el plano sigue en movimiento con la acción de la película, NO un cartel aparte. | Voz clara, sin música alta. |
 | **23–40 s** | Historia en escalada | 2–3 momentos de tensión del primer acto. Cada uno termina en una frase corta tipo golpe. Re-gancho a los ~30 s ("Y ahí se da cuenta de algo…"). | SFX en cada golpe. |
-| **~40–43 s** | [OPINIÓN JOTA] | 3 s, máx. 8–9 palabras. Opinión personal en primera persona. | Voz de Jota (o sugerencia escrita). |
+| ~~40–43 s~~ | ~~[OPINIÓN JOTA]~~ | **Eliminado (dic 2026):** Jota no quiere ponerla y cree que al público no le interesa. No se deja espacio: el cierre va justo después de la historia. | — |
 | **43–46 s** | CIERRE | Pregunta que se responde fácil en comentarios ("¿Tú te habrías ido?") **o** "Guárdala para el finde". Corta en suspenso: NUNCA un resumen. | Música baja hasta silencio corto. |
 | **46–47 s** | Placa final + LOOP | "Videoclub64" (≤ 1 s) sobre el **mismo encuadre del cuadro 1**, para que al repetirse empalme sin corte. | El último sonido empalma con el golpe del inicio. |
 
@@ -177,7 +177,7 @@ Para cada video escribe **4 ganchos (H1–H4) con 4 mecanismos distintos** de es
 - **Palabras puente** para encadenar lazos abiertos: *pero, hasta que, y ahí, lo raro es que, el problema es que, y lo peor…*
 - Al menos **2 datos concretos** (número, objeto, lugar) en todo el guion.
 - Una palabra **fuerte** por frase marcada en negrita. Coincide con el punch-in y con el subtítulo en amarillo.
-- Sin adjetivos de crítico ("magistral", "obra maestra"). La opinión va solo en [OPINIÓN JOTA].
+- Sin adjetivos de crítico ("magistral", "obra maestra") ni opiniones personales.
 - **Cero spoilers más allá del primer acto** (lo que pasa en los primeros ~25–30 min). En `fuentes.md` lista "Qué se cuenta / Qué NO se cuenta".
 - Habla como un amigo que te la recomienda en un carrete, no como un tráiler de cine ("En un mundo donde…" está prohibido).
 - Di en voz alta al menos 1 **palabra buscable** de la premisa (para el SEO de TikTok y YouTube).
@@ -196,7 +196,6 @@ ESCALADA 1:            [momento de tensión] → [frase golpe]
 ESCALADA 2:            [momento de tensión] → [frase golpe]
 RE-GANCHO (~30 s):     Y ahí [se da cuenta / descubre] de algo…
 ESCALADA 3:            [dato imposible / regla del mundo]
-[OPINIÓN JOTA]:        (3 s, ≤ 9 palabras, primera persona)
 CIERRE:                ¿Tú [qué harías / te habrías ido / entrarías]?
 LOOP:                  (vuelve al encuadre del cuadro 1)
 ```
@@ -360,6 +359,7 @@ Cuando un mecanismo de gancho gane 2 veces seguidas, súbelo a "★ por defecto"
 - ❌ Historias "mal contadas": si la premisa no se entiende en 1 frase, se reescribe.
 - ❌ Producción automática, tareas programadas o herramientas de pago (Higgsfield, etc.) sin que él lo pida.
 - ❌ "Sígueme" solo al final (lo escucha ~10 %). Va a los 20–23 s.
+- ❌ Espacio [OPINIÓN JOTA] (dic 2026): "no me interesa hacerla y a la gente tampoco". Ni hueco ni sugerencia.
 
 ---
 
@@ -379,7 +379,6 @@ Copia esto al final de `storyboard.md` y márcalo. Si hay un "no", se corrige y 
 - [ ] Momento WOW antes de la mitad.
 - [ ] "Esto es Videoclub64: joyitas del cine. Sígueme." entre 20 y 25 s (≤ 3 s).
 - [ ] Al menos 2 re-ganchos ("pero…", "y ahí…") después del giro.
-- [ ] Hay espacio [OPINIÓN JOTA] (3 s) con una sugerencia escrita.
 - [ ] Cierre con pregunta o "guárdala", en suspenso, sin resumen.
 - [ ] El último plano repite el encuadre del cuadro 1 (loop).
 
@@ -421,4 +420,5 @@ Las plataformas publican poco sobre sus algoritmos. Casi todas las cifras de 202
 - Formatos de cine en español en TikTok (listas, "dónde verla", "joyitas"): https://www.tiktok.com/discover/peliculas-recomendadas
 
 ### Historial de cambios
+- **v3.1 (2026-12-13):** se elimina [OPINIÓN JOTA] de la estructura, el guion y la checklist (pedido de Jota).
 - **v3 (2026-12-11):** guía de viralidad de las 3 plataformas, biblioteca de ganchos G1–G8, TikTok (SEO y descripción), etiquetas de IA, loop, loudness, árbol de diagnóstico y checklist bloqueante. Se basa en el Manual v2.

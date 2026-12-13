@@ -1,4 +1,4 @@
-# Guion v2 — "¿Quién sacó estas fotos?" · Coherence (2013) · ~45 s · formato Videoclub64 (Guía viral v3)
+# Guion v2 — "¿Quién sacó estas fotos?" · Coherence (2013) · ~42 s · formato Videoclub64 (Guía viral v3)
 
 Concepto: un objeto que no debería existir (fotos de ellos mismos, sacadas por nadie, en una casa ajena) abre la historia. Misterio, no terror. Color dominante: **azul noche** (barras de luz y cometa) contra el ámbar de la única casa encendida.
 **Variable de este video:** gancho **G1 de objeto** en formato pregunta, pero con una **película poco conocida y sin estrellas** (Interestelar usó G1 con un título conocido).
@@ -18,7 +18,7 @@ Concepto: un objeto que no debería existir (fotos de ellos mismos, sacadas por 
 
 ---
 
-## 2. Cuerpo (con H1) · 45,1 s
+## 2. Cuerpo (con H1) · 42,2 s
 
 Tiempos **estimados** (~2,7 palabras/s). Cuando llegue `audio/voz.wav` se reemplazan por los medidos en el audio.
 
@@ -35,14 +35,11 @@ Tiempos **estimados** (~2,7 palabras/s). Cuando llegue `audio/voz.wav` se reempl
 | 27–31 | Escalada 2 | Adentro hay **fotos**. Fotos de ellos **ocho**. Con **números** escritos atrás. | **FOTOS DE ELLOS** | Plano cenital: las fotos se reparten; una se da vuelta y muestra un "3" (punch-in en "números"). |
 | 31–36 | Re-gancho "Y ahí…" | **Y ahí** empiezan las preguntas. ¿Quién vive en esa casa? ¿Y por qué tiene fotos **suyas**? | ¿QUIÉN VIVE EN ESA CASA? | Ella mira las fotos y levanta la vista. Avance por la calle hacia la casa encendida; la ventana parpadea. |
 | 35,7–38 | Lazo abierto | Y eso… no es ni la **mitad**. | — | La casa vista desde lejos; **negro** de 0,6 s (única pausa dramática). |
-| 38–39,4 | **NOMBRE** | Se llama **Coherence**. | **COHERENCE** en caja amarilla, grande + (2013) · VELA EN PRIME VIDEO (se queda hasta 42,3 s) | El barrio con el cometa desde arriba (punch-in). |
-| 39,4–42,3 | **[OPINIÓN JOTA]** | *(3 s, Jota graba aquí su opinión)* | (sigue el nombre) | Los ocho a la luz de las velas; la calle negra desde lo alto. |
-| **42,3–44,3** | **CIERRE** (suspenso) | ¿Tú habrías ido a esa **casa**? | ¿HABRÍAS IDO? | La casa encendida, la cámara se acerca. |
-| 44,3–45,1 | Placa final + LOOP | — | **Videoclub64** (0,8 s) | Mismo encuadre del cuadro 1 (las fotos sobre la mesa) → empalma con "¿Quién les sacó estas fotos?". |
+| 38–39,5 | **NOMBRE** | Se llama **Coherence**. | **COHERENCE** en caja amarilla, grande + (2013) · VELA EN PRIME VIDEO (se queda hasta el loop) | El barrio con el cometa desde arriba (punch-in). |
+| **39,5–41,4** | **CIERRE** (suspenso) | ¿Tú habrías ido a esa **casa**? | (sigue el nombre) | La casa encendida, la cámara se acerca (punch-in). |
+| 41,4–42,2 | Placa final + LOOP | — | **Videoclub64** (0,8 s) | Mismo encuadre del cuadro 1 (las fotos sobre la mesa) → empalma con "¿Quién les sacó estas fotos?". |
 
 Marca de agua "Videoclub64" chica arriba a la izquierda todo el video. El nombre **no** aparece en los primeros 3 s.
-
-**Sugerencia para [OPINIÓN JOTA]** (máx. 9 palabras, cámbiala por la tuya): *"Para mí, el mejor misterio hecho con casi nada."*
 
 **Datos concretos:** ocho amigos · un cometa · barras de luz azules · fotos con números atrás. **Palabras buscables dichas en voz alta:** cometa, apagón (H2), fotos, casa.
 
@@ -79,8 +76,6 @@ Y eso… / no es ni la **mitad**. //
 
 Se llama **Coherence**. /
 
-[OPINIÓN JOTA] /
-
 ¿Tú habrías ido a esa **casa**?
 ```
 
@@ -89,7 +84,7 @@ Se llama **Coherence**. /
 - H3: Si solo esa casa tiene luz… / **no vayas**.
 - H4: Ocho amigos se quedan a oscuras… / bajo un **cometa**.
 
-Voz limpia, sin filtros, al frente. Tono cercano y bajo, de amigo que cuenta algo raro que pasó de noche. El nombre de la película se dice en voz alta una vez (38 s) y se ve en grande dos veces (12,4 s y 38–42,3 s). La plataforma **no se dice en la voz** (va solo en la placa), así si cambia no hay que regrabar.
+Voz limpia, sin filtros, al frente. Tono cercano y bajo, de amigo que cuenta algo raro que pasó de noche. El nombre de la película se dice en voz alta una vez (38 s) y se ve en grande dos veces (12,4 s y de 38 s hasta el loop). La plataforma **no se dice en la voz** (va solo en la placa), así si cambia no hay que regrabar.
 
 ---
 

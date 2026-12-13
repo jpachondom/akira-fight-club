@@ -164,13 +164,12 @@ El primer planeta tiene un problema: [pause] cada hora ahí… [whispers] son si
 ## 5. Coherence — "¿Quién sacó estas fotos?" (Videoclub64 v3)
 
 **Voz:** David (la misma de Interestelar) · **Modelo:** Eleven v3 · **Stability:** Natural.
-Tono: bajo, cercano, intrigado. Misterio, no terror. Apunta a **~41 s** para el cuerpo (el video dura 45,1 s con el espacio de [OPINIÓN JOTA]).
+Tono: bajo, cercano, intrigado. Misterio, no terror. Apunta a **~41 s** (el video dura 42,2 s).
 
 **Cómo entregarlo (para que yo sincronice):**
 1. Genera el **cuerpo con H1** (bloque A) y guárdalo como `videos/2026-12-13-coherence-teaser/audio/voz.mp3` (o `.wav`).
 2. Genera los **ganchos H2, H3 y H4** (bloque B) por separado: `audio/hook_H2.mp3`, `hook_H3.mp3`, `hook_H4.mp3`. Cada uno debe durar ≤ 3 s.
-3. Deja un silencio de ~3 s donde dice [OPINIÓN JOTA] (o graba tu opinión ahí con tu voz).
-4. Yo mido cada frase en el audio, ajusto los subtítulos y los cortes, y vuelvo a renderizar las 4 versiones.
+3. Yo mido cada frase en el audio, ajusto los subtítulos y los cortes, y vuelvo a renderizar las 4 versiones.
 
 ### A · Cuerpo con gancho H1
 
@@ -193,9 +192,7 @@ Adentro hay fotos. [pause] Fotos de ellos ocho. [pause] Con números escritos at
 [curious] Y ahí empiezan las preguntas. ¿Quién vive en esa casa? [pause] ¿Y por qué tiene fotos suyas?
 [softly] Y eso… no es ni la mitad. [long pause]
 
-[serious] Se llama Coherence.
-
-[OPINIÓN JOTA — 3 segundos de silencio, o tu voz]
+[serious] Se llama Coherence. [pause]
 
 [curious] ¿Tú habrías ido a esa casa?
 ```

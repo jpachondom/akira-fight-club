@@ -24,7 +24,6 @@ Este documento es la referencia para CADA video nuevo (YouTube Shorts + Reels de
   - Giro (8–12 s).
   - Llamado a seguir (20–25 s).
   - Cierre (pregunta o "guárdalo").
-  - Espacios [OPINIÓN JOTA] para que Jota ponga su opinión.
   - Indicación de imagen/escena para cada bloque.
 - Texto de portada (primer cuadro): máx. 5 palabras, igual en YouTube e Instagram.
 - Título de YouTube: el gancho, no "Película + año". Máx. 60 caracteres.
@@ -47,7 +46,7 @@ Este documento es la referencia para CADA video nuevo (YouTube Shorts + Reels de
 | 3–8 s | Se responde a medias la promesa. |
 | 8–12 s | Giro: dato que sorprende o "pero lo peor no era eso…". Sin corte brusco entre gancho y resumen. |
 | 20–25 s | "Esto es Videoclub64: joyitas del cine. Sígueme." (máx. 3 s) |
-| Resto | Historia + [OPINIÓN JOTA]. |
+| Resto | Historia (sin [OPINIÓN JOTA]: eliminado en dic 2026). |
 | Final | Pregunta o "guárdalo". Que el final empalme con el inicio para que el video se repita. |
 
 - Duración objetivo: 40–50 s.
