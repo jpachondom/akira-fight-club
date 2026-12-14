@@ -130,7 +130,9 @@ function face(spec, expr) {
     else { g.fillRect(14, by, 14, 3); g.fillRect(36, by, 14, 3); }
     // ojos
     const ey = 28;
-    if (expr === "closed") { g.fillStyle = "rgba(60,30,20,.8)"; g.fillRect(15, ey + 1, 12, 2); g.fillRect(37, ey + 1, 12, 2); }
+    if (expr === "shock") { for (const ex of [21, 43]) { g.fillStyle = "#f4f1ea"; g.fillRect(ex - 7, ey - 5, 14, 11); g.fillStyle = spec.eye || "#3b2a1e"; g.fillRect(ex - 2, ey - 2, 4, 4); } }
+    else if (expr === "love") { g.fillStyle = "#e0306a"; for (const ex of [21, 43]) { g.fillRect(ex - 6, ey - 3, 5, 4); g.fillRect(ex + 1, ey - 3, 5, 4); g.fillRect(ex - 5, ey + 1, 10, 3); g.fillRect(ex - 2, ey + 4, 4, 2); } }
+    else if (expr === "closed") { g.fillStyle = "rgba(60,30,20,.8)"; g.fillRect(15, ey + 1, 12, 2); g.fillRect(37, ey + 1, 12, 2); }
     else for (const ex of [21, 43]) { g.fillStyle = "#f4f1ea"; g.fillRect(ex - 6, ey - 2, 12, 6); g.fillStyle = spec.eye || "#3b2a1e"; g.fillRect(ex - 3, ey - 2, 6, 6); g.fillStyle = "#000"; g.fillRect(ex - 1, ey, 2, 2); }
     if (spec.glasses) { g.strokeStyle = "#1b1b1b"; g.lineWidth = 2; g.strokeRect(12, 23, 18, 12); g.strokeRect(34, 23, 18, 12); g.fillStyle = "#1b1b1b"; g.fillRect(30, 27, 4, 2); }
     // nariz y mejillas
@@ -138,7 +140,9 @@ function face(spec, expr) {
     if (spec.blush) { g.fillStyle = "rgba(220,90,90,.3)"; g.fillRect(11, 38, 9, 5); g.fillRect(44, 38, 9, 5); }
     // boca
     g.fillStyle = spec.lip || "#7a3a2c";
-    if (expr === "grin") { g.fillStyle = "#3a1410"; g.beginPath(); g.moveTo(18, 49); g.quadraticCurveTo(32, 62, 46, 49); g.closePath(); g.fill(); g.fillStyle = "#f2efe6"; g.fillRect(21, 50, 22, 3); }
+    if (expr === "shock") { g.fillStyle = "#3a1410"; g.fillRect(27, 47, 10, 11); }
+    else if (expr === "love") { g.fillStyle = "rgba(230,80,110,.45)"; g.fillRect(9, 37, 12, 6); g.fillRect(43, 37, 12, 6); g.fillStyle = spec.lip || "#7a3a2c"; g.fillRect(23, 51, 18, 2); g.fillRect(21, 49, 3, 2); g.fillRect(40, 49, 3, 2); }
+    else if (expr === "grin") { g.fillStyle = "#3a1410"; g.beginPath(); g.moveTo(18, 49); g.quadraticCurveTo(32, 62, 46, 49); g.closePath(); g.fill(); g.fillStyle = "#f2efe6"; g.fillRect(21, 50, 22, 3); }
     else if (expr === "smile") { g.fillRect(23, 51, 18, 2); g.fillRect(21, 49, 3, 2); g.fillRect(40, 49, 3, 2); }
     else g.fillRect(24, 51, 16, 3);
     if (spec.mustache) { g.fillStyle = typeof spec.mustache === "string" ? spec.mustache : "#e0e0e0"; g.fillRect(21, 45, 22, 4); }
@@ -192,12 +196,18 @@ const KINDS = {
   beth: { coat: "#a03a5a", pants: "#2a2a30", hair: "#8a3a1a", hl: "part", h: .93, curly: true, blush: true },
   amir: { coat: "#c8c0b0", pants: "#3a4a6a", hair: "#141010", hl: "side", h: 1.02, skin: "#a8744e" },
   laurie: { coat: "#6a8ac0", pants: "#e8e0d0", hair: "#6a4a2a", hl: "part", h: .93, long: true },
+  // Volver al futuro (1985): referencias, no copias
+  marty: { coat: "#c8282a", lap: "#4a6a9a", shirt: "#8aa0c0", pants: "#5a6e94", hair: "#5a3a20", hl: "side", h: .98, vest: true },
+  lorraine: { coat: "#e8a0b8", pants: "#e8a0b8", hair: "#6a3a1e", hl: "part", h: .93, long: true, dress: true, lip: "#c04050", eye: "#4a6a3a" },
+  george: { coat: "#d8d0b0", pants: "#4a4a4a", shirt: "#f0f0e8", hair: "#2a2018", hl: "side", h: 1.02, glasses: true },
+  hermano: { coat: "#8a7a5a", pants: "#3a3a40", hair: "#4a3020", hl: "side", h: .96 },
+  hermana: { coat: "#a05a8a", pants: "#3a3a40", hair: "#7a4a20", hl: "part", h: .92, long: true },
 };
 
 export function persona(kind) {
   const P = KINDS[kind], s = P.h, g = new THREE.Group();
   const hairM = mat(0xffffff, { map: plain(P.hair) }), skinM = mat(0xffffff, { map: plain(P.skin || SK.a) });
-  const faces = { neutral: face(P, "neutral"), smile: face(P, "smile"), grin: face(P, "grin"), closed: face(P, "closed") };
+  const faces = { neutral: face(P, "neutral"), smile: face(P, "smile"), grin: face(P, "grin"), closed: face(P, "closed"), shock: face(P, "shock"), love: face(P, "love") };
   const faceM = mat(0xffffff, { map: faces.neutral });
   const coatM = mat(0xffffff, { map: cloth(P.coat) });
   const frontM = mat(0xffffff, { map: cloth(P.coat, { lapels: P.lap, shirt: P.shirt, tie: P.tie, sweaterMark: P.sweater, collar: P.dress ? "#ffffff" : null }) });
