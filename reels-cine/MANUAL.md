@@ -58,6 +58,7 @@ Este documento es la referencia para CADA video nuevo (YouTube Shorts + Reels de
 - Efectos de sonido en cada momento clave: golpe en el gancho, "whoosh" en cambios de escena, sonido ambiente de la película (viento, pasos, radio solo si es parte de la escena y brevísimo).
 - Un "sting" o golpe sonoro en el giro (8–12 s).
 - Sin silencios de más de 1 s.
+- **Texto para ElevenLabs con tonalidades (dic 2026, pedido de Jota):** se escribe con etiquetas de tono de Eleven v3 en inglés y entre corchetes (`[whispers]`, `[softly]`, `[sad]`, `[excited]`, `[dramatic tone]`, `[warmly]`, `[pause]`, `[sighs]`), una por frase o cambio de emoción. Se genera con el modelo **Eleven v3** (los otros leen las etiquetas en voz alta). Siguen valiendo: números en palabras, títulos escritos como se pronuncian (avisar cuáles) y nada de emojis ni hashtags. Reemplaza la regla anterior de "sin corchetes".
 
 ## 5. Para que llame más la atención (visual)
 - Movimiento siempre: la cámara nunca quieta (acercamientos lentos, paneos, empujes). Nada de planos fijos más de 2–3 s.

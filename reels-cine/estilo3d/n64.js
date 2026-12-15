@@ -202,6 +202,13 @@ const KINDS = {
   george: { coat: "#d8d0b0", pants: "#4a4a4a", shirt: "#f0f0e8", hair: "#2a2018", hl: "side", h: 1.02, glasses: true },
   hermano: { coat: "#8a7a5a", pants: "#3a3a40", hair: "#4a3020", hl: "side", h: .96 },
   hermana: { coat: "#a05a8a", pants: "#3a3a40", hair: "#7a4a20", hl: "part", h: .92, long: true },
+  // Up (2009): referencias, no copias
+  carl: { coat: "#6e6a66", lap: "#5a5652", shirt: "#f0ede4", tie: "#1a1a1a", pants: "#4a4846", hair: "#ecebe6", hl: "receding", h: .9, glasses: true, brow: "#d8d6d0", skin: SK.pale },
+  carlJoven: { coat: "#8a6e52", lap: "#74593f", shirt: "#f2eee2", tie: "#2a1a12", pants: "#4a3a2e", hair: "#3a2a1c", hl: "side", h: .98, glasses: true },
+  ellie: { coat: "#e07a5a", pants: "#e07a5a", hair: "#9a4a22", hl: "part", h: .93, long: true, dress: true, lip: "#b84040", blush: true },
+  ellieVieja: { coat: "#9a7ab0", pants: "#9a7ab0", hair: "#d8d4cc", hl: "part", h: .9, long: true, dress: true, lip: "#a05050", blush: true, skin: SK.pale, brow: "#bdb8b0" },
+  ellieNina: { coat: "#4a6aa8", pants: "#3a5488", hair: "#9a4a22", hl: "bangs", h: .62, cap: "#7a5434", blush: true, eye: "#3a2a1e" },
+  russell: { coat: "#e0b04a", pants: "#4a5a3a", tie: "#e06020", hair: "#1a1410", hl: "bowl", h: .62, skin: "#d8a878", cap: "#c8a868", blush: true, eye: "#2a1a10" },
 };
 
 export function persona(kind) {

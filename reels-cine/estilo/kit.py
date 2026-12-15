@@ -324,6 +324,30 @@ def sfx(kind, rng=np.random.default_rng(1)):
         out /= np.abs(out).max() + 1e-9
         rum = np.sin(2 * np.pi * (32 + 6 * tt) * tt) * 0.5
         return (out * 0.8 + rum) * np.minimum(1, tt / 1.2) * _env(n, 0.0, 1.5) * 0.45
+    if kind == "page":  # hoja de papel que se da vuelta (0,4 s)
+        n = int(0.4 * SR); x = rng.standard_normal(n); out = np.zeros(n); a = 0.0
+        for i in range(n):
+            a += 0.25 * (x[i] - a); out[i] = x[i] - a
+        tt = np.arange(n) / SR
+        return out / (np.abs(out).max() + 1e-9) * np.sin(np.pi * tt / 0.4) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 18 * tt)) * 0.16
+    if kind == "shutter":  # clic de cámara de fotos
+        n = int(0.12 * SR); tt = np.arange(n) / SR
+        c = lambda d: np.where(tt >= d, rng.standard_normal(n) * np.exp(-(tt - d) * 160), 0)
+        return (c(0) + 0.7 * c(0.06)) * 0.22
+    if kind == "creak":  # madera que cruje (1 s)
+        n = int(1.0 * SR); tt = np.arange(n) / SR
+        f = 180 + 60 * np.sin(2 * np.pi * 1.3 * tt)
+        s = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (rng.random(n) < 0.35)
+        return s * _env(n, 0.1, 0.4) * 0.06
+    if kind == "cajita":  # 6 s de cajita musical original (vals lento, arpegios en fa mayor)
+        n = int(6 * SR); tt = np.arange(n) / SR; out = np.zeros(n)
+        notas = [349.2, 440, 523.3, 440, 392, 466.2, 587.3, 466.2, 349.2, 440, 523.3, 698.5, 659.3, 523.3, 392, 349.2, 440, 349.2]
+        for k, f in enumerate(notas):
+            d = k / 3.0; i = int(d * SR); m = min(n - i, int(1.6 * SR))
+            if m <= 0: break
+            q = np.arange(m) / SR
+            out[i:i + m] += (np.sin(2 * np.pi * f * q) + .3 * np.sin(2 * np.pi * f * 2.01 * q) + .1 * np.sin(2 * np.pi * f * 3.98 * q)) * np.exp(-q * 3.2)
+        return out * _env(n, 0.01, 1.0) * 0.07
     raise ValueError(kind)
 
 
