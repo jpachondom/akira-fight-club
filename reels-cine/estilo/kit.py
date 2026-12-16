@@ -348,6 +348,29 @@ def sfx(kind, rng=np.random.default_rng(1)):
             q = np.arange(m) / SR
             out[i:i + m] += (np.sin(2 * np.pi * f * q) + .3 * np.sin(2 * np.pi * f * 2.01 * q) + .1 * np.sin(2 * np.pi * f * 3.98 * q)) * np.exp(-q * 3.2)
         return out * _env(n, 0.01, 1.0) * 0.07
+    if kind == "breath":  # inhalación agitada (0,7 s): ruido filtrado que sube y corta
+        n = int(0.7 * SR); x = rng.standard_normal(n); out = np.zeros(n); a = 0.0; b = 0.0
+        for i in range(n):
+            a += 0.18 * (x[i] - a); b += 0.04 * (a - b); out[i] = a - b
+        tt = np.arange(n) / SR
+        return out / (np.abs(out).max() + 1e-9) * np.sin(np.pi * np.minimum(tt / 0.62, 1)) ** 1.5 * 0.22
+    if kind == "knock":  # puño contra vidrio grueso (0,3 s)
+        n = int(0.3 * SR); tt = np.arange(n) / SR
+        thud = np.sin(2 * np.pi * 95 * tt) * np.exp(-tt * 28)
+        ring = (np.sin(2 * np.pi * 1450 * tt) + .6 * np.sin(2 * np.pi * 2210 * tt)) * np.exp(-tt * 35) * 0.25
+        return (thud + ring + rng.standard_normal(n) * np.exp(-tt * 120) * 0.3) * 0.45
+    if kind == "squeak":  # chillido corto de ratón (0,15 s)
+        n = int(0.15 * SR); tt = np.arange(n) / SR
+        f = 3800 + 900 * np.sin(2 * np.pi * 14 * tt)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, 0.01, 0.06) * 0.05
+    if kind in ("spot", "spotoff"):  # foco de estudio que se enciende / apaga: clac + zumbido
+        n = int(0.6 * SR); tt = np.arange(n) / SR
+        clack = rng.standard_normal(n) * np.exp(-tt * 90) * 0.5 + np.sin(2 * np.pi * 120 * tt) * np.exp(-tt * 25) * 0.4
+        buzz = np.sin(2 * np.pi * 100 * tt) * 0.06 * (np.exp(-tt * 3) if kind == "spot" else np.exp(-tt * 12))
+        return (clack + buzz) * 0.5
+    if kind == "clap":  # claqueta de cine
+        n = int(0.25 * SR); tt = np.arange(n) / SR
+        return (rng.standard_normal(n) * np.exp(-tt * 70) + np.sin(2 * np.pi * 420 * tt) * np.exp(-tt * 40) * 0.5) * 0.55
     raise ValueError(kind)
 
 

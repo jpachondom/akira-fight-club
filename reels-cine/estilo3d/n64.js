@@ -209,6 +209,11 @@ const KINDS = {
   ellieVieja: { coat: "#9a7ab0", pants: "#9a7ab0", hair: "#d8d4cc", hl: "part", h: .9, long: true, dress: true, lip: "#a05050", blush: true, skin: SK.pale, brow: "#bdb8b0" },
   ellieNina: { coat: "#4a6aa8", pants: "#3a5488", hair: "#9a4a22", hl: "bangs", h: .62, cap: "#7a5434", blush: true, eye: "#3a2a1e" },
   russell: { coat: "#e0b04a", pants: "#4a5a3a", tie: "#e06020", hair: "#1a1410", hl: "bowl", h: .62, skin: "#d8a878", cap: "#c8a868", blush: true, eye: "#2a1a10" },
+  // Oxígeno (2021): referencias, no copias
+  liz: { coat: "#c8d4dc", pants: "#b8c4cc", shirt: "#dfe8ee", hair: "#c8a46a", hl: "part", h: .95, long: true, skin: SK.pale, eye: "#3a5a7a", lip: "#b86a6a" },
+  lizLab: { coat: "#f2f2ee", lap: "#e2e2dc", shirt: "#c8d4dc", pants: "#5a6070", hair: "#c8a46a", hl: "part", h: .95, long: true, skin: SK.pale, eye: "#3a5a7a", lip: "#b86a6a" },
+  actrizA: { coat: "#2a2a3a", pants: "#2a2a3a", hair: "#4a2e1a", hl: "part", h: .95, long: true, eye: "#3a2a1e", lip: "#a04050" },
+  actrizB: { coat: "#3a3a40", pants: "#1e1e22", hair: "#1a1410", hl: "part", h: .95, long: true, skin: SK.pale, eye: "#3a4a5a" },
 };
 
 export function persona(kind) {

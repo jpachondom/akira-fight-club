@@ -211,3 +211,33 @@ H4: [softly] Ocho amigos se quedan a oscuras… bajo un cometa.
 
 ### Si no tienes Eleven v3
 Con **Multilingual v2** las etiquetas no funcionan (las lee en voz alta). En ese caso borra todo lo que está entre corchetes. Para las pausas, usa los `…` y puntos que ya tiene el texto, o el tag `<break time="1.0s" />` donde dice `[long pause]`.
+
+---
+
+## 6. Oxígeno — "No grites… te queda poco aire" (Videoclub64 v3, 48 s tras recortar pausas)
+
+Tono general: susurro y urgencia en el encierro; dramático en el giro; cálido en el llamado a seguir; pícaro en el cierre. Nombres escritos como se pronuncian: An Jázawei (Anne Hathaway), Nuumi Rapás (Noomi Rapace), Melaní Lorán (Mélanie Laurent).
+
+```
+[whispers] No grites… [pause] te queda poco aire. [pause]
+
+[nervous] Una mujer despierta encerrada en una cápsula. [pause] No recuerda cómo llegó… [pause] ni siquiera su nombre.
+
+[serious] Solo le habla la computadora. [pause] Y el oxígeno se está acabando.
+
+[dramatic tone] Pero lo peor no es el aire… [long pause] [whispers] es lo que empieza a recordar.
+
+[nervous] Ratones de laboratorio. [pause] Un hospital. [pause] Y el aire… sigue bajando.
+
+[warmly] Esto es Videoclub sesenta y cuatro: joyitas del cine. Sígueme. [pause]
+
+[curious] Un dato: este papel era para An Jázawei. [pause] Después, para Nuumi Rapás. [pause] Al final lo hizo Melaní Lorán… [pause] casi toda la película sola, y acostada.
+
+[serious] La filmaron en París, en plena pandemia… [pause] entre una ola de contagios y la siguiente.
+
+[serious] La película es Oxígeno. [pause] Está en Netflix.
+
+[mischievously] Mándasela a quien se pone nervioso en lugares cerrados… [pause] [whispers] y dile que no grite… te queda poco aire.
+```
+
+> La toma de David salió de 54 s: las pausas se recortaron a ~0,2 s y se aceleró un 8 % sin cambiar el tono.
