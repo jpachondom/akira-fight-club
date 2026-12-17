@@ -7,3 +7,4 @@ render/
 previews/
 __pycache__/
 *.pyc
+audio/comparar/
