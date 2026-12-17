@@ -1,0 +1,9 @@
+audio/*.wav
+audio/*.m4a
+audio/df/
+audio/*.log
+audio/hook_words.json
+render/
+previews/
+__pycache__/
+*.pyc
