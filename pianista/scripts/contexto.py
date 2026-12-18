@@ -127,28 +127,31 @@ def foto(k):
         _img[k] = im
     return _img[k]
 
-_bg = {}
-def foto_frame(k, p, z=(1.03, 1.08), cy=0.5, idx=0):
+ZOOM = 0.025   # zoom total por plano: mínimo, parejo, sin paneo
+_bg, _fg = {}, {}
+def foto_frame(k, p, z=(1.0, 1.0), cy=0.5, idx=0):
     im = foto(k); iw, ih = im.size
-    if iw / ih < 1.25:      # vertical o casi cuadrada: fondo desenfocado EN MOVIMIENTO + foto nítida
+    p = min(max(p, 0.0), 1.0)
+    if iw / ih < 1.25 or iw < 1000:   # vertical o chica: foto nítida QUIETA, solo el fondo desenfocado se mueve
         if k not in _bg:
-            zz = max(W * 1.25 / iw, H * 1.25 / ih)
-            b = im.resize((int(iw * zz), int(ih * zz)), Image.BICUBIC).filter(ImageFilter.GaussianBlur(36))
-            _bg[k] = np.asarray(b, np.float32) / 255 * 0.42
-        b = _bg[k]; bh, bw = b.shape
+            zz = max(W * 1.35 / iw, H * 1.35 / ih)
+            _bg[k] = im.resize((max(1, int(iw * zz / 4)), max(1, int(ih * zz / 4))), Image.BICUBIC).filter(ImageFilter.GaussianBlur(9))
+        b = _bg[k]; bw, bh = b.size; cw, ch = bw / 1.35, bh / 1.35
         sgn = 1 if idx % 2 == 0 else -1
-        ox = int((bw - W) * (0.5 + 0.45 * sgn * (ease(p) - 0.5))); oy = int((bh - H) * (0.5 - 0.3 * (ease(p) - 0.5)))
-        out = b[oy:oy + H, ox:ox + W].copy()
-        hh = int(min(H * 0.92, ih * 2.6) * (1 + 0.05 * p)); ww = int(iw * hh / ih)  # fotos chicas: no agrandar de más
-        if ww > W * 0.9: ww = int(W * 0.9); hh = int(ih * ww / iw)
-        fg = np.asarray(im.resize((ww, hh), Image.LANCZOS), np.float32) / 255
+        ox = (bw - cw) * (0.5 + 0.45 * sgn * (p - 0.5)); oy = (bh - ch) * (0.5 - 0.3 * (p - 0.5))
+        out = np.asarray(b.resize((W, H), Image.BILINEAR, box=(ox, oy, ox + cw, oy + ch)), np.float32) / 255 * 0.42
+        if k not in _fg:
+            hh = int(min(H * 0.92, ih * 3.4)); ww = int(iw * hh / ih)
+            if ww > W * 0.9: ww = int(W * 0.9); hh = int(ih * ww / iw)
+            _fg[k] = np.asarray(im.resize((ww, hh), Image.LANCZOS), np.float32) / 255
+        fg = _fg[k]; hh, ww = fg.shape
         x0 = (W - ww) // 2; y0 = (H - hh) // 2
         out[y0:y0 + hh, x0:x0 + ww] = fg
         return out
-    zf = max(W / iw, H / ih) * (z[0] + (z[1] - z[0]) * ease(p) * 0.85 + (z[1] - z[0]) * 0.15 * p)
+    q = p if z[1] >= z[0] else 1 - p
+    zf = max(W / iw, H / ih) * (1 + ZOOM * q)
     cw, ch = W / zf, H / zf
-    px = 0.5 + (0.06 if idx % 3 == 0 else -0.06 if idx % 3 == 1 else 0) * (p - 0.5)
-    x0 = min(max(iw * px - cw / 2, 0), iw - cw); y0 = min(max(ih * cy - ch / 2, 0), ih - ch)
+    x0 = (iw - cw) / 2; y0 = min(max(ih * cy - ch / 2, 0), ih - ch)
     return np.asarray(im.resize((W, H), Image.BILINEAR if DRAFT else Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch)), np.float32) / 255
 
 _vid = {}
