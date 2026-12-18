@@ -91,3 +91,29 @@ Enviadas por el usuario (licencia por confirmar, él las revisa):
 - schindler_poster.jpg: póster de «La lista de Schindler» (Universal, 1993). CON DERECHOS DE AUTOR; aparece unos 4 s como referencia. Nunca usarlo en la miniatura.
 
 Aún sin foto: Varsovia antes de la guerra (por ahora va una calle de Varsovia de 1941).
+
+
+## Parte 2 completa: sin spoilers (render/02_sin_spoilers.mp4)
+
+Fotos de archivo nuevas (Wikimedia Commons, revisadas 2026-12-18). La de calle_bund es del Bundesarchiv: revisar su ficha, suele ser CC BY-SA 3.0 DE con crédito.
+
+| Clave | Archivo | Licencia | Fuente |
+|---|---|---|---|
+| muranow1945 | Muranów Warsaw Ghetto 1945.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Muran%C3%B3w_Warsaw_Ghetto_1945.jpg |
+| gesia | Gęsia Street in Warsaw after the war.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:G%C4%99sia_Street_in_Warsaw_after_the_war.jpg |
+| pawiak | Ruiny więzienia Pawiak po wojnie.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Ruiny_wi%C4%99zienia_Pawiak_po_wojnie.jpg |
+| ninos05 | Children in the Warsaw Ghetto 05.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Children_in_the_Warsaw_Ghetto_05.jpg |
+| calle_bund | Bundesarchiv Bild 101I-134-0766-06, Polen, Ghetto Warschau, Straßenszene.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-134-0766-06%2C_Polen%2C_Ghetto_Warschau%2C_Stra%C3%9Fenszene.jpg |
+| muro_swieto | Warsaw Ghetto wall (Świętokrzyska Street).jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Warsaw_Ghetto_wall_%28%C5%9Awi%C4%99tokrzyska_Street%29.jpg |
+| tramwaj | Tramwaj getto warszawskie 01.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Tramwaj_getto_warszawskie_01.jpg |
+| schultz | Warsaw Ghetto Schultz.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Warsaw_Ghetto_Schultz.jpg |
+
+Clips Mixkit nuevos (Mixkit Stock Video Free License, revisada en la ficha de cada uno):
+- View from a window of the night outside (3978)
+- Window on a rainy day (2846)
+- Glass hourglass close up on a black background (28889)
+- Sand falling from an hourglass on a black background (28901)
+- Slowly approaching a clock on a black background (28897)
+
+Reusadas solo dentro de esta parte (no salen en el gancho ni en el contexto): brody2002 (CC BY-SA 2.5, Rita Molnár, con crédito), oscar_web y palma_web (enviadas por el usuario, sin licencia clara).
+Música, tic-tac, latido y clic: sintetizados por nosotros (piano provisorio).

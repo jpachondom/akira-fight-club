@@ -26,4 +26,4 @@ if __name__=="__main__":
     lista=json.load(open(sys.argv[1])); out=sys.argv[2]
     for k,fn in lista.items():
         ext=os.path.splitext(fn)[1].lower().replace(".jpeg",".jpg")
-        print(k,bajar(fn,os.path.join(out,k+ext)),fn,flush=True); time.sleep(20)
+        print(k,bajar(fn,os.path.join(out,k+ext)),fn,flush=True); time.sleep(8)
