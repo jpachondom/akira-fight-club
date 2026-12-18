@@ -37,12 +37,12 @@ P = [
     # A familia
     (0.0, "film", "tmdb_11", dict(look="calido", z=(1.04, 1.10))),
     (V(2.46), "film", "tmdb_33", dict(look="calido")),
-    (V(4.66), "arch", ["szpilmanowie", "goldfeder_szpilman"], dict(z=(1.02, 1.07))),
+    (V(4.66), "arch", "szpilmanowie", {}),
     (V(7.30), "film", "tmdb_14", dict(look="calido", z=(1.08, 1.03))),
     # B café y hambre
     (V(11.40), "film", "tmdb_7", dict(look="color")),
     (V(13.10), "film", "tmdb_1", dict(look="color", z=(1.03, 1.09))),
-    (V(14.90), "arch", ["goldfeder_szpilman", "cafe_nowoczesna"], {}),
+    (V(14.90), "arch", "u_szp_piano", {}),
     (V(17.70), "film", "tmdb_22", dict(look="color")),
     (V(19.70), "film", "tmdb_25", dict(look="lavado", z=(1.09, 1.03))),
     # C Umschlagplatz
@@ -50,48 +50,48 @@ P = [
     (V(25.00), "film", "pc_multitud", dict(look="lavado")),
     (V(28.00), "film", "tmdb_27", dict(look="lavado", z=(1.03, 1.10))),
     (V(30.70), "caramelo", None, {}),
-    (V(34.30), "film", "tmdb_21", dict(look="lavado", z=(1.09, 1.03))),
-    (V(37.60), "arch", ["s26537", "ipn23"], dict(z=(1.02, 1.08))),
+    (V(34.30), "arch", "s26537", dict(z=(1.02, 1.10))),
+    (V(40.75), "film", "pc_rostro", dict(look="oscuro", z=(1.02, 1.07))),
     (V(43.80), "negro", None, {}),
     # D nadie se despide
     (V(45.95), "film", "tmdb_2", dict(look="oscuro", z=(1.03, 1.08))),
     (V(49.70), "film", "tmdb_6", dict(look="oscuro", z=(1.02, 1.09))),
     (V(53.70), "film", "tmdb_8", dict(look="oscuro")),
-    (V(58.00), "film", "pc_rostro", dict(look="oscuro", z=(1.02, 1.07))),
+    (V(58.00), "film", "tmdb_21", dict(look="oscuro", z=(1.08, 1.03))),
     # E escondite y levantamiento del gueto
-    (G(62.25), "arch", ["ipn12", "s26546", "ipn23"], {}),
+    (G(62.25), "arch", "u_stroop_calle", {}),
     (V(66.10), "film", "tmdb_26", dict(look="oscuro", z=(1.03, 1.09))),
-    (V(70.60), "arch", ["s26534", "s26552", "ipn20"], dict(cap=("Levantamiento del gueto, 1943", V(71.2)))),
-    (V(74.30), "arch", ["s26552", "s26559", "ipn29"], {}),
-    (V(76.30), "arch", ["s26559", "ipn29", "ipn25"], dict(z=(1.08, 1.02))),
-    (V(78.30), "arch", ["s10501", "ipn39"], dict(z=(1.02, 1.06))),
+    (V(70.60), "arch", "s26534", dict(cap=("Levantamiento del gueto, 1943", V(71.2)))),
+    (V(74.30), "arch", "s10501", dict(z=(1.02, 1.12))),
     # F piano en el aire
     (V(80.65), "film", "pc_teclas", dict(look="luz", z=(1.02, 1.08))),
     (V(84.75), "film", "tmdb_17", dict(look="luz")),
     (V(87.90), "film", "pc_manos", dict(look="luz", z=(1.02, 1.07), cy=0.45)),
     # G 1944
-    (G(91.86), "arch", ["ksiazeca1945", "aleje1945", "saski1944"], dict(cap=("Varsovia, 1944", V(92.3)))),
-    (V(95.00), "arch", ["saski1944", "sienna"], dict(z=(1.08, 1.02))),
+    (G(91.86), "arch", "u_prudential1944", dict(cap=("Varsovia, 1944", V(92.3)))),
+    (V(95.00), "arch", "u_prudential_ruina", {}),
     (V(97.50), "film", "tmdb_4", dict(look="frio")),
     (V(99.90), "film", "pc_ruinas", dict(look="frio", z=(1.02, 1.08))),
     # H la escena
     (G(103.59), "negro", None, {}),
-    (V(103.59) - 0.3, "film", "tmdb_12", dict(look="noche", z=(1.02, 1.09))),
+    (V(103.59) - 0.3, "film", "tmdb_12", dict(look="noche", z=(1.02, 1.07))),
+    (V(106.40), "film", "u_lata", dict(look="noche")),
     (V(108.60), "film", "tmdb_19", dict(look="noche", cx=0.74, cy=0.36, z=(1.3, 1.5), cap=("Wilm Hosenfeld", V(110.3)))),
     (V(112.56), "film", "tmdb_29", dict(look="noche", z=(1.02, 1.06))),
     # I "toque" -> Balada n.º 1
     (G(117.18), "film", "pc_piano_oficial", dict(look="ambar", z=(1.02, 1.08))),
     (V(120.24), "film", "tmdb_5", dict(look="ambar")),
     (V(122.83), "film", "pc_toca", dict(look="ambar")),
-    (V(126.84), "arch", ["aleje1945", "ksiazeca1945", "sienna"], dict(cap=("Varsovia, enero de 1945", V(127.2)))),
+    (V(126.84), "arch", "sienna", dict(cap=("Varsovia, enero de 1945", V(127.2)))),
     # J el abrigo
-    (G(129.93), "film", "tmdb_9", dict(look="lavado", z=(1.02, 1.09))),
-    (V(135.60), "arch", ["sienna", "saski1944"], dict(z=(1.07, 1.02))),
+    (G(129.93), "film", "tmdb_9", dict(look="lavado", z=(1.02, 1.10))),
     # K Hosenfeld
-    (G(138.63), "arch", ["hosenfeld", "szp_tablica"], dict(cap=("Wilm Hosenfeld (1895-1952)", V(139.2)))),
-    (V(144.43), "arch", ["szp_tablica", "cafe_nowoczesna"], {}),
+    (G(138.63), "film", "u_hosenfeld_prisionero", dict(look="lavado", z=(1.02, 1.08))),
+    (V(141.50), "arch", "u_hosenfeld", dict(cap=("Wilm Hosenfeld (1895-1952)", V(141.9)))),
+    (V(144.43), "arch", "u_szp_piano_posguerra", {}),
     # L opinión
-    (G(147.05), "arch", ["polanski_cc"], {}),
+    (G(147.05), "film", "u_polanski_set", dict(look="color")),
+    (V(150.40), "film", "u_polanski_calle", dict(look="color")),
     (G(152.20), "negro", None, {}),
     (V(154.50), "film", "pc_dos", dict(look="oscuro", z=(1.03, 1.08))),
     (V(158.60), "film", "tmdb_31", dict(look="oscuro", z=(1.02, 1.10))),
@@ -183,7 +183,7 @@ def fondo_mov(k, p, sgn=1):
 def retrato(k, p, cx=0.5):
     im = img(k); iw, ih = im.size
     out = fondo_mov(k, p) * 0.45
-    hh = int(min(H * 0.92, ih * 2.6) * (1 + 0.03 * p)); ww = int(iw * hh / ih)
+    hh = int(min(H * 0.92, ih * 3.4) * (1 + 0.03 * p)); ww = int(iw * hh / ih)
     fg = np.asarray(im.resize((ww, hh), Image.LANCZOS), np.float32) / 255
     x0 = int(W * cx - ww / 2); y0 = (H - hh) // 2
     ys, xs = slice(max(y0, 0), min(y0 + hh, H)), slice(max(x0, 0), min(x0 + ww, W))
@@ -191,7 +191,7 @@ def retrato(k, p, cx=0.5):
     return out
 def foto_auto(k, p, o, idx):
     iw, ih = img(k).size
-    if iw / ih < 1.25: return retrato(k, p, 0.5)
+    if iw / ih < 1.25 or iw < 1000: return retrato(k, p, 0.5)
     return llena(k, p, o.get("z", (1.03, 1.08)), o.get("cy", 0.5), o.get("cx", 0.5), idx)
 
 def caption(tn, o):

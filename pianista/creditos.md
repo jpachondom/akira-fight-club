@@ -117,3 +117,36 @@ Clips Mixkit nuevos (Mixkit Stock Video Free License, revisada en la ficha de ca
 
 Reusadas solo dentro de esta parte (no salen en el gancho ni en el contexto): brody2002 (CC BY-SA 2.5, Rita Molnár, con crédito), oscar_web y palma_web (enviadas por el usuario, sin licencia clara).
 Música, tic-tac, latido y clic: sintetizados por nosotros (piano provisorio).
+
+## Parte 3 completa: con spoilers (render/03_con_spoilers.mp4)
+
+Música: piano real de Chopin, grabaciones de Musopen, **CC0** (Internet Archive, item "musopen-chopin"):
+- Nocturno en do# menor, B. 49 (dos grabaciones: nocturno_1.mp3, nocturno_2.mp3)
+- Balada n.º 1 en sol menor, Op. 23 (balada1.mp3): la misma pieza que toca Szpilman frente a Hosenfeld en la película
+Zumbidos, pulsos, viento, notitas del caramelo y clic: sintetizados por nosotros.
+
+Fotogramas y afiches de la película (© Focus Features / StudioCanal, sacados de TMDB; rutas en assets/film/tmdb_rutas*.txt). Tienen copyright: solo fotogramas fijos, sin audio, como cita para comentario.
+- Fotogramas: tmdb_1, 2, 4, 5, 6, 7, 8, 9, 11, 12, 14, 17, 19, 21, 22, 23, 25, 26, 27, 29, 31, 33
+- Recortes de afiches: pc_manos, pc_ruinas, pc_teclas, pc_rostro, pc_piano_oficial, pc_multitud, pc_toca, pc_dos
+
+Archivo de Wikimedia Commons (dominio público, Informe Stroop, 1943):
+| Clave | Archivo |
+|---|---|
+| s10501 | Stroop Report - Warsaw Ghetto Uprising - 10501.jpg |
+| s26534 | Stroop Report - Warsaw Ghetto Uprising - 26534.jpg |
+| s26537 | Stroop Report - Warsaw Ghetto Uprising - 26537.jpg |
+| sienna | Ruins of Warsaw - Sienna 10.jpg (dominio público) |
+
+**Enviadas por el usuario: REVISAR LICENCIA** (assets/p3/):
+| Clave | Qué es | Nota |
+|---|---|---|
+| szpilmanowie | Familia Szpilman | En Commons hay una versión con CC BY-SA 4.0 (dar crédito) |
+| u_szp_piano | Szpilman al piano | origen desconocido |
+| u_szp_piano_posguerra | Szpilman al piano, posguerra | origen desconocido |
+| u_stroop_calle | Informe Stroop, calle en llamas (1943) | probablemente dominio público |
+| u_prudential1944 | Edificio Prudential bombardeado (1944) | probablemente dominio público (foto polaca de 1944) |
+| u_prudential_ruina | Edificio Prudential en ruinas | origen desconocido |
+| u_hosenfeld | Retrato de Wilm Hosenfeld | origen desconocido |
+| u_polanski_set, u_polanski_calle | Polanski y Brody en el rodaje | fotos de rodaje, con copyright |
+| u_lata | Fotograma: la lata de pepinillos | fotograma de la película |
+| u_hosenfeld_prisionero | Fotograma: Hosenfeld prisionero | fotograma de la película |
