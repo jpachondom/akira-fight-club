@@ -12,6 +12,13 @@ Regla: solo material con licencia clara. Lo que no la tenga se descarta.
 | Destroyed Warsaw, capital of Poland, January 1945.jpg | Maciej Świerczyński | 1945 | Public domain | https://commons.wikimedia.org/wiki/File%3ADestroyed_Warsaw%2C_capital_of_Poland%2C_January_1945.jpg |
 | Zygmunt column and royal castle - January 1945.jpg | Unknown authorUnknown author | 1945-01 | Public domain | https://commons.wikimedia.org/wiki/File%3AZygmunt_column_and_royal_castle_-_January_1945.jpg |
 
+| Adrien.Brody(cannesPH).jpg (Adrien Brody en Cannes 2002) | Rita Molnár | 2002 | CC BY-SA 2.5 (dar crédito en la descripción) | https://commons.wikimedia.org/wiki/File:Adrien.Brody(cannesPH).jpg |
+
+## PENDIENTES: sin licencia clara (solo para el preview, NO publicar)
+
+- Foto de estatuillas del Óscar (enviada por el usuario, origen web, sin licencia a la vista). Reemplazar por una de Commons: Category:Academy_Award_statuettes.
+- Foto de la Palma de Oro (enviada por el usuario, foto de prensa del trofeo actual de Chopard, no el de 2002). Reemplazar por una de Commons: Category:Palme_d'Or.
+
 ## Video de stock (Mixkit)
 
 Licencia: Mixkit Stock Video Free License (uso comercial gratis, sin atribución obligatoria). Revisada clip por clip el 2026-12-18.

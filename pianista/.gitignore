@@ -10,3 +10,5 @@ __pycache__/
 audio/comparar/
 audio/*.mp3
 assets/stock/*.mp4
+assets/archivo/oscar_web.jpg
+assets/archivo/palma_web.jpg

@@ -2,7 +2,7 @@
 Uso: python3 preview_sin_spoilers.py -> previews/03_sin_spoilers.mp4
 """
 import subprocess, math, os, numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = lambda *p: os.path.join(ROOT, *p)
@@ -104,6 +104,28 @@ def text_layer(items):
 def tracked(word, f, track):
     d = ImageDraw.Draw(Image.new("RGB", (8, 8))); return "".join(word)  # tracking simple vía espacios finos abajo
 
+def _foto(nombre): return Image.open(A("assets", "archivo", nombre)).convert("RGB")
+FOTOS = {k: _foto(v) for k, v in [("brody", "brody2002.jpg"), ("oscar", "oscar_web.jpg"), ("palma", "palma_web.jpg")]}
+_bg = {}
+def foto_llena(k, p, z0=1.03, z1=1.07, cy=0.5):
+    """Foto horizontal a pantalla completa con acercamiento muy lento (sin mover la pantalla)."""
+    im = FOTOS[k]; iw, ih = im.size; z = max(W / iw, H / ih) * (z0 + (z1 - z0) * p)
+    cw, ch = W / z, H / z; x0 = (iw - cw) / 2; y0 = min(max(ih * cy - ch / 2, 0), ih - ch)
+    return np.asarray(im.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch)), np.float32) / 255
+def foto_retrato(k, p):
+    """Foto vertical: fondo desenfocado de la misma foto + la foto nítida a la derecha."""
+    im = FOTOS[k]
+    if k not in _bg:
+        iw, ih = im.size; z = max(W / iw, H / ih)
+        b = im.resize((int(iw * z), int(ih * z)), Image.BICUBIC); b = b.crop(((b.width - W) // 2, (b.height - H) // 3, (b.width - W) // 2 + W, (b.height - H) // 3 + H))
+        _bg[k] = np.asarray(b.filter(ImageFilter.GaussianBlur(40)), np.float32) / 255 * 0.45
+    hh = int(H * (0.96 + 0.03 * p)); ww = int(im.width * hh / im.height)
+    fg = np.asarray(im.resize((ww, hh), Image.LANCZOS), np.float32) / 255
+    out = _bg[k].copy(); x0 = int(W * 0.60 - ww / 2); y0 = (H - hh) // 2
+    ys, xs = slice(max(y0, 0), min(y0 + hh, H)), slice(max(x0, 0), min(x0 + ww, W))
+    out[ys, xs] = fg[ys.start - y0:ys.stop - y0, xs.start - x0:xs.stop - x0]
+    return out
+
 fade = lambda tn, t0, d=0.35: float(np.clip((tn - t0) / d, 0, 1))
 
 def frame(i):
@@ -117,16 +139,16 @@ def frame(i):
         items += [("El pianista", serif(170), CREAM, W / 2, H / 2 + 20, fade(tn, T_TIT, 0.5), "ms"),
                   ("2002", serif(76), GOLD, W / 2, H / 2 + 120, fade(tn, T_2002), "ms")]
     elif tn < T_PELI:
-        a = clip("mixkit_3977.mp4", 2.0, tn - T_PROT); dark = 0.30
-        items += [("Adrien Brody", serif(150), CREAM, W / 2, H / 2 + 50, fade(tn, T_BRODY, 0.4), "ms")]
+        a = foto_retrato("brody", (tn - T_PROT) / (T_PELI - T_PROT)); dark = 0.0
+        items += [("Adrien Brody", serif(120), CREAM, W * 0.215, H / 2 + 40, fade(tn, T_BRODY, 0.4), "ms"),
+                  ("Cannes, 2002", serif_i(52), GOLD, W * 0.215, H / 2 + 115, fade(tn, T_BRODY + 0.5, 0.4), "ms")]
     elif tn < T_OSCAR:
-        a = clip("mixkit_50330.mp4", 2.0, tn - T_PELI); dark = 0.40
-        items += [("PALMA DE ORO", serif(130), GOLD, W / 2, H / 2 + 30, fade(tn, T_PALMA_W, 0.3), "ms"),
-                  ("Cannes", serif_i(64), CREAM, W / 2, H / 2 + 120, fade(tn, T_PALMA_W + 0.6, 0.3), "ms")]
-    elif tn < T_MAQ2:
-        a = clip("mixkit_10396.mp4", 2.0, tn - T_OSCAR); dark = 0.50; items += oscar
+        a = foto_llena("palma", (tn - T_PELI) / (T_OSCAR - T_PELI)); dark = 0.15
+        items += [("PALMA DE ORO", serif(110), GOLD, W / 2, H - 170, fade(tn, T_PALMA_W, 0.3), "ms"),
+                  ("Cannes", serif_i(58), CREAM, W / 2, H - 95, fade(tn, T_PALMA_W + 0.6, 0.3), "ms")]
     else:
-        a = clip("mixkit_10395.mp4", 2.0, tn - T_MAQ2); dark = 0.50; items += oscar
+        a = foto_llena("oscar", (tn - T_OSCAR) / (DUR - T_OSCAR)); dark = 0.30
+        items += [(s_, f_, c_, W * 0.20, y_, al_, "ms") for (s_, f_, c_, _x, y_, al_, _a) in oscar]
     arr = grade(a, dark) * vign
     if items:
         L = text_layer(items); arr = arr * (1 - L[..., 3:]) + L[..., :3] * L[..., 3:]
@@ -135,7 +157,7 @@ def frame(i):
     arr *= min(1, tn / 0.3) * min(1, (DUR - tn) / 0.9)
     return (np.clip(arr, 0, 1) * 255).astype(np.uint8)
 
-out = A("previews", "03_sin_spoilers_v2.mp4")
+out = A("previews", "03_sin_spoilers_v3.mp4")
 p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                       "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-pix_fmt", "yuv420p",
                       "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
