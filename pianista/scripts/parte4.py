@@ -57,6 +57,7 @@ P = [
     # 6 Polanski dirigió de memoria
     (G(71.19) + 0.15, "num", None, dict(n="6", linea="Polanski dirigió de memoria")),
     (V(74.2), "arch", ["krakow1942"], dict(cap=("Gueto de Cracovia, 1942", V(74.6)))),
+    (V(78.55), "arch", ["u_polanski_nino"], dict(cap=("Roman Polanski, niño", V(78.8)))),
     # 7 el nombre del oficial
     (G(81.01), "negro", None, {}),
     (V(82.7), "num", None, dict(n="7", linea="El nombre del oficial")),
