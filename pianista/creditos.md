@@ -26,7 +26,11 @@ Licencia: Mixkit Stock Video Free License (uso comercial gratis, sin atribución
 | Hands of a skillful musician playing a wooden piano (50330) | Mixkit Stock Video Free License | https://mixkit.co/free-stock-video/hands-of-a-skillful-musician-playing-a-wooden-piano-50330/ |
 | Leafing through a notebook with sheet music (41678) | Mixkit Stock Video Free License | https://mixkit.co/free-stock-video/leafing-through-a-notebook-with-sheet-music-41678/ |
 
-Descartado: Golden glow on a microphone (24621), tiene Mixkit Restricted License. También descartados por licencia restringida: 28421, 28418, 25478, 38817 (proyectores y sala de cine), 46383, 49326, 46353, 26708, 48494, 13898.
+| Typewriter viewed in great detail when typing (10396) | Mixkit Stock Video Free License | https://mixkit.co/free-stock-video/typewriter-viewed-in-great-detail-when-typing-10396/ |
+| Close-up view of a typewriter while a man works on it (10395) | Mixkit Stock Video Free License | https://mixkit.co/free-stock-video/close-up-view-of-a-typewriter-while-a-man-works-on-10395/ |
+| View of a window with a curtain (3977) | Mixkit Stock Video Free License | https://mixkit.co/free-stock-video/view-of-a-window-with-a-curtain-3977/ |
+
+Descartado: Golden glow on a microphone (24621), tiene Mixkit Restricted License. También descartados por licencia restringida: 28421, 28418, 25478, 38817 (proyectores y sala de cine), 46383, 49326, 46353, 26708, 48494, 13898, 28415, 28419, 49354, 47099, 21669.
 
 ## Tipografías
 

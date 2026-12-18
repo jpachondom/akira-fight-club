@@ -7,15 +7,16 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = lambda *p: os.path.join(ROOT, *p)
 W, H, FPS, SR = 1920, 1080, 30, 48000
-V_OFF, V_END = 278.40, 293.30          # segunda toma: "El pianista se estrenó en 2002 ... y mejor actor."
+V_OFF, V_END = 0.0, 12.23              # voz editada: sin el tropiezo "la protagonista, bueno..." y pausas de 0,4 s máx.
 DUR = (V_END - V_OFF) + 1.2
 rng = np.random.default_rng(11)
 
 # tiempos (= audio - V_OFF), Whisper sobre la voz mejorada
-T_TIT, T_2002 = 0.32, 1.34
-T_PROT, T_BRODY = 2.70, 5.40
-T_PALMA, T_OSCAR = 8.90, 10.80
-T_DIR, T_GUION, T_ACTOR = 11.76, 12.74, 14.02
+T_TIT, T_2002 = 0.10, 1.34
+T_PROT, T_BRODY = 2.40, 3.20
+T_PELI, T_PALMA_W, T_OSCAR = 6.30, 7.16, 8.20
+T_DIR, T_GUION, T_ACTOR = 9.20, 10.14, 11.44
+T_MAQ2 = 10.10
 
 # ---------------- audio ----------------
 n = int(DUR * SR); t = np.arange(n) / SR
@@ -35,7 +36,7 @@ def piano_note(freq, dur=3.0, vel=0.5):
 midi = lambda nn: 440 * 2 ** ((nn - 69) / 12)
 
 raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(V_OFF), "-t", str(V_END - V_OFF), "-i",
-                      A("audio", "voz_mejorada48k.wav"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
+                      A("audio", "voz_ed_sin_spoilers.wav"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
 v = np.frombuffer(raw, np.float32).astype(np.float64); f_ = int(0.12 * SR); v[-f_:] *= np.linspace(1, 0, f_)
 voice = np.zeros(n); voice[: len(v)] = v
 
@@ -107,25 +108,25 @@ fade = lambda tn, t0, d=0.35: float(np.clip((tn - t0) / d, 0, 1))
 
 def frame(i):
     tn = i / FPS; items = []; dark = 0.0
+    oscar = [("3 ÓSCAR", serif(160), GOLD, W / 2, H / 2 - 40, fade(tn, T_OSCAR + 0.06, 0.3), "ms"),
+             ("Mejor director", serif(60), CREAM, W / 2, H / 2 + 60, fade(tn, T_DIR), "ms"),
+             ("Mejor guion adaptado", serif(60), CREAM, W / 2, H / 2 + 135, fade(tn, T_GUION), "ms"),
+             ("Mejor actor", serif(60), CREAM, W / 2, H / 2 + 210, fade(tn, T_ACTOR), "ms")]
     if tn < T_PROT:
         a = clip("mixkit_2860.mp4", 1.0, tn); dark = 0.45
         items += [("El pianista", serif(170), CREAM, W / 2, H / 2 + 20, fade(tn, T_TIT, 0.5), "ms"),
                   ("2002", serif(76), GOLD, W / 2, H / 2 + 120, fade(tn, T_2002), "ms")]
-    elif tn < T_BRODY:
-        a = clip("mixkit_50330.mp4", 2.0, tn - T_PROT)
-    elif tn < T_PALMA:
-        a = clip("mixkit_41678.mp4", 2.0, tn - T_BRODY); dark = 0.35
-        items += [("Adrien Brody", serif(150), CREAM, W / 2, H / 2 + 50, fade(tn, T_BRODY + 0.1, 0.4), "ms")]
+    elif tn < T_PELI:
+        a = clip("mixkit_3977.mp4", 2.0, tn - T_PROT); dark = 0.30
+        items += [("Adrien Brody", serif(150), CREAM, W / 2, H / 2 + 50, fade(tn, T_BRODY, 0.4), "ms")]
     elif tn < T_OSCAR:
-        a = clip("mixkit_43768.mp4", 4.0, tn - T_PALMA); dark = 0.40
-        items += [("PALMA DE ORO", serif(130), GOLD, W / 2, H / 2 + 30, fade(tn, T_PALMA + 0.85, 0.3), "ms"),
-                  ("Cannes", serif_i(64), CREAM, W / 2, H / 2 + 120, fade(tn, T_PALMA + 1.45, 0.3), "ms")]
+        a = clip("mixkit_50330.mp4", 2.0, tn - T_PELI); dark = 0.40
+        items += [("PALMA DE ORO", serif(130), GOLD, W / 2, H / 2 + 30, fade(tn, T_PALMA_W, 0.3), "ms"),
+                  ("Cannes", serif_i(64), CREAM, W / 2, H / 2 + 120, fade(tn, T_PALMA_W + 0.6, 0.3), "ms")]
+    elif tn < T_MAQ2:
+        a = clip("mixkit_10396.mp4", 2.0, tn - T_OSCAR); dark = 0.50; items += oscar
     else:
-        a = clip("mixkit_43776.mp4", 3.0, tn - T_OSCAR); dark = 0.5
-        items += [("3 ÓSCAR", serif(160), GOLD, W / 2, H / 2 - 40, fade(tn, T_OSCAR + 0.05, 0.3), "ms"),
-                  ("Mejor director", serif(60), CREAM, W / 2, H / 2 + 60, fade(tn, T_DIR), "ms"),
-                  ("Mejor guion adaptado", serif(60), CREAM, W / 2, H / 2 + 135, fade(tn, T_GUION), "ms"),
-                  ("Mejor actor", serif(60), CREAM, W / 2, H / 2 + 210, fade(tn, T_ACTOR), "ms")]
+        a = clip("mixkit_10395.mp4", 2.0, tn - T_MAQ2); dark = 0.50; items += oscar
     arr = grade(a, dark) * vign
     if items:
         L = text_layer(items); arr = arr * (1 - L[..., 3:]) + L[..., :3] * L[..., 3:]
@@ -134,7 +135,7 @@ def frame(i):
     arr *= min(1, tn / 0.3) * min(1, (DUR - tn) / 0.9)
     return (np.clip(arr, 0, 1) * 255).astype(np.uint8)
 
-out = A("previews", "03_sin_spoilers.mp4")
+out = A("previews", "03_sin_spoilers_v2.mp4")
 p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                       "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-pix_fmt", "yuv420p",
                       "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
