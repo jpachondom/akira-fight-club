@@ -9,3 +9,4 @@ __pycache__/
 *.pyc
 audio/comparar/
 audio/*.mp3
+assets/stock/*.mp4
