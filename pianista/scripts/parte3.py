@@ -162,29 +162,35 @@ def resolver(src):
         if ruta(k): return k
     return None
 
-def llena(k, p, z=(1.03, 1.08), cy=0.5, cx=0.5, idx=0):
+ZOOM = 0.025   # zoom total por plano: mínimo, parejo, sin paneo
+def llena(k, p, z=(1.0, 1.0), cy=0.5, cx=0.5, idx=0):
     im = img(k); iw, ih = im.size
-    zf = max(W / iw, H / ih) * (z[0] + (z[1] - z[0]) * (0.85 * ease(p) + 0.15 * p))
+    zb = min(z) if min(z) > 1.1 else 1.0          # encuadres recortados a propósito (ej. tmdb_19)
+    q = p if z[1] >= z[0] else 1 - p             # acerca o aleja según el plano
+    zf = max(W / iw, H / ih) * zb * (1 + ZOOM * q)
     cw, ch = W / zf, H / zf
-    px = cx + (0.05 if idx % 2 else -0.05) * (p - 0.5)
-    x0 = min(max(iw * px - cw / 2, 0), iw - cw); y0 = min(max(ih * cy - ch / 2, 0), ih - ch)
+    x0 = min(max(iw * cx - cw / 2, 0), iw - cw); y0 = min(max(ih * cy - ch / 2, 0), ih - ch)
     return np.asarray(im.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch)), np.float32) / 255
 
 _bg = {}
 def fondo_mov(k, p, sgn=1):
-    im = img(k)
+    """Fondo desenfocado que se desliza lento y parejo (posición con decimales: sin saltos de píxel)."""
     if k not in _bg:
-        iw, ih = im.size; zz = max(W * 1.3 / iw, H * 1.3 / ih)
-        b = im.resize((int(iw * zz), int(ih * zz)), Image.BICUBIC).filter(ImageFilter.GaussianBlur(38))
-        _bg[k] = np.asarray(b, np.float32) / 255
-    b = _bg[k]; bh, bw = b.shape[:2]
-    ox = int((bw - W) * (0.5 + 0.48 * sgn * (ease(p) - 0.5))); oy = int((bh - H) * (0.5 + 0.35 * (ease(p) - 0.5)))
-    return b[oy:oy + H, ox:ox + W].copy()
+        im = img(k); iw, ih = im.size; zz = max(W * 1.35 / iw, H * 1.35 / ih)
+        sm = im.resize((max(1, int(iw * zz / 4)), max(1, int(ih * zz / 4))), Image.BICUBIC).filter(ImageFilter.GaussianBlur(10))
+        _bg[k] = sm
+    b = _bg[k]; bw, bh = b.size; cw, ch = bw / 1.35, bh / 1.35
+    ox = (bw - cw) * (0.5 + 0.45 * sgn * (p - 0.5)); oy = (bh - ch) * (0.5 + 0.3 * (p - 0.5))
+    return np.asarray(b.resize((W, H), Image.BILINEAR, box=(ox, oy, ox + cw, oy + ch)), np.float32) / 255
+_fg = {}
 def retrato(k, p, cx=0.5):
+    """Foto nítida quieta al centro; solo se mueve el fondo."""
     im = img(k); iw, ih = im.size
     out = fondo_mov(k, p) * 0.45
-    hh = int(min(H * 0.92, ih * 3.4) * (1 + 0.03 * p)); ww = int(iw * hh / ih)
-    fg = np.asarray(im.resize((ww, hh), Image.LANCZOS), np.float32) / 255
+    if k not in _fg:
+        hh = int(min(H * 0.92, ih * 3.4)); ww = int(iw * hh / ih)
+        _fg[k] = np.asarray(im.resize((ww, hh), Image.LANCZOS), np.float32) / 255
+    fg = _fg[k]; hh, ww = fg.shape[:2]
     x0 = int(W * cx - ww / 2); y0 = (H - hh) // 2
     ys, xs = slice(max(y0, 0), min(y0 + hh, H)), slice(max(x0, 0), min(x0 + ww, W))
     out[ys, xs] = fg[ys.start - y0:ys.stop - y0, xs.start - x0:xs.stop - x0]
@@ -192,7 +198,7 @@ def retrato(k, p, cx=0.5):
 def foto_auto(k, p, o, idx):
     iw, ih = img(k).size
     if iw / ih < 1.25 or iw < 1000: return retrato(k, p, 0.5)
-    return llena(k, p, o.get("z", (1.03, 1.08)), o.get("cy", 0.5), o.get("cx", 0.5), idx)
+    return llena(k, p, o.get("z", (1.0, 1.0)), o.get("cy", 0.5), o.get("cx", 0.5), idx)
 
 def caption(tn, o):
     if "cap" not in o: return [], None
