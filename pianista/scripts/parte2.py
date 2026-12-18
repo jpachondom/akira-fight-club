@@ -7,6 +7,7 @@ Arco: cada sección tiene su propio color y su propia música:
 """
 import subprocess, math, os, sys, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from logo import logo_frame, sfx_vhs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = lambda *p: os.path.join(ROOT, *p)
@@ -225,9 +226,8 @@ def frame(i):
         items += [("SPOILERS", serif_b(200), CREAM, W / 2, H / 2 + 30, fade(tn, B(2.9), 0.25), "ms"),
                   ("guarda este video y vuelve cuando la veas", serif_i(54), (200, 190, 175), W / 2, H / 2 + 160, fade(tn, B(4.8), 0.4), "ms")]
     elif tipo == "canal":
-        rgb = np.zeros((H, W, 3), np.float32) + 0.03
-        items += [("VIDEOCLUB 64", serif_b(150), GOLD, W / 2, H / 2 + 20, fade(tn, t0 + 0.4, 0.5), "ms"),
-                  ("joyitas del cine", serif_i(66), CREAM, W / 2, H / 2 + 115, fade(tn, B(10.6), 0.5), "ms")]
+        rgb = logo_frame(tl, t1 - t0, cy=0.42, ancho=860)
+        items += [("joyitas del cine", serif_i(66), CREAM, W / 2, H * 0.42 + 330, fade(tn, B(10.6), 0.5), "ms")]
     # número grande de la lista (1, 2, 3) + cifra
     if "num" in o:
         n_, tt = o["num"]; al = fade(tn, tt, 0.3)
@@ -313,6 +313,7 @@ def audio():
     sfx = np.zeros(n); cl = clic()
     for t0, tipo, src, o in P:
         if tipo in ("retrato", "llena", "oscar") or (tipo == "foto" and resolver(src)): add(sfx, t0, cl)
+    add(sfx, B(7.6), sfx_vhs(SR))
     venv = lowpass(np.abs(voice), 5); duck = 1 - 0.5 * np.clip(venv / (np.percentile(venv, 95) + 1e-9), 0, 1)
     mix = voice + mus * duck * 0.32 + tk + amb * 0.5 + sfx
     fo = int(1.2 * SR); mix[-fo:] *= np.linspace(1, 0, fo); fi = int(0.3 * SR); mix[:fi] *= np.linspace(0, 1, fi)

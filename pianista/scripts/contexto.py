@@ -5,6 +5,7 @@ poco texto (solo fechas y cifras clave), clic de cámara muy suave + destello de
 """
 import subprocess, math, os, sys, json, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from logo import logo_frame, sfx_vhs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = lambda *p: os.path.join(ROOT, *p)
@@ -33,7 +34,8 @@ P = [
     (5.00, "film", "film_color", dict(ss=20, alt=("clip", "mixkit_43768.mp4"), cap=("1", "El contexto"))),  # 1. Entender el mundo
     (7.80, "clip", "mixkit_2860.mp4", dict(ss=3.0, cap=("2", "La película"))),        # 2. Hablar de la película
     (12.20, "clip", "mixkit_10395.mp4", dict(ss=1.0, cap=("3", "Los datos"))),        # 3. unos datos
-    (15.55, "titulo", None, dict(bg=("mixkit_50330.mp4", 9.0))),            # Bienvenidos... El pianista
+    (15.55, "logo", None, {}),                                              # Bienvenidos a Videoclub 64
+    (18.15, "titulo", None, dict(bg=("mixkit_50330.mp4", 9.0))),            # El pianista
     (19.10, "mapa", None, dict(t_fecha=21.2, t_inv=23.45)),                 # ubicarse / 1 sept 1939 / invade
     (26.65, "foto", ["fuego1939"], dict(z=(1.10, 1.04))),                   # Varsovia cae
     (29.45, "foto", ["prewar1", "leszno"], dict(z=(1.03, 1.09))),                         # no era cualquier ciudad
@@ -289,8 +291,9 @@ def frame(i):
         rgb = libro_frame(tn, t0, t1)
     elif tipo == "titulo":
         a = video_frame(A("assets", "stock", o["bg"][0]), o["bg"][1], tl, t1 - t0); dark = 0.6
-        items += [("VIDEOCLUB 64", serif(44), GOLD, W / 2, H / 2 - 95, fade(tn, t0 + 0.4, 0.5), "ms"),
-                  ("El pianista", serif(170), CREAM, W / 2, H / 2 + 60, fade(tn, 18.25, 0.5), "ms")]
+        items += [("El pianista", serif(170), CREAM, W / 2, H / 2 + 60, fade(tn, 18.25, 0.4), "ms")]
+    elif tipo == "logo":
+        rgb = logo_frame(tl, t1 - t0)
     elif tipo == "schindler":
         a = video_frame(A("assets", "stock", "mixkit_2860.mp4"), 0.0, tl, t1 - t0); dark = 0.62
         items += [("La lista de Schindler", serif_i(112), CREAM, W / 2, H / 2 + 10, fade(tn, t0 + 1.2, 0.5), "ms"),
@@ -299,7 +302,7 @@ def frame(i):
     elif tipo == "final":
         a = video_frame(A("assets", "stock", "mixkit_50330.mp4"), 6.0, tl, t1 - t0); dark = 0.55
         items += [("El pianista", serif(170), CREAM, W / 2, H / 2 + 50, fade(tn, t0 + 0.5, 0.6), "ms")]
-    if tipo not in ("mapa", "libro"):
+    if tipo not in ("mapa", "libro", "logo"):
         rgb = warm(a, dark)
     # textos de apoyo (mínimos)
     if "cap" in o:
@@ -364,6 +367,7 @@ def audio():
     for t0, tipo, src, o in P:
         if tipo == "foto" and resolver(src): add(sfx, t0, c)
     venv = lowpass(np.abs(voice), 5); duck = 1 - 0.5 * np.clip(venv / (np.percentile(venv, 95) + 1e-9), 0, 1)
+    add(sfx, 15.55, sfx_vhs(SR))
     mix = voice + music * duck * 0.30 + drone + amb * 0.5 + sfx
     fo = int(1.2 * SR); mix[-fo:] *= np.linspace(1, 0, fo); fi = int(0.3 * SR); mix[:fi] *= np.linspace(0, 1, fi)
     mix /= np.abs(mix).max() * 1.05
