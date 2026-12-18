@@ -85,4 +85,9 @@ También usadas (ya registradas arriba o en assets/archivo/meta.json, dominio p�
 
 Descartada a propósito: «Train from Warsaw Ghetto at Treblinka August 1942» (muestra cadáveres; YouTube podría restringir por edad).
 
-Sin conseguir (Wikimedia bloqueó la descarga): foto de Roman Polanski (Cannes 2002, CC BY-SA 2.5, Rita Molnár), puerta de Auschwitz y fotos de Varsovia antes de la guerra. Hoy esos planos son tarjetas de texto; se pueden cambiar en el editor.
+Enviadas por el usuario (licencia por confirmar, él las revisa):
+- auschwitz.jpg: puerta de Auschwitz II-Birkenau, invierno 1945 (foto de Stanisław Mucha). Casi seguro dominio público.
+- polanski.jpg: retrato de Roman Polanski en Cannes, recorte de una foto de alfombra roja. Probablemente CC BY-SA de Wikimedia (pide crédito); confirmar autor.
+- schindler_poster.jpg: póster de «La lista de Schindler» (Universal, 1993). CON DERECHOS DE AUTOR; aparece unos 4 s como referencia. Nunca usarlo en la miniatura.
+
+Aún sin foto: Varsovia antes de la guerra (por ahora va una calle de Varsovia de 1941).

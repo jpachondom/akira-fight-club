@@ -69,7 +69,7 @@ P = [
     (107.25, "foto", ["polanski"], dict(name=("Roman Polanski", 107.4), alt_titulo="Roman Polanski", alt_no_name=True)),
     (109.35, "foto", ["krakau", "krak_reg"], dict(label=("Cracovia", 109.6))),
     (110.75, "foto", ["auschwitz"], dict(alt_titulo="Auschwitz", alt_no_name=True)),
-    (112.15, "schindler", None, dict()),                                    # La lista de Schindler
+    (112.15, "foto", ["schindler_poster"], dict()),                                    # La lista de Schindler
     (116.50, "final", None, dict()),                                        # Pero con El pianista aceptó
 ]
 D_CORTE, T_CORTE = -0.83, 49.5          # se sacó un "voy de nuevo" antes de "En 1940"
@@ -137,7 +137,7 @@ def foto_frame(k, p, z=(1.03, 1.08), cy=0.5, idx=0):
         sgn = 1 if idx % 2 == 0 else -1
         ox = int((bw - W) * (0.5 + 0.45 * sgn * (ease(p) - 0.5))); oy = int((bh - H) * (0.5 - 0.3 * (ease(p) - 0.5)))
         out = b[oy:oy + H, ox:ox + W].copy()
-        hh = int(H * (0.92 + 0.05 * p)); ww = int(iw * hh / ih)
+        hh = int(min(H * 0.92, ih * 2.6) * (1 + 0.05 * p)); ww = int(iw * hh / ih)  # fotos chicas: no agrandar de más
         if ww > W * 0.9: ww = int(W * 0.9); hh = int(ih * ww / iw)
         fg = np.asarray(im.resize((ww, hh), Image.LANCZOS), np.float32) / 255
         x0 = (W - ww) // 2; y0 = (H - hh) // 2
