@@ -47,3 +47,42 @@ Descartado: Golden glow on a microphone (24621), tiene Mixkit Restricted License
 
 - Piano del preview: arpegio propio sintetizado (provisorio; falta una grabación libre del Nocturno en do sostenido menor).
 - Efectos (pulsos graves, golpe de bomba, ambiente): sintetizados por nosotros.
+
+
+## Parte 1 completa: intro + contexto (render/01_contexto.mp4)
+
+Fotos nuevas de Wikimedia Commons (licencia revisada en la ficha de cada archivo, 2026-12-18). Todas sirven para monetizar; solo la del tranvía pide crédito.
+
+| Clave | Archivo | Licencia | Fuente |
+|---|---|---|---|
+| szp1934 | Władysław Szpilman 1934.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:W%C5%82adys%C5%82aw_Szpilman_1934.jpg |
+| szp1940 | Władysław Szpilman.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:W%C5%82adys%C5%82aw_Szpilman.jpg |
+| szp1966 | Władysław Szpilman 1966.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:W%C5%82adys%C5%82aw_Szpilman_1966.jpg |
+| cafe | Café Nowoczesna poster, Warsaw ghetto, 1941.jpeg | Dominio público | https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Nowoczesna_poster%2C_Warsaw_ghetto%2C_1941.jpeg |
+| aviso1940 | Obwieszczenie w sprawie utworzenia dzielnicy żydowskiej ma terenie m. Warszawy 1940.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Obwieszczenie_w_sprawie_utworzenia_dzielnicy_%C5%BCydowskiej_ma_terenie_m._Warszawy_1940.jpg |
+| brazaletes | AGAD APW Chłopiec sprzedający na ulicy opaski żydowskie.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:AGAD_APW_Ch%C5%82opiec_sprzedaj%C4%85cy_na_ulicy_opaski_%C5%BCydowskie.jpg |
+| tranvia | Bundesarchiv Bild 101I-131-0596-12, Polen, Warschau, Straßenbahn "Nur für Juden".jpg | CC BY-SA 3.0 DE (Bundesarchiv) → poner crédito en la descripción: «Bundesarchiv, Bild 101I-131-0596-12 / CC BY-SA 3.0 DE» | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-131-0596-12%2C_Polen%2C_Warschau%2C_Stra%C3%9Fenbahn_%22Nur_f%C3%BCr_Juden%22.jpg |
+| traslado | Resettlement of Jews to the Warsaw Ghetto.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Resettlement_of_Jews_to_the_Warsaw_Ghetto.jpg |
+| calle1942 | Warsaw Ghetto street 1942.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Warsaw_Ghetto_street_1942.jpg |
+| ninos | Homeless children Warsaw Ghetto.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Homeless_children_Warsaw_Ghetto.jpg |
+| pan | Street sales of bread in the Warsaw Ghetto.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Street_sales_of_bread_in_the_Warsaw_Ghetto.jpg |
+| umsch1 | Umschlagplatz loading.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Umschlagplatz_loading.jpg |
+| treb2018 | 20180120 095233 January 2018 in Treblinka extermination camp.jpg | CC0 | https://commons.wikimedia.org/wiki/File:20180120_095233_January_2018_in_Treblinka_extermination_camp.jpg |
+| grossaktion | Grossaktion Warsaw 1942.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Grossaktion_Warsaw_1942.jpg |
+| anciano | Old Jew in Warsaw Ghetto.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Old_Jew_in_Warsaw_Ghetto.jpg |
+| soldados | Occupied Warsaw German soldiers with the Jews.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Occupied_Warsaw_German_soldiers_with_the_Jews.jpg |
+| krakau | Ghetto Krakau.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Ghetto_Krakau.jpg |
+| krak_reg | Jews register for apartments in the Kraków Ghetto.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Jews_register_for_apartments_in_the_Krak%C3%B3w_Ghetto.jpg |
+| leszno | Ulica Leszno przy Solnej getto warszawskie.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Ulica_Leszno_przy_Solnej_getto_warszawskie.jpg |
+| sopa | Soup kitchen in Warsaw ghetto.jpg | Dominio público | https://commons.wikimedia.org/wiki/File:Soup_kitchen_in_Warsaw_ghetto.jpg |
+
+También usadas (ya registradas arriba o en assets/archivo/meta.json, dominio público): fuego1939, muro1940, muro1941, gesiowka1945, columna1945.
+
+- Mapa animado: dibujo propio sobre Natural Earth (dominio público). Fronteras actuales, aproximadas.
+- Tarjeta del libro «Śmierć miasta» (1946): diseño tipográfico propio, no es la portada real.
+- Clips Mixkit reutilizados: 50330, 2860, 10395, 10396, 3977, 41678, 43776 (Free License, ver tabla de stock).
+- Clic de cámara: sintetizado por nosotros.
+
+Descartada a propósito: «Train from Warsaw Ghetto at Treblinka August 1942» (muestra cadáveres; YouTube podría restringir por edad).
+
+Sin conseguir (Wikimedia bloqueó la descarga): foto de Roman Polanski (Cannes 2002, CC BY-SA 2.5, Rita Molnár), puerta de Auschwitz y fotos de Varsovia antes de la guerra. Hoy esos planos son tarjetas de texto; se pueden cambiar en el editor.
