@@ -22,8 +22,11 @@ Licencia: Mixkit Stock Video Free License (uso comercial gratis, sin atribución
 | Interior of a grand piano while a musician plays (43768) | Mixkit Stock Video Free License | https://mixkit.co/free-stock-video/interior-of-a-grand-piano-while-a-musician-plays-43768/ |
 | Close-up shot of a professional condenser microphone (44049) | Mixkit Stock Video Free License | https://mixkit.co/free-stock-video/close-up-shot-of-a-professional-condenser-microphone-44049/ |
 | Hands of a skilled musician playing the piano (43776) | Mixkit Stock Video Free License | https://mixkit.co/free-stock-video/hands-of-a-skilled-musician-playing-the-piano-43776/ |
+| Movie tape (2860) | Mixkit Stock Video Free License | https://mixkit.co/free-stock-video/movie-tape-2860/ |
+| Hands of a skillful musician playing a wooden piano (50330) | Mixkit Stock Video Free License | https://mixkit.co/free-stock-video/hands-of-a-skillful-musician-playing-a-wooden-piano-50330/ |
+| Leafing through a notebook with sheet music (41678) | Mixkit Stock Video Free License | https://mixkit.co/free-stock-video/leafing-through-a-notebook-with-sheet-music-41678/ |
 
-Descartado: Golden glow on a microphone (24621), tiene Mixkit Restricted License.
+Descartado: Golden glow on a microphone (24621), tiene Mixkit Restricted License. También descartados por licencia restringida: 28421, 28418, 25478, 38817 (proyectores y sala de cine), 46383, 49326, 46353, 26708, 48494, 13898.
 
 ## Tipografías
 

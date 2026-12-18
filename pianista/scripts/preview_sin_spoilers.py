@@ -1,0 +1,142 @@
+"""Preview 'sin spoilers' (El pianista): la ficha de la película, A COLOR.
+Uso: python3 preview_sin_spoilers.py -> previews/03_sin_spoilers.mp4
+"""
+import subprocess, math, os, numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+A = lambda *p: os.path.join(ROOT, *p)
+W, H, FPS, SR = 1920, 1080, 30, 48000
+V_OFF, V_END = 278.40, 293.30          # segunda toma: "El pianista se estrenó en 2002 ... y mejor actor."
+DUR = (V_END - V_OFF) + 1.2
+rng = np.random.default_rng(11)
+
+# tiempos (= audio - V_OFF), Whisper sobre la voz mejorada
+T_TIT, T_2002 = 0.32, 1.34
+T_PROT, T_BRODY = 2.70, 5.40
+T_PALMA, T_OSCAR = 8.90, 10.80
+T_DIR, T_GUION, T_ACTOR = 11.76, 12.74, 14.02
+
+# ---------------- audio ----------------
+n = int(DUR * SR); t = np.arange(n) / SR
+def lowpass(x, fc):
+    a = math.exp(-2 * math.pi * fc / SR); y = np.empty_like(x); s = 0.0
+    for i in range(len(x)): s = (1 - a) * x[i] + a * s; y[i] = s
+    return y
+def add(buf, t0, sig):
+    i = int(t0 * SR); e = min(n, i + len(sig)); buf[i:e] += sig[: e - i]
+def piano_note(freq, dur=3.0, vel=0.5):
+    m = int(dur * SR); tt = np.arange(m) / SR; out = np.zeros(m)
+    for k in range(1, 9):
+        fk = freq * k * math.sqrt(1 + 0.0004 * k * k)
+        if fk > 9000: break
+        out += np.sin(2 * np.pi * fk * tt) * (1 / k ** 1.4) * np.exp(-tt * (0.9 + 0.8 * k))
+    return out * np.minimum(1, tt / 0.006) * vel
+midi = lambda nn: 440 * 2 ** ((nn - 69) / 12)
+
+raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(V_OFF), "-t", str(V_END - V_OFF), "-i",
+                      A("audio", "voz_mejorada48k.wav"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
+v = np.frombuffer(raw, np.float32).astype(np.float64); f_ = int(0.12 * SR); v[-f_:] *= np.linspace(1, 0, f_)
+voice = np.zeros(n); voice[: len(v)] = v
+
+# piano provisorio, más luminoso (mi mayor), suave y lento
+music = np.zeros(n)
+prog = [[52, 59, 64, 68], [49, 56, 61, 64], [45, 52, 57, 61], [47, 54, 59, 63]]  # E, C#m, A, B
+k = 0
+while 0.1 + k * 0.42 < DUR - 0.8:
+    ch = prog[(k // 8) % 4]; add(music, 0.1 + k * 0.42, piano_note(midi(ch[[0, 1, 2, 3, 2, 1, 2, 3][k % 8]]), 3.0, 0.16)); k += 1
+amb = lowpass(rng.standard_normal(n), 3000) * 10 ** (-60 / 20)
+venv = lowpass(np.abs(voice), 5); duck = 1 - 0.5 * np.clip(venv / (np.percentile(venv, 95) + 1e-9), 0, 1)
+mix = voice + music * duck * 0.28 + amb * 0.5
+fo = int(0.9 * SR); mix[-fo:] *= np.linspace(1, 0, fo); fi = int(0.3 * SR); mix[:fi] *= np.linspace(0, 1, fi)
+mix /= np.abs(mix).max() * 1.05
+os.makedirs(A("render"), exist_ok=True); os.makedirs(A("previews"), exist_ok=True)
+tmp = A("render", "ns_tmp.wav")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f64le", "-ar", str(SR), "-ac", "1", "-i", "-", tmp], input=mix.tobytes())
+meas = subprocess.run(["ffmpeg", "-hide_banner", "-i", tmp, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+I = float([l for l in meas.splitlines() if " I:" in l][-1].split()[1])
+wav = A("render", "ns_mix.wav")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", f"volume={-14.5 - I:.2f}dB,alimiter=limit=0.84:attack=5:release=60:level=false", wav])
+
+# ---------------- video ----------------
+FT = A("assets", "fonts")
+serif = lambda s: ImageFont.truetype(os.path.join(FT, "CrimsonText-SemiBold.ttf"), s)
+serif_i = lambda s: ImageFont.truetype(os.path.join(FT, "CrimsonText-Italic.ttf"), s)
+def sans(s, wght=500):
+    f = ImageFont.truetype(os.path.join(FT, "IBMPlexSans.ttf"), s)
+    try: f.set_variation_by_axes([100, wght])
+    except Exception: pass
+    return f
+GOLD, CREAM = (226, 190, 120), (240, 232, 218)
+
+_cache = {}
+def clip(name, start, tl):
+    key = (name, start)
+    if key not in _cache:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-t", "7", "-i", A("assets", "stock", name),
+                              "-vf", f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
+                              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+        _cache[key] = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
+    fr = _cache[key]; return fr[min(len(fr) - 1, int(tl * FPS))].astype(np.float32) / 255
+
+def grade(a, dark=0.0):
+    """Color cinematográfico: cálido en luces, algo verdoso-azulado en sombras, saturación contenida."""
+    lum = a.mean(-1, keepdims=True)
+    a = lum + (a - lum) * 0.82
+    a = a * np.array([1.06, 1.0, 0.86], np.float32) + (1 - lum) * np.array([-0.01, 0.012, 0.02], np.float32) * 0.6
+    a = np.clip((a - 0.03) * 1.05, 0, 1) ** 1.05
+    return a * (1 - dark)
+
+yy, xx = np.mgrid[0:H, 0:W]
+vign = np.clip(1 - 0.5 * (((xx - W / 2) / (W / 1.6)) ** 2 + ((yy - H / 2) / (H / 1.3)) ** 2), 0, 1)[..., None].astype(np.float32)
+grains = [rng.normal(0, 1, (H // 2, W // 2)).astype(np.float32) for _ in range(6)]
+
+def text_layer(items):
+    """items: (texto, fuente, color, x, y, alpha, anchor). Devuelve RGBA."""
+    lay = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(lay)
+    for s, f, c, x, y, al, anc in items:
+        if al <= 0: continue
+        d.text((x + 2, y + 3), s, font=f, fill=(0, 0, 0, int(140 * al)), anchor=anc)
+        d.text((x, y), s, font=f, fill=c + (int(255 * al),), anchor=anc)
+    return np.asarray(lay, np.float32) / 255
+
+def tracked(word, f, track):
+    d = ImageDraw.Draw(Image.new("RGB", (8, 8))); return "".join(word)  # tracking simple vía espacios finos abajo
+
+fade = lambda tn, t0, d=0.35: float(np.clip((tn - t0) / d, 0, 1))
+
+def frame(i):
+    tn = i / FPS; items = []; dark = 0.0
+    if tn < T_PROT:
+        a = clip("mixkit_2860.mp4", 1.0, tn); dark = 0.45
+        items += [("El pianista", serif(170), CREAM, W / 2, H / 2 + 20, fade(tn, T_TIT, 0.5), "ms"),
+                  ("2002", serif(76), GOLD, W / 2, H / 2 + 120, fade(tn, T_2002), "ms")]
+    elif tn < T_BRODY:
+        a = clip("mixkit_50330.mp4", 2.0, tn - T_PROT)
+    elif tn < T_PALMA:
+        a = clip("mixkit_41678.mp4", 2.0, tn - T_BRODY); dark = 0.35
+        items += [("Adrien Brody", serif(150), CREAM, W / 2, H / 2 + 50, fade(tn, T_BRODY + 0.1, 0.4), "ms")]
+    elif tn < T_OSCAR:
+        a = clip("mixkit_43768.mp4", 4.0, tn - T_PALMA); dark = 0.40
+        items += [("PALMA DE ORO", serif(130), GOLD, W / 2, H / 2 + 30, fade(tn, T_PALMA + 0.85, 0.3), "ms"),
+                  ("Cannes", serif_i(64), CREAM, W / 2, H / 2 + 120, fade(tn, T_PALMA + 1.45, 0.3), "ms")]
+    else:
+        a = clip("mixkit_43776.mp4", 3.0, tn - T_OSCAR); dark = 0.5
+        items += [("3 ÓSCAR", serif(160), GOLD, W / 2, H / 2 - 40, fade(tn, T_OSCAR + 0.05, 0.3), "ms"),
+                  ("Mejor director", serif(60), CREAM, W / 2, H / 2 + 60, fade(tn, T_DIR), "ms"),
+                  ("Mejor guion adaptado", serif(60), CREAM, W / 2, H / 2 + 135, fade(tn, T_GUION), "ms"),
+                  ("Mejor actor", serif(60), CREAM, W / 2, H / 2 + 210, fade(tn, T_ACTOR), "ms")]
+    arr = grade(a, dark) * vign
+    if items:
+        L = text_layer(items); arr = arr * (1 - L[..., 3:]) + L[..., :3] * L[..., 3:]
+    g = grains[i % len(grains)]; g = np.repeat(np.repeat(g, 2, 0), 2, 1)[:H, :W, None]
+    arr = arr + g * 0.025
+    arr *= min(1, tn / 0.3) * min(1, (DUR - tn) / 0.9)
+    return (np.clip(arr, 0, 1) * 255).astype(np.uint8)
+
+out = A("previews", "03_sin_spoilers.mp4")
+p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                      "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-pix_fmt", "yuv420p",
+                      "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+for i in range(int(DUR * FPS)): p.stdin.write(frame(i).tobytes())
+p.stdin.close(); p.wait(); print("OK", out, round(DUR, 1), "s")
