@@ -153,7 +153,7 @@ Archivo de Wikimedia Commons (dominio público, Informe Stroop, 1943):
 
 ## Parte 4: datos + cierre
 
-**Música:** Chopin, Nocturnos (do# menor y Op. 9 n.º 2) y Balada n.º 1, grabaciones Musopen, dominio público (CC0).
+**Música:** Chopin, Nocturno en do# menor B. 49 (dos grabaciones) y Balada n.º 1, grabaciones Musopen, dominio público (CC0).
 
 **Wikimedia Commons:**
 | Archivo | Uso | Licencia |
