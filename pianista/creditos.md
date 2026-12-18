@@ -150,3 +150,27 @@ Archivo de Wikimedia Commons (dominio público, Informe Stroop, 1943):
 | u_polanski_set, u_polanski_calle | Polanski y Brody en el rodaje | fotos de rodaje, con copyright |
 | u_lata | Fotograma: la lata de pepinillos | fotograma de la película |
 | u_hosenfeld_prisionero | Fotograma: Hosenfeld prisionero | fotograma de la película |
+
+## Parte 4: datos + cierre
+
+**Música:** Chopin, Nocturnos (do# menor y Op. 9 n.º 2) y Balada n.º 1, grabaciones Musopen, dominio público (CC0).
+
+**Wikimedia Commons:**
+| Archivo | Uso | Licencia |
+|---|---|---|
+| chopin.jpg (daguerrotipo de Chopin, 1849) | dato 1 | Dominio público |
+| radio_ulotka.jpg (folleto Radio Polaca, años 30) | dato 1 | CC0 |
+| barykada1939.jpg (barricada en Marszałkowska, 1939) | dato 1 | Dominio público |
+| cytadela1939.jpg (Ciudadela de Varsovia bombardeada, 1939) | dato 1 | Dominio público |
+| polanski2002.jpg (Polanski y Brody, 2002; "Roman Polanski..jpg") | dato 2 | CC BY-SA 2.5: **acreditar autor** |
+| brody_hoy.jpg ("AdrienBrody-byPhilipRomano.jpg") | dato 3 | CC BY-SA 4.0, foto de Philip Romano: **acreditar** |
+| krakow1942.jpg (plano del gueto de Cracovia, 1942) | dato 6 | CC0 |
+| medallas.jpg (medallas de Justo entre las Naciones, Senado polaco 2012) | dato 7 | CC BY-SA 3.0 PL: **acreditar** |
+| justos_muro.jpg (Muro de los Justos, Yad Vashem) | dato 7 | CC BY-SA 4.0: **acreditar** |
+| grob_szpilman.jpg (tumba de Szpilman, Powązki) | dato 7 | CC BY-SA 4.0: **acreditar** |
+
+Para las CC BY-SA basta con poner en la descripción del video: "Imágenes de Wikimedia Commons: [nombre del archivo], autor, licencia".
+
+**Fotos enviadas por ti. REVISAR LICENCIA:** u_brody_flaco (fotograma de la película), u_brody_oscar (Oscar 2003, foto de agencia), u_hosenfeld_nino (archivo familiar Hosenfeld), u_yadvashem (Sala de los Nombres), u_libro (portada de la edición catalana).
+
+**Gráficos, tarjetas, teclado dibujado y logo:** propios.
