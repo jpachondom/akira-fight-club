@@ -209,6 +209,11 @@ const KINDS = {
   ellieVieja: { coat: "#9a7ab0", pants: "#9a7ab0", hair: "#d8d4cc", hl: "part", h: .9, long: true, dress: true, lip: "#a05050", blush: true, skin: SK.pale, brow: "#bdb8b0" },
   ellieNina: { coat: "#4a6aa8", pants: "#3a5488", hair: "#9a4a22", hl: "bangs", h: .62, cap: "#7a5434", blush: true, eye: "#3a2a1e" },
   russell: { coat: "#e0b04a", pants: "#4a5a3a", tie: "#e06020", hair: "#1a1410", hl: "bowl", h: .62, skin: "#d8a878", cap: "#c8a868", blush: true, eye: "#2a1a10" },
+  // El viaje de Chihiro (2001): referencias, no copias
+  chihiro: { coat: "#a8d0a0", pants: "#e8a0b0", hair: "#3a2414", hl: "part", h: .62, blush: true, eye: "#2a1a10", long: true },
+  papa: { coat: "#e4dcc4", pants: "#6a6e78", shirt: "#f4f0e4", hair: "#2a1e14", hl: "side", h: 1.04, glasses: true },
+  mama: { coat: "#b89a6a", pants: "#d8c8a8", hair: "#4a2e1a", hl: "part", h: .96, long: true, lip: "#a04040" },
+  bruja: { coat: "#2a3a7a", pants: "#2a3a7a", hair: "#e8e6e0", hl: "part", h: .9, dress: true, lip: "#c03040", skin: SK.pale, blush: true, brow: "#bdb8b0", eye: "#3a2a5a" },
   // Oxígeno (2021): referencias, no copias
   liz: { coat: "#c8d4dc", pants: "#b8c4cc", shirt: "#dfe8ee", hair: "#c8a46a", hl: "part", h: .95, long: true, skin: SK.pale, eye: "#3a5a7a", lip: "#b86a6a" },
   lizLab: { coat: "#f2f2ee", lap: "#e2e2dc", shirt: "#c8d4dc", pants: "#5a6070", hair: "#c8a46a", hl: "part", h: .95, long: true, skin: SK.pale, eye: "#3a5a7a", lip: "#b86a6a" },

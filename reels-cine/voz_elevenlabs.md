@@ -241,3 +241,33 @@ Tono general: susurro y urgencia en el encierro; dramático en el giro; cálido 
 ```
 
 > La toma de David salió de 54 s: las pausas se recortaron a ~0,2 s y se aceleró un 8 % sin cambiar el tono.
+
+---
+
+## 7. El viaje de Chihiro — "No comas nada aquí" (Videoclub64 v3, 48 s tras recortar pausas)
+
+Tono general: susurro de advertencia en el gancho; curioso al contar; dramático en el giro; asombro en el tren; cálido en el llamado a seguir; pícaro en el cierre. Escritos como se pronuncian: Chijiro (Chihiro), Miyasaki (Miyazaki).
+
+```
+[whispers] No comas nada aquí… [pause] o te conviertes en cerdo. [pause]
+
+[curious] Una niña se pierde con sus padres en un pueblo vacío. [pause] Ellos se sientan a comer… [pause] [whispers] y se convierten en cerdos.
+
+[dramatic tone] Pero lo peor no son los cerdos… [long pause] [whispers] Una bruja le roba su nombre.
+
+[serious] Si lo olvida… [pause] nunca va a poder volver a casa.
+
+[excited] Y aparece un mundo imposible: un tren que avanza sobre el mar… [pause] y un espíritu sin cara que la sigue a todas partes.
+
+[warmly] Esto es Videoclub sesenta y cuatro: joyitas del cine. Sígueme. [pause]
+
+[curious] Un dato: Miyasaki la hizo pensando en la hija de diez años de un amigo.
+
+[serious] Fue la película más taquillera de la historia de Japón… [pause] durante casi veinte años.
+
+[excited] Y fue la primera animada en ganar el Oso de Oro de Berlín.
+
+[serious] La película es El viaje de Chijiro. [pause] Está en Netflix.
+
+[mischievously] Mándasela a quien la vio de niño… [pause] [whispers] y recuérdale: no comas nada aquí.
+```

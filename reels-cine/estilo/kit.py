@@ -371,6 +371,40 @@ def sfx(kind, rng=np.random.default_rng(1)):
     if kind == "clap":  # claqueta de cine
         n = int(0.25 * SR); tt = np.arange(n) / SR
         return (rng.standard_normal(n) * np.exp(-tt * 70) + np.sin(2 * np.pi * 420 * tt) * np.exp(-tt * 40) * 0.5) * 0.55
+    if kind == "grunt":  # gruñido de cerdo (0,45 s)
+        n = int(0.45 * SR); tt = np.arange(n) / SR
+        f = 140 + 60 * np.sin(2 * np.pi * 3 * tt)
+        s = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.5 + rng.standard_normal(n) * 0.3
+        return s * (0.5 + 0.5 * np.sin(2 * np.pi * 22 * tt)) * _env(n, 0.03, 0.15) * 0.12
+    if kind == "tear":  # papel que se rasga (0,6 s)
+        n = int(0.6 * SR); x = rng.standard_normal(n) * (rng.random(n) < 0.5)
+        tt = np.arange(n) / SR
+        return x * (0.4 + 0.6 * (rng.random(n) < 0.15)) * _env(n, 0.02, 0.25) * 0.18
+    if kind == "chime":  # campanitas de viento (2 s)
+        n = int(2 * SR); tt = np.arange(n) / SR; out = np.zeros(n)
+        for d, f in [(0, 2093), (.18, 2637), (.41, 3136), (.7, 2349), (1.0, 2794)]:
+            out += np.where(tt >= d, np.sin(2 * np.pi * f * (tt - d)) * np.exp(-(tt - d) * 4), 0)
+        return out * 0.03
+    if kind == "train":  # traqueteo de tren suave (4 s)
+        n = int(4 * SR); tt = np.arange(n) / SR; out = np.zeros(n)
+        for b in np.arange(0, 4, 0.5):
+            for d in (0, 0.12):
+                i = int((b + d) * SR); m = min(n - i, int(.08 * SR))
+                if m > 0: out[i:i + m] += rng.standard_normal(m) * np.exp(-np.arange(m) / SR * 60) * 0.25
+        rum = np.sin(2 * np.pi * 48 * tt) * 0.08
+        return (out + rum) * _env(n, 0.6, 0.8) * 0.6
+    if kind == "pencil":  # lápiz sobre papel (1 s)
+        n = int(1.0 * SR); x = rng.standard_normal(n); out = np.zeros(n); a = 0.0
+        for i in range(n):
+            a += 0.5 * (x[i] - a); out[i] = x[i] - a
+        tt = np.arange(n) / SR
+        return out / (np.abs(out).max() + 1e-9) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 3 * tt))) * _env(n, 0.05, 0.2) * 0.07
+    if kind == "applause":  # aplausos breves (2 s)
+        n = int(2 * SR); out = np.zeros(n)
+        for k in range(160):
+            i = int(rng.random() * (n - 2000)); m = 600
+            out[i:i + m] += rng.standard_normal(m) * np.exp(-np.arange(m) / SR * 400)
+        return out * _env(n, 0.2, 0.8) * 0.08
     raise ValueError(kind)
 
 
