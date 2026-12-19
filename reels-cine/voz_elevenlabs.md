@@ -271,3 +271,8 @@ Tono general: susurro de advertencia en el gancho; curioso al contar; dramático
 
 [mischievously] Mándasela a quien la vio de niño… [pause] [whispers] y recuérdale: no comas nada aquí.
 ```
+
+## 8. Moon — "No mires adentro" (Videoclub64 v3, 48,8 s tras recortar pausas)
+- Voz David, Eleven v3 con etiquetas de tono (susurro en el gancho, tensión en el giro, asombro en "con su misma cara", urgencia en "solo hasta fin de año").
+- Toma original 54,9 s → pausas a ~0,2 s (dramáticas 0,3–0,4 s) y atempo 1,08 → 48,8 s.
+- Se escribió "Sony One" tal cual y "Moon" se pronuncia bien en inglés; números en palabras (treinta y tres, cinco millones).

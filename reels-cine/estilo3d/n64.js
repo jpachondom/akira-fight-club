@@ -209,6 +209,9 @@ const KINDS = {
   ellieVieja: { coat: "#9a7ab0", pants: "#9a7ab0", hair: "#d8d4cc", hl: "part", h: .9, long: true, dress: true, lip: "#a05050", blush: true, skin: SK.pale, brow: "#bdb8b0" },
   ellieNina: { coat: "#4a6aa8", pants: "#3a5488", hair: "#9a4a22", hl: "bangs", h: .62, cap: "#7a5434", blush: true, eye: "#3a2a1e" },
   russell: { coat: "#e0b04a", pants: "#4a5a3a", tie: "#e06020", hair: "#1a1410", hl: "bowl", h: .62, skin: "#d8a878", cap: "#c8a868", blush: true, eye: "#2a1a10" },
+  // Moon (2009): referencias, no copias
+  sam: { coat: "#d8d2c0", pants: "#c8c2b0", shirt: "#e8e2d0", hair: "#5a3a22", hl: "side", h: 1, mustache: "#4a2e1a", eye: "#3a4a5a" },
+  director: { coat: "#4a5a7a", pants: "#3a3a44", hair: "#3a2a1a", hl: "side", h: 1.02, eye: "#3a5a7a" },
   // El viaje de Chihiro (2001): referencias, no copias
   chihiro: { coat: "#a8d0a0", pants: "#e8a0b0", hair: "#3a2414", hl: "part", h: .62, blush: true, eye: "#2a1a10", long: true },
   papa: { coat: "#e4dcc4", pants: "#6a6e78", shirt: "#f4f0e4", hair: "#2a1e14", hl: "side", h: 1.04, glasses: true },
