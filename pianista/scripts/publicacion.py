@@ -5,9 +5,7 @@ P = lambda *p: os.path.join(ROOT, *p)
 b64 = lambda f: base64.b64encode(open(P("publicacion", f), "rb").read()).decode()
 
 TITULOS = [
-    ("El Pianista: la historia REAL detrás de la película de Polanski", "Recomendado, va con la miniatura A"),
-    ("Lo salvó un oficial alemán: la historia real de El Pianista", "Más directo; mejor con la miniatura B"),
-    ("El Pianista (2002): lo que no sabías de la obra maestra de Polanski", "Más de curiosidades"),
+    ("El Pianista: la historia REAL detrás de la película de Polanski", "Título elegido"),
 ]
 
 DESC = """Un pianista tocaba Chopin en la radio de Varsovia cuando cayó la primera bomba de 1939. Seis años después, volvió a tocar la misma pieza. Entre medio perdió a su familia, su ciudad y casi la vida… y lo salvó quien menos esperaba.
@@ -79,7 +77,7 @@ page = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name
 h1{{font-family:'Crimson Text',serif;font-weight:600;font-size:44px;margin:0 0 4px}} h1 span{{color:var(--yel)}}
 .sub{{color:var(--gris);margin:0 0 36px}}
 h2{{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--yel);margin:44px 0 14px}}
-.minis{{display:grid;grid-template-columns:1fr 1fr;gap:18px}} .minis figure{{margin:0}}
+.minis{{display:grid;grid-template-columns:1fr 1fr;gap:18px}} .minis.uno{{grid-template-columns:1fr;max-width:640px}} .minis figure{{margin:0}}
 .minis img{{width:100%;border-radius:10px;display:block;box-shadow:0 8px 30px #0008}}
 figcaption{{font-size:14px;color:var(--gris);margin-top:8px}} figcaption b{{color:var(--crema)}}
 .tit{{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}} .tit>div{{flex:1}}
@@ -94,12 +92,11 @@ ul.pend{{background:#2a2010;border:1px solid #6b5520;border-radius:10px;padding:
 .dl{{color:var(--yel)}}
 </style></head><body><div class="wrap">
 <h1>El Pianista · <span>publicación</span></h1>
-<p class="sub">Videoclub 64 · 9:22 · todo listo para copiar y pegar en YouTube Studio</p>
+<p class="sub">Videoclub 64 · 9:22 · versión final: lista para copiar y pegar en YouTube Studio</p>
 
 <h2>Miniatura (1280×720)</h2>
-<div class="minis">
-<figure><img src="data:image/jpeg;base64,{b64('miniatura_A.jpg')}" alt="Miniatura A"><figcaption><b>A · Recomendada.</b> La escena del piano: se entiende en miniatura y despierta curiosidad sin hacer spoiler del final. <span class="dl">publicacion/miniatura_A.jpg</span></figcaption></figure>
-<figure><img src="data:image/jpeg;base64,{b64('miniatura_B.jpg')}" alt="Miniatura B"><figcaption><b>B · Alternativa.</b> El rostro de Brody, más sobria. <span class="dl">publicacion/miniatura_B.jpg</span></figcaption></figure>
+<div class="minis uno">
+<figure><img src="data:image/jpeg;base64,{b64('miniatura_A.jpg')}" alt="Miniatura"><figcaption><b>Miniatura elegida.</b> Súbela desde <span class="dl">pianista/publicacion/miniatura_A.jpg</span></figcaption></figure>
 </div>
 
 <h2>Título</h2>
