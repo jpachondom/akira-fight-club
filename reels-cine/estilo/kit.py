@@ -405,6 +405,47 @@ def sfx(kind, rng=np.random.default_rng(1)):
             i = int(rng.random() * (n - 2000)); m = 600
             out[i:i + m] += rng.standard_normal(m) * np.exp(-np.arange(m) / SR * 400)
         return out * _env(n, 0.2, 0.8) * 0.08
+    if kind == "drums":  # 4 golpes de tambor tribal grave (1,6 s)
+        n = int(1.6 * SR); tt = np.arange(n) / SR; out = np.zeros(n)
+        for d, a in ((0, 1), (0.36, .7), (0.6, .8), (1.0, 1)):
+            m = tt >= d; u = tt[m] - d
+            out[m] += a * (np.sin(2 * np.pi * (70 * u + 40 * u * np.exp(-u * 20))) * np.exp(-u * 9) + rng.standard_normal(m.sum()) * np.exp(-u * 60) * .25)
+        return out * 0.55
+    if kind == "dice":  # dados que ruedan sobre madera (0,7 s)
+        n = int(0.7 * SR); tt = np.arange(n) / SR; out = np.zeros(n)
+        for k, d in enumerate((0, .09, .17, .26, .33, .41, .5, .56)):
+            m = (tt >= d) & (tt < d + .03); u = tt[m] - d
+            out[m] += np.sin(2 * np.pi * (900 + 150 * k) * u) * np.exp(-u * 160) * (1 - k * .08) + rng.standard_normal(m.sum()) * np.exp(-u * 200) * .3
+        return out * 0.4
+    if kind == "roar":  # rugido de león (1,5 s): ruido grave modulado
+        n = int(1.5 * SR); tt = np.arange(n) / SR; x = rng.standard_normal(n); out = np.zeros(n); a = 0.0
+        for i in range(n):
+            a += 0.05 * (x[i] - a); out[i] = a
+        out /= np.abs(out).max() + 1e-9
+        env = np.minimum(tt / .2, 1) * np.exp(-np.maximum(tt - .6, 0) * 3)
+        return (out * (0.6 + 0.4 * np.sin(2 * np.pi * 28 * tt)) + 0.4 * np.sin(2 * np.pi * (90 - 20 * tt) * tt)) * env * 0.6
+    if kind == "monkey":  # chillidos de mono (0,8 s)
+        n = int(0.8 * SR); tt = np.arange(n) / SR; out = np.zeros(n)
+        for d in (0, .2, .38, .55):
+            m = (tt >= d) & (tt < d + .14); u = tt[m] - d
+            out[m] += np.sin(2 * np.pi * (1400 * u + 2600 * u * u * 20)) * np.sin(np.pi * u / .14) * .5
+        return out * 0.35
+    if kind == "stampede":  # estampida (3 s): retumbe grave con golpes
+        n = int(3 * SR); tt = np.arange(n) / SR; out = np.zeros(n)
+        for d in np.arange(0, 2.9, .11) + rng.uniform(0, .05, len(np.arange(0, 2.9, .11))):
+            m = (tt >= d) & (tt < d + .25); u = tt[m] - d
+            out[m] += np.sin(2 * np.pi * 50 * u) * np.exp(-u * 18) + rng.standard_normal(m.sum()) * np.exp(-u * 40) * .2
+        return out * np.minimum(tt / .6, 1) * np.minimum((3 - tt) / .5, 1) * 0.45
+    if kind == "jungle":  # selva (6 s): insectos y pájaros suaves
+        n = int(6 * SR); tt = np.arange(n) / SR
+        out = rng.standard_normal(n) * 0.02 * (1 + np.sin(2 * np.pi * 7 * tt)) * (np.sin(2 * np.pi * 4200 * tt) > .6)
+        for d in (0.5, 1.9, 3.2, 4.6):
+            m = (tt >= d) & (tt < d + .25); u = tt[m] - d
+            out[m] += np.sin(2 * np.pi * (2400 + 800 * np.sin(2 * np.pi * 9 * u)) * u) * np.sin(np.pi * u / .25) * .08
+        return out
+    if kind == "crash":  # pared que se rompe (1 s)
+        n = int(1 * SR); tt = np.arange(n) / SR
+        return (rng.standard_normal(n) * np.exp(-tt * 6) * .5 + np.sin(2 * np.pi * 45 * tt) * np.exp(-tt * 5)) * 0.6
     raise ValueError(kind)
 
 

@@ -138,6 +138,7 @@ function face(spec, expr) {
     // nariz y mejillas
     g.fillStyle = "rgba(90,40,20,.35)"; g.fillRect(30, 33, 5, 10); g.fillRect(28, 42, 9, 2);
     if (spec.blush) { g.fillStyle = "rgba(220,90,90,.3)"; g.fillRect(11, 38, 9, 5); g.fillRect(44, 38, 9, 5); }
+    if (spec.beard) { g.fillStyle = spec.beard; g.fillRect(4, 38, 56, 26); g.fillRect(4, 24, 8, 16); g.fillRect(52, 24, 8, 16); }
     // boca
     g.fillStyle = spec.lip || "#7a3a2c";
     if (expr === "shock") { g.fillStyle = "#3a1410"; g.fillRect(27, 47, 10, 11); }
@@ -210,6 +211,11 @@ const KINDS = {
   ellieNina: { coat: "#4a6aa8", pants: "#3a5488", hair: "#9a4a22", hl: "bangs", h: .62, cap: "#7a5434", blush: true, eye: "#3a2a1e" },
   russell: { coat: "#e0b04a", pants: "#4a5a3a", tie: "#e06020", hair: "#1a1410", hl: "bowl", h: .62, skin: "#d8a878", cap: "#c8a868", blush: true, eye: "#2a1a10" },
   // Moon (2009): referencias, no copias
+  // Jumanji (1995): referencias, no copias
+  alanNino: { coat: "#2a4a7a", pants: "#3a3a4a", shirt: "#e8e2d0", hair: "#6a4426", hl: "side", h: .62, blush: true, eye: "#3a2a1e" },
+  alanBarba: { coat: "#7a8a4a", pants: "#6a5a3a", hair: "#7a5030", hl: "side", h: 1, long: true, beard: "#8a5a34", brow: "#2a1a10", eye: "#3a2a1e" },
+  judy: { coat: "#7a2a3a", pants: "#2a2a3a", hair: "#c89050", hl: "bangs", h: .66, long: true, blush: true, eye: "#3a5a7a" },
+  peter: { coat: "#3a6a4a", pants: "#4a4a5a", hair: "#a84a20", hl: "bowl", h: .58, blush: true, eye: "#3a2a1e" },
   sam: { coat: "#d8d2c0", pants: "#c8c2b0", shirt: "#e8e2d0", hair: "#5a3a22", hl: "side", h: 1, mustache: "#4a2e1a", eye: "#3a4a5a" },
   director: { coat: "#4a5a7a", pants: "#3a3a44", hair: "#3a2a1a", hl: "side", h: 1.02, eye: "#3a5a7a" },
   // El viaje de Chihiro (2001): referencias, no copias
