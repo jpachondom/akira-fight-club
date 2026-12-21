@@ -446,6 +446,25 @@ def sfx(kind, rng=np.random.default_rng(1)):
     if kind == "crash":  # pared que se rompe (1 s)
         n = int(1 * SR); tt = np.arange(n) / SR
         return (rng.standard_normal(n) * np.exp(-tt * 6) * .5 + np.sin(2 * np.pi * 45 * tt) * np.exp(-tt * 5)) * 0.6
+    if kind in ("piano", "pianoq"):  # 6 s de arpegio de piano original en do sostenido menor (pianoq: más suave y quebrado)
+        n = int(6 * SR); tt = np.arange(n) / SR; out = np.zeros(n)
+        f = lambda m: 440 * 2 ** ((m - 69) / 12)
+        seq = [(0, 49), (.5, 56), (1.0, 61), (1.5, 64), (2.0, 52), (2.5, 56), (3.0, 61), (3.5, 68), (4.0, 54), (4.5, 57), (5.0, 61), (5.4, 66)]
+        if kind == "pianoq": seq = [(0, 61), (.9, 64), (2.1, 59), (3.6, 56), (4.6, 61)]
+        for d, m in seq:
+            k = tt >= d; u = tt[k] - d
+            out[k] += sum(np.sin(2 * np.pi * f(m) * h * u) * np.exp(-u * (1.6 + h * .9)) / h for h in (1, 2, 3, 4)) * np.minimum(u / .004, 1)
+        return out * (0.16 if kind == "piano" else 0.12)
+    if kind == "siren":  # sirena antiaérea lejana (5 s)
+        n = int(5 * SR); tt = np.arange(n) / SR
+        fr = 380 + 140 * np.sin(2 * np.pi * .25 * tt - 1.5)
+        return np.sin(2 * np.pi * np.cumsum(fr) / SR) * _env(n, 1.0, 1.5) * 0.05
+    if kind == "steps":  # pasos de botas sobre escombros (2 s)
+        n = int(2 * SR); tt = np.arange(n) / SR; out = np.zeros(n)
+        for d in (.1, .6, 1.1, 1.6):
+            m = (tt >= d) & (tt < d + .2); u = tt[m] - d
+            out[m] += (np.sin(2 * np.pi * 90 * u) * np.exp(-u * 30) + rng.standard_normal(m.sum()) * np.exp(-u * 25) * .4)
+        return out * 0.3
     raise ValueError(kind)
 
 

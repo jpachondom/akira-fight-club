@@ -14,3 +14,4 @@
 | 2026-12-18 | El viaje de Chihiro (2001) | VIDEOCLUB64 v3 (N64) | "NO COMAS NADA AQUÍ" (orden, famosa/nostalgia) | 48,4 s | | | | |
 | 2026-12-19 | Moon (2009) | VIDEOCLUB64 v3 (N64) | "NO MIRES ADENTRO" (orden, joyita sci-fi, urgencia: sale de Sony One) | 49,5 s | | | | |
 | 2026-12-20 | Jumanji (1995) | VIDEOCLUB64 v3 (N64) | "NO TIRES LOS DADOS" (orden sobre objeto, famosa/nostalgia) | 50,9 s | | | | |
+| 2026-12-21 | El pianista (2002) | VIDEOCLUB64 v3 (N64) | "LO INTERRUMPIÓ UNA BOMBA" (situación, historia real, llama al video largo del canal) | 65,6 s | | | | |

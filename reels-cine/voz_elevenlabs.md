@@ -281,3 +281,8 @@ Tono general: susurro de advertencia en el gancho; curioso al contar; dramático
 - Voz David, Eleven v3 con etiquetas de tono (susurro en el gancho, dramático en "se lo traga", emocionado en los animales, triste en Robin Williams, pícaro en el cierre).
 - Escritos como se pronuncian: Yumányi (Jumanji), Róbin Uílliams (Robin Williams), Párish (Parrish).
 - La toma salió larga (65,8 s): se quitó en la edición el dato de los animales digitales y se aceleró un 14 %. Lección: para este narrador, apuntar a ~120 palabras como máximo.
+
+## 10. El pianista — "Lo interrumpió una bomba" (Videoclub64 v3, 64,7 s tras recortar)
+- Voz David, Eleven v3 con etiquetas de tono (tenso en el gancho, dramático en el oficial, emocionado en "la misma pieza", cálido en el llamado al video largo del canal).
+- Escritos como se pronuncian: Uádislaf Shpílman, Adrien Bródi, Chopín, laik (like), Di Gou (D GO), Dairec Tiví (DirecTV).
+- Toma original 76,6 s → pausas a ~0,12 s y atempo 1,13.

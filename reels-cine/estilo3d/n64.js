@@ -211,6 +211,10 @@ const KINDS = {
   ellieNina: { coat: "#4a6aa8", pants: "#3a5488", hair: "#9a4a22", hl: "bangs", h: .62, cap: "#7a5434", blush: true, eye: "#3a2a1e" },
   russell: { coat: "#e0b04a", pants: "#4a5a3a", tie: "#e06020", hair: "#1a1410", hl: "bowl", h: .62, skin: "#d8a878", cap: "#c8a868", blush: true, eye: "#2a1a10" },
   // Moon (2009): referencias, no copias
+  // El pianista (2002): referencias, no copias
+  szpilman: { coat: "#26262c", lap: "#16161a", shirt: "#ecebe6", tie: "#4a2a2a", pants: "#26262c", hair: "#1a1410", hl: "part", h: 1, eye: "#2a2018" },
+  szpilmanFlaco: { coat: "#4a4238", pants: "#3a342c", hair: "#1a1410", hl: "part", h: 1, beard: "#9a7458", skin: "#d8b098", eye: "#2a2018" },
+  oficial: { coat: "#5a6050", lap: "#4a5042", shirt: "#c8c4b0", pants: "#4a5042", hair: "#8a6a40", hl: "side", h: 1.05, cap: "#4a5042", eye: "#4a6a8a" },
   // Jumanji (1995): referencias, no copias
   alanNino: { coat: "#2a4a7a", pants: "#3a3a4a", shirt: "#e8e2d0", hair: "#6a4426", hl: "side", h: .62, blush: true, eye: "#3a2a1e" },
   alanBarba: { coat: "#7a8a4a", pants: "#6a5a3a", hair: "#7a5030", hl: "side", h: 1, long: true, beard: "#8a5a34", brow: "#2a1a10", eye: "#3a2a1e" },
