@@ -286,3 +286,8 @@ Tono general: susurro de advertencia en el gancho; curioso al contar; dramático
 - Voz David, Eleven v3 con etiquetas de tono (tenso en el gancho, dramático en el oficial, emocionado en "la misma pieza", cálido en el llamado al video largo del canal).
 - Escritos como se pronuncian: Uádislaf Shpílman, Adrien Bródi, Chopín, laik (like), Di Gou (D GO), Dairec Tiví (DirecTV).
 - Toma original 76,6 s → pausas a ~0,12 s y atempo 1,13.
+
+## 11. Buscando — "No contesta" (Videoclub64 v3, 45 s tras recortar)
+
+Toma de David (v3) de 53,6 s → pausas a ~0,15 s y +8 % de velocidad = 45,0 s. Sin frases cortadas.
+"Google" se escribió "Gúgol" en el texto de la voz.
