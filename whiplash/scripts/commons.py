@@ -1,5 +1,5 @@
 import sys, json, urllib.request, urllib.parse
-UA={"User-Agent":"VC64-research-bot/1.0 (educational documentary)"}
+UA={"User-Agent":"VC64DocResearch/1.0 (https://www.youtube.com/@videoclub64) python-urllib"}
 def api(params):
     params.update(format="json")
     u="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)
