@@ -649,7 +649,7 @@ def audio():
         if "cap" in o and "PRESUPUESTO" not in o["cap"][0]: tt.append(o["cap"][1])
     ct = claqueta()
     for t in sorted(set(round(x, 3) for x in tt)): add(sfx, t, ct)
-    for t, c in pr: add(sfx, t, premio(c))
+    for t, c in pr: add(sfx, t, ct)                  # premios: también claqueta
     add(sfx, V(5.3), caja_registradora())             # "con un presupuesto..."
     cl = clic()
     for t0, tipo, src, o in P:
