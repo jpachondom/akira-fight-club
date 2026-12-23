@@ -49,17 +49,18 @@ P = [
     (V(28.60), "film", "059", dict(look="ambar")),                               # mejor conservatorio
     (V(31.62), "arch", "buddy_rich", dict(cap=("BUDDY RICH", V(32.82)))),
     (V(33.68), "film", "014", dict(look="ambar", cap=("TERENCE FLETCHER", V(34.64)))),
-    (V(35.68), "film", "009", dict(look="ambar")),
+    (V(35.68), "tr", "tr_brazos", dict(a=29.05, b=29.90)),                        # director de la banda (tráiler)
+    (V(35.68) + 0.85, "film", "009", dict(look="ambar")),
     (V(38.16), "film", "029", dict(look="ambar")),                               # no enseña
     (V(39.50), "film", "063", dict(look="rojo")),                                # te humilla
-    (V(40.52), "film", "041", dict(look="rojo")),                                # te grita
-    (V(41.34), "film", "072", dict(look="rojo")),                                # te tira sillas
+    (V(40.52), "tr", "tr_grita", dict(a=89.95, b=90.85)),                         # te grita (tráiler)
+    (V(41.34), "tr", "tr_silla", dict(a=36.42, b=37.46, cx=0.2)),                         # te tira sillas (tráiler)
     (V(42.76), "film", "024", dict(look="ambar")),                               # profesor que lo va a llevar
     (V(46.98), "film", "019", dict(look="sangre")),                              # o un tipo que lo va a destruir
     (V(50.42), "film", "073", dict(look="ambar")),                               # música tranquila
     (V(52.60), "film", "048", dict(look="frio")),                                # thriller
     (V(54.32), "film", "016", dict(look="ambar")),                               # cada ensayo una pelea
-    (V(56.40), "film", "004", dict(look="ambar")),                               # el arma es el tempo
+    (V(56.40), "tr", "tr_baquetas", dict(a=98.28, b=99.46)),                      # el arma es el tempo (tráiler)
     # ---------------- dónde verla + canal
     (G(57.85) + 0.05, "donde", None, {}),
     (V(62.62), "logo", None, {}),
@@ -102,18 +103,18 @@ P = [
     (V(155.16), "film", "060", dict(look="noche")),                              # el concierto final
     (V(157.94), "film", "049", dict(look="rojo")),                               # una trampa delante del público
     (V(159.76), "film", "066", dict(look="ambar")),                              # sale destruido
-    (V(161.70), "film", "018", dict(look="frio")),                               # y vuelve
+    (V(161.70), "tr", "tr_vuelve", dict(a=86.68, b=87.85)),                       # y vuelve (tráiler)
     (V(162.90), "film", "027", dict(look="ambar")),                              # se sienta, interrumpe
-    (V(165.30), "film", "033", dict(look="rojo")),                               # arranca Caravan
+    (V(165.30), "tr", "tr_caravan", dict(a=94.55, b=96.15)),                      # arranca Caravan (tráiler)
     (V(168.14), "stock", "mk_51841", dict(look="rojo", ss=2.0)),                 # casi 10 minutos
-    (V(170.36), "stock", "mk_442", dict(look="ambar", ss=3.0)),                  # solo ellos dos
+    (V(170.36), "tr", "tr_sudor", dict(a=113.46, b=115.54)),                      # solo ellos dos (tráiler)
     (V(172.82), "film", "071", dict(look="ambar")),
     (V(173.70), "film", "042", dict(look="ambar")),                              # Fletcher sonríe
     # ---------------- ¿final feliz?
     (V(175.71) - 0.05, "cam", "cam3_final_feliz", {}),
     (V(177.34), "stock", "mk_41315", dict(look="ambar", ss=3.0)),                # consiguió lo que quería
     (V(179.68), "film", "008", dict(look="ambar")),                              # su novia
-    (V(181.62), "film", "012", dict(look="ambar")),                              # su familia
+    (V(181.62), "tr", "tr_familia", dict(a=3.75, b=4.97)),                        # su familia (tráiler)
     (V(183.20), "film", "074", dict(look="noche")),                              # te deja la pregunta
     # ---------------- 7 datos
     (V(186.56) - 0.05, "cam", "cam4_datos", {}),
@@ -123,7 +124,7 @@ P = [
     (V(198.42), "stock", "mk_51840", dict(look="ambar", ss=2.0)),                # hasta agotarse
     (G(201.45) + 0.05, "num", None, dict(n="2", linea="LA SANGRE ES REAL")),
     (V(204.30), "stock", "mk_44135", dict(look="ambar", ss=4.0)),                # toca desde los 15
-    (V(206.36), "stock", "mk_42788", dict(look="ambar", ss=2.0)),                # él mismo tocó
+    (V(206.36), "tr", "tr_toca", dict(a=69.75, b=70.65)),                         # él mismo tocó (tráiler)
     (V(207.94), "stock", "mk_42793", dict(look="rojo", ss=1.0)),                 # ampollas
     (V(210.74), "film", "025", dict(look="sangre")),                             # la sangre es suya
     (G(213.82) + 0.05, "num", None, dict(n="3", linea="LA CACHETADA ES REAL")),
@@ -136,6 +137,7 @@ P = [
     (V(234.06), "film", "005", dict(look="ambar")),                              # fíjate cuando la veas
     (G(235.62) + 0.05, "num", None, dict(n="5", linea="EL CHOQUE TIENE HISTORIA")),
     (V(238.56), "stock", "mk_42783", dict(look="frio", ss=2.0)),                 # el director tuvo un accidente
+    (V(241.88), "tr", "tr_choque", dict(a=68.95, b=69.68)),                        # el choque (tráiler)
     (V(242.84), "palabra", None, dict(txt="UNA SOLA TOMA", col="blanco")),       # el choque en una sola toma
     (G(247.55) + 0.05, "num", None, dict(n="6", linea="LOS TRES OSCAR")),
     (V(250.42), "oscars", None, dict(t0=V(250.6), t1=V(253.14), t2=V(254.58))),               # montaje y mezcla de sonido
@@ -209,6 +211,7 @@ LOOKS = {
     "noche": lambda a: look_fn(a, (1.02, 0.95, 0.86), 0.8, 0.12, 1.0, 1.08),
     "bn": lambda a: np.repeat(curva(np.clip((a.mean(-1, keepdims=True) - 0.04) * 1.12, 0, 1), 1.1), 3, -1) * np.array([1.04, 1.0, 0.94], np.float32),
     "cam": lambda a: look_fn(a, (1.05, 1.0, 0.94), 1.18, 0.0, 0.55),
+    "tr": lambda a: look_fn(a, (1.04, 1.0, 0.94), 1.0, 0.0, 0.45),
 }
 yy, xx = np.mgrid[0:H, 0:W]
 vign = np.clip(1 - 0.6 * (((xx - W / 2) / (W / 1.55)) ** 2 + ((yy - H / 2) / (H / 1.25)) ** 2), 0, 1)[..., None].astype(np.float32)
@@ -284,11 +287,11 @@ def foto(k, p, o, idx):
 
 # clips de video: lectura secuencial por ffmpeg (a 30 fps, 1920x1080)
 class Clip:
-    def __init__(self, path, ss, n, vertical=False):
-        vf = ("scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30" if not vertical else
+    def __init__(self, path, ss, n, vertical=False, vf=None, t=None):
+        vf = vf or ("scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30" if not vertical else
               "split[a][b];[a]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=30:2,eq=brightness=-0.12[bg];"
               "[b]scale=-2:1080[fg];[bg][fg]overlay=(W-w)/2:0,fps=30")
-        self.pr = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{ss:.3f}", "-i", path, "-vf", vf, "-frames:v", str(n + 2),
+        self.pr = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{ss:.3f}"] + (["-t", f"{t:.3f}"] if t else []) + ["-i", path, "-vf", vf, "-frames:v", str(n + 2),
                                     "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
         self.last = np.zeros((H, W, 3), np.float32)
     def next(self):
@@ -300,6 +303,14 @@ def clip_frame(j, tn):
     t0, tipo, src, o = P[j]; t1 = STARTS[j + 1]
     if j not in _clips:
         for k in list(_clips): _clips[k].pr.kill(); del _clips[k]
+        if tipo == "tr":                       # tráiler: recorte 16:9 del cuadro 2.39, sin audio; se alarga suave si el plano es más largo
+            sp = min(1.0, (o["b"] - o["a"]) / (t1 - t0)); ss = o["a"] + (tn - t0) * sp
+            x0 = int((1934 - 1417) * o.get("cx", 0.5))
+            vf = f"crop=1417:797:{x0}:135,setpts=(PTS-STARTPTS)/{sp:.4f}"
+            if sp < 0.9: vf += ",minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1"
+            vf += ",fps=30,scale=1920:1080:flags=lanczos"
+            _clips[j] = Clip(A("fuente", "trailer.mov"), ss, int((t1 - tn) * FPS) + 2, vf=vf, t=o["b"] - ss + 0.05)
+            return _clips[j].next()
         if tipo == "cam": path, ss = A("final", "camara", src + ".mp4"), max(0.0, tn - t0)
         else: path, ss = A("assets", "stock", src + ".mp4"), o.get("ss", 0.0) + (tn - t0)
         vert = tipo == "stock" and src in ("mk_51845", "mk_42813")
@@ -410,11 +421,13 @@ def sillas_fondo(tn, t0):
         _sillas = (a * (0.35 + 0.85 * luz) * np.array([1.08, 0.95, 0.78], np.float32)).astype(np.float32)
     return _sillas
 
-def slam_items(tn):
+def slam_items(tn, abajo=False):
     out = []
     for a, b, s, c, sz in SLAMS:
         if a <= tn < b:
-            sz = ajustar(s, sz, W - 160); out.append((s, anton(sz), COL[c], W / 2, H / 2 + sz * 0.38, 1.0, "ms"))
+            sz = ajustar(s, sz, W - 160)
+            if abajo: sz = int(sz * 0.8); out.append((s, anton(sz), COL[c], W / 2, H * 0.86, 1.0, "ms"))
+            else: out.append((s, anton(sz), COL[c], W / 2, H / 2 + sz * 0.38, 1.0, "ms"))
     return out
 
 BRAND = ("turno", "pregunta", "cintas", "suscribir", "semana", "final")
@@ -429,17 +442,17 @@ def frame(i):
         if tipo in ("film", "arch"):
             base = foto(src, p, o, j)
             rgb = LOOKS["bn"](base) if tipo == "arch" else LOOKS[o.get("look", "ambar")](base)
-        elif tipo in ("stock", "cam"):
+        elif tipo in ("stock", "cam", "tr"):
             base = clip_frame(j, tn)
-            rgb = LOOKS["cam"](base) if tipo == "cam" else LOOKS[o.get("look", "ambar")](base)
+            rgb = LOOKS["cam"](base) if tipo == "cam" else LOOKS["tr"](base) if tipo == "tr" else LOOKS[o.get("look", "ambar")](base)
         else:
             rgb, items = tarjeta(tipo, tn, t0, t1, o, i)
         its, al = rotulo(o, tn)
         if its:
             rgb = sobre(rgb, dibujar(lambda d: barra(d, 110, H - 160, 90, al)))
             items += its
-        sl = slam_items(tn)
-        if sl: rgb = rgb * 0.45; items += sl            # la imagen se oscurece mientras está la palabra
+        sl = slam_items(tn, tipo == "tr")
+        if sl: rgb = rgb * (0.8 if tipo == "tr" else 0.45); items += sl   # en clips del tráiler, la acción se ve: texto abajo
         arr = rgb * (v if tipo not in ("logo",) else 1.0)
         if items: arr = sobre(arr, text_layer(items))
     g = grains[i % len(grains)]; g = np.repeat(np.repeat(g, 2, 0), 2, 1)[:H, :W, None]
@@ -670,7 +683,7 @@ def audio():
     return wav
 
 def chequeo():
-    usados = [s for t, tipo, s, o in P if tipo in ("film", "arch", "stock", "cam")]
+    usados = [s for t, tipo, s, o in P if tipo in ("film", "arch", "stock", "cam", "tr")]
     rep = sorted({k for k in usados if usados.count(k) > 1}); print("repetidos:", rep)
     print("faltan:", [s for t, tipo, s, o in P if tipo in ("film", "arch") and not ruta(s)])
     durs = [(round(P[j][0], 1), P[j][1], P[j][2], round(STARTS[j + 1] - P[j][0], 2)) for j in range(len(P))]

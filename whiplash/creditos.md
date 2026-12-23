@@ -7,6 +7,10 @@ Regla: solo material con licencia clara. Lo que no la tenga se descarta o queda 
 *Whiplash* (2014), dir. Damien Chazelle. © Bold Films / Blumhouse / Right of Way / Sony Pictures Classics.
 Usados como cita para comentario y crítica. Fuente: image.tmdb.org (lista en `assets/film/tmdb_rutas.txt`).
 
+## Clips del tráiler oficial
+
+10 clips de 0,8 a 2,2 s del tráiler oficial de *Whiplash* (© Sony Pictures Classics), sin su audio, usados como cita para comentario: silla, gritos, baquetas, regreso al escenario, Caravan, sudor, la familia, Andrew tocando, el choque y Fletcher dirigiendo. La grabación de pantalla la envió Jota: **REVISAR LICENCIA** (material del estudio, uso de cita).
+
 ## Personas reales y archivo (Wikimedia Commons)
 
 | Archivo | Autor | Licencia | Fuente |
@@ -94,4 +98,4 @@ Sintetizados en código (`scripts/render.py`): clic de cámara, risers en los ca
 
 ## Texto de créditos para la descripción de YouTube
 
-Fotos: "Damien Chazelle" © isabelle VERONESE, CC BY-SA 2.0 · "JK Simmons 2009" © Redxonard, CC BY-SA 3.0 · "Jo Jones" vía Wikimedia Commons, CC BY-SA 4.0 · Charlie Parker y Buddy Rich: William P. Gottlieb, dominio público (Biblioteca del Congreso). Video de stock: Mixkit. Fotogramas de Whiplash (2014) © Sony Pictures Classics, usados con fines de comentario. Música: Leandro Perpiñán Quartet, Andrew Taranto Trio, Dal Studio y Nerevarin (CC BY 3.0); Régis V. Gronoff (CC BY-SA 3.0), vía Jamendo.
+Fotos: "Damien Chazelle" © isabelle VERONESE, CC BY-SA 2.0 · "JK Simmons 2009" © Redxonard, CC BY-SA 3.0 · "Jo Jones" vía Wikimedia Commons, CC BY-SA 4.0 · Charlie Parker y Buddy Rich: William P. Gottlieb, dominio público (Biblioteca del Congreso). Video de stock: Mixkit. Fotogramas y clips del tráiler de Whiplash (2014) © Sony Pictures Classics, usados con fines de comentario. Música: Leandro Perpiñán Quartet, Andrew Taranto Trio, Dal Studio y Nerevarin (CC BY 3.0); Régis V. Gronoff (CC BY-SA 3.0), vía Jamendo.
