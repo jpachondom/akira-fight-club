@@ -14,16 +14,18 @@ W, H, FPS, SR = 1920, 1080, 30, 48000
 rng = np.random.default_rng(14)
 
 def dur(p): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True).stdout)
-VZ = A("audio", "voz_ed_bruta.wav")
-LV = dur(VZ)
+VZ = A("audio", "voz_limpia.wav")   # WPE (deconvolución lineal clásica, sin IA) + EQ fija + expansor suave
+LV = dur(A("audio", "voz_ed_bruta.wav"))
+VGAIN = 11.7                        # ganancia fija de la voz (dB)
+CUTV = (73.22, 73.70)               # tropiezo antes de "Damien Chazelle"
 T0 = 0.5
 # silencios narrativos: (instante de la voz, segundos agregados)
 GAPS = [(2.45, 0.5), (20.45, 0.7), (25.62, 0.8), (57.85, 1.0), (69.80, 1.0), (116.30, 1.0), (136.10, 0.6),
         (175.85, 1.0), (186.70, 0.8), (201.45, 0.4), (213.82, 0.3), (223.90, 0.3), (235.62, 0.3), (247.55, 0.5),
         (266.20, 0.8), (297.25, 0.8)]
-def V(t): return T0 + t + sum(g for c, g in GAPS if t >= c)
-def G(c): return T0 + c + sum(g for cc, g in GAPS if cc < c)
-CAM = json.load(open(A("audio", "cam_offsets.json")))
+def _c(t): return t if t < CUTV[0] else (CUTV[0] if t < CUTV[1] else t - (CUTV[1] - CUTV[0]))
+def V(t): return T0 + _c(t) + sum(g for c, g in GAPS if t >= c)
+def G(c): return T0 + _c(c) + sum(g for cc, g in GAPS if cc < c)
 TS = G(297.25) + 0.45          # entra la marca (tape stop)
 FIN = V(LV) + 0.3
 DUR = FIN + 13.0
@@ -40,9 +42,9 @@ P = [
     (V(8.30), "film", "006", dict(look="frio")),                                 # nadie quería financiarla
     (V(9.78), "oscar3", None, {}),                                               # 3 Oscar
     (V(12.02), "film", "038", dict(look="noche")),                               # no está en la pantalla
-    (V(15.12), "stock", "mk_50307", dict(look="bn", ss=6.0)),                    # historia de jazz de 1937
+    (V(15.12), "arch", "calle52", {}),
     (V(17.82), "film", "037", dict(look="ambar")),                               # que la película te cuenta... mal
-    (V(20.52), "stock", "mk_3264", dict(look="ambar", ss=2.0)),                  # al final te digo por qué
+    (V(20.52), "tr", "tr_pasillo", dict(a=10.62, b=11.8)),
     (V(21.90), "titulo", "001", {}),                                             # Hoy... analizamos WHIPLASH
     # ---------------- qué es
     (V(25.72), "film", "035", dict(look="ambar", cap=("ANDREW, 19 AÑOS", V(28.0)))),
@@ -66,13 +68,13 @@ P = [
     (V(62.62), "logo", None, {}),
     # ---------------- la historia detrás
     (G(69.80) + 0.05, "seccion", None, dict(txt="LA HISTORIA DETRÁS")),
-    (V(71.24), "stock", "mk_41678", dict(look="bn", ss=2.0)),                                  # experiencia real
+    (V(71.24), "arch", "cooper_chazelle_teller", dict(cx=0.5)),
     (V(73.84), "arch", "chazelle", dict(cap=("DAMIEN CHAZELLE", V(74.04)))),
-    (V(75.50), "stock", "mk_3280", dict(look="bn", ss=1.0)),                     # batería en la banda del colegio
+    (V(75.50), "tr", "tr_banda", dict(a=16.46, b=18.38)),
     (V(77.58), "film", "039", dict(look="sangre")),                              # su director lo aterraba
-    (V(79.22), "stock", "mk_42799", dict(look="bn", ss=1.0)),                    # nunca lo golpearon
+    (V(79.22), "arch", "chazelle_sundance2", {}),
     (V(81.62), "film", "021", dict(look="ambar")),                               # miedo en cada ensayo
-    (V(83.16), "stock", "mk_44136", dict(look="bn", ss=2.0)),                    # equivocarse en un compás
+    (V(83.16), "tr", "tr_cabizbajo", dict(a=46.07, b=47.74)),
     (V(85.22), "film", "052", dict(look="ambar")),                               # escribió el guion
     (V(87.52), "film", "028", dict(look="frio")),                                # nadie quiso
     (V(91.28), "film", "047", dict(look="ambar")),                               # algo muy inteligente
@@ -89,12 +91,12 @@ P = [
     (V(123.16), "film", "067", dict(look="ambar")),                              # una escena que lo explica todo
     (V(124.82), "film", "043", dict(look="ambar")),                              # Fletcher le cuenta
     (V(127.46), "arch", "parker_gottlieb", dict(cap=("CHARLIE PARKER", V(127.6)), cx=0.45)),
-    (V(129.68), "stock", "mk_50337", dict(look="bn", ss=2.0)),                   # se equivocó en un solo
+    (V(129.68), "arch", "parker_deuces", {}),
     (V(132.14), "arch", "jo_jones", dict(cap=("JO JONES", V(133.1)))),
     (V(134.50), "film", "030", dict(look="ambar")),                              # platillo a la cabeza
-    (V(136.18), "stock", "mk_664", dict(look="bn", ss=3.0)),                     # se fue humillado
-    (V(138.26), "stock", "mk_43744", dict(look="bn", ss=6.0)),                   # practicó como loco
-    (V(140.38), "stock", "mk_650", dict(look="bn", ss=4.0)),                     # leyenda
+    (V(136.18), "arch", "parker_1947", {}),
+    (V(138.26), "tr", "tr_practica", dict(a=63.37, b=64.43)),
+    (V(140.38), "arch", "parker_carnegie1", {}),
     (V(142.20), "film", "023", dict(look="sangre")),                             # para Fletcher esa es la prueba
     (V(145.26), "film", "015", dict(look="ambar")),                              # tortura a todos sus estudiantes
     (V(147.82), "film", "070", dict(look="ambar")),                              # la nueva estrella del jazz
@@ -106,65 +108,80 @@ P = [
     (V(161.70), "tr", "tr_vuelve", dict(a=86.68, b=87.85)),                       # y vuelve (tráiler)
     (V(162.90), "film", "027", dict(look="ambar")),                              # se sienta, interrumpe
     (V(165.30), "tr", "tr_caravan", dict(a=94.55, b=96.15)),                      # arranca Caravan (tráiler)
-    (V(168.14), "stock", "mk_51841", dict(look="rojo", ss=2.0)),                 # casi 10 minutos
+    (V(168.14), "tr", "tr_verde", dict(a=107.46, b=108.1)),
+    (V(168.14) + 1.1, "tr", "tr_verde2", dict(a=104.75, b=105.28)),
     (V(170.36), "tr", "tr_sudor", dict(a=113.46, b=115.54)),                      # solo ellos dos (tráiler)
     (V(172.82), "film", "071", dict(look="ambar")),
     (V(173.70), "film", "042", dict(look="ambar")),                              # Fletcher sonríe
     # ---------------- ¿final feliz?
-    (V(175.71) - 0.05, "cam", "cam3_final_feliz", {}),
-    (V(177.34), "stock", "mk_41315", dict(look="ambar", ss=3.0)),                # consiguió lo que quería
+    (V(175.71) - 0.05, "tr", "tr_sonrisa", dict(a=18.46, b=19.72)),
+    (V(177.34), "film", "033", dict(look="ambar")),
     (V(179.68), "film", "008", dict(look="ambar")),                              # su novia
     (V(181.62), "tr", "tr_familia", dict(a=3.75, b=4.97)),                        # su familia (tráiler)
     (V(183.20), "film", "074", dict(look="noche")),                              # te deja la pregunta
     # ---------------- 7 datos
-    (V(186.56) - 0.05, "cam", "cam4_datos", {}),
+    (V(186.56) - 0.05, "tr", "tr_fletcher", dict(a=14.92, b=16.4)),
+    (V(187.70), "tr", "tr_verdeazul", dict(a=64.76, b=66.06)),
     (V(189.52), "num", None, dict(n="1", linea="20 DÍAS DE RODAJE")),
-    (V(193.12), "stock", "mk_42797", dict(look="ambar", ss=0.5)),                # jornadas de 14 horas
+    (V(193.12), "tr", "tr_ensayo", dict(a=37.5, b=38.38)),
     (V(194.98), "film", "058", dict(look="ambar")),                              # Chazelle no decía corten
-    (V(198.42), "stock", "mk_51840", dict(look="ambar", ss=2.0)),                # hasta agotarse
+    (V(198.42), "arch", "teller_2014", dict(cap=("MILES TELLER", V(198.5)))),
     (G(201.45) + 0.05, "num", None, dict(n="2", linea="LA SANGRE ES REAL")),
-    (V(204.30), "stock", "mk_44135", dict(look="ambar", ss=4.0)),                # toca desde los 15
+    (V(204.30), "tr", "tr_toca15", dict(a=19.78, b=20.9)),
     (V(206.36), "tr", "tr_toca", dict(a=69.75, b=70.65)),                         # él mismo tocó (tráiler)
-    (V(207.94), "stock", "mk_42793", dict(look="rojo", ss=1.0)),                 # ampollas
+    (V(207.94), "tr", "tr_dolor", dict(a=54.2, b=56.36)),
     (V(210.74), "film", "025", dict(look="sangre")),                             # la sangre es suya
     (G(213.82) + 0.05, "num", None, dict(n="3", linea="LA CACHETADA ES REAL")),
-    (V(216.58), "stock", "mk_50334", dict(look="ambar", ss=2.0)),                              # solo hacía el gesto
+    (V(216.58), "film", "041", dict(look="ambar")),
     (V(219.74), "palabra", None, dict(txt="¡PAF!", col="rojo")),                 # le pegó de verdad
-    (V(221.64), "stock", "mk_50313", dict(look="ambar", ss=2.0)),                              # la toma que quedó
+    (V(221.64), "tr", "tr_cachetada", dict(a=40.99, b=43.02)),
     (G(223.90) + 0.05, "num", None, dict(n="4", linea="EL PÚBLICO ERAN SILLAS")),
-    (V(227.88), "stock", "mk_646", dict(look="bn", ss=4.0)),                              # no había plata para extras
+    (V(227.88), "tr", "tr_escenario", dict(a=72.29, b=74.63)),
     (V(230.18), "sillas", None, {}),                                             # sillas con poleras blancas
     (V(234.06), "film", "005", dict(look="ambar")),                              # fíjate cuando la veas
     (G(235.62) + 0.05, "num", None, dict(n="5", linea="EL CHOQUE TIENE HISTORIA")),
-    (V(238.56), "stock", "mk_42783", dict(look="frio", ss=2.0)),                 # el director tuvo un accidente
+    (V(238.56), "arch", "chazelle_sundance1", {}),
     (V(241.88), "tr", "tr_choque", dict(a=68.95, b=69.68)),                        # el choque (tráiler)
     (V(242.84), "palabra", None, dict(txt="UNA SOLA TOMA", col="blanco")),       # el choque en una sola toma
     (G(247.55) + 0.05, "num", None, dict(n="6", linea="LOS TRES OSCAR")),
     (V(250.42), "oscars", None, dict(t0=V(250.6), t1=V(253.14), t2=V(254.58))),               # montaje y mezcla de sonido
     (V(256.98), "lalaland", None, {}),
-    (V(260.18), "stock", "mk_50329", dict(look="ambar", ss=1.0)),                # podríamos desmenuzarla
-    (V(263.84), "stock", "mk_3283", dict(look="bn", ss=3.0)),                    # el último dato
+    (V(260.18), "arch", "stone_hurwitz_chazelle", {}),
+    (V(263.84), "arch", "parker_carnegie2", {}),
     (G(266.20) + 0.05, "num", None, dict(n="7", linea="LA HISTORIA DE PARKER")),
     (V(269.36), "tachado", None, dict(t1=V(270.42), t2=V(273.62))),              # a la cabeza -> a los pies
-    (V(274.46), "stock", "mk_427", dict(look="rojo", ss=5.0)),                   # bájate del escenario
-    (V(276.48), "stock", "mk_44128", dict(look="bn", ss=3.0)),                   # una humillación
-    (V(278.56), "stock", "mk_50336", dict(look="bn", ss=2.0)),                   # nadie trató de herirlo
-    (V(280.52), "stock", "mk_472", dict(look="ambar", ss=4.0)),                              # la película exagera
-    (V(282.74), "stock", "mk_51836", dict(look="rojo", ss=2.0)),                               # necesita que sea violenta
-    (V(285.04), "stock", "mk_43763", dict(look="rojo", ss=4.0)),                              # justificar todo lo que hace
-    (V(287.32), "stock", "mk_43761", dict(look="ambar", ss=3.0)),                             # se cree su propia leyenda
-    (V(289.84), "stock", "mk_50335", dict(look="ambar", ss=2.0)),                # ¿te la creíste?
-    (V(292.02), "stock", "mk_51835", dict(look="ambar", ss=2.0)),                             # el precio de ser grande
-    (V(294.50), "stock", "mk_51845", dict(look="rojo", ss=3.0)),                 # hasta el último golpe
+    (V(274.46), "arch", "parker_dizzy", {}),
+    (V(276.48), "tr", "tr_humillado", dict(a=52.52, b=54.15)),
+    (V(278.56), "tr", "tr_sombrero", dict(a=11.85, b=13.06)),
+    (V(280.52), "film", "004", dict(look="ambar")),
+    (V(282.74), "tr", "tr_bar", dict(a=70.7, b=72.25)),
+    (V(285.04), "film", "072", dict(look="ambar")),
+    (V(287.32), "tr", "tr_ojo", dict(a=83.59, b=84.68)),
+    (V(289.84), "tr", "tr_andrew", dict(a=13.1, b=14.86)),
+    (V(292.02), "tr", "tr_toca2", dict(a=35.0, b=36.38)),
+    (V(294.50), "film", "018", dict(look="ambar")),
     # ---------------- marca Videoclub 64
     (TS, "turno", None, {}),
-    (V(CAM["cam6_genio"]) - 0.05, "cam", "cam6_genio", {}),
+    (V(298.78), "tr", "tr_puno", dict(a=30.95, b=31.63)),
+    (V(300.10), "tr", "tr_mano", dict(a=32.54, b=33.25)),
     (V(301.60), "pregunta", None, {}),
     (V(304.32), "cintas", None, {}),
     (V(308.40), "suscribir", None, {}),
     (V(311.80), "semana", None, {}),
     (V(314.20), "final", None, {}),
 ]
+# fotos de Commons que aún no bajan (Commons bloquea esta IP): se cambian por fotogramas sin usar
+FALLBACK = {"calle52": ("054", "bn"), "cooper_chazelle_teller": ("056", "ambar"), "chazelle_sundance2": ("026", "ambar"),
+            "parker_deuces": ("036", "noche"), "parker_1947": ("053", "bn"), "parker_carnegie1": ("002", "bn"),
+            "teller_2014": ("034", "ambar"), "stone_hurwitz_chazelle": ("045", "noche"), "parker_carnegie2": ("051", "ambar"),
+            "parker_dizzy": ("050", "ambar")}
+def _fb(x):
+    t, tipo, src, o = x
+    if tipo == "arch" and src in FALLBACK and not os.path.exists(A("assets", "archivo", src + ".jpg")):
+        k, lk = FALLBACK[src]; o = dict(o); o["look"] = lk; return (t, "film", k, o)
+    return x
+P = [_fb(x) for x in P]
+
 STARTS = [p[0] for p in P] + [DUR]
 
 # palabras que entran de golpe (sobre el golpe de batería): (inicio, fin, texto, color, tamaño)
@@ -626,8 +643,10 @@ CORTES_MUS = [(V(20.02), V(20.52)),          # "...te la cuenta... mal."
 
 def audio():
     vz = leer(VZ); voice = np.zeros(n)
-    cortes = [0.0] + [c for c, g in GAPS] + [LV + 1]
-    for a_, b_ in zip(cortes[:-1], cortes[1:]): add(voice, V(a_), vz[int(a_ * SR):int(b_ * SR)])
+    cortes = sorted([0.0] + [c for c, g in GAPS] + list(CUTV) + [LV + 1])
+    for a_, b_ in zip(cortes[:-1], cortes[1:]):
+        if a_ == CUTV[0]: continue                  # se elimina el tropiezo
+        add(voice, V(a_), vz[int(a_ * SR):int(b_ * SR)])
     mus = np.zeros(n); sfx = np.zeros(n)
     X = 0.8                                              # fundido cruzado entre tramos
     for a_, b_, nom, ss in TRAMOS_MUS:
@@ -671,7 +690,7 @@ def audio():
     add(sfx, marca.T["clic_sub"], clic() * 2.0); add(sfx, marca.T["clic_like"], clic() * 2.0)
     venv = M.lp(np.abs(voice), 5); duck = 1 - 0.6 * np.clip(venv / (np.percentile(venv, 95) + 1e-9), 0, 1)
     bed = np.ones(n) * 0.13; bed[int(TS * SR):] = 0.75  # música de fondo baja; la marca, como en El pianista
-    mix = voice * 10 ** (9.5 / 20) + mus * duck * bed + sfx * 1.6   # voz: ganancia fija (la misma de las tomas)
+    mix = voice * 10 ** (VGAIN / 20) + mus * duck * bed + sfx * 1.6   # voz: ganancia fija (la misma de las tomas)
     fo = int(1.5 * SR); mix[-fo:] *= np.linspace(1, 0, fo); fi = int(0.05 * SR); mix[:fi] *= np.linspace(0, 1, fi)
     tmp = A("render", "mix_tmp.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f64le", "-ar", str(SR), "-ac", "1", "-i", "-", tmp], input=mix.astype(np.float64).tobytes())
@@ -679,7 +698,7 @@ def audio():
     I = float([l for l in meas.splitlines() if " I:" in l][-1].split()[1])
     wav = A("render", "mix.wav")      # ganancia fija hasta -15 LUFS + limitador (sin normalización dinámica)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", f"volume={-15.0 - I:.2f}dB,alimiter=limit=0.79:attack=5:release=60:level=false", wav])
-    np.save(A("render", "stems.npy"), np.stack([voice * 10 ** (9.5 / 20), mus * duck * bed, sfx * 1.6]).astype(np.float32)[:, ::8])
+    np.save(A("render", "stems.npy"), np.stack([voice * 10 ** (VGAIN / 20), mus * duck * bed, sfx * 1.6]).astype(np.float32)[:, ::8])
     return wav
 
 def chequeo():
@@ -703,7 +722,7 @@ if __name__ == "__main__":
     if "--chunk" in sys.argv:
         k = sys.argv.index("--chunk"); ci, cn = int(sys.argv[k + 1]), int(sys.argv[k + 2])
         nfr = int(DUR * FPS); a, b = nfr * ci // cn, nfr * (ci + 1) // cn
-        out = A("render", f"parte_{ci}.mp4")
+        out = A("render", f"p{cn}_{ci:02d}.mp4")
         pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                                "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
         for i in range(a, b):
