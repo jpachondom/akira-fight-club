@@ -582,7 +582,7 @@ def claqueta():
         i = int(t0 * SR); L = m - i; tt = t[:L]
         x[i:] += M.bp(r.standard_normal(L), 1200, 5500) * np.exp(-tt / 0.005) * amp
     x += np.sin(2 * np.pi * 420 * t) * np.exp(-t / 0.012) * 0.35 + np.sin(2 * np.pi * 110 * t) * np.exp(-t / 0.02) * 0.4
-    return x / np.abs(x).max() * 10 ** (-26 / 20)
+    return x / np.abs(x).max() * 10 ** (-21 / 20)
 def caja_registradora():
     """'Ka-ching': mecánica de la caja (clics y cajón) y la campanilla."""
     m = int(1.3 * SR); t = np.arange(m) / SR; r = np.random.default_rng(31); x = np.zeros(m)
@@ -594,7 +594,7 @@ def caja_registradora():
     i = int(0.2 * SR); tb = t[:m - i]                          # campanilla
     bell = sum(a * np.sin(2 * np.pi * f * tb) * np.exp(-tb / d) for f, a, d in ((2093, 1.0, 0.45), (2637, 0.6, 0.35), (4186, 0.35, 0.2), (5274, 0.2, 0.12)))
     x[i:] += bell * 0.6
-    return x / np.abs(x).max() * 10 ** (-24 / 20)
+    return x / np.abs(x).max() * 10 ** (-21 / 20)
 def premio(corto=False):
     """Destello de premio: arpegio brillante tipo celesta, suave."""
     notas = (84, 88, 91, 96) if not corto else (88, 96)
@@ -604,7 +604,7 @@ def premio(corto=False):
         x[i:] += (np.sin(2 * np.pi * f * tb) + 0.3 * np.sin(2 * np.pi * 2 * f * tb)) * np.exp(-tb / 0.6) * np.minimum(1, tb / 0.002)
     sh = M.hp(np.random.default_rng(41).standard_normal(m), 7000) * np.exp(-np.arange(m) / (0.5 * SR)) * 0.15
     x = M.reverb(x + sh, 1.5, 0.35)
-    return x / np.abs(x).max() * 10 ** ((-25 if not corto else -28) / 20)
+    return x / np.abs(x).max() * 10 ** ((-22 if not corto else -25) / 20)
 
 # cortes de música en remates: (desde, hasta) la música calla en seco y después sigue
 CORTES_MUS = [(V(20.02), V(20.52)),          # "...te la cuenta... mal."
