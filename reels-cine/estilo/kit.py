@@ -465,6 +465,22 @@ def sfx(kind, rng=np.random.default_rng(1)):
             m = (tt >= d) & (tt < d + .2); u = tt[m] - d
             out[m] += (np.sin(2 * np.pi * 90 * u) * np.exp(-u * 30) + rng.standard_normal(m.sum()) * np.exp(-u * 25) * .4)
         return out * 0.3
+    if kind == "crickets":  # grillos de noche (4 s)
+        n = int(4 * SR); tt = np.arange(n) / SR
+        gate = (np.sin(2 * np.pi * 28 * tt) > 0) * (np.sin(2 * np.pi * 1.6 * tt) > -.2)
+        return np.sin(2 * np.pi * 4300 * tt) * gate * _env(n, .5, .8) * 0.012
+    if kind == "candy":  # caramelos cayendo (1,2 s)
+        n = int(1.2 * SR); tt = np.arange(n) / SR; out = np.zeros(n)
+        for k in range(9):
+            d = k * .12 + rng.random() * .04; f = 2400 + rng.random() * 1600
+            out += np.where(tt >= d, np.sin(2 * np.pi * f * (tt - d)) * np.exp(-(tt - d) * 70), 0)
+        return out * 0.05
+    if kind == "fanfare":  # fanfarria corta original (1,6 s)
+        n = int(1.6 * SR); tt = np.arange(n) / SR; out = np.zeros(n)
+        for d, f, L in [(0, 523, .18), (.2, 659, .18), (.4, 784, .18), (.62, 1047, .9)]:
+            m = (tt >= d) & (tt < d + L); u = tt[m] - d
+            out[m] += (np.sin(2 * np.pi * f * u) + .4 * np.sin(4 * np.pi * f * u)) * np.minimum(1, u * 40) * np.exp(-u * 2)
+        return out * 0.04
     raise ValueError(kind)
 
 

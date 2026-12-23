@@ -291,3 +291,8 @@ Tono general: susurro de advertencia en el gancho; curioso al contar; dramático
 
 Toma de David (v3) de 53,6 s → pausas a ~0,15 s y +8 % de velocidad = 45,0 s. Sin frases cortadas.
 "Google" se escribió "Gúgol" en el texto de la voz.
+
+## 12. E.T. — "Escóndelo" (Videoclub64 v3, 43,7 s tras recortar)
+
+Toma de David (v3) de 44,8 s → pausas a ~0,15 s (dramáticas hasta 0,45 s) y +2 % de velocidad = 43,7 s. Sin frases cortadas.
+Escritos como se pronuncian: Í Tí (E.T.), Éliot (Elliott), Espílberg (Spielberg), Ache Be O Max (HBO Max).

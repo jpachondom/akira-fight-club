@@ -211,6 +211,9 @@ const KINDS = {
   ellieNina: { coat: "#4a6aa8", pants: "#3a5488", hair: "#9a4a22", hl: "bangs", h: .62, cap: "#7a5434", blush: true, eye: "#3a2a1e" },
   russell: { coat: "#e0b04a", pants: "#4a5a3a", tie: "#e06020", hair: "#1a1410", hl: "bowl", h: .62, skin: "#d8a878", cap: "#c8a868", blush: true, eye: "#2a1a10" },
   // Moon (2009): referencias, no copias
+  // E.T. (1982): referencias, no copias
+  ninoET: { coat: "#c8402e", pants: "#3a4a6a", hair: "#5a3a22", hl: "bowl", h: .72, eye: "#3a2a1a", blush: true },
+  agente: { coat: "#2c3038", pants: "#2c3038", shirt: "#d8d8d8", hair: "#2a2a2a", hl: "side", h: 1.05, eye: "#1a1a1a" },
   // Buscando (2018): referencias, no copias
   padre: { coat: "#6a7a90", pants: "#3a3a44", shirt: "#d8d8d8", hair: "#141414", hl: "side", h: 1, skin: "#d8a880", eye: "#1a1410" },
   // El pianista (2002): referencias, no copias
