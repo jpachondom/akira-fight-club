@@ -564,16 +564,27 @@ def golpe_grave():
 # tramos de música: (inicio, fin, pista, desde qué segundo de la pista)
 TRAMOS_MUS = [
     (0.0, V(25.08), "109284_05", 40.0),                 # gancho: cuarteto con pulso
-    (V(25.08), G(57.85) + 0.4, "109284_02", 30.0),      # qué es: swing de cuarteto
+    (V(25.08), V(57.18), "109284_02", 30.0),            # qué es: se corta en seco en "el tempo"
     (G(57.85) + 0.4, G(69.80) + 0.3, "153097_02", 10.0),  # dónde verla y canal: trío tranquilo
     (G(69.80) + 0.3, G(116.30) + 0.3, "114064_02", 20.0), # la historia detrás: balada
     (G(116.30) + 0.3, V(152.98), "109284_03", 40.0),    # spoilers / Parker: modal, oscuro
-    (V(152.98), V(174.6), "153097_01", 30.0),           # concierto final: trío rápido
+    (V(152.98), V(173.70), "153097_01", 30.0),          # concierto final: se corta en seco cuando Fletcher sonríe
     (V(175.71) - 0.3, V(186.56), "114064_06", 20.0),    # ¿final feliz?: balada lenta
     (V(186.56), G(223.90) + 0.3, "477772_01", 10.0),    # datos 1-3
     (G(223.90) + 0.3, G(266.20) + 0.3, "355218_01", 20.0),  # datos 4-6
     (G(266.20) + 0.3, TS + 0.2, "109284_04", 40.0),     # dato 7 y cierre
 ]
+
+def clic_texto():
+    """Golpecito seco y corto cuando entra un texto (no un golpe de batería)."""
+    m = int(0.06 * SR); t = np.arange(m) / SR
+    x = M.bp(np.random.default_rng(21).standard_normal(m), 1800, 6000) * np.exp(-t / 0.004)
+    x += np.sin(2 * np.pi * 95 * t) * np.exp(-t / 0.018) * 0.8
+    return x / np.abs(x).max() * 10 ** (-27 / 20)
+# cortes de música en remates: (desde, hasta) la música calla en seco y después sigue
+CORTES_MUS = [(V(20.02), V(20.52)),          # "...te la cuenta... mal."
+              (V(135.52), V(136.18)),        # "un platillo a la cabeza"
+              (V(219.74), V(221.0))]         # la cachetada
 
 def audio():
     vz = leer(VZ); voice = np.zeros(n)
@@ -584,8 +595,14 @@ def audio():
     for a_, b_, nom, ss in TRAMOS_MUS:
         t0 = max(0.0, a_ - X / 2); d = (b_ + X / 2) - t0
         x = pista(nom, ss, d)[:int(d * SR)]; k = int(X * SR)
-        x[:k] *= np.linspace(0, 1, k) if t0 > 0 else 1; x[-k:] *= np.linspace(1, 0, k)
+        seco = b_ in (V(57.18), V(173.70))          # final en seco (remate)
+        if seco: d = b_ - t0; x = x[:int(d * SR)]
+        x[:k] *= np.linspace(0, 1, k) if t0 > 0 else 1
+        kf = int(0.02 * SR) if seco else k; x[-kf:] *= np.linspace(1, 0, kf)
         add(mus, t0, x)
+    for a_, b_ in CORTES_MUS:                       # silencio en seco y la música sigue
+        i0, i1 = int(a_ * SR), int(b_ * SR); r = int(0.015 * SR)
+        mus[i0:i1] = 0; mus[i0 - r:i0] *= np.linspace(1, 0, r); mus[i1:i1 + int(0.12 * SR)] *= np.linspace(0, 1, int(0.12 * SR))
     mus = tape_stop(mus, TS - 0.05)
     add(mus, TS, groove_marca(DUR - TS) * 0.7)
     # ---- efectos: pocos y suaves
@@ -593,13 +610,23 @@ def audio():
         add(sfx, t - 1.8, riser())
     for t in (V(25.08), G(116.30) + 0.05): add(sfx, t, golpe_grave())
     add(sfx, V(219.74), cachetada() * 0.35)
+    ct = clic_texto()
+    tt = [a_ for a_, b_, *r in SLAMS]
+    for t0, tipo, src, o in P:
+        if tipo in ("num", "palabra", "seccion", "spoiler", "oscar3", "sundance", "donde", "lalaland", "tachado", "oscars"): tt.append(t0 + 0.05)
+        if tipo == "num": tt.append(t0 + 0.45)
+        if tipo == "oscar3": tt += [V(10.86), V(11.30)]
+        if tipo == "tachado": tt.append(o["t2"])
+        if tipo == "oscars": tt += [o["t0"], o["t1"], o["t2"] + 0.3]
+        if tipo == "donde": tt += [V(59.10)]
+    for t in sorted(set(round(x, 3) for x in tt)): add(sfx, t, ct)
     cl = clic()
     for t0, tipo, src, o in P:
         if tipo in ("film", "arch"): add(sfx, t0, cl)
     add(sfx, TS - 0.08, sfx_vhs(SR) * 1.8)
     add(sfx, marca.T["clic_sub"], clic() * 2.0); add(sfx, marca.T["clic_like"], clic() * 2.0)
-    venv = M.lp(np.abs(voice), 5); duck = 1 - 0.55 * np.clip(venv / (np.percentile(venv, 95) + 1e-9), 0, 1)
-    bed = np.ones(n) * 0.30; bed[int(TS * SR):] = 0.75  # música de fondo baja; la marca, como en El pianista
+    venv = M.lp(np.abs(voice), 5); duck = 1 - 0.6 * np.clip(venv / (np.percentile(venv, 95) + 1e-9), 0, 1)
+    bed = np.ones(n) * 0.13; bed[int(TS * SR):] = 0.75  # música de fondo baja; la marca, como en El pianista
     mix = voice * 10 ** (9.5 / 20) + mus * duck * bed + sfx * 1.6   # voz: ganancia fija (la misma de las tomas)
     fo = int(1.5 * SR); mix[-fo:] *= np.linspace(1, 0, fo); fi = int(0.05 * SR); mix[:fi] *= np.linspace(0, 1, fi)
     tmp = A("render", "mix_tmp.wav")
