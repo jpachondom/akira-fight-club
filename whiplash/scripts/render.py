@@ -575,12 +575,37 @@ TRAMOS_MUS = [
     (G(266.20) + 0.3, TS + 0.2, "109284_04", 40.0),     # dato 7 y cierre
 ]
 
-def clic_texto():
-    """Golpecito seco y corto cuando entra un texto (no un golpe de batería)."""
-    m = int(0.06 * SR); t = np.arange(m) / SR
-    x = M.bp(np.random.default_rng(21).standard_normal(m), 1800, 6000) * np.exp(-t / 0.004)
-    x += np.sin(2 * np.pi * 95 * t) * np.exp(-t / 0.018) * 0.8
-    return x / np.abs(x).max() * 10 ** (-27 / 20)
+def claqueta():
+    """Claqueta que se cierra, sutil: chasquido de madera (dos placas) con un poco de cuerpo."""
+    m = int(0.09 * SR); t = np.arange(m) / SR; r = np.random.default_rng(21); x = np.zeros(m)
+    for t0, amp in ((0.0, 0.35), (0.006, 1.0)):            # roce y golpe de la placa
+        i = int(t0 * SR); L = m - i; tt = t[:L]
+        x[i:] += M.bp(r.standard_normal(L), 1200, 5500) * np.exp(-tt / 0.005) * amp
+    x += np.sin(2 * np.pi * 420 * t) * np.exp(-t / 0.012) * 0.35 + np.sin(2 * np.pi * 110 * t) * np.exp(-t / 0.02) * 0.4
+    return x / np.abs(x).max() * 10 ** (-26 / 20)
+def caja_registradora():
+    """'Ka-ching': mecánica de la caja (clics y cajón) y la campanilla."""
+    m = int(1.3 * SR); t = np.arange(m) / SR; r = np.random.default_rng(31); x = np.zeros(m)
+    for t0, amp in ((0.0, 0.5), (0.05, 0.4), (0.10, 0.6)):  # teclas / palanca
+        i = int(t0 * SR); L = int(0.03 * SR)
+        x[i:i + L] += M.bp(r.standard_normal(L), 900, 4000) * np.exp(-np.arange(L) / (0.004 * SR)) * amp
+    i = int(0.16 * SR); L = int(0.25 * SR)                    # cajón que sale
+    x[i:i + L] += M.bp(r.standard_normal(L), 300, 2500) * np.exp(-np.arange(L) / (0.08 * SR)) * 0.25
+    i = int(0.2 * SR); tb = t[:m - i]                          # campanilla
+    bell = sum(a * np.sin(2 * np.pi * f * tb) * np.exp(-tb / d) for f, a, d in ((2093, 1.0, 0.45), (2637, 0.6, 0.35), (4186, 0.35, 0.2), (5274, 0.2, 0.12)))
+    x[i:] += bell * 0.6
+    return x / np.abs(x).max() * 10 ** (-24 / 20)
+def premio(corto=False):
+    """Destello de premio: arpegio brillante tipo celesta, suave."""
+    notas = (84, 88, 91, 96) if not corto else (88, 96)
+    m = int(1.8 * SR); x = np.zeros(m)
+    for k, nn in enumerate(notas):
+        f = M.mi(nn); i = int(k * 0.07 * SR); tb = np.arange(m - i) / SR
+        x[i:] += (np.sin(2 * np.pi * f * tb) + 0.3 * np.sin(2 * np.pi * 2 * f * tb)) * np.exp(-tb / 0.6) * np.minimum(1, tb / 0.002)
+    sh = M.hp(np.random.default_rng(41).standard_normal(m), 7000) * np.exp(-np.arange(m) / (0.5 * SR)) * 0.15
+    x = M.reverb(x + sh, 1.5, 0.35)
+    return x / np.abs(x).max() * 10 ** ((-25 if not corto else -28) / 20)
+
 # cortes de música en remates: (desde, hasta) la música calla en seco y después sigue
 CORTES_MUS = [(V(20.02), V(20.52)),          # "...te la cuenta... mal."
               (V(135.52), V(136.18)),        # "un platillo a la cabeza"
@@ -610,16 +635,22 @@ def audio():
         add(sfx, t - 1.8, riser())
     for t in (V(25.08), G(116.30) + 0.05): add(sfx, t, golpe_grave())
     add(sfx, V(219.74), cachetada() * 0.35)
-    ct = clic_texto()
-    tt = [a_ for a_, b_, *r in SLAMS]
+    tt = [a_ for a_, b_, *r in SLAMS]                # textos que entran: claqueta
+    pr = []                                           # premios: destello
     for t0, tipo, src, o in P:
-        if tipo in ("num", "palabra", "seccion", "spoiler", "oscar3", "sundance", "donde", "lalaland", "tachado", "oscars"): tt.append(t0 + 0.05)
+        if tipo in ("num", "palabra", "seccion", "spoiler", "donde", "lalaland", "tachado"): tt.append(t0 + 0.05)
         if tipo == "num": tt.append(t0 + 0.45)
-        if tipo == "oscar3": tt += [V(10.86), V(11.30)]
         if tipo == "tachado": tt.append(o["t2"])
-        if tipo == "oscars": tt += [o["t0"], o["t1"], o["t2"] + 0.3]
-        if tipo == "donde": tt += [V(59.10)]
+        if tipo == "donde": tt += [V(59.10), V(60.2)]
+        if tipo == "lalaland": tt.append(V(259.54))
+        if tipo == "sundance": tt.append(t0 + 0.05); pr.append((o["t1"], False))
+        if tipo == "oscar3": pr.append((V(10.86), False)); tt.append(V(11.30))
+        if tipo == "oscars": pr += [(o["t0"], False), (o["t1"], True), (o["t2"] + 0.3, True)]
+        if "cap" in o and "PRESUPUESTO" not in o["cap"][0]: tt.append(o["cap"][1])
+    ct = claqueta()
     for t in sorted(set(round(x, 3) for x in tt)): add(sfx, t, ct)
+    for t, c in pr: add(sfx, t, premio(c))
+    add(sfx, V(5.3), caja_registradora())             # "con un presupuesto..."
     cl = clic()
     for t0, tipo, src, o in P:
         if tipo in ("film", "arch"): add(sfx, t0, cl)
