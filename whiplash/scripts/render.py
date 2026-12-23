@@ -51,7 +51,7 @@ P = [
     (V(28.60), "film", "059", dict(look="ambar")),                               # mejor conservatorio
     (V(31.62), "arch", "buddy_rich", dict(cap=("BUDDY RICH", V(32.82)))),
     (V(33.68), "film", "014", dict(look="ambar", cap=("TERENCE FLETCHER", V(34.64)))),
-    (V(35.68), "tr", "tr_brazos", dict(a=29.05, b=29.90)),                        # director de la banda (tráiler)
+    (V(35.68), "tr", "tr_brazos", dict(a=29.41, b=29.90)),                        # director de la banda (tráiler)
     (V(35.68) + 0.85, "film", "009", dict(look="ambar")),
     (V(38.16), "film", "029", dict(look="ambar")),                               # no enseña
     (V(39.50), "film", "063", dict(look="rojo")),                                # te humilla
@@ -151,10 +151,10 @@ P = [
     (G(266.20) + 0.05, "num", None, dict(n="7", linea="LA HISTORIA DE PARKER")),
     (V(269.36), "tachado", None, dict(t1=V(270.42), t2=V(273.62))),              # a la cabeza -> a los pies
     (V(274.46), "arch", "parker_dizzy", {}),
-    (V(276.48), "tr", "tr_humillado", dict(a=52.52, b=54.15)),
+    (V(276.48), "tr", "tr_humillado", dict(a=52.52, b=53.36)),
     (V(278.56), "tr", "tr_sombrero", dict(a=11.85, b=13.06)),
     (V(280.52), "film", "004", dict(look="ambar")),
-    (V(282.74), "tr", "tr_bar", dict(a=70.7, b=72.25)),
+    (V(282.74), "tr", "tr_bar", dict(a=70.7, b=71.84)),
     (V(285.04), "film", "072", dict(look="ambar")),
     (V(287.32), "tr", "tr_ojo", dict(a=83.59, b=84.68)),
     (V(289.84), "tr", "tr_andrew", dict(a=13.1, b=14.86)),
