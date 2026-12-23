@@ -64,10 +64,28 @@ Descartados por Mixkit Restricted License: 49234, 25366, 25368, 45942, 48748, 22
 | Close up shot of a drummer hitting the drums with (51841) | Mixkit Stock Video Free License | https://mixkit.co/free-stock-video/close-up-shot-of-a-drummer-hitting-the-drums-with-51841/ |
 | Experienced drummer playing in the studio (51845) | Mixkit Stock Video Free License | https://mixkit.co/free-stock-video/experienced-drummer-playing-in-the-studio-51845/ |
 
-## Música y efectos
+## Música
 
-Toda la música (swing, escobillas, solo de batería, contrabajo, piano) y los efectos (clic de cámara, cachetada, platillo, metrónomo) están sintetizados en código (`scripts/musica.py` y `scripts/render.py`). No usan samples ni grabaciones con derechos. No se usa *Caravan* ni las composiciones de la película.
-El cierre de marca usa el mismo groove sintetizado que en El pianista.
+Pistas reales con licencia Creative Commons, del archivo de Jamendo en archive.org. Todas permiten uso comercial; dar crédito en la descripción.
+
+| Tramo | Pista | Artista | Licencia | Fuente |
+|---|---|---|---|---|
+| Gancho | Olvidando (Per a T. C.) | Leandro Perpiñán Quartet | CC BY 3.0 | https://archive.org/details/jamendo-109284 |
+| Qué es | I Don't Know What To Do (a.k.a. Another Blank Paper) | Leandro Perpiñán Quartet | CC BY 3.0 | https://archive.org/details/jamendo-109284 |
+| Spoilers / Parker | Closely Unrelated Modes | Leandro Perpiñán Quartet | CC BY 3.0 | https://archive.org/details/jamendo-109284 |
+| Dato 7 y cierre | Balada a la Esllingtraytonhorn | Leandro Perpiñán Quartet | CC BY 3.0 | https://archive.org/details/jamendo-109284 |
+| Dónde verla / canal | Not Again | Andrew Taranto Trio | CC BY 3.0 | https://archive.org/details/jamendo-153097 |
+| Concierto final | Gnome Ale | Andrew Taranto Trio | CC BY 3.0 | https://archive.org/details/jamendo-153097 |
+| La historia detrás | Never Ending Moons | Régis V. Gronoff | CC BY-SA 3.0 | https://archive.org/details/jamendo-114064 |
+| ¿Final feliz? | Flower | Régis V. Gronoff | CC BY-SA 3.0 | https://archive.org/details/jamendo-114064 |
+| Datos 1-3 | Trio-Jam | Dal Studio | CC BY 3.0 | https://archive.org/details/jamendo-477772 |
+| Datos 4-6 | Serene and Cool Jazz | Nerevarin | CC BY 3.0 | https://archive.org/details/jamendo-355218 |
+
+El cierre de marca usa el mismo groove sintetizado que El pianista. No se usa *Caravan* ni las composiciones de la película.
+
+## Efectos
+
+Sintetizados en código (`scripts/render.py`): clic de cámara, risers en los cambios de sección, golpe grave, cachetada y sonido VHS de la marca.
 
 ## Tipografías (SIL Open Font License)
 
@@ -76,4 +94,4 @@ El cierre de marca usa el mismo groove sintetizado que en El pianista.
 
 ## Texto de créditos para la descripción de YouTube
 
-Fotos: "Damien Chazelle" © isabelle VERONESE, CC BY-SA 2.0 · "JK Simmons 2009" © Redxonard, CC BY-SA 3.0 · "Jo Jones" vía Wikimedia Commons, CC BY-SA 4.0 · Charlie Parker y Buddy Rich: William P. Gottlieb, dominio público (Biblioteca del Congreso). Video de stock: Mixkit. Fotogramas de Whiplash (2014) © Sony Pictures Classics, usados con fines de comentario. Música original sintetizada para este video.
+Fotos: "Damien Chazelle" © isabelle VERONESE, CC BY-SA 2.0 · "JK Simmons 2009" © Redxonard, CC BY-SA 3.0 · "Jo Jones" vía Wikimedia Commons, CC BY-SA 4.0 · Charlie Parker y Buddy Rich: William P. Gottlieb, dominio público (Biblioteca del Congreso). Video de stock: Mixkit. Fotogramas de Whiplash (2014) © Sony Pictures Classics, usados con fines de comentario. Música: Leandro Perpiñán Quartet, Andrew Taranto Trio, Dal Studio y Nerevarin (CC BY 3.0); Régis V. Gronoff (CC BY-SA 3.0), vía Jamendo.

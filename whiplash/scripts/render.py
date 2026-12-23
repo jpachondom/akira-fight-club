@@ -63,7 +63,6 @@ P = [
     # ---------------- dónde verla + canal
     (G(57.85) + 0.05, "donde", None, {}),
     (V(62.62), "logo", None, {}),
-    (V(66.30), "film", "045", dict(look="noche")),                               # joyitas del cine (marquesina)
     # ---------------- la historia detrás
     (G(69.80) + 0.05, "seccion", None, dict(txt="LA HISTORIA DETRÁS")),
     (V(71.24), "stock", "mk_41678", dict(look="bn", ss=2.0)),                                  # experiencia real
@@ -334,16 +333,19 @@ def tarjeta(tipo, tn, t0, t1, o, i):
                   (o["linea"], bebas(110), BLANCO, W / 2, H / 2 + 230, golpe(tn, t0 + 0.45), "ms")]
         rgb = sobre(rgb, dibujar(lambda d: barra(d, W / 2 - 60, H / 2 + 120, 120, 1.0)))
     elif tipo == "donde":
-        a1 = golpe(tn, t0 + 0.1); a2 = golpe(tn, V(59.10)); a3 = golpe(tn, V(59.84))
+        a1 = golpe(tn, t0 + 0.1); a2 = golpe(tn, V(59.10)); a3 = golpe(tn, V(60.2))
         items += [("DÓNDE VERLA", anton(150), BLANCO, W / 2, H * 0.30, a1, "ms"),
-                  ("MÉXICO", anton(92), AMBAR, W / 2 - 60, H * 0.52, a2, "rs"),
-                  ("PRIME VIDEO · CANALES SONY ONE O HOWDY", bebas(70), BLANCO, W / 2 - 20, H * 0.52 - 4, a2, "ls"),
-                  ("CHILE", anton(92), AMBAR, W / 2 - 60, H * 0.68, a3, "rs"),
-                  ("PRIME VIDEO · CANAL SONY ONE", bebas(70), BLANCO, W / 2 - 20, H * 0.68 - 4, a3, "ls")]
+                  ("PRIME VIDEO", anton(170), AMBAR, W / 2, H * 0.55, a2, "ms"),
+                  ("CANAL SONY ONE", bebas(84), BLANCO, W / 2, H * 0.55 + 105, a2, "ms"),
+                  ("*VERIFICA EN TU PAÍS", bebas(54), HUESO, W / 2, H * 0.86, a3, "ms")]
         rgb = sobre(rgb, dibujar(lambda d: barra(d, W / 2 - 300, H * 0.30 + 24, 600, a1)))
     elif tipo == "logo":
         rgb = logo_frame(tn - t0, t1 - t0, cy=0.44, ancho=860)
-        items.append(("JOYITAS DEL CINE, CADA SEMANA", bebas(78), BLANCO, W / 2, H * 0.44 + 330, golpe(tn, V(66.0) - 0.4), "ms"))
+        if tn < V(68.0):
+            items.append(("JOYITAS DEL CINE CADA SEMANA", bebas(78), BLANCO, W / 2, H * 0.44 + 330, golpe(tn, V(66.34)), "ms"))
+        else:
+            items.append(("SHORTS TODOS LOS DÍAS", bebas(78), BLANCO, W / 2, H * 0.44 + 330, 1.0, "ms"))
+        items.append(("SUSCRÍBETE  ·  DALE LIKE", anton(64), AMBAR, W / 2, H * 0.44 + 420, golpe(tn, V(64.24)), "ms"))
     elif tipo == "seccion":
         items.append((o["txt"], anton(170), BLANCO, W / 2, H / 2 + 60, 1.0, "ms"))
         rgb = sobre(rgb, dibujar(lambda d: barra(d, W / 2 - 200, H / 2 + 90, 400, 1.0, AMBAR)))
@@ -541,113 +543,64 @@ def seccion(buf, a, b, sig, v=1.0, fi=0.05, fo=0.3):
     if fo: k = int(min(fo, d / 3) * SR); x[-k:] *= np.linspace(1, 0, k)
     add(buf, a, x, v)
 
+MUS = A("assets", "musica", "jamendo")
+def pista(nombre, ss, d):
+    """Trozo de una pista real, con ganancia fija para que todas queden al mismo nivel (RMS -20 dBFS)."""
+    x = leer(os.path.join(MUS, nombre + ".mp3"), ss, d + 0.1)
+    r = np.sqrt(np.mean(x ** 2)) + 1e-9
+    return x * (10 ** (-20 / 20) / r)
+def riser(d=1.8):
+    """Subida suave (ruido filtrado + tono que sube) que termina justo en el corte."""
+    m = int(d * SR); t = np.arange(m) / SR; p = t / d
+    ruido = M.bp(np.random.default_rng(11).standard_normal(m), 900, 7000) * p ** 2.2
+    tono = np.sin(2 * np.pi * np.cumsum(180 + 520 * p ** 2) / SR) * p ** 2.5 * 0.35
+    x = (ruido * 0.6 + tono) * np.minimum(1, (d - t) / 0.03)
+    return x / np.abs(x).max() * 10 ** (-27 / 20)
+def golpe_grave():
+    m = int(0.9 * SR); t = np.arange(m) / SR
+    x = np.sin(2 * np.pi * np.cumsum(38 + 40 * np.exp(-t / 0.06)) / SR) * np.exp(-t / 0.35)
+    return x * 10 ** (-20 / 20)
+
+# tramos de música: (inicio, fin, pista, desde qué segundo de la pista)
+TRAMOS_MUS = [
+    (0.0, V(25.08), "109284_05", 40.0),                 # gancho: cuarteto con pulso
+    (V(25.08), G(57.85) + 0.4, "109284_02", 30.0),      # qué es: swing de cuarteto
+    (G(57.85) + 0.4, G(69.80) + 0.3, "153097_02", 10.0),  # dónde verla y canal: trío tranquilo
+    (G(69.80) + 0.3, G(116.30) + 0.3, "114064_02", 20.0), # la historia detrás: balada
+    (G(116.30) + 0.3, V(152.98), "109284_03", 40.0),    # spoilers / Parker: modal, oscuro
+    (V(152.98), V(174.6), "153097_01", 30.0),           # concierto final: trío rápido
+    (V(175.71) - 0.3, V(186.56), "114064_06", 20.0),    # ¿final feliz?: balada lenta
+    (V(186.56), G(223.90) + 0.3, "477772_01", 10.0),    # datos 1-3
+    (G(223.90) + 0.3, G(266.20) + 0.3, "355218_01", 20.0),  # datos 4-6
+    (G(266.20) + 0.3, TS + 0.2, "109284_04", 40.0),     # dato 7 y cierre
+]
+
 def audio():
     vz = leer(VZ); voice = np.zeros(n)
     cortes = [0.0] + [c for c, g in GAPS] + [LV + 1]
     for a_, b_ in zip(cortes[:-1], cortes[1:]): add(voice, V(a_), vz[int(a_ * SR):int(b_ * SR)])
     mus = np.zeros(n); sfx = np.zeros(n)
-    # ---- gancho: latido + golpes; el groove entra con "lo más loco" y se corta en seco en "mal."
-    add(mus, 0.05, M.snare(0.9) + M.kick(0.8))
-    add(mus, V(1.64), M.rimshot(0.7) + M.kick(0.7))
-    seccion(mus, V(2.68), V(12.0), M.latido(10, 66, 0.8), 0.8, 0.5, 0.2)
-    for t in (V(10.86), V(11.30)): add(mus, t, M.kick(0.9) + M.snare(0.5))
-    add(mus, V(11.30), M.crash(0.35, 2.5))
-    seccion(mus, V(12.02), V(20.02), M.swing(9, 176, Dm, bajo_v=0.55, piano_v=0.18, ride_v=0.32), 0.65, 0.2, 0.0)
-    add(mus, V(16.30), M.kick(0.9) + M.crash(0.3, 2.0))
-    add(mus, V(17.6), M.redoble(V(20.0) - V(17.6), 0.7))
-    add(mus, V(20.02), M.snare(1.0) + M.kick(1.0))                     # "mal." -> silencio
-    for k in range(3): add(mus, V(20.6) + k * 0.42, M.ride(0.25))
-    add(mus, V(23.9), M.redoble(V(25.08) - V(23.9), 0.8))
-    add(mus, V(25.08), M.crash(0.5, 3.5) + M.kick(1.0))               # WHIPLASH
-    # ---- qué es: swing rápido con contrabajo y piano; acentos en humilla/grita/sillas; se corta en "el tempo"
-    seccion(mus, V(25.72) - 0.3, V(57.18), M.swing(34, 224, Dm, bajo_v=0.6, piano_v=0.2, ride_v=0.34, fill_final=False), 0.6, 0.6, 0.0)
-    for t in (V(39.66), V(40.80)): add(mus, t - 0.06, M.snare(0.5) + M.kick(0.6))
-    add(mus, V(41.48) - 0.06, M.snare(0.5) + M.kick(0.7) + M.crash(0.15, 2.0))
-    add(mus, V(53.70), M.kick(0.9) + M.tom(40, 0.8))
-    add(mus, V(57.18), M.snare(1.0) + M.kick(1.0))
-    for k in range(4): add(mus, V(57.5) + k * 60 / 112, M.metronomo(0.9, k == 0))
-    # ---- dónde verla / canal: bajo y hi-hat livianos
-    hh = np.zeros(int(13 * SR))
-    for k in range(int(13 / (60 / 128 / 2))):
-        add(hh, k * 60 / 128 / 2, M.hihat(0.25 if k % 2 else 0.4))
-        if k % 4 == 0: add(hh, k * 60 / 128 / 2, M.bajo([38, 38, 41, 43][(k // 8) % 4] - 12, 0.4, 0.5))
-    seccion(mus, G(57.85) + 0.3, V(69.8) + 0.3, hh, 0.8, 0.3, 0.6)
-    # ---- la historia detrás: escobillas + piano (cool jazz), crece con Sundance
-    seccion(mus, G(69.80) + 0.05, V(100.4), M.swing(33, 132, Fm, escobillas=True, bajo_v=0.5, piano_v=0.24), 0.65, 0.3, 0.6)
-    add(mus, G(69.80) + 0.05, M.kick(0.8) + M.crash(0.25, 2.5))
-    add(mus, V(100.42), M.crash(0.3, 3.0) + M.kick(0.7))
-    seccion(mus, V(100.42), G(116.30) + 0.05, M.swing(18, 168, Dm, bajo_v=0.55, piano_v=0.22, ride_v=0.3), 0.65, 0.1, 0.4)
-    for t in (V(103.18), V(114.44), V(115.58)): add(mus, t, M.kick(0.8) + M.crash(0.25, 2.0))
-    # ---- spoilers: tensión (toms + drone), platillo a la cabeza, Parker
-    add(mus, G(116.30) + 0.05, M.kick(1.0) + M.tom(36, 0.9))
-    seccion(mus, G(116.30) + 0.05, V(135.52), M.drone(V(135.52) - G(116.3), [26, 33, 38], 0.5, 0.09), 1.0, 1.0, 0.1)
-    tp = np.zeros(int(20 * SR))
-    for k in range(int(20 / 0.94)): add(tp, k * 0.94, M.tom(40, 0.5) + (M.kick(0.4) if k % 2 == 0 else 0))
-    seccion(mus, V(120.38), V(135.52), tp, 0.7, 1.0, 0.1)
-    add(mus, V(127.46), M.drone(5, [50, 57, 62], 0.12))
-    add(mus, V(135.52), M.crash(0.9, 4.0) + M.snare(0.9) + M.kick(1.0))          # el platillo
-    seccion(mus, V(136.18), V(152.6), M.swing(17, 96, Fm, escobillas=True, bajo_v=0.55, piano_v=0.15), 0.65, 0.6, 0.6)
-    # concierto final: solo que acelera hasta "solo ellos dos", sonrisa: platillo que queda sonando
-    seccion(mus, V(152.98), V(172.82), M.solo_bateria(V(172.82) - V(152.98), 130, 330, 1.0), 1.0, 0.5, 0.05)
-    add(mus, V(166.40), M.crash(0.5, 3.0) + M.kick(1.0))
-    add(mus, V(172.82), M.snare(1.0) + M.kick(1.0) + M.crash(0.8, 5.0))
-    # ---- ¿final feliz?: piano menor, espacioso
-    for d0, ch in ((0.0, [50, 57, 60, 65]), (2.8, [46, 53, 57, 62]), (5.6, [43, 50, 55, 58]), (8.2, [45, 52, 55, 61])):
-        add(mus, V(175.98) + d0, M.reverb(M.acorde(ch, 3.6, 0.35, 0.9), 1.6, 0.35))
-    # ---- datos: cada uno con su color
-    add(mus, V(186.80), M.redoble(V(189.52) - V(186.80), 0.6))
-    add(mus, V(189.52), M.kick(1.0) + M.crash(0.35, 2.5))
-    met = np.zeros(int(12 * SR))                                       # 1: metrónomo implacable + hi-hat
-    for k in range(int(12 / (60 / 184 / 2))):
-        add(met, k * 60 / 184 / 2, M.hihat(0.3) if k % 2 else M.metronomo(0.6, k % 8 == 0) + M.hihat(0.2))
-    seccion(mus, V(189.52), G(201.45), met, 0.8, 0.1, 0.4)
-    add(mus, G(201.45) + 0.05, M.kick(1.0) + M.tom(43, 0.9))          # 2: toms pesados
-    tt = np.zeros(int(13 * SR))
-    for k in range(int(13 / (60 / 104 / 2))):
-        add(tt, k * 60 / 104 / 2, M.tom([45, 43, 40, 36][k % 4], 0.45 if k % 2 else 0.6) + (M.kick(0.5) if k % 4 == 0 else 0))
-    seccion(mus, G(201.45) + 0.05, G(213.82), tt, 0.85, 0.1, 0.4)
-    add(mus, G(213.82) + 0.05, M.kick(1.0) + M.snare(0.6))           # 3: casi silencio, cachetada
-    add(mus, V(214.94), M.drone(V(219.7) - V(214.94), [33, 40], 0.3))
-    add(sfx, V(219.74), cachetada())
-    seccion(mus, V(221.64), G(223.90), M.swing(3, 180, Dm, bajo_v=0.5, ride_v=0.28), 0.8, 0.2, 0.3)
-    add(mus, G(223.90) + 0.05, M.kick(0.9) + M.crash(0.2, 2.0))       # 4: sala vacía: notas sueltas con eco
-    for k, nn in enumerate([69, 64, 72, 67, 76, 71, 74, 62]):
-        t = V(225.0) + k * 1.25
-        if t < G(235.62) - 0.5: add(mus, t, M.reverb(M.nota(nn, 2.0, 0.12, 1.3), 2.2, 0.6))
-    add(mus, G(235.62) + 0.05, M.kick(1.0) + M.tom(38, 0.8))          # 5: el choque: drone grave + tic
-    seccion(mus, G(235.62) + 0.05, G(247.55), M.drone(12, [26, 31], 0.55, 0.2), 1.0, 0.3, 0.6)
-    for k in range(int((V(242.8) - V(238.5)) / 0.5)): add(mus, V(238.5) + k * 0.5, M.metronomo(0.35))
-    add(mus, V(242.84), M.kick(1.0) + M.crash(0.5, 3.0) + M.snare(0.7))
-    add(mus, G(247.55) + 0.05, M.kick(1.0) + M.crash(0.4, 2.0))       # 6: los Oscar: swing brillante
-    seccion(mus, G(247.55) + 0.05, V(256.98), M.swing(10, 208, Dm, bajo_v=0.6, piano_v=0.28, ride_v=0.33), 0.65, 0.1, 0.3)
-    for t in (V(251.66), V(253.80), V(255.78)): add(mus, t, M.kick(0.8) + M.crash(0.2, 1.5))
-    vals = np.zeros(int(8 * SR))                                       # La La Land: vals juguetón
-    for k in range(int(8 / (60 / 150))):
-        bt = k % 3; root = [50, 55, 52, 45][(k // 3) % 4]
-        add(vals, k * 60 / 150, M.nota(root - 12, 0.6, 0.25) if bt == 0 else M.acorde([root + 12, root + 16, root + 19], 0.35, 0.18, 1.2, 0.0))
-    seccion(mus, V(256.98), V(263.70), vals, 0.9, 0.1, 0.5)
-    add(mus, V(263.84), M.redoble(V(266.2) - V(263.84), 0.7))
-    add(mus, G(266.20) + 0.05, M.kick(1.0) + M.crash(0.45, 3.0))     # 7: platillo al suelo, cierre que crece
-    add(sfx, V(273.12), platillo_suelo() * 0.5)
-    seccion(mus, V(274.46), V(287.20), M.swing(13, 120, Fm, escobillas=True, bajo_v=0.55, piano_v=0.18), 0.65, 0.5, 0.4)
-    final = M.swing(V(296.66) - V(287.32) + 0.1, 232, Dm, bajo_v=0.6, piano_v=0.2, ride_v=0.36) * 0.7
-    seccion(mus, V(287.32), V(296.66), final, 1.0, 0.6, 0.0)
-    add(mus, V(292.02), M.crash(0.3, 2.0) + M.kick(0.8))
-    add(mus, V(295.2), M.redoble(V(296.66) - V(295.2), 0.9))
-    add(mus, V(296.66), M.kick(1.0) + M.snare(1.0) + M.crash(0.8, 3.0))   # el último golpe
+    X = 0.8                                              # fundido cruzado entre tramos
+    for a_, b_, nom, ss in TRAMOS_MUS:
+        t0 = max(0.0, a_ - X / 2); d = (b_ + X / 2) - t0
+        x = pista(nom, ss, d)[:int(d * SR)]; k = int(X * SR)
+        x[:k] *= np.linspace(0, 1, k) if t0 > 0 else 1; x[-k:] *= np.linspace(1, 0, k)
+        add(mus, t0, x)
     mus = tape_stop(mus, TS - 0.05)
-    # ---- marca
-    add(mus, TS, groove_marca(DUR - TS))
-    # ---- efectos: clic suave de cámara cuando entra cada foto, VHS y botones en la marca
+    add(mus, TS, groove_marca(DUR - TS) * 0.7)
+    # ---- efectos: pocos y suaves
+    for t in (V(25.08), G(69.80) + 0.05, G(116.30) + 0.05, V(186.56), G(266.20) + 0.05):
+        add(sfx, t - 1.8, riser())
+    for t in (V(25.08), G(116.30) + 0.05): add(sfx, t, golpe_grave())
+    add(sfx, V(219.74), cachetada() * 0.35)
     cl = clic()
     for t0, tipo, src, o in P:
         if tipo in ("film", "arch"): add(sfx, t0, cl)
     add(sfx, TS - 0.08, sfx_vhs(SR) * 1.8)
     add(sfx, marca.T["clic_sub"], clic() * 2.0); add(sfx, marca.T["clic_like"], clic() * 2.0)
-    for ta in (marca.T["c1"], marca.T["c2"], marca.T["c3"]): add(sfx, ta, M.metronomo(0.25))
-    amb = M.lp(np.random.default_rng(3).standard_normal(n), 2500) * 10 ** (-62 / 20)
-    venv = M.lp(np.abs(voice), 5); duck = 1 - 0.68 * np.clip(venv / (np.percentile(venv, 95) + 1e-9), 0, 1)
-    mix = voice * 10 ** (9.5 / 20) + mus * duck * 0.42 + amb + sfx * 1.6        # voz: ganancia fija (la misma de las tomas)
+    venv = M.lp(np.abs(voice), 5); duck = 1 - 0.55 * np.clip(venv / (np.percentile(venv, 95) + 1e-9), 0, 1)
+    bed = np.ones(n) * 0.30; bed[int(TS * SR):] = 0.75  # música de fondo baja; la marca, como en El pianista
+    mix = voice * 10 ** (9.5 / 20) + mus * duck * bed + sfx * 1.6   # voz: ganancia fija (la misma de las tomas)
     fo = int(1.5 * SR); mix[-fo:] *= np.linspace(1, 0, fo); fi = int(0.05 * SR); mix[:fi] *= np.linspace(0, 1, fi)
     tmp = A("render", "mix_tmp.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f64le", "-ar", str(SR), "-ac", "1", "-i", "-", tmp], input=mix.astype(np.float64).tobytes())
@@ -655,6 +608,7 @@ def audio():
     I = float([l for l in meas.splitlines() if " I:" in l][-1].split()[1])
     wav = A("render", "mix.wav")      # ganancia fija hasta -15 LUFS + limitador (sin normalización dinámica)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", f"volume={-15.0 - I:.2f}dB,alimiter=limit=0.79:attack=5:release=60:level=false", wav])
+    np.save(A("render", "stems.npy"), np.stack([voice * 10 ** (9.5 / 20), mus * duck * bed, sfx * 1.6]).astype(np.float32)[:, ::8])
     return wav
 
 def chequeo():
