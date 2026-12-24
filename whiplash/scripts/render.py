@@ -91,7 +91,7 @@ P = [
     (V(123.16), "film", "067", dict(look="ambar")),                              # una escena que lo explica todo
     (V(124.82), "film", "043", dict(look="ambar")),                              # Fletcher le cuenta
     (V(127.46), "arch", "parker_gottlieb", dict(cap=("CHARLIE PARKER", V(127.6)), cx=0.45)),
-    (V(129.68), "arch", "parker_deuces", {}),
+    (V(129.68), "arch", "parker_deuces", dict(cy=0.35)),
     (V(132.14), "arch", "jo_jones", dict(cap=("JO JONES", V(133.1)))),
     (V(134.50), "film", "030", dict(look="ambar")),                              # platillo a la cabeza
     (V(136.18), "arch", "parker_1947", {}),
@@ -398,7 +398,13 @@ def tarjeta(tipo, tn, t0, t1, o, i):
             items += [(cat, bebas(96), BLANCO, W / 2, y0 + k * 250, golpe(tn, tt), "ms")]
             if nom: items.append((nom, anton(110), AMBAR, W / 2, y0 + k * 250 + 120, golpe(tn, tt + 0.25), "ms"))
     elif tipo == "lalaland":
-        rgb = fondo_card((0.03, 0.025, 0.07))
+        global _ll
+        if "_ll" not in globals() or _ll is None:
+            _ll = Image.open(A("assets", "film", "lalaland_tmdb.jpg")).convert("RGB").resize((int(W * 1.03), int(H * 1.03)), Image.LANCZOS)
+        z = 1.0 + 0.025 * min(1.0, (tn - t0) / max(0.1, t1 - t0))      # zoom lento 2,5 %
+        cw, ch = int(W * 1.03 / z), int(H * 1.03 / z); x0, y0 = (_ll.width - cw) // 2, (_ll.height - ch) // 2
+        bg = np.asarray(_ll.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.BILINEAR)).astype(np.float32)
+        rgb = bg / 255.0 * 0.42                                        # foto de La La Land oscurecida bajo el texto
         items += [("DESPUÉS HIZO", bebas(90), HUESO, W / 2, H * 0.40, 1.0, "ms"),
                   ("LA LA LAND", anton(230), (250, 214, 120), W / 2, H * 0.40 + 240, golpe(tn, V(259.54)), "ms"),
                   ("(2016)", bebas(70), HUESO, W / 2, H * 0.40 + 330, golpe(tn, V(259.66) + 0.3), "ms")]
@@ -638,7 +644,6 @@ def premio(corto=False):
 
 # cortes de música en remates: (desde, hasta) la música calla en seco y después sigue
 CORTES_MUS = [(V(20.02), V(20.52)),          # "...te la cuenta... mal."
-              (V(135.52), V(136.18)),        # "un platillo a la cabeza"
               (V(219.74), V(221.0))]         # la cachetada
 
 def audio():

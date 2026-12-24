@@ -7,6 +7,8 @@ Regla: solo material con licencia clara. Lo que no la tenga se descarta o queda 
 *Whiplash* (2014), dir. Damien Chazelle. © Bold Films / Blumhouse / Right of Way / Sony Pictures Classics.
 Usados como cita para comentario y crítica. Fuente: image.tmdb.org (lista en `assets/film/tmdb_rutas.txt`).
 
+*La La Land* (2016), dir. Damien Chazelle. © Summit Entertainment / Lionsgate. Un fotograma (el baile en el mirador) de fondo en la tarjeta "Después hizo La La Land", como cita. Fuente: https://image.tmdb.org/t/p/original/2wmDyHz4gvF6m51IQZJnJzlLsnz.jpg
+
 ## Clips del tráiler oficial
 
 32 clips de 0,5 a 2,3 s del tráiler oficial de *Whiplash* (© Sony Pictures Classics), sin su audio, usados como cita para comentario y crítica: Fletcher (retratos, gritos, puño, en el bar), Andrew (ensayos, llanto, sudor, el concierto), la banda, la silla, la cachetada, el choque, la familia y el escenario. Se evitaron las tarjetas con citas de críticos y los laureles de festivales. La grabación de pantalla la envió Jota: **REVISAR LICENCIA** (material del estudio, uso de cita).
@@ -16,6 +18,7 @@ Usados como cita para comentario y crítica. Fuente: image.tmdb.org (lista en `a
 | Archivo | Autor | Licencia | Fuente |
 |---|---|---|---|
 | Charlie Parker, Tommy Potter, Miles Davis, Max Roach (Gottlieb 06941).jpg | William P. Gottlieb | Dominio público (colección Gottlieb, Biblioteca del Congreso) | https://commons.wikimedia.org/wiki/File:Charlie_Parker,_Tommy_Potter,_Miles_Davis,_Max_Roach_(Gottlieb_06941).jpg |
+| (Portrait of Charlie Parker, Three Deuces, New York, N.Y., ca. Aug. 1947) (LOC) (5104554189).jpg | William P. Gottlieb | Dominio público (PD-Gottlieb, Biblioteca del Congreso) | https://commons.wikimedia.org/wiki/File:(Portrait_of_Charlie_Parker,_Three_Deuces,_New_York,_N.Y.,_ca._Aug._1947)_(LOC)_(5104554189).jpg |
 | Buddy Rich.jpg | William P. Gottlieb | Dominio público (colección Gottlieb, Biblioteca del Congreso) | https://commons.wikimedia.org/wiki/File:Buddy_Rich.jpg |
 | Damien Chazelle (cropped).jpg | isabelle VERONESE (Flickr, Deauville 2014) | **CC BY-SA 2.0** (dar crédito en la descripción) | https://commons.wikimedia.org/wiki/File:Damien_Chazelle_(cropped).jpg |
 | JK Simmons 2009.jpg | Redxonard | **CC BY-SA 3.0** / GFDL (dar crédito en la descripción) | https://commons.wikimedia.org/wiki/File:JK_Simmons_2009.jpg |
@@ -60,4 +63,4 @@ Grabación de Jota. Proceso fijo, sin IA: quitar reverberación con WPE (predicc
 
 ## Texto de créditos para la descripción de YouTube
 
-Fotos: "Damien Chazelle" © isabelle VERONESE, CC BY-SA 2.0 · "Damien Chazelle" (Sundance 2014) © PunkToad, CC BY 2.0 · "JK Simmons 2009" © Redxonard, CC BY-SA 3.0 · "Jo Jones" vía Wikimedia Commons, CC BY-SA 4.0 · Charlie Parker y Buddy Rich: William P. Gottlieb, dominio público (Biblioteca del Congreso). Fotogramas y clips del tráiler de Whiplash (2014) © Sony Pictures Classics, usados con fines de comentario. Música: Leandro Perpiñán Quartet, Andrew Taranto Trio, Dal Studio y Nerevarin (CC BY 3.0); Régis V. Gronoff (CC BY-SA 3.0), vía Jamendo.
+Fotos: "Damien Chazelle" © isabelle VERONESE, CC BY-SA 2.0 · "Damien Chazelle" (Sundance 2014) © PunkToad, CC BY 2.0 · "JK Simmons 2009" © Redxonard, CC BY-SA 3.0 · "Jo Jones" vía Wikimedia Commons, CC BY-SA 4.0 · Charlie Parker y Buddy Rich: William P. Gottlieb, dominio público (Biblioteca del Congreso). Fotogramas y clips del tráiler de Whiplash (2014) © Sony Pictures Classics, y un fotograma de La La Land (2016) © Summit Entertainment, usados con fines de comentario. Música: Leandro Perpiñán Quartet, Andrew Taranto Trio, Dal Studio y Nerevarin (CC BY 3.0); Régis V. Gronoff (CC BY-SA 3.0), vía Jamendo.
