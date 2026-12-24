@@ -296,3 +296,8 @@ Toma de David (v3) de 53,6 s → pausas a ~0,15 s y +8 % de velocidad = 45,0 s. 
 
 Toma de David (v3) de 44,8 s → pausas a ~0,15 s (dramáticas hasta 0,45 s) y +2 % de velocidad = 43,7 s. Sin frases cortadas.
 Escritos como se pronuncian: Í Tí (E.T.), Éliot (Elliott), Espílberg (Spielberg), Ache Be O Max (HBO Max).
+
+## 13. Klaus — "Nadie escribe cartas aquí" (Videoclub64 v3, 42 s tras recortar)
+
+Toma de David (v3) de 43,1 s → pausas ajustadas (dramáticas hasta 0,5 s), sin cambio de velocidad = 42,05 s. Sin frases cortadas.
+Escritos como se pronuncian: Kláus (Klaus), Ánni (Annie).

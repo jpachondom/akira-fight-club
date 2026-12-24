@@ -211,6 +211,12 @@ const KINDS = {
   ellieNina: { coat: "#4a6aa8", pants: "#3a5488", hair: "#9a4a22", hl: "bangs", h: .62, cap: "#7a5434", blush: true, eye: "#3a2a1e" },
   russell: { coat: "#e0b04a", pants: "#4a5a3a", tie: "#e06020", hair: "#1a1410", hl: "bowl", h: .62, skin: "#d8a878", cap: "#c8a868", blush: true, eye: "#2a1a10" },
   // Moon (2009): referencias, no copias
+  // Klaus (2019): referencias, no copias
+  cartero: { coat: "#3a5a9a", lap: "#2c4678", shirt: "#f0e8d8", tie: "#c89a3a", pants: "#2c3a5a", hair: "#c89a5a", hl: "side", h: .98, cap: "#2c4678", eye: "#3a5a7a", blush: true },
+  vecinoA: { coat: "#a04a3a", pants: "#4a3a34", hair: "#c8622a", hl: "receding", h: 1.04, angry: true, mustache: "#c8622a", blush: true },
+  vecinaA: { coat: "#b86a4a", pants: "#4a3a34", hair: "#a84a20", hl: "part", h: .92, long: true, angry: true, blush: true },
+  vecinoB: { coat: "#4a7a6a", pants: "#34404a", hair: "#2a2a30", hl: "side", h: 1.08, angry: true, beard: "#4a4a50", skin: "#efd2bd" },
+  vecinaB: { coat: "#5a8a8a", pants: "#34404a", hair: "#3a3a40", hl: "bangs", h: .92, angry: true, skin: "#efd2bd" },
   // E.T. (1982): referencias, no copias
   ninoET: { coat: "#c8402e", pants: "#3a4a6a", hair: "#5a3a22", hl: "bowl", h: .72, eye: "#3a2a1a", blush: true },
   agente: { coat: "#2c3038", pants: "#2c3038", shirt: "#d8d8d8", hair: "#2a2a2a", hl: "side", h: 1.05, eye: "#1a1a1a" },
