@@ -11,7 +11,7 @@ Usados como cita para comentario y crítica. Fuente: image.tmdb.org (lista en `a
 
 ## Clips del tráiler oficial
 
-32 clips de 0,5 a 2,3 s del tráiler oficial de *Whiplash* (© Sony Pictures Classics), sin su audio, usados como cita para comentario y crítica: Fletcher (retratos, gritos, puño, en el bar), Andrew (ensayos, llanto, sudor, el concierto), la banda, la silla, la cachetada, el choque, la familia y el escenario. Se evitaron las tarjetas con citas de críticos y los laureles de festivales. La grabación de pantalla la envió Jota: **REVISAR LICENCIA** (material del estudio, uso de cita).
+31 clips de 0,5 a 2,3 s del tráiler oficial de *Whiplash* (© Sony Pictures Classics), sin su audio, usados como cita para comentario y crítica: Fletcher (retratos, gritos, puño, en el bar), Andrew (ensayos, llanto, sudor, el concierto), la banda, la silla, la cachetada, el choque, la familia y el escenario. Se evitaron las tarjetas con citas de críticos y los laureles de festivales. La grabación de pantalla la envió Jota: **REVISAR LICENCIA** (material del estudio, uso de cita).
 
 ## Personas reales y archivo (Wikimedia Commons)
 

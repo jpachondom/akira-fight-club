@@ -20,7 +20,7 @@ VGAIN = 11.7                        # ganancia fija de la voz (dB)
 CUTV = (73.22, 73.70)               # tropiezo antes de "Damien Chazelle"
 T0 = 0.5
 # silencios narrativos: (instante de la voz, segundos agregados)
-GAPS = [(2.45, 0.5), (20.45, 0.7), (25.62, 0.8), (57.85, 1.0), (69.80, 1.0), (116.30, 1.0), (136.10, 0.6),
+GAPS = [(2.45, 0.5), (20.45, 0.7), (25.62, 0.8), (57.85, 1.0), (69.80, 1.0), (116.30, 1.0), (136.45, 0.6),
         (175.85, 1.0), (186.70, 0.8), (201.45, 0.4), (213.82, 0.3), (223.90, 0.3), (235.62, 0.3), (247.55, 0.5),
         (266.20, 0.8), (297.25, 0.8)]
 def _c(t): return t if t < CUTV[0] else (CUTV[0] if t < CUTV[1] else t - (CUTV[1] - CUTV[0]))
@@ -94,7 +94,7 @@ P = [
     (V(129.68), "arch", "parker_deuces", dict(cy=0.35)),
     (V(132.14), "arch", "jo_jones", dict(cap=("JO JONES", V(133.1)))),
     (V(134.50), "film", "030", dict(look="ambar")),                              # platillo a la cabeza
-    (V(136.18), "arch", "parker_1947", {}),
+    (V(136.52), "arch", "parker_1947", {}),
     (V(138.26), "tr", "tr_practica", dict(a=63.37, b=64.43)),
     (V(140.38), "arch", "parker_carnegie1", {}),
     (V(142.20), "film", "023", dict(look="sangre")),                             # para Fletcher esa es la prueba
@@ -114,7 +114,7 @@ P = [
     (V(172.82), "film", "071", dict(look="ambar")),
     (V(173.70), "film", "042", dict(look="ambar")),                              # Fletcher sonríe
     # ---------------- ¿final feliz?
-    (V(175.71) - 0.05, "tr", "tr_sonrisa", dict(a=18.46, b=19.72)),
+    (V(175.92), "palabra", None, dict(txt="¿ES UN FINAL FELIZ?", col="rojo")),  # ¿final feliz? (escrito, con drama)
     (V(177.34), "film", "033", dict(look="ambar")),
     (V(179.68), "film", "008", dict(look="ambar")),                              # su novia
     (V(181.62), "tr", "tr_familia", dict(a=3.75, b=4.97)),                        # su familia (tráiler)
@@ -195,7 +195,7 @@ SLAMS = [
     (V(41.48), V(42.76), "TE TIRA SILLAS", "rojo", 170),
     (V(53.70), V(54.32), "THRILLER", "blanco", 190),
     (V(57.18), G(57.85) + 0.05, "EL TEMPO", "ambar", 200),
-    (V(135.52), V(136.18), "A LA CABEZA", "rojo", 170),
+    (V(135.52), V(136.40), "A LA CABEZA", "rojo", 170),
     (V(166.40), V(168.14), "CARAVAN", "ambar", 220),
     (V(193.76), V(194.98), "14 HORAS", "blanco", 190),
     (V(209.92), V(210.74), "AMPOLLAS", "rojo", 170),
@@ -652,6 +652,11 @@ def audio():
     for a_, b_ in zip(cortes[:-1], cortes[1:]):
         if a_ == CUTV[0]: continue                  # se elimina el tropiezo
         add(voice, V(a_), vz[int(a_ * SR):int(b_ * SR)])
+    vs = leer(A("audio", "voz_limpia_sin_exp.wav"))      # "cabeza": la "a" final es suave, el expansor se la comía
+    p0, p1 = 135.80, 136.45; k = int(0.03 * SR); i0 = int(V(p0) * SR)
+    pat = vs[int(p0 * SR):int(p1 * SR)].copy(); m = len(pat)
+    w = np.ones(m); w[:k] = np.linspace(0, 1, k); w[-k:] = np.linspace(1, 0, k)
+    voice[i0:i0 + m] = voice[i0:i0 + m] * (1 - w) + pat * w
     mus = np.zeros(n); sfx = np.zeros(n)
     X = 0.8                                              # fundido cruzado entre tramos
     for a_, b_, nom, ss in TRAMOS_MUS:
