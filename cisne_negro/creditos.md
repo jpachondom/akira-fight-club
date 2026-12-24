@@ -39,3 +39,16 @@ La polémica se cuenta como dos versiones, sin acusar a nadie de mentir.
   - Black Swan press 2010.jpg
   - Sarah Lane y Benjamin Millepied: sin foto encontrada todavía.
 - **Tráiler, música y voz:** pendientes.
+
+### Música preseleccionada (por escuchar y bajar)
+
+Elegida por género y etiquetas, todavía sin escuchar. Todas permiten uso comercial con crédito.
+
+| Tramo | Álbum | Licencia | Fuente |
+|---|---|---|---|
+| Gancho, spoilers, dato 7 | Lilith Nyx, *My Crime Story* (neoclásico oscuro, cuerdas y piano) | CC BY 3.0 | https://archive.org/details/jamendo-638705 |
+| Qué es, final de Nina | Felted Classics, *Felted Memories* (piano clásico) | CC BY 3.0 | https://archive.org/details/jamendo-638850 |
+| La historia detrás | KonstantinPazuzuStudio, *Distant Thunder* (arpa y cuerdas) | CC BY 3.0 | https://archive.org/details/jamendo-638544 |
+| Alucinaciones | Sublustris Nox, *Human Being* (ambient oscuro) | CC BY-SA 3.0 | https://archive.org/details/jamendo-129335 |
+
+No usar la banda sonora de Clint Mansell. No encontré una grabación orquestal libre de *El lago de los cisnes*; la obra es de dominio público, pero cada grabación tiene sus derechos.
