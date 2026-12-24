@@ -31,4 +31,11 @@ La polémica se cuenta como dos versiones, sin acusar a nadie de mentir.
 
 ## Material
 
-Pendiente.
+- **Fotogramas (TMDB):** 134 imágenes de *Black Swan* (2010), © Fox Searchlight Pictures, como cita para comentario. Lista en `assets/film/tmdb_rutas.txt`; el número de archivo es la línea menos 1 (000.jpg = línea 1). No usar 047, 097 ni 116 (ilustraciones de terceros), ni 080, 100 y 110 (riesgo de monetización). Hay casi duplicados: no poner dos del mismo grupo.
+- **Fotos reales (Commons), pendientes:** el servidor quedó bloqueado (429). Falta leer autor y licencia de cada una.
+  - Natalie Portman 2010.jpg
+  - Vincent Cassel with Black Swan cast 2010.jpg
+  - Darren Aronofsky and Rachel Weisz @ Toronto International Film Festival 2010.jpg
+  - Black Swan press 2010.jpg
+  - Sarah Lane y Benjamin Millepied: sin foto encontrada todavía.
+- **Tráiler, música y voz:** pendientes.
