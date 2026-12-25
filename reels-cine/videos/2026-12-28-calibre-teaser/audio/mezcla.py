@@ -1,6 +1,6 @@
 """Sonido del teaser de Calibre: todo sintético y original (nada de la película).
 Uso, desde reels-cine/:  python3 videos/2026-12-28-calibre-teaser/audio/mezcla.py <video.mp4> <salida.mp4> [H1|H2|H3|H4] [voz.wav]
-Toma la imagen del video, arma ambiente + efectos y deja -14 LUFS / -1 dBTP. voz.wav: mono, 48 kHz (la grabación de Jota)."""
+Toma la imagen del video, arma ambiente + efectos y deja -14 LUFS / -1 dBTP. voz.wav: mono, 48 kHz (audio de ElevenLabs)."""
 import os, subprocess, sys
 import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, "../../../estilo"))

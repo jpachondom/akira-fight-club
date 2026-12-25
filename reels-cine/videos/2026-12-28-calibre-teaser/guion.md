@@ -35,7 +35,7 @@ Duración estimada: 49 s. Se ajusta a la voz (texto en `elevenlabs.md`).
 | 45,6–47,0 | ¿Tú dirías la **verdad**… | ¿DIRÍAS LA VERDAD? | Los dos se miran de reojo |
 | 47,1–48,1 | o **sonreirías**? | Videoclub64 | Vuelve el primer plano: empalma con "Sonríe." |
 
-## Versión limpia para grabar
+## Intención por frase (referencia; el texto para generar la voz está en `elevenlabs.md`)
 `/` = pausa corta · `//` = pausa larga
 
 1. Sonríe. / Todo el pueblo te está mirando. // — *Casi susurrada, como un aviso al oído.*
@@ -59,4 +59,4 @@ Duración estimada: 49 s. Se ajusta a la voz (texto en `elevenlabs.md`).
 19. ¿Tú dirías la verdad… // — *Pregunta de verdad, mirando a alguien.*
 20. o sonreirías? — *Sonriendo un poco. Tiene que empalmar con "Sonríe."*
 
-Pronunciación: Calibre, como en español. Stephen King, "stíven king".
+Pronunciación: en `elevenlabs.md`, "Stephen King" va como "Stíven King" y "Videoclub64" como "Videoclub sesenta y cuatro".

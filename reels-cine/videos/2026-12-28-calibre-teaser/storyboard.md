@@ -30,5 +30,5 @@ cd reels-cine
 node estilo3d/render.mjs videos/2026-12-28-calibre-teaser/escenas.js /tmp/mudo.mp4 H1
 python3 videos/2026-12-28-calibre-teaser/audio/mezcla.py /tmp/mudo.mp4 videos/2026-12-28-calibre-teaser/render/principal.mp4 H1 [voz.wav]
 ```
-Con la voz de Jota: medir los tiempos, cambiar `VOZ` y los cortes de `SH` en `escenas.js` y los tiempos de `EV` en `audio/mezcla.py`.
+Con el audio de ElevenLabs: medir los tiempos, cambiar `VOZ` y los cortes de `SH` en `escenas.js` y los tiempos de `EV` en `audio/mezcla.py`.
 Ficha de personajes: `node estilo3d/render.mjs videos/2026-12-28-calibre-teaser/galeria_calibre.js /ruta "vaughn,marcus" --stills=0,1,2,3,4,5,6,7`

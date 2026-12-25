@@ -1,5 +1,5 @@
 // Videoclub64 · "Sonríe. El pueblo te mira" — Calibre (2018) · look N64/PS1, caricatura estándar de Up
-// SIN VOZ: los tiempos de VOZ son estimados. Cuando llegue la grabación de Jota, se cambian aquí y se vuelve a renderizar.
+// SIN VOZ: los tiempos de VOZ son estimados. Cuando llegue el audio de ElevenLabs, se cambian aquí y se vuelve a renderizar.
 // El sonido no sale de aquí: lo arma audio/mezcla.py (ver storyboard.md).
 import "./personajes_calibre.js";
 import { mat, setWorld, tex, box, prism, persona, prog, easeInOut, easeOut, lerp, clamp, loft, vida, caminar, sentar, sombra } from "/estilo3d/n64.js";
