@@ -1,6 +1,6 @@
 # Fresh (2022): "No subas a ese auto"
 
-Duración: 46,3 s · SIN VOZ, tiempos estimados. Se ajustan a la grabación de Jota.
+Duración: 46,3 s · SIN VOZ, tiempos estimados. Se ajustan al audio de ElevenLabs que suba Jota.
 Ángulo: tres alertas de una cita demasiado perfecta. Pareja y escenarios inventados por Videoclub64 (Vera y Bruno); no recrean escenas de la película.
 
 ## Ganchos
@@ -32,25 +32,6 @@ Duración: 46,3 s · SIN VOZ, tiempos estimados. Se ajustan a la grabación de J
 | 40,6–43,3 | ¿Qué hay en esa casa? Eso **no** te lo cuento. | | Vera frente a una puerta cerrada |
 | 43,7–45,4 | Dime: ¿tú te **subirías**? | Videoclub64 | LOOP al primer cuadro |
 
-## Versión limpia para grabar
-`/` pausa corta · `//` pausa larga
-
-1. No subas a ese auto. // *(orden seca, en voz baja)*
-2. No sabes / adónde va. // *(preocupado, como a un amigo)*
-3. Llevas meses de citas horribles, / todas por una aplicación. // *(cansado, con humor)*
-4. Y una noche, / sin buscarlo, / aparece él. // *(ilusión)*
-5. Amable. / Divertido. / Perfecto. // *(sube de a poco)*
-6. Pero en redes… / no existe. // *(se corta la sonrisa; golpe en "no existe")*
-7. De ese miedo nace Fresh, / la primera película de Mimi Cave. // *(claro, informativo)*
-8. Un viaje sorpresa. / Una casa hermosa… / en medio de la nada. // *(asombro que se vuelve duda)*
-9. Esto es Videoclub64: / joyitas del cine. / Sígueme. // *(cercano, sin gritar)*
-10. Primera alerta: / no te dice adónde van. // *(contando con los dedos)*
-11. Segunda: / ningún amigo tuyo lo conoce. // *(más serio)*
-12. Tercera: / miras el teléfono… / y no hay señal. // *(casi susurro)*
-13. La película empieza como comedia romántica. // *(liviano, engañoso)*
-14. Tanto, / que el título aparece pasada la media hora. // *(sorpresa: es el dato raro)*
-15. Y ahí… / ya es tarde. // *(grave y lento)*
-16. ¿Qué hay en esa casa? / Eso no te lo cuento. // *(cómplice)*
-17. Dime: / ¿tú te subirías? *(pregunta directa)*
-
-Pronunciación: Fresh = "fresh"; Mimi Cave = "mimi keiv".
+## Voz
+Texto con etiquetas para Eleven v3 (voz David): `elevenlabs.md`.
+Escritos como suenan: Videoclub64 = "Videoclub sesenta y cuatro"; Mimi Cave = "Mimi Keiv".

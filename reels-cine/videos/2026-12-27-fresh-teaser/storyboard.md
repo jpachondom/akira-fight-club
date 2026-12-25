@@ -23,7 +23,7 @@
 - [x] Sin el giro ni el final; sin material de la película; personajes y escenarios propios
 - [x] Hojas de contacto revisadas: un cuadro por segundo del video final
 - [x] Sin silencios de más de 1 s; pico y volumen corregidos
-- [ ] Voz de Jota y subtítulos sincronizados a ella
+- [ ] Audio de ElevenLabs y subtítulos sincronizados a ella
 - [ ] Variantes H2–H4: el código las tiene; se renderizan con la voz
 - [ ] Disney+ confirmado en la app el día de publicar
 - [ ] Fila de `registro_fila.md` pasada a `registro.md`
