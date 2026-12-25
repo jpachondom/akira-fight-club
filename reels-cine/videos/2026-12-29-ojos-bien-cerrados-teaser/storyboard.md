@@ -14,3 +14,4 @@ El plano a plano (tiempos, texto e imagen) está en `guion.md`. Cámara, zooms y
 - [x] Subtítulos con los tiempos medidos en la voz
 - [ ] Variantes H2 a H4 en video: solo están escritas en `guion.md`
 - [x] Sin clips, música, póster ni logo de la película
+- [x] Volumen medido en el archivo final: cerca de −14 LUFS, pico bajo −1 dBTP; sin silencios de más de 0,8 s

@@ -260,7 +260,7 @@ export function build(THREE) {
     [0, "impact"], [.02, "cymbal"], [.3, "breath"], [1.3, "heart"], ...cortes.map(c => [c - .08, "whoosh"]),
     [V(1), "chime"], [V(2), "steps"], [V(2) + .5, "wind"], [V(3) + .1, "creak"], [V(3), "crickets"], [V(3) + 1.0, "creak"], [V(4), "crickets"], [VOZ[4][0] + .7, "tick"],
     [g5 - 1.3, "riser"], [g5, "impact"], [g5 + .02, "axe"], [g5 + 1.1, "impact"], [g5 + 1.6, "heart"],
-    [V(6), "chime"], [V(7) + 1.15, "heart"], [V(7) + 1.8, "heart"], [V(8), "steps"], [V(8), "wind"], [V(9), "steps"], [VOZ[10][0], "pop"], [V(10) + .3, "steps"],
+    [V(6), "chime"], [V(7) + 1.15, "heart"], [V(7) + 1.8, "heart"], [V(8), "steps"], [V(8), "wind"], [V(9), "steps"], [V(9), "pop"], [V(10) + .3, "steps"],
     [V(12), "swing"], [V(13), "piano"], [VOZ[13][0] + 1.25, "pop"],
     [V(14) + .38, "slap"], [VOZ[15][0] + .98, "tick"], [VOZ[15][0] + .98, "pop"], [VOZ[15][0] + 1.85, "page"],
     [V(16) - .02, "door"], [V(16) + .4, "chime"], [V(17), "steps"], [V(18), "heart"], [V(18) + .8, "heart"], [VOZ[18][0] + .5, "impact"], [V(18) + 1.6, "heart"], [V(19) - .9, "riser"], [V(19) + .95, "impact"],
