@@ -61,6 +61,7 @@ node estilo3d/render.mjs estilo3d/galeria.js /ruta/ficha "andrew,fletcher" --sti
 Salen cuerpo, tres cuartos, cara, perfil, espalda y tres expresiones. Pasa si:
 - [ ] Alguien que vio la película lo reconoce sin leer el nombre.
 - [ ] En silueta negra también se reconoce, y su proporción no es la de un adulto estándar si en la película no lo es.
+- [ ] Ninguna superficie grande de color liso, ni textura estirada.
 - [ ] No hay huecos en hombros, cuello ni gorro, ni pelo atravesando la cara.
 - [ ] No se confunde con otro personaje de la misma escena.
 - [ ] Se distingue del fondo en su escena más oscura.
@@ -70,3 +71,13 @@ Salen cuerpo, tres cuartos, cara, perfil, espalda y tres expresiones. Pasa si:
 - Tres planos: algo cerca, el personaje y un fondo con luz propia.
 - Una luz principal cálida y una de color (`ptCol`) que recorte la silueta. La cara nunca totalmente en negro.
 - Las texturas nuevas llevan `colorSpace = THREE.NoColorSpace`; si no, salen oscuras y naranjas.
+
+### Texturas y piezas (`estilo3d/texturas.js`)
+Modelo aprobado: el teaser de *Up* (`videos/2026-12-15-up-teaser/escenas.js`, `makeHouse`, sala y barrio).
+- **Nada de color liso en superficies grandes.** Muro, piso, techo, pasto y roca llevan textura pintada.
+- **Superficies:** `tablas`, `tejas`, `madera`, `ladrillo`, `piedra`, `hormigon`, `pasto`, `tierra`, `roca`, `papelMural`, `tela`, `alfombra`, `fachada(color, luz)`. Reciben el color: `tablas("#7fb4c4")`.
+- **Recortes:** `follaje`, `palmera` con `cruz(...)` (dos planos cruzados, como los árboles de Zelda) y `reja` para cercas.
+- **Cielo:** `cielo({arriba, medio, abajo, nube, sombra, cantidad, estrellas})` como `scene.background`.
+- **Tamaño parejo:** usar `bloque(...)` y `suelo(...)`, que miden la textura en metros. `box` con textura la estira.
+- **Detalle que da época:** marcos blancos en las esquinas, contraventanas, baranda, guardapolvo de madera, cuadros, cortinas y patas en los muebles.
+- El color de luz tiñe todo: con lámpara cálida, bajar `ptCol` antes de que la piel se ponga naranja.
