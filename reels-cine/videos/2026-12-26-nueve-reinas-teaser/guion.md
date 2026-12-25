@@ -1,6 +1,6 @@
 # Nueve reinas (2000) — "¿Cuál es la falsa?" · teaser Videoclub64 (48,4 s)
 
-Estado: **guion cerrado; se espera el audio de Jota** (texto para grabar: `elevenlabs.md`). Los tiempos de abajo son estimados y se ajustan a esa voz.
+Estado: **guion cerrado; se espera el audio de ElevenLabs que suba Jota** (texto para pegar: `elevenlabs.md`). Los tiempos de abajo son estimados y se ajustan a esa voz.
 Pendiente al llegar el audio: (1) medir los tiempos y reemplazar `VOZ` en `escenas.js`; (2) poner `tipo` a los personajes en `personajes_nr.js` (marcos hombre · juan flaco · valeria mujer · comprador ancho · cajera mujer · encargado ancho) y quitar las medidas pensadas para lo realista; (3) rehacer encuadres, porque cambian las alturas; (4) un solo render con `render.sh`.
 Variable de este video: gancho G1 de objeto, con un juego real (las dos estampillas tienen una diferencia).
 
@@ -34,7 +34,8 @@ Variable de este video: gancho G1 de objeto, con un juego real (las dos estampil
 
 **Respuesta del juego:** la falsa es la de la **derecha**. A su corona le falta una perla (tiene tres; la verdadera, cuatro).
 
-## Versión limpia para grabar
+## Guion limpio, con pausas e intención
+Referencia de lectura. Lo que se pega en ElevenLabs es `elevenlabs.md`.
 `/` pausa corta · `//` pausa larga. Entre paréntesis, la intención: no se lee.
 
 1. *(intrigado, cerca del micrófono)* ¿Cuál es la falsa? / Míralas bien. //

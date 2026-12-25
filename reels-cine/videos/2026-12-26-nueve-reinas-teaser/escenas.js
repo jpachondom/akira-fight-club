@@ -1,5 +1,5 @@
 // Videoclub64 · "¿Cuál es la falsa?" — Nueve reinas (2000) · 48,4 s · look N64, familia "actores"
-// SIN VOZ: los tiempos de VOZ son estimados (≈2,7 palabras por segundo). Cuando llegue la nota de Jota se reemplazan por los medidos y se activa VOICE.
+// SIN VOZ: los tiempos de VOZ son estimados (≈2,7 palabras por segundo). Cuando llegue el audio de ElevenLabs se reemplazan por los medidos y se activa VOICE.
 import { mat, setWorld, tex, box, persona, prog, easeInOut, easeOut, lerp, clamp } from "/estilo3d/n64.js";
 import { madera, hormigon, tela, alfombra, cielo, bloque, suelo, cruz, follaje, piedra, papelMural, tablas } from "/estilo3d/texturas.js";
 import { baldosas } from "/estilo3d/escenarios.js";
