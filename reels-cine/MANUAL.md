@@ -2,7 +2,9 @@
 
 Este documento es la referencia para CADA video nuevo (YouTube Shorts + Reels de Instagram). Si una sesión de Claude arma un video, debe leer esto primero y cumplirlo completo.
 
-> **Gráfica 3D obligatoria:** `reels-cine/GUIA_3D.md` (motor v2): personajes de juego N64/PS1 con proporciones propias; rasgos por personaje y revisión antes de animar.
+> **Orden obligatorio (25-12-2026):** guion → texto para ElevenLabs → esperar el audio de Jota → video → un solo render. Nunca se hace el video antes de tener la voz: rehacerlo gasta créditos dos veces.
+>
+> **Gráfica 3D obligatoria:** `reels-cine/GUIA_3D.md` (motor v3): personajes de juego N64/PS1 en la caricatura de *Up*, que es el estándar para todas las películas, también las de actores; rasgos por personaje y revisión antes de animar.
 >
 > **Complemento obligatorio:** `reels-cine/GUIA_VIRAL.md` (v3): viralidad por plataforma (incluye TikTok), biblioteca de ganchos, textos para las 3 redes y checklist bloqueante. Léela junto con este manual.
 
