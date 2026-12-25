@@ -1,9 +1,9 @@
-# Guía gráfica 3D — Videoclub64 (motor v2, 25-12-2026)
+# Guía gráfica 3D — Videoclub64 (motor v3, 25-12-2026)
 
-Para todos los teasers con figuras 3D. **Meta:** un punto medio entre el 3D de PlayStation 1 y el pixel art, con nostalgia de videoclub de los 90, y que el personaje se reconozca en un segundo. Pedido de Jota: "son todos cuadrados, parecen de Roblox o de Minecraft". Nunca más cabezas de cubo.
+Para todos los teasers con figuras 3D. **Meta:** que cada personaje parezca sacado del juego de Nintendo 64 o PlayStation 1 basado en su película, y que el personaje se reconozca en un segundo. Pedido de Jota: "son todos cuadrados, parecen de Roblox o de Minecraft". Nunca más cabezas de cubo.
 
 ## 1. Reglas
-1. **Silueta primero.** Si el personaje pintado de negro no se reconoce, falta pelo, ropa u objeto.
+1. **Silueta y proporción primero.** Pintado de negro se tiene que reconocer. Antes de tocar la cara se fijan las medidas: Carl es bajo, ancho y de cabeza cuadrada; Russell, un huevo con mochila; Fletcher, espalda ancha y calvo. Un cuerpo estándar con la ropa del personaje **no sirve** ("un viejo largo, como hecho en Japón").
 2. **Tres rasgos fuertes por personaje:** pelo o cabeza + ropa + objeto o gesto. Ejemplo: calvo, polera negra ajustada y puño cerrado.
 3. **Se entiende la referencia, pero no es una copia.** Diseño propio: sin caras de actores, sin logos y sin pósters reales.
 4. **Nada de `persona()` sin rasgos** para un protagonista: se escribe su ficha en `estilo3d/rasgos.js`.
@@ -12,25 +12,35 @@ Para todos los teasers con figuras 3D. **Meta:** un punto medio entre el 3D de P
 7. **Personajes vivos:** `vida()` en cada cuadro. Nadie se queda como estatua.
 8. **Revisar la ficha antes de animar** (sección 5).
 
-## 2. Acabado: uno solo
-Se usa siempre `videoclub`: **juego de fines de los 90 visto en una tele de tubo, con una cinta arrendada**. Debe hablarle a quien nació entre los 90 y los 2000. Qué ha dicho Jota (25-12-2026): caras semirrealistas = "toscas, de Wii"; ojos grandes con brillo y mejillas rosadas = "demasiado kawaii"; todo claro y saturado = "demasiado iluminado y exagerado"; todo negro = "muy oscuro"; no le gusta el vaporwave.
+## 2. Dos familias
+Referencias que mandó Jota (25-12-2026): Super Mario 64, Smash Bros. 64, Ocarina of Time, WWF War Zone, Tomb Raider y Tony Hawk 2.
 
-- **Cara:** pixel art de 48×48, adulta y sobria. Ojo bajo y ancho con párpado pesado, cuenca y tabique en sombra, boca de una línea. **Nunca** ojos altos, brillos blancos grandes, rubor marcado ni cabezas agrandadas.
-- **Color:** apagado y cálido: madera, crema, petróleo, mostaza, burdeo. Un solo color fuerte por escena (letrero, chaleco, afiche).
-- **Luz:** una fuente reconocible (ampolleta, letrero, ventana, tele) y el resto en penumbra legible. Ni fondo negro ni todo parejo.
-- **Cinta:** el motor agrega color corrido 1 px, grano leve y líneas suaves. No sumar más efectos encima.
-- `brillo` en lo que devuelve `build()`: 1 normal, 1.2 más claro, .8 para terror o suspenso.
-- `--look=clasico --personajes=v1` devuelve el aspecto antiguo, solo para volver a sacar un video viejo.
+| | **Caricatura** (`cara.toon: true`) | **Actores** (por defecto) |
+|---|---|---|
+| Para | películas animadas: Up, Klaus, Chihiro | películas con actores: Whiplash, Volver al futuro |
+| Se parece a | Mario 64, Smash 64, Zelda | WWF War Zone, Tomb Raider, Tony Hawk |
+| Alto total | 2,5 a 3,5 cabezas | 5 a 6 cabezas |
+| Manos y pies | enormes (1,4 a 1,8) | algo grandes (1,15 a 1,25) |
+| Cara | ojos ovalados, nariz de bola (`bulbo`), cejas gruesas | ojos chicos almendrados, nariz en cuña, pocas líneas |
+
+**Acabado único `videoclub`:** polígonos a la vista (`FACETA`), texturas chicas con filtro suave como en N64, colores vivos pero no fosforescentes, piel lisa. Sin líneas de VHS ni pixelado duro encima.
+
+**Lo que ya se probó y no gustó:** cuerpos de cajas idénticos, caras semirrealistas con arrugas ("toscas, de Wii"), ojos con brillo gigante y rubor ("kawaii"), todo claro y saturado ("exagerado"), todo negro ("muy oscuro"), vaporwave.
+
+**Luz:** sol o ampolleta clara que marque las facetas, y sombra legible. `brillo` en lo que devuelve `build()`: 1 normal, 1.2 más claro, .8 para terror.
+`--look=clasico --personajes=v1` devuelve el aspecto antiguo, solo para volver a sacar un video viejo.
 
 ## 3. Ficha de un personaje
 Colores y altura van en `KINDS` (`n64.js`); los rasgos, en `RASGOS` (`rasgos.js`) con la misma clave.
 
 - **`cara`** (1 = normal): `mandibula`, `ancho`, `menton`, `nariz` (0,3 niña · 2,7 bruja), `cejon`, `pomulos`, `ojo` (hasta 1,6), `sep` (separación de ojos, 10,6), `ceja` (grosor), `boca`, `oreja`, `edad` (0–1, arrugas), `sombraBarba` (0–1), `pecas`.
-- **`cuerpo`**: `hombros`, `pecho`, `cintura`, `cadera`, `panza` (0–1,5), `brazo`, `pierna`.
+- **`cara`, forma:** `cuadro` (2,1 redonda · 3,6 cuadrada), `techo` (ancho arriba), `bulbo` (nariz de bola: .03 niño · .06 Carl), `gesto` (− serio, + sonrisa), `parpado` (0–1), `ojoY`, `bocaY`, `cejaY`.
+- **`cuerpo`, medidas (lo primero que se define):** `tam` (tamaño total), `cabeza`, `torso` y `piernas` (largo), `ancho`, `fondo`, `brazos` (largo), `mano`, `pie`. Ejemplo, Carl: cabeza 1.36, torso .80, piernas .62, ancho 1.36, mano 1.6, pie 1.55.
+- **`cuerpo`, volumen:** `hombros`, `pecho`, `cintura`, `cadera`, `panza` (0–1,5), `brazo`, `pierna` (grosor).
 - **`pelo`**: `{ estilo, … }`. Estilos: `corto`, `lado`, `tupe`, `entradas`, `corona`, `raya`, `tazon`, `flequillo`, `largo`, `melena`, `rizos`, `revuelto`, `selva`, `estirado`, `calvo`. Ajustes: `g` (grosor), `alto`, `ruido`, `mono` (moño), `cola` + `liga`, `trenzas`, `mechones` + `punta` (pelo parado), `borde` (altura del pelo por ángulo: 0 frente, 90 oreja, 180 nuca).
 - **`ropa`**: `liso`, `camisa`, `sueter`, `traje`, `uniforme`, `overol`, `mono`.
 - **`capas`**: chaquetas abiertas, chalecos y abrigos: `{ color, largo, grosor, cuello, solapa, acolchado }`. `largo` .82 chaleco · .70 chaqueta · .40 abrigo.
-- **Extras:** `barba` + `barbaLargo`, `bigote` / `bigoteTam`, `glasses` (`true` o `"redondo"`), `lente`, `grosorLente`, `cap` + `capTipo` (`militar`, `piloto`), `insignia`, `hat` + `cinta`, `chef`, `suit`, `moño`, `aros`, `bufanda`, `panuelo`, `delantal`, `mochila` + `rollo`, `banda`, `dress` + `vuelo` + `faja` + `lazo`, `short`, `calceta`, `bota`, `guante`, `mangaCorta`, `sinManga`, `zapato`.
+- **Extras:** `barba` + `barbaLargo`, `bigote` / `bigoteTam`, `glasses` (`true` o `"redondo"`), `lente`, `lenteX`, `gafaY`, `grosorLente`, `moñito`, `baston`, `cap` + `capTipo` (`militar`, `piloto`), `insignia`, `hat` + `cinta`, `chef`, `suit`, `moño`, `aros`, `bufanda`, `panuelo`, `delantal`, `mochila` + `rollo`, `banda`, `dress` + `vuelo` + `faja` + `lazo`, `short`, `calceta`, `bota`, `guante`, `mangaCorta`, `sinManga`, `zapato`.
 - **`marca(g, px)`**: dibujo propio en la cara (cicatriz, lunar): `px(color, x, y, ancho, alto)` sobre 48×48, centro en x = 24.
 
 Se puede variar en la escena: `persona("andrew", { mangaCorta: false })`.
@@ -39,6 +49,8 @@ Se puede variar en la escena: `persona("andrew", { mangaCorta: false })`.
 - `p.userData`: `armL/R`, `codoL/R`, `manoL/R`, `piernaL/R`, `rodillaL/R`, `head`, `face(expr)`.
 - Expresiones: `neutral`, `smile`, `grin`, `closed`, `shock`, `love`, `rabia`, `triste`, `habla`, `grita`.
 - `vida(p, t, { expr, hablando, fase })`: respira, parpadea y mueve la boca. Llamarla **después** de fijar la pose y poner la cabeza en 0 en cada cuadro. Usar `fase` distinta por personaje.
+- Para sentar a alguien, la altura es asiento − `userData.cadera`: cada personaje mide distinto.
+- Encuadrar según `userData.head`, no con alturas fijas.
 - `caminar(p, t)`, `sentar(p)` y `sombra(escena)`. Los codos siempre un poco doblados (−0,18).
 - Objetos en la mano: agregarlos a `manoL/R`, para que sigan al codo.
 
@@ -48,6 +60,7 @@ node estilo3d/render.mjs estilo3d/galeria.js /ruta/ficha "andrew,fletcher" --sti
 ```
 Salen cuerpo, tres cuartos, cara, perfil, espalda y tres expresiones. Pasa si:
 - [ ] Alguien que vio la película lo reconoce sin leer el nombre.
+- [ ] En silueta negra también se reconoce, y su proporción no es la de un adulto estándar si en la película no lo es.
 - [ ] No hay huecos en hombros, cuello ni gorro, ni pelo atravesando la cara.
 - [ ] No se confunde con otro personaje de la misma escena.
 - [ ] Se distingue del fondo en su escena más oscura.

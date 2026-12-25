@@ -7,7 +7,7 @@ export { THREE, vida, sentar, caminar, loft, PELOS, sombra };
 // Un solo acabado: "videoclub" = 3D de PS1 con mano de pixel art, luminoso. "clasico" queda para comparar con videos viejos.
 // gama: cuánto se aclaran los escenarios (1 = nada). film.brillo (1 por defecto) lo sube o baja por película.
 export const LOOKS = {
-  videoclub: { w: 270, h: 480, suave: false, filtro: 2, niveles: 32, trama: .45, snap: 0, afin: 0, sat: .92, gama: .65, gamaP: .86, bandas: 6, cinta: 1 },
+  videoclub: { w: 360, h: 640, suave: false, filtro: 1, niveles: 32, trama: .5, snap: 0, afin: 0, sat: 1.12, gama: .64, gamaP: .82, bandas: 6 },
   clasico: { w: 320, h: 568, suave: true, filtro: 0, niveles: 0, trama: 0, snap: 0, afin: 0, sat: 1, gama: 1, gamaP: 1, bandas: 0 },
 };
 export const LOOK_BASE = "videoclub";
@@ -45,6 +45,7 @@ uniform vec3 uColor, uEmis, uFogCol;
 varying vec2 vUv; varying vec3 vUvA; varying vec3 vLight; varying float vFog;
 vec4 lee(vec2 uv){
   vec2 dx = dFdx(uv), dy = dFdy(uv), sz = vec2(textureSize(map, 0));
+  if (max(length(dx * sz), length(dy * sz)) > 1.0) return textureGrad(map, uv, dx, dy); // de lejos: mipmap normal, sin rayas
   if (uFiltro > 1.5) return textureGrad(map, (floor(uv * sz) + 0.5) / sz, dx, dy);          // PS1: píxel duro
   if (uFiltro < 0.5) return texture2D(map, uv);
   vec2 p = uv * sz - 0.5, f = fract(p), b = (floor(p) + 0.5) / sz, e = 1.0 / sz;              // N64: filtro de 3 puntos
@@ -57,7 +58,7 @@ void main(){
   if (tx.a < 0.5) discard;
   vec3 lz = vLight;
   #ifdef USE_COLOR
-  if (uBandas > 0.0) { float m = max(max(lz.r, lz.g), max(lz.b, .001)), mm = min(.30 + .72 * m, 1.1), q = floor(mm * uBandas + .5) / uBandas; lz = mix(lz, vec3(dot(lz, vec3(.3, .59, .11))), .35); lz *= mix(mm, q, .35) / max(max(lz.r, lz.g), max(lz.b, .001)); lz += vec3(.0, .012, .05) * (1.0 - min(q, 1.0)); } // sombras por escalones, algo frías
+  if (uBandas > 0.0) { float m = max(max(lz.r, lz.g), max(lz.b, .001)), mm = min(.30 + .72 * m, 1.1), q = floor(mm * uBandas + .5) / uBandas; lz = mix(lz, vec3(dot(lz, vec3(.3, .59, .11))), .35); lz *= mix(mm, q, 0.0) / max(max(lz.r, lz.g), max(lz.b, .001)); lz += vec3(.0, .012, .05) * (1.0 - min(q, 1.0)); } // sombras por escalones, algo frías
   #endif
   vec3 c = tx.rgb * uColor * lz + tx.rgb * uEmis;
   if (uSepia > 0.0) { float g = dot(c, vec3(.3,.59,.11)); c = mix(c, vec3(g*1.12, g*0.92, g*0.66), uSepia); }

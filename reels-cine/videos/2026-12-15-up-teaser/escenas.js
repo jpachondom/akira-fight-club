@@ -171,7 +171,8 @@ export function build(THREE) {
     g.position.set(x, 0, 0); return g; };
   chair(0x7a5a3a, -.7); chair(0xc84a5a, .7);
   const cO = persona("carl"), eO = persona("ellieVieja"), cY = persona("carlJoven"), eY = persona("ellie"); roomS.add(cO, eO, cY, eY);
-  const seat = (p, x) => { p.position.set(x, -.38, .05); p.rotation.y = 0; still(p); p.userData.armL.rotation.x = -.9; p.userData.armR.rotation.x = -.9; };
+  const seat = (p, x) => { const d = p.userData; if (!d.cadera) { p.position.set(x, -.38, .05); p.rotation.y = 0; still(p); d.armL.rotation.x = d.armR.rotation.x = -.9; return; }
+    p.position.set(x, .70 - d.cadera, .1); p.rotation.y = 0; still(p); for (const q of ["L", "R"]) { d["arm" + q].rotation.x = -.45; d["codo" + q].rotation.x = -.85; d["pierna" + q].rotation.x = -1.45; d["rodilla" + q].rotation.x = 1.4; } };
   const lapBook = box(roomS, .38, .06, .48, mat(0xffffff, { map: coverT }), -.7, .82, .5);
   const lamp = new THREE.Group(); roomS.add(lamp); box(lamp, .06, 1.6, .06, mat(0x2a2a2a), 0, .8, 0); const shade = box(lamp, .5, .4, .5, glow(0xffd890), 0, 1.7, 0); lamp.position.set(-1.7, 0, .2);
   const rain = []; for (let i = 0; i < 24; i++) rain.push(box(roomS, .01, .2, .01, glow(0x8aa0c8), 0, 0, -4.9));
@@ -185,7 +186,7 @@ export function build(THREE) {
   const clouds = []; for (let i = 0; i < 26; i++) { const c = new THREE.Group(); skyS.add(c); const cm = mat(0xffffff, { emis: 0x605a64 });
     for (let j = 0; j < 4; j++) box(c, 2 + R(i + j, 3), .9 + R(i * 3 + j, .8), 2 + R(i * 7 + j, 2), cm, j * 1.3 - 2, R(i + j * 5, .6), R(i * 2 + j, 1) - .5);
     c.position.set(R(i, 60) - 30, -6 + R(i + 40, 14), -10 - R(i + 70, 40)); c.userData.x0 = c.position.x; clouds.push(c); }
-  const rus = persona("russell"); skyS.add(rus); const cS = persona("carl"); skyS.add(cS);
+  const rus = persona("russell"); skyS.add(rus); const cS = persona("carl", { baston: true }); skyS.add(cS);
   const SKY_SUN = skyT("#3a6ac0", "#f0a878", "#ffd8a0");
   const skyLight = (sky) => { skyS.background = sky; setWorld({ amb: 0xb0a8b0, sunDir: [.5, -.6, -.6], sunCol: 0xffd8a8, ptPos: [0, 1.5, 4], ptCol: 0x000000, ptFall: .1, fogNear: 20, fogFar: 80, fogCol: sky === SKY_SUN ? 0xf0b890 : 0xa8d0ee }); };
   const cloudAnim = t => clouds.forEach((c, i) => { c.position.x = c.userData.x0 + ((t * (1 + R(i, 1.5))) % 60) - 30 > 30 ? c.userData.x0 - 60 : c.userData.x0 + ((t * (1 + R(i, 1.5))) % 60) - 30; });
@@ -260,8 +261,9 @@ export function build(THREE) {
     // 28,07–30,16 · "con un niño escondido en el porche": Russell toca la puerta en el aire; Carl abre, en shock
     [28.07, 30.16, t => { const lt = t - 28.07; skyLight(SKY_DAY); cloudAnim(t); sHouse.position.set(0, 0, 0); sHouse.rotation.set(0, 0, 0); sBalls(1, t);
       rus.visible = true; rus.position.set(-.5, .26, 1.85); still(rus); if (lt < .9) look(rus, -.1, 1.0); else look(rus, 1.8, 4.2); rus.userData.face(lt > 1.0 ? "grin" : "neutral"); rus.userData.armR.rotation.x = lt < .9 ? -1.4 + Math.abs(Math.sin(lt * 14)) * .4 : -.3;
-      cS.visible = lt > .9; cS.position.set(.25, .26, 1.45); still(cS); look(cS, 1.6, 4.4); cS.userData.head.rotation.y = -.5; cS.userData.face("shock");
-      const k = easeInOut(lt / 2.1); cam.position.set(lerp(2.9, 2.3, k), lerp(1.3, 1.2, k), lerp(5.4, 4.8, k)); cam.lookAt(-.1, 1.15, 1.6); return skyS; }],
+      rus.scale.setScalar(.74); cS.scale.setScalar(.74); // el alero del porche es bajo
+      cS.visible = lt > .9; cS.position.set(.22, .26, 1.85); still(cS); look(cS, 1.6, 4.4); cS.userData.head.rotation.y = -.5; cS.userData.face("shock");
+      const k = easeInOut(lt / 2.1); cam.position.set(lerp(1.3, 1.0, k), lerp(1.0, .95, k), lerp(4.3, 3.9, k)); cam.lookAt(-.08, .98, 1.8); return skyS; }],
     // 30,16–33,6 · "ese lugar existe… tepuyes de Venezuela": la casa chiquita frente a la cascada
     [30.16, 33.6, t => { const lt = t - 30.16; tepLight(); tHouse2.position.set(-10 + lt * .9, 30, 22); tB2(1, t); artists.forEach(a => a.visible = false);
       fall.position.y = 13 + Math.sin(t * 4) * .05; fallMist.material.opacity = .4 + Math.sin(t * 3) * .1;
