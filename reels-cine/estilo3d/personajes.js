@@ -50,7 +50,7 @@ const curva = (g, c, w, x0, y0, cx, cy, x1, y1) => { g.strokeStyle = c; g.lineWi
 const mancha = (g, x, y, rx, ry, rgb, a) => { g.save(); g.translate(x, y); g.scale(rx, ry); const r = g.createRadialGradient(0, 0, 0, 0, 0, 1); r.addColorStop(0, `rgba(${rgb},${a})`); r.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = r; g.fillRect(-1, -1, 2, 2); g.restore(); };
 
 // ---------- cara: pintada a mano y reducida a 64 px, con filtro suave como en N64 ----------
-// F.toon = caricatura (películas animadas): ojos ovalados grandes. Sin toon = película con actores: ojos chicos almendrados.
+// F.toon = caricatura (estándar de todas las películas, ver MOLDES). Sin toon = realista antiguo: ojos chicos almendrados.
 // Pocos rasgos y piel lisa: la referencia la dan la forma de la cabeza, el pelo, los lentes y la ropa.
 function cara(P, expr) {
   const F = P.cara, piel = P.skin, som = tono(piel, -.2), som2 = tono(piel, -.38), tinta = "#1d1210", K = F.ojo, toon = F.toon;
@@ -155,9 +155,35 @@ const conColor = m => { const n = m.geometry.attributes.position.count; if (!m.g
 
 // ---------- preparación de la ficha ----------
 const PELO_V1 = { receding: "entradas", part: "raya", side: "lado", bangs: "flequillo", bowl: "tazon", none: "calvo" };
+// Moldes de caricatura (estándar desde Up): cabeza grande y cuadrada, nariz de bola, ojos ovalados, cejas gruesas, manos y pies grandes y piernas cortas.
+// Cada personaje parte de un molde (campo `tipo`) y su ficha EXAGERA la diferencia: 1 = como el molde, 1.2 = bastante más, .8 = bastante menos.
+const H0 = { cuadro: 3.1, techo: 1.1, mandibula: 1.24, ancho: 1.09, menton: .2, bulbo: .046, ceja: 2.8, ojo: .78, sep: 10.5, boca: 1.1, gesto: 1.2, oreja: 1.3 }, M0 = { cuadro: 2.3, mandibula: .98, ancho: 1.04, menton: 0, bulbo: .027, ceja: 1.5, ojo: .94, sep: 10.6, boca: 1.05, gesto: 1.6 };
+export const MOLDES = {
+  hombre: { cara: H0, cuerpo: { cabeza: 1.3, torso: .86, ancho: 1.18, fondo: 1.22, piernas: .74, brazos: .88, brazo: 1.16, pierna: 1.12, mano: 1.5, pie: 1.5 } },
+  mujer: { cara: M0, cuerpo: { cabeza: 1.34, torso: .84, ancho: 1.02, fondo: 1.08, piernas: .82, brazos: .88, brazo: .92, pierna: 1.0, mano: 1.35, pie: 1.3, hombros: .86, cintura: .78, cadera: 1.14 } },
+  ancho: { cara: { ...H0, mandibula: 1.5, ancho: 1.2, cuadro: 3.4, menton: 0, bulbo: .056, ojo: .7, ceja: 3.2 }, cuerpo: { cabeza: 1.36, torso: .82, ancho: 1.42, fondo: 1.5, piernas: .58, brazos: .82, brazo: 1.35, pierna: 1.25, mano: 1.65, pie: 1.55, panza: .9 } },
+  fuerte: { cara: { ...H0, mandibula: 1.55, ancho: 1.06, cuadro: 3.8, techo: .98, menton: 1, bulbo: .044, ojo: .66, ceja: 3.6, gesto: -1.4 }, cuerpo: { cabeza: 1.12, torso: 1.0, ancho: 1.42, fondo: 1.3, piernas: .66, brazos: 1.0, brazo: 1.6, pierna: 1.2, mano: 1.8, pie: 1.5, hombros: 1.18, pecho: 1.1, cintura: 1.02 } },
+  flaco: { cara: { ...H0, mandibula: .84, ancho: .94, cuadro: 2.5, techo: 1.04, menton: 1.4, bulbo: .04, ojo: .86, ceja: 2.2, oreja: 1.5 }, cuerpo: { cabeza: 1.3, torso: .92, ancho: .92, fondo: .98, piernas: 1.02, brazos: 1.04, brazo: .8, pierna: .8, mano: 1.5, pie: 1.6, hombros: .84, cintura: .84 } },
+  viejo: { cara: { ...H0, mandibula: 1.4, ancho: 1.15, cuadro: 3.5, techo: 1.12, menton: 0, bulbo: .052, ojo: .82, sep: 11.4, ceja: 3.4, parpado: .8, oreja: 1.55, edad: .8, gesto: -1 }, cuerpo: { cabeza: 1.38, torso: .82, ancho: 1.26, fondo: 1.32, piernas: .62, brazos: .86, brazo: 1.15, pierna: 1.12, mano: 1.6, pie: 1.55, panza: .3 } },
+  viejita: { cara: { ...M0, bulbo: .036, ojo: .8, edad: .8, mandibula: 1.1, ancho: 1.08 }, cuerpo: { cabeza: 1.38, torso: .82, ancho: 1.16, fondo: 1.22, piernas: .66, brazos: .84, brazo: 1, pierna: 1, mano: 1.4, pie: 1.35, hombros: .86, cadera: 1.15 } },
+  nino: { cara: { cuadro: 2.2, mandibula: 1.3, ancho: 1.14, menton: 0, bulbo: .026, ceja: 1.8, ojo: .92, sep: 10.6, boca: 1, gesto: 2, oreja: 1.2 }, cuerpo: { cabeza: 1.45, torso: .86, ancho: 1.12, fondo: 1.18, piernas: .74, brazos: .86, brazo: 1.05, pierna: 1.05, mano: 1.3, pie: 1.45 } },
+};
+const tipoDe = (b, fem, nino) => MOLDES[b.tipo] ? b.tipo : nino ? "nino" : fem ? (b.cara?.edad > .5 ? "viejita" : "mujer") : (b.cuerpo?.panza || 0) >= .7 ? "ancho" : (b.cuerpo?.hombros || 1) >= 1.16 ? "fuerte" : b.cara?.edad >= .8 ? "viejo" : "hombre";
+const MULT_CARA = ["mandibula", "ancho", "techo", "ojo", "boca", "oreja"], MULT_CUERPO = ["hombros", "pecho", "cintura", "cadera", "brazo", "pierna", "cabeza", "torso", "ancho", "fondo", "piernas", "brazos", "mano", "pie"], EXAGERA = 1.5;
+function caricatura(b, fem, nino) {
+  const M = MOLDES[tipoDe(b, fem, nino)], c = { ...M.cara, ...(b.cara || {}) }, k = { ...M.cuerpo, ...(b.cuerpo || {}) }, ex = (v, e = EXAGERA) => pow(v, e);
+  for (const q of MULT_CARA) if (b.cara?.[q] !== undefined) c[q] = (M.cara[q] ?? 1) * ex(b.cara[q], q === "ojo" ? .8 : EXAGERA);
+  for (const q of MULT_CUERPO) if (b.cuerpo?.[q] !== undefined) k[q] = (M.cuerpo[q] ?? 1) * ex(b.cuerpo[q]);
+  if (b.cara?.nariz !== undefined && b.cara.bulbo === undefined) c.bulbo = min(.064, max(.02, M.cara.bulbo * pow(b.cara.nariz, .6)));
+  if (b.cara?.ceja !== undefined) c.ceja = M.cara.ceja * pow(b.cara.ceja / (fem ? 1.2 : 1.8), .7);
+  c.mandibula = min(c.mandibula, 1.62); c.ancho = min(c.ancho, 1.28); k.ancho = min(k.ancho, 1.6); k.hombros = min(k.hombros ?? 1, 1.34); k.mano = min(k.mano, 1.95); k.brazo = min(k.brazo, 1.75);
+  return { molde: true, cara: { ...c, toon: true }, cuerpo: k };
+}
+// `cara.toon: true` = valores literales (Up, Klaus, Chihiro: aprobados, no se tocan) · sin toon = caricatura por molde · `cara.toon: false` = realista antiguo (no usar en videos nuevos)
 export function ficha(base, extra = {}) {
   const b = { ...base, ...extra }, fem = b.fem ?? !!((b.long && !b.beard) || b.dress), nino = b.h < .8 && !b.dress;
   const estilo = b.curly ? "rizos" : b.long && b.hl === "part" ? "largo" : PELO_V1[b.hl] || "corto";
+  if (b.cara?.toon === undefined && !b.suit) Object.assign(b, caricatura(b, fem, nino || b.h < .8));
   const toon = !!b.cara?.toon;
   return { shirt: "#e8e1cf", ...b, fem, nino, nina: fem && b.h < .8, skin: b.skin || "#dcaa84", eye: b.eye || "#3b2a1e", brow: b.brow || tono(b.hair, -.25), lip: b.lip || (fem ? "#b05850" : "#9a5a48"), barba: b.barba || (typeof b.beard === "string" ? b.beard : null),
     lap: b.lap || tono(b.coat, -.12), pelo: { estilo, ...(b.pelo || {}) }, ropa: b.ropa || (b.lap ? "traje" : b.sweater ? "sueter" : b.shirt && !b.dress ? "camisa" : "liso"),
@@ -209,7 +235,7 @@ export function persona(kind, base, opciones = {}) {
   const pL = pierna(-1), pR = pierna(1);
   if (P.short) for (const c of [pL, pR]) loft(c, [[-.40, .108 * B.pierna, .112 * B.pierna], [.03, .1 * B.pierna, .106 * B.pierna]], pantM, { k: s }).scale.y = B.piernas;
   // --- brazos: hombro + codo; la mano queda en y = -.64·s, igual que en la v1 ---
-  const armY = enTorso(1.45 * s), sh = (.212 * H + .012) * s * B.ancho;
+  const armY = enTorso(1.45 * s), sh = (.212 * H + .012) * s * B.ancho * (P.molde ? .94 : 1);
   const brazo = q => { const a = new THREE.Group(); a.position.set(q * sh, armY, 0); a.rotation.z = q * .15; raiz.add(a); const c = new THREE.Group(); c.position.y = -.30 * s * B.brazos; a.add(c); const loft = (p, r, m, o) => { const x = loftBase(p, r, m, o); if (p === a || p === c) x.scale.y = B.brazos; return x; }; const n = B.brazo, corta = P.mangaCorta, aoB = p => .95 + p[1] * .15;
     const mU = P.sinManga ? pielM : manga, mD = P.sinManga || corta ? pielM : manga, u = (p, i, j) => [j / 8, 1 - i / 5];
     loft(a, [[-.325, .050 * n, .052 * n], [-.22, .058 * n, .060 * n], [-.12, .064 * n, .070 * n], [-.065, .060 * n, .066 * n], [-.028, .044 * n, .052 * n], [-.008, .018 * n, .026 * n]], mU, { k: s, uv: u, ao: aoB }); if (corta) loft(a, [[-.21, .074 * n, .078 * n], [-.12, .070 * n, .076 * n], [-.062, .065 * n, .071 * n], [-.022, .049 * n, .057 * n], [-.002, .02, .028]], manga, { k: s, uv: u });
@@ -233,7 +259,7 @@ export function persona(kind, base, opciones = {}) {
   if (P.barba) { const bM = T(pinta(32, 32, G => { G.fillStyle = P.barba; G.fillRect(0, 0, 32, 32); for (let i = 0; i < 30; i++) linea(G, tono(P.barba, i % 2 ? -.3 : .15), 1, [azar(i) * 32, 0], [azar(i + 9) * 32, 32]); })), lb = P.barbaLargo || .03, C = 9, GG = [];
     for (const [u, gr] of [[0, .0], [0, .02], [.45, .03], [1, .014]]) GG.push(Array.from({ length: C }, (_, j) => { const an = mix(-1.55, 1.55, j / (C - 1)), y = mix(-.035 - lb * cos(an), mix(.045, .19, pow(abs(an) / 1.55, 1.6)), u), p = enCraneo(R, an, max(.0, y)), l = Math.hypot(p[0], p[2]), k = 1 + (gr + (azar(j * 3 + u * 9) - .5) * .01) / l; return [p[0] * k * (y < 0 ? 1 + y * 1.5 : 1), y, p[2] * k]; }));
     hd.add(new THREE.Mesh(malla(GG, (p, i, j) => [j / 4, i / 3], { cerrada: false, k: hs, ao: (p, i) => i < 2 ? .7 : 1 }), bM)); }
-  if (P.mustache || P.bigote) { const c = typeof P.mustache === "string" ? P.mustache : P.bigote || P.hair, t = P.bigoteTam || 1, z = enCraneo(R, 0, .125)[2]; for (const q of [-1, 1]) { const b = loft(hd, [[0, .013 * t, .016], [.035 * t, .015 * t, .015], [.066 * t, .006, .008]], bigM(c), { k: hs }); b.position.set(0, .132 * hs, (z + .006) * hs); b.rotation.z = -q * 1.85; b.rotation.y = 0; } }
+  if (P.mustache || P.bigote) { const c = typeof P.mustache === "string" ? P.mustache : P.bigote || P.hair, t = P.bigoteTam || 1, z = enCraneo(R, 0, .125)[2] + (P.molde ? .014 : 0), yB = P.molde ? .152 - F.bulbo * .92 : .132; for (const q of [-1, 1]) { const b = loft(hd, [[0, .013 * t, .016], [.035 * t, .015 * t, .015], [.066 * t, .006, .008]], bigM(c), { k: hs }); b.position.set(0, yB * hs, (z + .006) * hs); b.rotation.z = -q * 1.85; b.rotation.y = 0; } }
   if (P.glasses) { const c = bigM(P.montura || "#15130f"), y = P.gafaY || .213, z = enCraneo(R, 0, .22)[2] + .022, r = P.lente || .042, cuad = P.glasses !== "redondo", x = P.lenteX || .0585;
     for (const q of [-1, 1]) { const t = conColor(new THREE.Mesh(new THREE.TorusGeometry(r * hs * (cuad ? 1.22 : 1), (P.grosorLente || .0065) * hs, 4, cuad ? 4 : 10), c)); if (cuad) { t.geometry.rotateZ(PI / 4); t.scale.set(1.12, .86, 1); } t.position.set(q * x * hs, y * hs, z * hs); hd.add(t);
       const p = conColor(new THREE.Mesh(new THREE.BoxGeometry(.008 * hs, .010 * hs, .17 * hs), c)); p.position.set(q * .158 * F.ancho * hs, (y + .012) * hs, (z - .09) * hs); hd.add(p); const e = conColor(new THREE.Mesh(new THREE.BoxGeometry(.06 * hs, .009 * hs, .008 * hs), c)); e.position.set(q * .125 * hs, (y + .012) * hs, (z - .006) * hs); hd.add(e); }

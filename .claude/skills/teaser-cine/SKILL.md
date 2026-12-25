@@ -37,13 +37,14 @@ Crea `reels-cine/videos/AAAA-MM-DD-<pelicula>-teaser/guion.md` y `fuentes.md` co
   - **Cierre (56–58 s):** pregunta para comentarios + **loop** al plano del inicio.
 - Nada de finales ni giros: decir solo el planteamiento. En `fuentes.md`, lista qué se cuenta y qué no.
 - Datos verificables con fuente. La plataforma, marcada "⚠️ confirmar en la app el día de publicar".
-- Guion limpio para grabar con `/` y `//` para las pausas.
+- **Texto para ElevenLabs** (sección 6) en `elevenlabs.md`, dentro de la carpeta del video. Jota lo pega en ElevenLabs; no graba el guion.
 - Sin "Hola", sin logo y sin marca.
 
-**No avances al video hasta que el usuario apruebe el guion y el hook.**
-**Excepción — modo automático:** si la sesión la inició una tarea programada o el pedido dice "modo automático" / "sin aprobación", el usuario ya aprobó el formato: escribe el guion con el hook ★ como H1, revísalo tú contra estas reglas y sigue directo al video. Toma la película de `reels-cine/cola.md`.
+**ORDEN OBLIGATORIO (25-12-2026, para no gastar créditos dos veces): guion → texto para ElevenLabs en el chat → PARA → Jota manda el audio → video → UN solo render final.** Sin audio no hay escenas, cuadros de prueba ni render, y nunca se entrega un video sin voz. También rige en modo automático.
+**Excepción — modo automático:** si la sesión la inició una tarea programada o el pedido dice "modo automático" / "sin aprobación", el usuario ya aprobó el formato: escribe el guion con el hook ★ como H1, revísalo tú contra estas reglas, manda el texto para ElevenLabs y espera el audio. Toma la película de `reels-cine/cola.md`.
 
-## 3. Video (después de la aprobación)
+## 3. Video (solo cuando ya está el audio de Jota)
+Los tiempos salen de su audio (`audio/voz.wav`), nunca de una estimación.
 Escribe `escenas.js` en la carpeta del video. API:
 ```js
 export const HOOKS = { H1: [["LÍNEA 1","LÍNEA 2"], "voz del hook"], H2: …, H3: …, H4: … };
@@ -57,7 +58,7 @@ Las tomas son un arreglo `[t0, t1, fn(t) → scene]`. Importa desde `/estilo3d/n
 - Titulares arriba como protagonistas; `accent: true` (caja amarilla) solo en 2–3 golpes. Subtítulos chicos abajo (el overlay los pone solo).
 - Zona segura: arriba 250 px, abajo 420 px, derecha 120 px.
 
-> **Gráfica (dic 2026):** lee y cumple `reels-cine/GUIA_3D.md`. Los personajes ya no son cajas: cada protagonista lleva su ficha en `estilo3d/rasgos.js` y pasa la revisión de `galeria.js` antes de animar. Acabado único: `videoclub` (personaje de juego N64/PS1 con proporciones propias). Voz: `reels-cine/voz/README.md` (Jota graba y se cambia el timbre).
+> **Gráfica (dic 2026):** lee y cumple `reels-cine/GUIA_3D.md`. El estándar es la caricatura de *Up* para **todas** las películas, también las de actores (moldes `tipo`, nunca `toon: false`). Los personajes ya no son cajas: cada protagonista lleva su ficha en `estilo3d/rasgos.js` y pasa la revisión de `galeria.js` antes de animar. Acabado único: `videoclub` (personaje de juego N64/PS1 con proporciones propias). Voz: `reels-cine/voz/README.md` (Jota graba y se cambia el timbre).
 
 **Personajes:** `persona(kind)`. Los tipos existentes están en `KINDS` de `estilo3d/n64.js`; agrega los nuevos ahí con opciones como `hat`, `cap`, `curly`, `long`, `glasses`, `mustache`, `suit`, `chef` o `dress`. Expresiones: `face("neutral"|"smile"|"grin"|"closed")`. El personaje mira hacia **+z**; usa `rotation.y = atan2(dx, dz)` para orientarlo hacia algo.
 
@@ -86,5 +87,8 @@ Haz una hoja de contacto con ffmpeg (`tile`) y **mírala**. Repite hasta que cad
 - Recorre la checklist bloqueante de `GUIA_VIRAL.md` (sección 14) y pégala marcada al final de `storyboard.md`.
 - Commit y push. Envía `principal.mp4` al usuario.
 
-## 6. Voz (ElevenLabs)
-Agrega el guion con etiquetas de Eleven v3 a `reels-cine/voz_elevenlabs.md`: `[softly]`, `[serious]`, `[whispers]` solo en frases clave, `[pause]`, `[long pause]`, y los números escritos con palabras. Cuando el usuario suba `audio/voz.wav`, ajusta los tiempos de `subs` a su lectura y vuelve a renderizar.
+## 6. Voz (ElevenLabs): va ANTES del video
+Manda en el chat un solo bloque de código, listo para pegar, y guárdalo en `elevenlabs.md`. Modelo **Eleven v3**, voz **David**. Ejemplo: Whiplash, al final de `reels-cine/voz_elevenlabs.md`.
+- Una etiqueta de tono en inglés por frase o cambio de emoción: `[softly]`, `[serious]`, `[warmly]`, `[pause]`, `[long pause]`; `[whispers]` solo en frases clave.
+- Números en palabras y nombres como se pronuncian (avisar cuáles). Sin tiempos, barras, numeración, acotaciones en español, emojis ni hashtags.
+- Cuando llegue el audio: guardarlo como `audio/voz.wav`, ajustar los `subs` a su lectura y recién ahí hacer el video.
