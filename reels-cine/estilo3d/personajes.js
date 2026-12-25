@@ -39,7 +39,7 @@ export function loft(padre, anillos, material, o = {}) {
 // ---------- pintura: se dibuja en grande y se reduce, como una foto pasada a textura de 64 px ----------
 function pinta(w, h, dibuja) {
   const S = 6, big = document.createElement("canvas"); big.width = w * S; big.height = h * S; const G = big.getContext("2d"); G.scale(S, S); G.lineCap = "round"; G.lineJoin = "round"; dibuja(G, w, h);
-  const t = tex(w, g => { g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(big, 0, 0, w, h); }, h); t.colorSpace = THREE.NoColorSpace; return t;
+  const t = tex(w, g => { g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(big, 0, 0, w, h); const im = g.getImageData(0, 0, w, h), d = im.data; for (let i = 0; i < d.length; i += 4) { const m = max(d[i], d[i + 1], d[i + 2], 1), k = max(1, Math.round(m / 20)) * 20 / m; for (let c = 0; c < 3; c++) d[i + c] = min(255, d[i + c] * k); } /* escalones de brillo, sin cambiar el tono */ g.putImageData(im, 0, 0); }, h); t.colorSpace = THREE.NoColorSpace; return t;
 }
 export const tono = (hex, k) => { const n = parseInt(hex.slice(1).length === 3 ? [...hex.slice(1)].map(c => c + c).join("") : hex.slice(1), 16);
   const c = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k)); return "#" + c.map(v => max(0, min(255, v)).toString(16).padStart(2, "0")).join(""); };
@@ -48,59 +48,55 @@ const linea = (g, c, w, ...p) => { g.strokeStyle = c; g.lineWidth = w; g.beginPa
 const curva = (g, c, w, x0, y0, cx, cy, x1, y1) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(cx, cy, x1, y1); g.stroke(); };
 const mancha = (g, x, y, rx, ry, rgb, a) => { g.save(); g.translate(x, y); g.scale(rx, ry); const r = g.createRadialGradient(0, 0, 0, 0, 0, 1); r.addColorStop(0, `rgba(${rgb},${a})`); r.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = r; g.fillRect(-1, -1, 2, 2); g.restore(); };
 
-// ---------- cara (64×64, proyectada de frente) ----------
+// ---------- cara: pixel art de 48×48, sin degradados, proyectada de frente ----------
+export const TC = 48;
 function cara(P, expr) {
-  return pinta(64, 64, g => {
-    const piel = P.skin, osc = "70,30,18", luz = "255,236,210", F = P.cara, viejo = F.edad;
-    g.fillStyle = piel; g.fillRect(0, 0, 64, 64);
-    // volumen: lados y mentón oscuros, frente, pómulos y nariz con luz
-    for (const x of [0, 64]) mancha(g, x, 34, 15, 44, osc, .5);
-    mancha(g, 32, 66, 26, 12, osc, .5); mancha(g, 32, 10, 20, 12, luz, .3);
-    for (const s of [-1, 1]) { mancha(g, 32 + s * 15, 37, 9, 5, luz, .35); mancha(g, 32 + s * 17, 47, 9, 9, osc, .16 + F.pomulos * .3); mancha(g, 32 + s * 11, 26, 9, 6, osc, .38 + viejo * .15); }
-    if (P.blush) for (const s of [-1, 1]) mancha(g, 32 + s * 15, 40, 8, 5, "225,80,80", .45);
-    if (F.pecas) for (let i = 0; i < 16; i++) { g.fillStyle = "rgba(150,70,30,.55)"; g.fillRect(19 + azar(i) * 26, 36 + azar(i + 40) * 6, 1, 1); }
-    if (P.barba) { const b = P.barba; for (const s of [-1, 1]) mancha(g, 32 + s * 20, 50, 13, 20, rgb(b), 1); mancha(g, 32, 60, 26, 12, rgb(b), 1); mancha(g, 32, 60, 22, 9, rgb(b), 1); mancha(g, 32, 45.5, 13, 3.5, rgb(b), .9); }
-    else if (F.sombraBarba) { const a = F.sombraBarba; mancha(g, 32, 56, 26, 15, "40,34,36", a); mancha(g, 32, 45.5, 13, 4, "40,34,36", a); }
-    // arrugas
-    if (viejo > .25) { const c = `rgba(${osc},${viejo * .6})`; for (const y of [9, 13]) curva(g, c, 1, 20, y, 32, y - 2, 44, y); for (const s of [-1, 1]) { curva(g, c, 1, 32 + s * 6, 33, 32 + s * 11, 35, 32 + s * 16, 33); linea(g, c, .9, [32 + s * 19, 27], [32 + s * 23, 25]); linea(g, c, .9, [32 + s * 19, 29], [32 + s * 23, 30]); } }
-    if (!P.nino && (viejo > .1 || P.angry || expr === "grin" || expr === "rabia")) for (const s of [-1, 1]) curva(g, `rgba(${osc},${.35 + viejo * .3})`, 1.2, 32 + s * 6, 42, 32 + s * 12, 45, 32 + s * 12, 52);
-    // nariz: costados, fosas y brillo
-    mancha(g, 32, 38, 2.4, 9, luz, .5); for (const s of [-1, 1]) { mancha(g, 32 + s * 4, 38, 2.6, 7, osc, .4); mancha(g, 32 + s * 2.6, 43.4, 1.7, 1.3, "40,12,8", .85); }
-    // ojos
-    const enojo = expr === "rabia" || expr === "grita" || (P.angry && !["shock", "love", "smile"].includes(expr)), triste = expr === "triste", K = F.ojo, ey = 28.5;
-    for (const s of [-1, 1]) {
-      const x = 32 + s * F.sep, w = 5.6 * mix(1, K, .55), sorp = expr === "shock", h = (sorp ? 4.4 : enojo ? 2.1 : 2.9) * K;
-      if (expr === "closed" || expr === "love") { const d = expr === "love" ? -3 : 2.4; curva(g, "#2a120c", 1.7, x - w, ey + 1, x, ey + 1 + d, x + w, ey + 1); }
-      else {
-        g.save(); g.beginPath(); const in_ = x - s * w, out = x + s * w, ci = enojo ? 1.2 : 0, co = triste ? 1.4 : 0;
-        g.moveTo(in_, ey + .8 + ci); g.quadraticCurveTo(x, ey - h * 1.55, out, ey - .3 + co); g.quadraticCurveTo(x, ey + h * 1.35, in_, ey + .8 + ci); g.closePath(); g.fillStyle = "#efe9de"; g.fill(); g.clip();
-        const r = min(sorp ? 2.3 : 3.1, h * 1.05) * mix(1, K, .4), ix = x + F.mirada; g.fillStyle = tono(P.eye, -.35); g.beginPath(); g.arc(ix, ey, r, 0, 7); g.fill(); g.fillStyle = tono(P.eye, .12); g.beginPath(); g.arc(ix, ey + .5, r * .72, 0, 7); g.fill();
-        g.fillStyle = "#080606"; g.beginPath(); g.arc(ix, ey, r * .45, 0, 7); g.fill(); g.fillStyle = "rgba(0,0,0,.3)"; g.fillRect(x - 9, ey - h * 1.5, 18, h * .9); g.fillStyle = "#fff"; g.fillRect(ix - r * .7, ey - r * .65, 1.1 * mix(1, K, .5), 1.1 * mix(1, K, .5)); g.restore();
-        g.strokeStyle = P.fem ? "#120806" : "#2a140e"; g.lineWidth = P.fem ? 1.6 : 1.2; g.beginPath(); g.moveTo(in_, ey + .8 + ci); g.quadraticCurveTo(x, ey - h * 1.55, out, ey - .3 + co); g.stroke(); if (P.fem) linea(g, "#120806", 1.2, [out, ey - .3], [out + s * 1.8, ey - 1.9]);
-        curva(g, `rgba(${osc},.45)`, .8, in_, ey + 1.5, x, ey + h * 1.9, out, ey + .8);
-      }
-      // cejas
-      const by = 21.5 - (K - 1) * 5 - (expr === "shock" ? 3 : 0) + (enojo ? 1.2 : 0), g1 = F.ceja, dn = enojo ? 3 : triste ? -2.6 : 0;
-      poli(g, P.brow, [x - s * 6.4, by + dn + g1 * .5], [x - s * 6, by + dn - g1 * .6], [x + s * 1, by - 1 - g1 * .7], [x + s * 7, by + .6 - dn * .3], [x + s * 1, by - 1 + g1 * .6]);
-    }
-    if (enojo) for (const s of [-1, 1]) linea(g, `rgba(${osc},.7)`, 1, [32 + s * 1.7, 20], [32 + s * 2.4, 25]);
+  const t = tex(TC, g => {
+    const F = P.cara, px = (c, x, y, w = 1, h = 1) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+    const piel = P.skin, som = frio(piel, -.16), som2 = frio(piel, -.32), luz = tono(piel, .22), rub = mezcla(piel, "#f0605a", .38), tinta = "#2b1a22";
+    px(piel, 0, 0, TC, TC);
+    // volumen en dos tonos con borde escalonado
+    for (let y = 0; y < TC; y++) { const b = 3 + (y > 28 ? (y - 28) * .30 : 0) + (y < 8 ? (8 - y) * .3 : 0); px(som, 0, y, b, 1); px(som, TC - b, y, b, 1); }
+    px(som, 14, 44, 20, 4); px(luz, 19, 10, 10, 2); px(luz, 17, 12, 14, 1);
+    if (P.barba) { for (let y = 27; y < TC; y++) { const b = y < 34 ? 5 + (y - 27) * .5 : 9 + (y - 34) * 1.6; px(P.barba, 0, y, b, 1); px(P.barba, TC - b, y, b, 1); } px(P.barba, 14, 33, 20, 2); px(P.barba, 13, 34, 3, 9); px(P.barba, 32, 34, 3, 9); px(P.barba, 14, 41, 20, 7); }
+    else if (F.sombraBarba) { const c = mezcla(piel, "#5a4a55", .2 + F.sombraBarba * .28); for (let y = 33; y < TC; y++) px(c, 9 + (y - 33) * .5, y, 30 - (y - 33), 1); px(piel, 17, 36, 14, 4); }
+    const enojo = expr === "rabia" || expr === "grita" || (P.angry && !["shock", "love", "smile", "grin"].includes(expr)), triste = expr === "triste", sorp = expr === "shock", cerr = expr === "closed" || expr === "love";
+    // mejillas
+    const cg = P.blush || P.fem || P.nino; for (const s of [-1, 1]) if (cg) px(rub, 24 + s * 12 - 2, 30, 4, 2);
+    if (F.pecas) for (const s of [-1, 1]) for (const [a, b] of [[9, 28], [12, 29], [10, 31]]) px(som2, 24 + s * a, b);
+    if (F.edad > .3) { for (const s of [-1, 1]) { px(som, 24 + s * 8 - 2, 28, 5, 1); if (F.edad > .6) { px(som, 24 + s * 7, 33, 1, 2); px(som, 24 + s * 8, 35, 1, 2); } } if (F.edad > .6) px(som, 18, 13, 12, 1); }
+    if (F.pomulos > .9) for (const s of [-1, 1]) for (let i = 0; i < 4; i++) px(som, 24 + s * (15 - i) - 1, 32 + i, 3, 1);
+    // ojos: bloque alto con párpado, iris de color y un brillo
+    const K = F.ojo, ew = K > 1.25 ? 7 : 6, eh = sorp ? 8 : enojo ? 4 : K > 1.25 ? 8 : K > 1.05 ? 7 : 6, ex = Math.round(F.sep * .75), cy = 24;
+    for (const s of [-1, 1]) { const cx = 24 + s * ex, x0 = Math.round(cx - ew / 2), y0 = Math.round(cy - eh / 2), dentro = s < 0 ? x0 + ew - 1 : x0, fuera = s < 0 ? x0 : x0 + ew - 1;
+      if (cerr) { const a = expr === "love" ? 1 : 0; px(tinta, x0 + 1, cy + 1 - a, ew - 2, 1); px(tinta, x0, cy + a, 1, 1); px(tinta, x0 + ew - 1, cy + a, 1, 1); }
+      else { px("#fbf4ea", x0, y0 + 1, ew, eh - 1); px("#d5cfdf", x0, y0 + 1, ew, 1); px(tinta, x0, y0, ew, 1); if (P.fem) { px(tinta, fuera - s * 0 + s, y0, 1, 2); px(tinta, x0, y0 - 1, ew, 1); }
+        const iw = sorp ? 3 : 4, ih = sorp ? 4 : eh - 1, ix = Math.round(cx - iw / 2 + F.mirada - s * .4), iy = sorp ? y0 + 3 : y0 + 1; px(tono(P.eye, -.2), ix, iy, iw, ih); px(mezcla(P.eye, "#c08a60", .3), ix, iy + ih - 2, iw, sorp ? 1 : 2); px("#140c14", ix + 1, iy + 1, iw - 2, max(1, ih - 3)); px("#ffffff", ix, iy, 2, sorp ? 1 : 2);
+        if (enojo) { px(piel, dentro, y0, 1, 1); px(tinta, dentro - (s > 0 ? 0 : 1), y0 + 1, 2, 1); } if (triste) { px(piel, fuera, y0, 1, 1); px(tinta, fuera - (s < 0 ? 0 : 1), y0 + 1, 2, 1); } px(som, x0 + 1, y0 + eh, ew - 2, 1); }
+      // cejas: 2 o 3 tramos escalonados
+      const h = F.ceja > 2.2 ? 3 : F.ceja > 1.1 ? 2 : 1, by = y0 - 3 - h - (sorp ? 2 : 0) + (enojo ? 2 : 0) - (P.fem ? 1 : 0), d = enojo ? 1 : triste ? -1 : 0, in_ = cx - s * 4, mid = cx, out = cx + s * 3;
+      const xs = Math.round(cx) - 4; for (let i = 0; i < 8; i++) { const q = s < 0 ? 7 - i : i, dy = q < 3 ? d : q < 6 ? 0 : (d ? -d : 1); px(P.brow, xs + i, by + dy, 1, q > 5 && !d ? max(1, h - 1) : h); } }
+    // nariz mínima
+    px(som, 22, 32, 4, 1); if (F.nariz > 1.2) { px(som, 21, 31, 1, 1); px(som, 26, 31, 1, 1); }
     // boca
-    const L = P.lip, my = 51, bw = 7.6 * F.boca, hueco = (h, dientes) => { g.fillStyle = "#2a0a0a"; g.beginPath(); g.moveTo(32 - bw, my - 1); g.quadraticCurveTo(32, my - 2.5, 32 + bw, my - 1); g.quadraticCurveTo(32, my + h * 2, 32 - bw, my - 1); g.fill(); if (dientes) { g.save(); g.clip(); g.fillStyle = "#ece6d8"; g.fillRect(32 - bw, my - 2, bw * 2, h * .45); g.restore(); } g.strokeStyle = L; g.lineWidth = 1.2; g.stroke(); };
-    if (expr === "shock") { g.fillStyle = "#2a0a0a"; g.beginPath(); g.ellipse(32, my + 1, 4, 5.4, 0, 0, 7); g.fill(); g.strokeStyle = L; g.lineWidth = 1.3; g.stroke(); }
-    else if (expr === "grin") hueco(4.4, true); else if (expr === "habla" || expr === "grita") hueco(2.6, true); else if (expr === "rabia") { hueco(4, true); g.fillStyle = "#d8d0c0"; g.fillRect(32 - bw * .55, my + 1.8, bw * 1.1, 1); }
-    else { const u = expr === "smile" || expr === "love" ? 3 : triste ? -2.6 : enojo ? -1.8 : 0;
-      g.fillStyle = L; g.globalAlpha = P.fem ? .95 : .55; g.beginPath(); g.moveTo(32 - bw, my - u * .5); g.quadraticCurveTo(32 - 3, my - 2.4 + u * .4, 32, my - 1.4 + u * .5); g.quadraticCurveTo(35, my - 2.4 + u * .4, 32 + bw, my - u * .5); g.quadraticCurveTo(32, my + 4 + u, 32 - bw, my - u * .5); g.fill(); g.globalAlpha = 1;
-      curva(g, "#3a1410", 1.2, 32 - bw, my - u * .5, 32, my + u, 32 + bw, my - u * .5); mancha(g, 32, my + 5, 5, 1.6, osc, .4); }
-    if (P.marca) P.marca(g, { poli, linea, mancha, curva });
+    const my = 38, bw = Math.round(5 * F.boca), L = P.fem ? P.lip : mezcla(piel, "#7a2a34", .62), abre = (h, dientes, lengua) => { px("#5a1420", 24 - bw, my - 1, bw * 2, h); px("#5a1420", 24 - bw + 1, my - 1 + h, bw * 2 - 2, 1); if (dientes) px("#fff6ea", 24 - bw + 1, my - 1, bw * 2 - 2, 2); if (lengua) px("#d8606a", 24 - bw + 3, my - 1 + h, bw * 2 - 6, 1); };
+    if (sorp) { px("#5a1420", 21, my - 1, 6, 6); px("#5a1420", 22, my - 2, 4, 8); px("#d8606a", 22, my + 4, 4, 1); }
+    else if (expr === "grin") { px("#5a1420", 24 - bw, my - 1, bw * 2, 2); px("#5a1420", 24 - bw + 1, my + 1, bw * 2 - 2, 1); px("#5a1420", 24 - bw + 2, my + 2, bw * 2 - 4, 1); px("#fff6ea", 24 - bw + 1, my - 1, bw * 2 - 2, 2); px(som, 23 - bw, my - 2, 1, 2); px(som, 24 + bw, my - 2, 1, 2); } else if (expr === "habla") abre(3, true, true); else if (expr === "grita") abre(5, true, true);
+    else if (expr === "rabia") { px("#5a1420", 24 - bw, my - 1, bw * 2, 4); px("#fff6ea", 24 - bw + 1, my, bw * 2 - 2, 2); }
+    else { const u = expr === "smile" || expr === "love" || (P.nino && expr === "neutral") ? 1 : triste || enojo ? -1 : 0; px(L, 24 - bw + 1, my, bw * 2 - 2, 1); if (u) { px(L, 24 - bw, my - u, 1, 1); px(L, 23 + bw, my - u, 1, 1); } if (P.fem) px(L, 22, my + 1, 4, 1); else px(som, 22, my + 2, 4, 1); }
+    if (P.marca) P.marca(g, px);
   });
+  t.colorSpace = THREE.NoColorSpace; return t;
 }
+const mezcla = (a, b, x) => { const p = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; }, A = p(tono(a, 0)), B = p(tono(b, 0)); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * x).toString(16).padStart(2, "0")).join(""); };
+const frio = (c, k) => mezcla(tono(c, k), "#8a4a8a", abs(k) * .55); // sombra con tinte violeta, como en pixel art
 const rgb = h => { const n = parseInt(h.slice(1), 16); return `${n >> 16},${n >> 8 & 255},${n & 255}`; };
 
 // ---------- ropa: lámina de 128×64 (izquierda = frente, derecha = espalda) ----------
 function tela(P, dibujo) {
   return pinta(128, 64, g => {
     const c = P.coat; g.fillStyle = c; g.fillRect(0, 0, 128, 64);
-    for (const o of [0, 64]) { mancha(g, o, 32, 14, 44, "0,0,0", .45); mancha(g, o + 64, 32, 14, 44, "0,0,0", .45); mancha(g, o + 32, 12, 26, 14, "255,255,255", .12); mancha(g, o + 32, 66, 40, 16, "0,0,0", .35);
+    for (const o of [0, 64]) { mancha(g, o, 32, 14, 44, "0,0,0", .45); mancha(g, o + 64, 32, 14, 44, "0,0,0", .45); mancha(g, o + 32, 8, 30, 12, "255,255,255", .07); mancha(g, o + 32, 66, 40, 16, "0,0,0", .35);
       for (const s of [-1, 1]) { curva(g, "rgba(0,0,0,.22)", 1.4, o + 32 + s * 22, 14, o + 32 + s * 16, 24, o + 32 + s * 20, 36); curva(g, "rgba(0,0,0,.16)", 1.2, o + 32 + s * 20, 42, o + 32 + s * 10, 46, o + 32 + s * 4, 44); curva(g, "rgba(255,255,255,.10)", 1, o + 32 + s * 21, 40, o + 32 + s * 11, 44, o + 32 + s * 5, 42); } }
     linea(g, "rgba(0,0,0,.2)", 1, [96, 6], [96, 58]);
     dibujo(g);
@@ -121,7 +117,7 @@ const corbata = (g, c) => { poli(g, c, [29.5, 2], [34.5, 2], [33.5, 7], [30.5, 7
 
 // ---------- cráneo y pelo ----------
 function craneo(F) { const j = F.mandibula, a = F.ancho, m = F.menton, n = 2.25;
-  return [[-.035, .062, .075, .08, 0], [-.004 - m * .02, .070 * j, .148 + m * .014, .1, 0], [.04, .113 * j, .160 + m * .008, .125, 0, 2.3], [.095, .136 * mix(j, 1, .4), .163, .145, 0, n], [.16, .148 * a, .163, .158, 0, n], [.225, .157 * a, .156, .168, 0, n], [.275, .158 * a, .168 + F.cejon * .012, .172, 0, n], [.335, .153, .160, .17, 0, n], [.385, .126, .125, .145, 0], [.42, .072, .068, .085, 0]].map(anillo); }
+  return [[-.03, .066, .08, .08, 0], [.0 - m * .012, .092 * j, .138 + m * .01, .105, 0], [.045, .130 * j, .160 + m * .004, .13, 0, 2.35], [.10, .150 * mix(j, 1, .4), .168, .15, 0, n], [.16, .160 * a, .169, .162, 0, n], [.225, .164 * a, .168, .170, 0, n], [.275, .164 * a, .168 + F.cejon * .004, .174, 0, n], [.335, .157, .160, .172, 0, n], [.385, .126, .125, .145, 0], [.42, .072, .068, .085, 0]].map(anillo); }
 const enCraneo = (R, a, y) => { let i = 0; while (i < R.length - 2 && y > R[i + 1].y) i++; const A = R[i], B = R[i + 1], u = max(0, min(1, (y - A.y) / (B.y - A.y))); return punto({ y, w: mix(A.w, B.w, u), f: mix(A.f, B.f, u), b: mix(A.b, B.b, u), z: 0, n: mix(A.n, B.n, u) }, a); };
 const interp = (T, x) => { for (let i = 1; i < T.length; i++) if (x <= T[i][0]) return mix(T[i - 1][1], T[i][1], (x - T[i - 1][0]) / (T[i][0] - T[i - 1][0])); return T.at(-1)[1]; };
 // borde: altura donde termina el pelo según el ángulo desde el frente (0 = frente, 90 = oreja, 180 = nuca). g = grosor, alto = volumen arriba
@@ -175,8 +171,8 @@ export function ficha(base, extra = {}) {
 
 export function persona(kind, base, opciones = {}) {
   const P = ficha(base, { ...(RASGOS[kind] || {}), ...opciones }), F = P.cara, B = P.cuerpo, s = P.dress ? 1.02 : P.h, g = new THREE.Group();
-  const luzP = new THREE.Color(.80, .80, .80), T = (map, o = {}) => mat(luzP, { map, vc: true, rim: .2, emis: 0x181616, ...o }), solido = (c, o) => T(plano(c), o);
-  const pielM = solido(P.skin), peloM = T(pinta(32, 32, G => { G.fillStyle = P.hair; G.fillRect(0, 0, 32, 32); for (let i = 0; i < 40; i++) { const x = azar(i) * 32; linea(G, i % 2 ? tono(P.hair, -.35) : tono(P.hair, .16), .8, [x, 0], [x + 1.5, 32]); } G.fillStyle = tono(P.hair, .35); G.globalAlpha = .3; G.fillRect(0, 9, 32, 4); }));
+  const luzP = new THREE.Color().setRGB(.86, .86, .86), T = (map, o = {}) => mat(luzP, { map, vc: true, rim: .2, emis: 0x181616, ...o }), solido = (c, o) => T(plano(c), o);
+  const pielM = solido(P.skin), peloM = T(pinta(32, 32, G => { G.fillStyle = P.hair; G.fillRect(0, 0, 32, 32); for (let i = 0; i < 12; i++) { const x = azar(i) * 32; linea(G, i % 2 ? tono(P.hair, -.22) : tono(P.hair, .12), 1.6, [x, 0], [x + 1.5, 32]); } G.fillStyle = tono(P.hair, .28); for (let i = 0; i < 6; i++) G.fillRect(i * 5.5, 8 + (i % 2) * 2, 4, 3); }));
   const caras = {}, dame = e => caras[e] ||= cara(P, e), caraM = T(dame("neutral")), telaM = T(tela(P, (ROPA[P.ropa] || ROPA.liso)(P)));
   const manga = T(pinta(16, 32, G => { G.fillStyle = P.manga || P.coat; G.fillRect(0, 0, 16, 32); for (const y of [13, 16, 19]) linea(G, "rgba(0,0,0,.2)", 1, [0, y], [16, y + 1.5]); mancha(G, 5, 8, 6, 10, "255,255,255", .13); }));
   const pantM = T(pinta(16, 32, G => { G.fillStyle = P.pants; G.fillRect(0, 0, 16, 32); linea(G, tono(P.pants, -.25), 1, [8, 0], [8, 32]); for (const y of [15, 18, 29]) linea(G, "rgba(0,0,0,.22)", 1, [0, y], [16, y + 1]); })), zapM = solido(P.zapato || "#1c1614"), sueM = solido("#0e0c0c");
@@ -224,12 +220,12 @@ export function persona(kind, base, opciones = {}) {
     a.userData = { codo: c, mano }; return a; };
   const aL = brazo(-1), aR = brazo(1);
   // --- cabeza ---
-  const hd = new THREE.Group(); if (P.nino) hd.scale.set(1.07, .95, 1.05); hd.position.y = headY; g.add(hd); const R = craneo(F);
+  const hd = new THREE.Group(); hd.scale.set(...(P.nino ? [1.2, 1.08, 1.18] : [1.1, 1.04, 1.1])); hd.position.y = headY; g.add(hd); const R = craneo(F);
   const uvC = (p, i, j, fr) => [fr ? max(.03, min(.97, p[0] / .345 + .5)) : (p[0] < 0 ? .03 : .97), max(.02, min(.98, (p[1] + .02) / .46))];
   const G = R.map(r => Array.from({ length: 12 }, (_, j) => punto(r, j / 12 * TAU)));
   hd.add(new THREE.Mesh(malla(G, uvC, { tapaB: true, k: hs, ao: p => p[1] < 0 ? .7 : 1 }), caraM));
-  { const n = F.nariz, zf = y => enCraneo(R, 0, y)[2], w = .019 + .010 * n, L = [[0, .262, zf(.262) - .004], [0, .172 - n * .006, zf(.17) + .040 * n], [w, .150, zf(.15) - .006], [-w, .150, zf(.15) - .006], [0, .140, zf(.14) + .008 * n]], pos = [], col = [], uvs = [];
-    for (const t of [[0, 1, 2], [0, 3, 1], [1, 4, 2], [1, 3, 4]]) for (const i of t) { const p = L[i]; pos.push(p[0] * hs, p[1] * hs, p[2] * hs); uvs.push(...uvC(p, 0, 0, true)); const o = i === 1 ? 1.14 : i === 4 ? .8 : 1.06; col.push(o, o, o); }
+  { const n = F.nariz <= 1 ? F.nariz * .42 : .42 + (F.nariz - 1) * .62, zf = y => enCraneo(R, 0, y)[2], w = .019 + .010 * n, L = [[0, .232, zf(.232) - .004], [0, .172 - n * .006, zf(.17) + .040 * n], [w, .150, zf(.15) - .006], [-w, .150, zf(.15) - .006], [0, .140, zf(.14) + .008 * n]], pos = [], col = [], uvs = [];
+    for (const t of [[0, 1, 2], [0, 3, 1], [1, 4, 2], [1, 3, 4]]) for (const i of t) { const p = L[i]; pos.push(p[0] * hs, p[1] * hs, p[2] * hs); uvs.push(...uvC(p, 0, 0, true)); const o = i === 1 ? 1.08 : i === 4 ? .9 : 1.03; col.push(o, o, o); }
     const q = new THREE.BufferGeometry(); q.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); q.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2)); q.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); q.computeVertexNormals(); hd.add(new THREE.Mesh(q, caraM)); }
   for (const q of [-1, 1]) { const o = loft(hd, [[-.032, .008, .013], [-.005, .014, .02], [.03, .016, .026], [.042, .008, .014]], pielM, { k: hs * (F.oreja || 1), ao: p => p[1] < 0 ? .78 : 1 }); o.position.set(q * (.157 * F.ancho + .004) * hs, .205 * hs, -.012 * hs); o.rotation.z = -q * .22; o.rotation.y = q * .35; }
   pelo(hd, P, R, peloM, hs);
@@ -238,7 +234,7 @@ export function persona(kind, base, opciones = {}) {
     for (const [u, gr] of [[0, .0], [0, .02], [.45, .03], [1, .014]]) GG.push(Array.from({ length: C }, (_, j) => { const an = mix(-1.55, 1.55, j / (C - 1)), y = mix(-.035 - lb * cos(an), mix(.045, .19, pow(abs(an) / 1.55, 1.6)), u), p = enCraneo(R, an, max(.0, y)), l = Math.hypot(p[0], p[2]), k = 1 + (gr + (azar(j * 3 + u * 9) - .5) * .01) / l; return [p[0] * k * (y < 0 ? 1 + y * 1.5 : 1), y, p[2] * k]; }));
     hd.add(new THREE.Mesh(malla(GG, (p, i, j) => [j / 4, i / 3], { cerrada: false, k: hs, ao: (p, i) => i < 2 ? .7 : 1 }), bM)); }
   if (P.mustache || P.bigote) { const c = typeof P.mustache === "string" ? P.mustache : P.bigote || P.hair, t = P.bigoteTam || 1, z = enCraneo(R, 0, .125)[2]; for (const q of [-1, 1]) { const b = loft(hd, [[0, .013 * t, .016], [.035 * t, .015 * t, .015], [.066 * t, .006, .008]], bigM(c), { k: hs }); b.position.set(0, .132 * hs, (z + .006) * hs); b.rotation.z = -q * 1.85; b.rotation.y = 0; } }
-  if (P.glasses) { const c = bigM(P.montura || "#15130f"), y = .238, z = enCraneo(R, 0, .24)[2] + .022, r = P.lente || .038, cuad = P.glasses !== "redondo", x = .0585;
+  if (P.glasses) { const c = bigM(P.montura || "#15130f"), y = .213, z = enCraneo(R, 0, .22)[2] + .022, r = P.lente || .038, cuad = P.glasses !== "redondo", x = .0585;
     for (const q of [-1, 1]) { const t = conColor(new THREE.Mesh(new THREE.TorusGeometry(r * hs * (cuad ? 1.22 : 1), (P.grosorLente || .0065) * hs, 4, cuad ? 4 : 10), c)); if (cuad) { t.geometry.rotateZ(PI / 4); t.scale.set(1.12, .86, 1); } t.position.set(q * x * hs, y * hs, z * hs); hd.add(t);
       const p = conColor(new THREE.Mesh(new THREE.BoxGeometry(.008 * hs, .010 * hs, .17 * hs), c)); p.position.set(q * .158 * F.ancho * hs, (y + .012) * hs, (z - .09) * hs); hd.add(p); const e = conColor(new THREE.Mesh(new THREE.BoxGeometry(.06 * hs, .009 * hs, .008 * hs), c)); e.position.set(q * .125 * hs, (y + .012) * hs, (z - .006) * hs); hd.add(e); }
     const p = conColor(new THREE.Mesh(new THREE.BoxGeometry(.034 * hs, .008 * hs, .008 * hs), c)); p.position.set(0, (y + .006) * hs, z * hs); hd.add(p); }

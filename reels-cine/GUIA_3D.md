@@ -1,6 +1,6 @@
 # Guía gráfica 3D — Videoclub64 (motor v2, 25-12-2026)
 
-Para todos los teasers con figuras 3D. **Meta:** que parezca un juego de PlayStation 1 o Nintendo 64 basado en la película, y que el personaje se reconozca en un segundo. Pedido de Jota: "son todos cuadrados, parecen de Roblox o de Minecraft". Nunca más cabezas de cubo.
+Para todos los teasers con figuras 3D. **Meta:** un punto medio entre el 3D de PlayStation 1 y el pixel art, bonito y luminoso, y que el personaje se reconozca en un segundo. Pedido de Jota: "son todos cuadrados, parecen de Roblox o de Minecraft". Nunca más cabezas de cubo.
 
 ## 1. Reglas
 1. **Silueta primero.** Si el personaje pintado de negro no se reconoce, falta pelo, ropa u objeto.
@@ -12,17 +12,14 @@ Para todos los teasers con figuras 3D. **Meta:** que parezca un juego de PlaySta
 7. **Personajes vivos:** `vida()` en cada cuadro. Nadie se queda como estatua.
 8. **Revisar la ficha antes de animar** (sección 5).
 
-## 2. Acabado de consola
-Se elige con `look` en lo que devuelve `build()`, o con `--look=` al renderizar.
+## 2. Acabado: uno solo
+Se usa siempre `videoclub`: **3D suave de PS1 con mano de pixel art, luminoso**. Jota lo pidió el 25-12-2026: las caras semirrealistas le parecieron "toscas, más de Wii"; los acabados N64, PS1 y vaporwave "todos más o menos iguales"; el vaporwave no le gusta, y "todos los videos son muy oscuros".
 
-| look | Cómo se ve | Cuándo |
-|---|---|---|
-| `ps1` (por defecto) | Píxel marcado, tramado, vértices que tiemblan apenas | Casi todo; suspenso, drama |
-| `n64` | Texturas borrosas (filtro de 3 puntos), más suave | Familiares, animadas, aventura |
-| `vapor` | PS1 con sombras moradas, luces rosadas y líneas de tele | Ochentas, nostalgia, piezas de marca |
-| `clasico` | El acabado anterior | Solo para comparar |
-
-`--personajes=v1` devuelve los cuerpos antiguos, para volver a sacar un video viejo tal como era.
+- **Cara:** pixel art de 48×48, sin degradados. Ojo = bloque alto con párpado, iris y un brillo. Nariz mínima, boca de una línea, máximo 2 tonos de sombra. Nada de arrugas, labios ni barbas fotográficas.
+- **Color:** sombras por escalones y algo frías, nunca negras. Colores limpios, 3 o 4 dominantes por escena.
+- **Luz:** la escena se entiende con el celular a medio brillo. De día por defecto; de noche solo si la historia lo pide, y aun así con fondo azul o cálido visible, nunca negro. Una película alegre se ve alegre.
+- `brillo` en lo que devuelve `build()`: 1 normal, 1.2 más claro, .8 para terror o suspenso.
+- `--look=clasico --personajes=v1` devuelve el aspecto antiguo, solo para volver a sacar un video viejo.
 
 ## 3. Ficha de un personaje
 Colores y altura van en `KINDS` (`n64.js`); los rasgos, en `RASGOS` (`rasgos.js`) con la misma clave.
@@ -33,7 +30,7 @@ Colores y altura van en `KINDS` (`n64.js`); los rasgos, en `RASGOS` (`rasgos.js`
 - **`ropa`**: `liso`, `camisa`, `sueter`, `traje`, `uniforme`, `overol`, `mono`.
 - **`capas`**: chaquetas abiertas, chalecos y abrigos: `{ color, largo, grosor, cuello, solapa, acolchado }`. `largo` .82 chaleco · .70 chaqueta · .40 abrigo.
 - **Extras:** `barba` + `barbaLargo`, `bigote` / `bigoteTam`, `glasses` (`true` o `"redondo"`), `lente`, `grosorLente`, `cap` + `capTipo` (`militar`, `piloto`), `insignia`, `hat` + `cinta`, `chef`, `suit`, `moño`, `aros`, `bufanda`, `panuelo`, `delantal`, `mochila` + `rollo`, `banda`, `dress` + `vuelo` + `faja` + `lazo`, `short`, `calceta`, `bota`, `guante`, `mangaCorta`, `sinManga`, `zapato`.
-- **`marca(g, d)`**: dibujo propio en la cara (cicatriz, lunar) sobre una lámina de 64×64.
+- **`marca(g, px)`**: dibujo propio en la cara (cicatriz, lunar): `px(color, x, y, ancho, alto)` sobre 48×48, centro en x = 24.
 
 Se puede variar en la escena: `persona("andrew", { mangaCorta: false })`.
 
@@ -55,7 +52,7 @@ Salen cuerpo, tres cuartos, cara, perfil, espalda y tres expresiones. Pasa si:
 - [ ] Se distingue del fondo en su escena más oscura.
 
 ## 6. Escenarios (`estilo3d/escenarios.js`)
-`baldosas`, `pared`, `estante` (cintas VHS), `neon`, `tele`, `mostrador`, `afiche`. Ejemplo completo: `estilo3d/demo.js`.
+`baldosas`, `pared`, `estante` (cintas VHS), `neon` (letrero), `tele`, `mostrador`, `afiche`. Ejemplo completo: `estilo3d/demo.js`.
 - Tres planos: algo cerca, el personaje y un fondo con luz propia.
 - Una luz principal cálida y una de color (`ptCol`) que recorte la silueta. La cara nunca totalmente en negro.
 - Las texturas nuevas llevan `colorSpace = THREE.NoColorSpace`; si no, salen oscuras y naranjas.

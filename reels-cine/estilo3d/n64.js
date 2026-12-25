@@ -4,14 +4,13 @@
 import * as THREE from "three";
 import { persona as personaV2, vida, sentar, caminar, loft, PELOS, sombra } from "./personajes.js";
 export { THREE, vida, sentar, caminar, loft, PELOS, sombra };
-// Acabados de consola. film.look o ?look= elige uno. w×h = resolución interna (se amplía a 1080×1920).
+// Un solo acabado: "videoclub" = 3D de PS1 con mano de pixel art, luminoso. "clasico" queda para comparar con videos viejos.
+// gama: cuánto se aclaran los escenarios (1 = nada). film.brillo (1 por defecto) lo sube o baja por película.
 export const LOOKS = {
-  n64: { w: 360, h: 640, suave: true, filtro: 1, niveles: 40, trama: .7, snap: 0, afin: 0, sat: 1.0, scan: 0 },
-  ps1: { w: 270, h: 480, suave: false, filtro: 2, niveles: 32, trama: 1, snap: 1, afin: .5, sat: 1.05, scan: 0 },
-  vapor: { w: 270, h: 480, suave: false, filtro: 2, niveles: 24, trama: 1, snap: 1, afin: .5, sat: 1.15, scan: .10, sombra: [.16, .04, .30], luz: [1.0, .80, .96] },
-  clasico: { w: 320, h: 568, suave: true, filtro: 0, niveles: 0, trama: 0, snap: 0, afin: 0, sat: 1, scan: 0 },
+  videoclub: { w: 270, h: 480, suave: false, filtro: 2, niveles: 32, trama: .45, snap: 0, afin: 0, sat: 1.08, gama: .56, gamaP: .76, bandas: 5 },
+  clasico: { w: 320, h: 568, suave: true, filtro: 0, niveles: 0, trama: 0, snap: 0, afin: 0, sat: 1, gama: 1, gamaP: 1, bandas: 0 },
 };
-export const LOOK_BASE = "ps1";
+export const LOOK_BASE = "videoclub";
 export const LOW_W = 320, LOW_H = 568, SMOOTH = true;
 export const AJUSTES = { personajes: "v2" };
 
@@ -41,7 +40,7 @@ void main(){
   vFog = clamp((-mv.z - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
 }`;
 const FRAG = /* glsl */`
-uniform sampler2D map; uniform float uHasMap, uSepia, uFiltro, uAfin;
+uniform sampler2D map; uniform float uHasMap, uSepia, uFiltro, uAfin, uGama, uGamaP, uBandas, uFiel;
 uniform vec3 uColor, uEmis, uFogCol;
 varying vec2 vUv; varying vec3 vUvA; varying vec3 vLight; varying float vFog;
 vec4 lee(vec2 uv){
@@ -56,9 +55,18 @@ vec4 lee(vec2 uv){
 void main(){
   vec4 tx = uHasMap > 0.5 ? lee(mix(vUv, vUvA.xy / vUvA.z, uAfin)) : vec4(1.0);
   if (tx.a < 0.5) discard;
-  vec3 c = tx.rgb * uColor * vLight + tx.rgb * uEmis;
+  vec3 lz = vLight;
+  #ifdef USE_COLOR
+  if (uBandas > 0.0) { float m = max(max(lz.r, lz.g), max(lz.b, .001)), mm = min(.40 + .64 * m, 1.12), q = floor(mm * uBandas + .5) / uBandas; lz = mix(lz, vec3(dot(lz, vec3(.3, .59, .11))), .35); lz *= mix(mm, q, .75) / max(max(lz.r, lz.g), max(lz.b, .001)); lz += vec3(.0, .012, .05) * (1.0 - min(q, 1.0)); } // sombras por escalones, algo frías
+  #endif
+  vec3 c = tx.rgb * uColor * lz + tx.rgb * uEmis;
   if (uSepia > 0.0) { float g = dot(c, vec3(.3,.59,.11)); c = mix(c, vec3(g*1.12, g*0.92, g*0.66), uSepia); }
   c = mix(c, uFogCol, vFog * vFog * (3.0 - 2.0 * vFog));
+  #ifdef USE_COLOR
+  c = pow(max(c, 0.0), vec3(uGamaP));
+  #else
+  c = pow(max(c, 0.0), vec3(uFiel > 0.5 ? uGamaP : uGama));
+  #endif
   gl_FragColor = vec4(c, 1.0);
 }`;
 
@@ -71,16 +79,16 @@ export const WORLD = {
   uPtFall: { value: 0.05 },
   uFogNear: { value: 10 }, uFogFar: { value: 60 },
   uFogCol: { value: new THREE.Color(0.1, 0.1, 0.15) },
-  uBase: { value: 0 }, uFiltro: { value: 0 }, uAfin: { value: 0 }, uPant: { value: new THREE.Vector3(320, 568, 0) },
+  uGama: { value: 1 }, uGamaP: { value: 1 }, uBandas: { value: 0 }, uBase: { value: 0 }, uFiltro: { value: 0 }, uAfin: { value: 0 }, uPant: { value: new THREE.Vector3(320, 568, 0) },
 };
-export function aplicarLook(L) { WORLD.uFiltro.value = L.filtro; WORLD.uBase.value = L.niveles ? .3 : 0; WORLD.uAfin.value = L.afin; WORLD.uPant.value.set(L.w, L.h, L.snap); }
+export function aplicarLook(L, brillo = 1) { WORLD.uGama.value = Math.pow(L.gama, brillo); WORLD.uGamaP.value = Math.pow(L.gamaP, brillo); WORLD.uBandas.value = L.bandas; WORLD.uFiltro.value = L.filtro; WORLD.uBase.value = L.niveles ? .22 : 0; WORLD.uAfin.value = L.afin; WORLD.uPant.value.set(L.w, L.h, L.snap); }
 
 export function mat(color = 0xffffff, { map = null, emis = 0x000000, repeat = 1, sepia = 0, side = THREE.FrontSide, vc = false, rim = 0 } = {}) {
   return new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG, side, vertexColors: vc,
     uniforms: { ...WORLD, map: { value: map }, uHasMap: { value: map ? 1 : 0 },
       uColor: { value: new THREE.Color(color) }, uEmis: { value: new THREE.Color(emis) },
-      uRepeat: { value: repeat }, uSepia: { value: sepia }, uRim: { value: rim } },
+      uRepeat: { value: repeat }, uSepia: { value: sepia }, uRim: { value: rim }, uFiel: { value: map && map.colorSpace === THREE.NoColorSpace ? 1 : 0 } },
   });
 }
 export function setWorld({ amb, sunDir, sunCol, ptPos, ptCol, ptFall, fogNear, fogFar, fogCol }) {

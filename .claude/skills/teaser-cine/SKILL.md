@@ -57,7 +57,7 @@ Las tomas son un arreglo `[t0, t1, fn(t) → scene]`. Importa desde `/estilo3d/n
 - Titulares arriba como protagonistas; `accent: true` (caja amarilla) solo en 2–3 golpes. Subtítulos chicos abajo (el overlay los pone solo).
 - Zona segura: arriba 250 px, abajo 420 px, derecha 120 px.
 
-> **Gráfica (dic 2026):** lee y cumple `reels-cine/GUIA_3D.md`. Los personajes ya no son cajas: cada protagonista lleva su ficha en `estilo3d/rasgos.js` y pasa la revisión de `galeria.js` antes de animar. Acabado por defecto: `ps1`.
+> **Gráfica (dic 2026):** lee y cumple `reels-cine/GUIA_3D.md`. Los personajes ya no son cajas: cada protagonista lleva su ficha en `estilo3d/rasgos.js` y pasa la revisión de `galeria.js` antes de animar. Acabado único: `videoclub` (3D + pixel art, luminoso).
 
 **Personajes:** `persona(kind)`. Los tipos existentes están en `KINDS` de `estilo3d/n64.js`; agrega los nuevos ahí con opciones como `hat`, `cap`, `curly`, `long`, `glasses`, `mustache`, `suit`, `chef` o `dress`. Expresiones: `face("neutral"|"smile"|"grin"|"closed")`. El personaje mira hacia **+z**; usa `rotation.y = atan2(dx, dz)` para orientarlo hacia algo.
 
