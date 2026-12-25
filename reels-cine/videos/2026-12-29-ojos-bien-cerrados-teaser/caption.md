@@ -34,6 +34,8 @@ No te quites la máscara 🎭 Ojos bien cerrados (1999) · HBO Max México · pe
 **Primer comentario propio:** ¿Tú te habrías ido o te quedabas?
 
 ## Notas
+- Voz: David (Eleven v3), toma original de 51,3 s; pausas recortadas a 0,17 s (dramáticas a 0,34 s) → 47,6 s, sin cambiar la velocidad.
+- Música y efectos sintéticos y originales; nada de la música de la película.
 - ⚠️ Chile está sin confirmar: no lo pongas hasta verlo en la app. México, revisarlo también el día de publicar (`fuentes.md`).
 - La película es para adultos; el video no muestra nada de eso. Evita palabras sobre ese tema en textos y respuestas.
 - Etiqueta de IA: la voz es sintética, así que contesta que sí cuando la red pregunte.

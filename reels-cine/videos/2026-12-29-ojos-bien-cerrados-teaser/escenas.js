@@ -1,36 +1,38 @@
-// Videoclub64 · "No te quites la máscara" — Ojos bien cerrados (1999) · ~49 s · look N64/PS1, familia "actores"
-// SIN VOZ: los tiempos son ESTIMADOS. Al llegar la grabación de Jota basta con cambiar los números de VOZ (y VOICE): tomas, titulares, zooms y efectos se calculan desde ahí.
+// Videoclub64 · "No te quites la máscara" — Ojos bien cerrados (1999) · 48,3 s · look N64/PS1, caricatura de Up
+// Voz: David (Eleven v3), pausas recortadas con audio/editar.py. VOZ = tiempos MEDIDOS (silencedetect + Whisper); tomas, titulares, zooms y efectos se calculan desde ahí.
 import { mat, setWorld, tex, box, prog, easeInOut, easeOut, lerp, clamp, vida, caminar, loft, sombra } from "/estilo3d/n64.js";
 import { madera, piedra, hormigon, ladrillo, papelMural, tela, alfombra, fachada, follaje, pasto, cielo, bloque, suelo, cruz } from "/estilo3d/texturas.js";
 import { crear, mascara } from "./elenco.js";
 
-const VOICE = null; // "videos/2026-12-29-ojos-bien-cerrados-teaser/audio/voz.wav"
+const VOICE = "videos/2026-12-29-ojos-bien-cerrados-teaser/audio/voz.wav";
 const VOZ = [
-  [0.1, 1.7, "No te quites la *máscara*."],                 // 0
-  [2.1, 3.8, "Aquí nadie sabe quién *eres*."],              // 1
-  [4.2, 6.1, "Bill es *médico* en Nueva York."],            // 2
-  [6.4, 8.1, "Esta noche entra a una *mansión*"],           // 3
-  [8.2, 10.0, "con una contraseña que *no* *es* *suya*."],      // 4
-  [10.5, 12.3, "Pero alguien ya lo *reconoció*."],          // 5 GIRO
-  [13.0, 14.5, "Todo empezó horas *antes*."],               // 6
-  [14.9, 16.7, "Su esposa le confiesa un *secreto*…"],      // 7
-  [17.1, 19.0, "y él se pierde en la *noche*."],            // 8
-  [19.4, 20.9, "Esto es *Videoclub64*:"],                   // 9 CTA
-  [21.1, 22.2, "joyitas del cine."],                        // 10
-  [22.4, 23.0, "*Sígueme*."],                               // 11
-  [23.5, 26.1, "Un amigo pianista le cuenta de una fiesta *secreta*."], // 12
-  [26.5, 28.3, "Ahí toca con los ojos *vendados*."],        // 13
-  [28.7, 29.8, "Para entrar necesitas"],                    // 14
-  [29.9, 32.2, "una capa, una máscara y una *contraseña*."],// 15
-  [32.6, 34.9, "En plena noche, Bill consigue el *disfraz*."], // 16
-  [35.3, 37.4, "Y adentro, una mujer se le *acerca*."],     // 17
-  [37.7, 39.7, "Le dice que se *vaya*. Que corre peligro."],// 18
-  [40.1, 41.3, "Y él… se *queda*."],                        // 19
-  [41.8, 44.4, "*Ojos* *bien* *cerrados* fue lo último de Kubrick."], // 20
-  [44.7, 46.4, "Murió *días* *después* de mostrarla."],       // 21
-  [46.8, 47.8, "¿Tú te habrías *ido*?"],                    // 22
-  [48.1, 49.1, "Porque si te *quedas*…"],                   // 23 → loop
+  [0.06, 1.53, "No te quites la *máscara*."],                 // 0
+  [1.87, 3.43, "Aquí nadie sabe quién *eres*."],              // 1
+  [3.6, 5.4, "Bill es *médico* en Nueva York."],            // 2
+  [5.57, 7.35, "Esta noche entra a una *mansión*"],           // 3
+  [7.52, 9.55, "con una contraseña que *no* *es* *suya*."],      // 4
+  [9.89, 11.97, "Pero alguien ya lo *reconoció*."],          // 5 GIRO
+  [12.31, 13.75, "Todo empezó horas *antes*."],               // 6
+  [13.92, 15.75, "Su esposa le confiesa un *secreto*…"],      // 7
+  [15.92, 17.72, "y él se pierde en la *noche*."],            // 8
+  [17.89, 19.97, "Esto es *Videoclub64*:"],                   // 9 CTA
+  [20.14, 21.24, "joyitas del cine."],                        // 10
+  [21.41, 21.83, "*Sígueme*."],                               // 11
+  [22.0, 24.8, "Un amigo pianista le cuenta de una fiesta *secreta*."], // 12
+  [24.97, 27.02, "Ahí toca con los ojos *vendados*."],        // 13
+  [27.19, 28.2, "Para entrar necesitas"],                    // 14
+  [28.25, 31.01, "una capa, una máscara y una *contraseña*."],// 15
+  [31.18, 33.64, "En plena noche, Bill consigue el *disfraz*."], // 16
+  [33.81, 35.87, "Y adentro, una mujer se le *acerca*."],     // 17
+  [36.04, 38.24, "Le dice que se *vaya*. Que corre peligro."],// 18
+  [38.58, 40.03, "Y él… se *queda*."],                        // 19
+  [40.2, 42.8, "*Ojos* *bien* *cerrados* fue lo último de Kubrick."], // 20
+  [42.97, 44.78, "Murió *días* *después* de mostrarla."],       // 21
+  [45.12, 46.08, "¿Tú te habrías *ido*?"],                    // 22
+  [46.42, 47.54, "Porque si te *quedas*…"],                   // 23 → loop
 ];
+// frases con una pausa adentro: los subtítulos se cortan donde la voz respira
+const PARTES = { 5: [[9.89, 10.68, "Pero alguien…"], [11.02, 11.97, "ya lo *reconoció*."]], 15: [[28.25, 29.1, "una *capa*,"], [29.15, 29.82, "una *máscara*"], [29.85, 31.01, "y una *contraseña*."]], 16: [[31.18, 32.08, "En plena noche,"], [32.24, 33.64, "Bill consigue el *disfraz*."]], 17: [[33.81, 34.44, "Y adentro,"], [34.61, 35.87, "una mujer se le *acerca*."]], 18: [[36.04, 37.1, "Le dice que se *vaya*."], [37.27, 38.24, "Que corre *peligro*."]], 19: [[38.58, 39.12, "Y él…"], [39.45, 40.03, "se *queda*."]] };
 const V = i => VOZ[i][0] - .1, PL = VOZ[23][1] + .08, DUR = PL + .65;
 
 export function build(THREE) {
@@ -90,7 +92,7 @@ export function build(THREE) {
   // el gancho: Bill enmascarado, la mano sube al borde de la máscara (k = 0..1)
   const gancho = (t, lt, k) => { salon(); circulo(2.9, 0, 3.4, .8, .75); pon(billM, 0, 3.3, 0, 9); const d = billM.userData; d.head.rotation.set(-.02, Math.sin(lt * 1.3) * .07, 0);
     d.armR.rotation.set(lerp(-.5, -1.18, k), 0, lerp(.1, -.24, k)); d.codoR.rotation.x = lerp(-1.2, -1.98, k); d.codoR.rotation.z = 0; vida(billM, t + .6, { expr: "neutral" });
-    const e = easeInOut(clamp(lt / 2.2)); mira(lerp(.34, .14, e), lerp(1.72, 1.68, e), lerp(5.35, 5.0, e), 0, lerp(1.6, 1.68, e), 3.3); return cierraSalon(t); };
+    const e = easeInOut(clamp(lt / 2.2)); mira(lerp(.34, .14, e), lerp(1.72, 1.68, e), lerp(5.85, 5.45, e), 0, lerp(1.5, 1.53, e), 3.3); return cierraSalon(t); };
 
   // ================= CALLE DE NUEVA YORK =================
   const calS = new THREE.Scene(); calS.background = cielo({ arriba: "#141c48", medio: "#33407e", abajo: "#6a5a92", nube: "#5a64a0", sombra: "#2a3268", cantidad: .4, estrellas: .6 });
@@ -127,7 +129,7 @@ export function build(THREE) {
   { const m = new THREE.Group(); rejS.add(m); m.position.set(0, 0, -30); const F = T(fachada("#c0aa8c", .8, 5, 3), { emis: 0x8a7460 }), TJ = T(piedra("#5a5c80", 8)); bloque(m, 19, 7.5, 6, F, 0, 3.75, 0, 8); for (const q of [-1, 1]) { bloque(m, 4.6, 9.4, 7, F, q * 8.6, 4.7, .6, 6); const c = new THREE.Mesh(new THREE.ConeGeometry(4, 4, 4), TJ); c.rotation.y = Math.PI / 4; c.position.set(q * 8.6, 11.4, .6); m.add(c); } bloque(m, 14, 2, 5, TJ, 0, 8.5, 0, 2); bloque(m, 5, 5.4, 1.4, T(piedra("#c8b898", 5)), 0, 2.7, 3.4, 1.6); plane(m, 1.8, 3.2, glow(0xffd080), 0, 1.7, 4.12); for (const x of [-2.1, -1.25, 1.25, 2.1]) cil(m, .2, .24, 4.8, HUESO, x, 2.4, 4.6, 8); bloque(m, 5.6, .5, 2.2, HUESO, 0, 5, 4, 1); }
   for (let i = 0; i < 24; i++) { const q = i % 2 ? 1 : -1; cruz(rejS, T(follaje("#31564c", "#4c7a68")), 4 + R(i, 2), 5.5 + R(i + 9, 3), q * (6 + R(i + 3, 14)), -.1, -4 - i * 1.0); } for (let i = 0; i < 5; i++) for (const q of [-1, 1]) { cil(rejS, .05, .07, 1.0, FARO, q * 2.2, .5, -4 - i * 5, 5); bola(rejS, .16, glow(0xffd890), q * 2.2, 1.1, -4 - i * 5); }
   const billR = crear("bill"), guardia = crear("guardia"), taxR = taxi(rejS); rejS.add(billR, guardia); taxR.position.set(-2.4, 0, 6.6); taxR.rotation.y = 2.6;
-  const mascR = new THREE.Group(); mascara(mascR, "bill"); const suelta = (p, l = "R") => { const g = new THREE.Group(), m = mascara(g, "bill"); m.position.y = -.17; g.position.set(0, -.2, .05); g.scale.setScalar(.8); p.userData["mano" + l].add(g); return g; }; const mR = suelta(billR); mR.rotation.set(1.5, 0, 0);
+  const mascR = new THREE.Group(); mascara(mascR, "bill"); const suelta = (p, l = "R") => { const g = new THREE.Group(), m = mascara(g, "bill"); m.position.y = -.17; g.position.set(0, -.17, .05); g.scale.setScalar(.56); p.userData["mano" + l].add(g); return g; }; const mR = suelta(billR); mR.rotation.set(1.5, 0, 0);
   const linterna = new THREE.Group(); guardia.userData.manoR.add(linterna); cil(linterna, .035, .035, .2, mat(0x50586a), 0, -.1, .1, 7).rotation.x = Math.PI / 2; bola(linterna, .05, glow(0xfff4c8), 0, -.1, .22);
   const sR = [billR, guardia].map(p => [p, sombra(rejS, .45)]);
   const luzReja = () => setWorld({ amb: 0x7a88b8, sunDir: [-.4, -.5, -.8], sunCol: 0xa0b0dc, ptPos: [1.4, 3.4, 2.4], ptCol: 0xe0a060, ptFall: .1, fogNear: 26, fogFar: 150, fogCol: 0x40508c });
@@ -191,13 +193,13 @@ export function build(THREE) {
     // GANCHO: la mano sube hacia la máscara
     [0, V(1), (t, lt) => gancho(t, lt, easeInOut(prog(lt, .15, 1.5)))],
     // "Aquí nadie sabe quién eres": travelling frente a la fila de máscaras
-    [V(1), V(2), (t, lt, p) => { salon(); circulo(3.1, 0, 8, .5); const f = [6, 2, 0, 4, 9]; f.forEach((k, i) => { const c = corro[k]; c.position.set(-1.5 + i * .75, 0, 4 + (i % 2) * .55); c.rotation.y = 0; c.userData.head.rotation.set(0, lerp(-.6, .5, easeInOut(clamp(p * 1.4 - i * .1))), 0); }); const x = lerp(-1.0, .9, easeInOut(p)); mira(x, 1.72, 6.6, x, 1.52, 4); return cierraSalon(t); }],
+    [V(1), V(2), (t, lt, p) => { salon(); circulo(3.1, 0, 8, .5); const f = [6, 2, 0, 4, 9]; f.forEach((k, i) => { const c = corro[k]; c.position.set(-1.7 + i * .85, 0, 4 + (i % 2) * .55); c.rotation.y = 0; c.userData.head.rotation.set(0, lerp(-.6, .5, easeInOut(clamp(p * 1.4 - i * .1))), 0); }); const x = lerp(-1.0, .9, easeInOut(p)); mira(x, 1.72, 7.4, x, 1.27, 4); return cierraSalon(t); }],
     // "Bill es médico en Nueva York"
     [V(2), V(3), (t, lt, p) => { luzCalle(); mal.visible = true; pon(billC, -.55, lerp(-1.4, 1.2, p), -.55, 20); caminar(billC, t, 6.4, .42); billC.userData.head.rotation.y = Math.sin(lt * 1.4) * .2; vida(billC, t, {}); billCs.position.set(-.55, .02, billC.position.z); tax.position.set(1.75, 0, lerp(-15, -3.5, p)); tax2.position.set(-1.9, 0, -20); mira(lerp(.7, .25, p), 1.25, lerp(4.1, 4.4, p), -.35, 1.32, 0); return calS; }],
     // "Esta noche entra a una mansión": la reja se abre
     [V(3), V(4), (t, lt, p) => { luzReja(); taxR.visible = true; guardia.visible = false; const a = easeInOut(prog(p, .1, .8)) * 1.25; hjL.rotation.y = a; hjR.rotation.y = -a; pon(billR, 0, lerp(3.6, 2.4, p), 0, -20); caminar(billR, t, 5.4, .34); mR.visible = true; sR.forEach(([q, s]) => { s.visible = q.visible; s.position.set(q.position.x, .035, q.position.z); }); mira(lerp(.9, .3, p), lerp(1.1, 2.0, p), lerp(8.4, 7.2, p), 0, lerp(2.1, 2.3, p), -6); return rejS; }],
     // "con una contraseña que no es suya": cara a cara con el guardia
-    [V(4), V(5), (t, lt, p) => { luzReja(); taxR.visible = false; hjL.rotation.y = 1.25; hjR.rotation.y = -1.25; guardia.visible = true; pon(guardia, .62, .75, -.5, 1.9); pon(billR, -.42, 1.35, .7, .9); billR.rotation.y = 1.1; guardia.rotation.y = -.35; const g = guardia.userData, b = billR.userData; g.armR.rotation.x = -.95; g.codoR.rotation.x = -.7; b.armR.rotation.x = -.5; b.codoR.rotation.x = -1.2; b.head.rotation.y = -.35; g.head.rotation.y = -.1; g.head.rotation.x = .08; vida(billR, t, { hablando: p < .6 }); vida(guardia, t, { fase: 2, expr: "rabia" }); g.face("neutral"); sR.forEach(([q, s]) => { s.visible = true; s.position.set(q.position.x, .035, q.position.z); }); const e = easeInOut(p); mira(lerp(-.2, .15, e), 1.62, lerp(5.0, 4.4, e), .1, 1.5, .8); return rejS; }],
+    [V(4), V(5), (t, lt, p) => { luzReja(); taxR.visible = false; hjL.rotation.y = 1.25; hjR.rotation.y = -1.25; guardia.visible = true; pon(guardia, .62, .75, -.5, 1.9); pon(billR, -.42, 1.35, .7, .9); billR.rotation.y = 1.1; guardia.rotation.y = -.35; const g = guardia.userData, b = billR.userData; g.armR.rotation.x = -.95; g.codoR.rotation.x = -.7; b.armR.rotation.x = -.5; b.codoR.rotation.x = -1.2; b.head.rotation.y = -.35; g.head.rotation.y = -.1; g.head.rotation.x = .08; vida(billR, t, { hablando: p < .6 }); vida(guardia, t, { fase: 2, expr: "rabia" }); g.face("neutral"); sR.forEach(([q, s]) => { s.visible = true; s.position.set(q.position.x, .035, q.position.z); }); const e = easeInOut(p); mira(lerp(-.2, .15, e), 1.62, lerp(5.6, 5.1, e), .08, 1.3, .8); return rejS; }],
     // GIRO + WOW: el salón entero… y todas las máscaras giran hacia ti
     [V(5), V(5) + 1.05, (t, lt, p) => { salon(); circulo(3, 0, 0, 0); pon(maestro, 0, -.3, 0, 9); pon(billM, 0, 4.9, 0, 0); baston.visible = true; baston.position.set(.55, 0, 0); const e = easeOut(p); mira(lerp(2.6, 1.4, e), lerp(6.4, 5.2, e), lerp(11.5, 10, e), 0, 1.7, -.6); return cierraSalon(t); }],
     [V(5) + 1.05, V(6), (t, lt, p) => { salon(); const g = easeInOut(prog(lt, .0, .38)); circulo(2.35, 0, 6.5, g, 1.15); pon(maestro, 0, -.3, 0, 9); baston.visible = true; baston.position.set(.55, 0, .1); maestro.userData.head.rotation.x = .05; const e = easeInOut(p); mira(0, lerp(2.5, 2.2, e), lerp(7.4, 5.6, e), 0, lerp(1.75, 1.7, e), -.3); return cierraSalon(t); }],
@@ -205,27 +207,27 @@ export function build(THREE) {
     [V(6), V(7), (t, lt, p) => { luzCasa(); sienta(esposa, .72, -1.52); pon(billH, -.55, -.55, .7, -1.3); billH.rotation.y = 1.05; billH.userData.armR.rotation.x = -.2; vida(billH, t, {}); esposa.userData.head.rotation.y = -.45; vida(esposa, t, { fase: 1.2 }); sD.position.set(-.55, .035, -.55); const e = easeInOut(p); mira(lerp(-.35, .1, e), 1.55, lerp(3.9, 3.5, e), lerp(-.1, .05, e), 1.25, -1.6); return depS; }],
     // "Su esposa le confiesa un secreto…": ella habla; él reacciona
     [V(7), V(7) + 1.15, (t, lt, p) => { luzCasa(); sienta(esposa, .72, -1.52); billH.visible = false; const h = esposa.userData.head.rotation; h.set(.02, -.12, .05); esposa.userData.armR.rotation.x = -.7 - Math.sin(lt * 4) * .15; vida(esposa, t, { hablando: true, expr: "triste" }); const e = easeInOut(p); mira(lerp(.2, .38, e), 1.36, lerp(.95, .6, e), .68, 1.34, -1.5); return depS; }],
-    [V(7) + 1.15, V(8), (t, lt, p) => { luzCasa(); esposa.visible = false; pon(billH, -.55, -.3, .2, 3); sD.position.set(-.55, .035, -.3); billH.userData.head.rotation.y = lerp(.25, -.12, easeOut(prog(p, .0, .5))); vida(billH, t, { expr: "shock" }); const e = easeInOut(p); mira(lerp(-.2, -.3, e), 1.66, lerp(1.35, 1.1, e), -.52, 1.6, -.3); return depS; }],
+    [V(7) + 1.15, V(8), (t, lt, p) => { luzCasa(); esposa.visible = false; pon(billH, -.55, -.3, .2, 3); sD.position.set(-.55, .035, -.3); billH.userData.head.rotation.y = lerp(.25, -.12, easeOut(prog(p, .0, .5))); vida(billH, t, { expr: "shock" }); const e = easeInOut(p); mira(lerp(-.2, -.3, e), 1.66, lerp(1.95, 1.65, e), -.52, 1.4, -.3); return depS; }],
     // "y él se pierde en la noche": de espaldas, entre luces
     [V(8), V(9), (t, lt, p) => { luzCalle(); mal.visible = false; pon(billC, .1, lerp(2.4, .2, p), -.1, -40); caminar(billC, t, 5.6, .4); vida(billC, t, {}); billCs.position.set(.1, .02, billC.position.z); tax.position.set(1.9, 0, -9); tax.rotation.y = 0; tax2.position.set(-1.9, 0, lerp(3, -14, p)); tax2.rotation.y = Math.PI; mira(lerp(-.5, -.2, p), lerp(1.5, 2.3, p), lerp(6.4, 6.0, p), 0, lerp(1.7, 2.3, p), -8); return calS; }],
     // LLAMADO: sigue caminando, vitrinas al costado
     [V(9), V(10) + .3, (t, lt, p) => { luzCalle(); mal.visible = false; const z = lerp(-5, -8, p); pon(billC, 4.4, z, 4.4, -60, .13); caminar(billC, t, 5.6, .4); billC.userData.head.rotation.y = -.35; vida(billC, t, {}); billCs.position.set(4.4, .15, z); tax.position.set(1.7, 0, lerp(-30, -9, p)); tax.rotation.y = 0; tax2.position.set(-2, 0, -26); mira(1.7, 1.5, z - 2.6, 4.5, 1.02, z - .1); return calS; }],
     [V(10) + .3, V(12), (t, lt, p) => { luzCalle(); mal.visible = false; pon(billC, .2, lerp(-3, -1.2, p), .2, 30); caminar(billC, t, 5.2, .36); billC.userData.head.rotation.y = lerp(-.5, .5, easeInOut(p)); vida(billC, t, {}); billCs.position.set(.2, .02, billC.position.z); tax.position.set(2, 0, -12); tax2.position.set(-1.9, 0, -8); tax2.rotation.y = 0; const e = easeInOut(p); mira(lerp(-1.0, .5, e), lerp(1.9, 1.5, e), billC.position.z + lerp(4.2, 3.4, e), .2, lerp(.95, 1.0, e), billC.position.z); return calS; }],
     // "Un amigo pianista le cuenta de una fiesta secreta"
-    [V(12), V(12) + 1.5, (t, lt, p) => { luzClub(); sienta(nick, .7, .1, .56); sienta(billB, -.7, .1, .56); nick.rotation.y = -.75; billB.rotation.y = .75; nick.userData.head.rotation.set(.05, -.3, 0); billB.userData.head.rotation.y = .3; nick.userData.armL.rotation.x = -.9 + Math.sin(lt * 5) * .15; vida(nick, t, { hablando: true, expr: "smile" }); vida(billB, t, { fase: 1 }); const e = easeInOut(p); mira(lerp(-.25, .1, e), 1.6, lerp(4.3, 3.9, e), 0, 1.3, -.1); return cluS; }],
-    [V(12) + 1.5, V(13), (t, lt, p) => { luzClub(); sienta(nick, .7, .1, .56); billB.visible = false; nick.rotation.y = -.45; nick.userData.head.rotation.set(.1, .1, -.06); nick.userData.armR.rotation.x = -1.15; nick.userData.codoR.rotation.x = -1.3; vida(nick, t, { hablando: true }); const e = easeInOut(p); mira(lerp(.3, .42, e), 1.42, lerp(1.85, 1.5, e), .72, 1.24, .1); return cluS; }],
+    [V(12), V(12) + 1.5, (t, lt, p) => { luzClub(); sienta(nick, .7, .1, .56); sienta(billB, -.7, .1, .56); nick.rotation.y = -.75; billB.rotation.y = .75; nick.userData.head.rotation.set(.05, -.3, 0); billB.userData.head.rotation.y = .3; nick.userData.armL.rotation.x = -.9 + Math.sin(lt * 5) * .15; vida(nick, t, { hablando: true, expr: "smile" }); vida(billB, t, { fase: 1 }); const e = easeInOut(p); mira(lerp(-.25, .1, e), 1.6, lerp(4.3, 3.9, e), 0, 1.1, -.1); return cluS; }],
+    [V(12) + 1.5, V(13), (t, lt, p) => { luzClub(); sienta(nick, .7, .1, .56); billB.visible = false; nick.rotation.y = -.45; nick.userData.head.rotation.set(.1, .1, -.06); nick.userData.armR.rotation.x = -1.15; nick.userData.codoR.rotation.x = -1.3; vida(nick, t, { hablando: true }); const e = easeInOut(p); mira(lerp(.3, .42, e), 1.42, lerp(2.7, 2.3, e), .72, 1.02, .1); return cluS; }],
     // "Ahí toca con los ojos vendados"
-    [V(13), V(14), (t, lt, p) => { salon(); circulo(4.6, 0, 4, .6, .2); corro.forEach((c, i) => { c.visible = c.position.z < -1.5; }); nickV.visible = teclado.visible = true; pon(nickV, 0, 2.0, 0, 9); teclado.position.set(0, 0, 2.1); const d = nickV.userData; for (const [l, f] of [["L", 0], ["R", 2]]) { d["arm" + l].rotation.x = -.55 + Math.sin(t * 7 + f) * .06; d["codo" + l].rotation.x = -.95 + Math.sin(t * 9 + f) * .12; d["arm" + l].rotation.z *= .2; } d.head.rotation.set(.08, Math.sin(t * 1.4) * .22, Math.sin(t * 1.4) * .07); vida(nickV, t, {}); const e = easeInOut(p); mira(lerp(-1.3, .5, e), lerp(2.35, 2.2, e), lerp(5.0, 4.6, e), 0, 1.45, 2.1); return cierraSalon(t); }],
+    [V(13), V(14), (t, lt, p) => { salon(); circulo(4.6, 0, 4, .6, .2); corro.forEach((c, i) => { c.visible = c.position.z < -1.5; }); nickV.visible = teclado.visible = true; pon(nickV, 0, 2.0, 0, 9); teclado.position.set(0, 0, 2.1); const d = nickV.userData; for (const [l, f] of [["L", 0], ["R", 2]]) { d["arm" + l].rotation.x = -.55 + Math.sin(t * 7 + f) * .06; d["codo" + l].rotation.x = -.95 + Math.sin(t * 9 + f) * .12; d["arm" + l].rotation.z *= .2; } d.head.rotation.set(.08, Math.sin(t * 1.4) * .22, Math.sin(t * 1.4) * .07); vida(nickV, t, {}); const e = easeInOut(p); mira(lerp(-1.3, .5, e), lerp(2.35, 2.2, e), lerp(5.0, 4.6, e), 0, .98, 2.1); return cierraSalon(t); }],
     // Los tres objetos caen uno a uno
     [V(14), V(16), (t, lt, p) => { luzObj(); const a = VOZ[15][0], s = VOZ[15][1] - a, cae = (g, t0, x, y, z, ry) => { const k = clamp((t - t0) / .28); g.visible = t >= t0; g.position.set(x, y + (1 - k * k) * 1.6, z); g.rotation.y = ry; }; cae(oCapa, V(14) + .12, .1, 0, -.95, .12); cae(oMasc, a + s * .3, -.3, .34, .12, 0); oMasc.rotation.set(-.95, .28, 0); cae(oServ, a + s * .68, .2, .03, 1.0, -.16); const e = easeInOut(p); mira(lerp(.25, .05, e), lerp(3.5, 3.1, e), lerp(2.7, 2.4, e), 0, .05, .08); return objS; }],
     // "En plena noche, Bill consigue el disfraz"
-    [V(16), V(17), (t, lt, p) => { luzTienda(); pon(tendero, .5, -.9, -.4, 1.4); pon(billT, -.72, .15, .5, -.7); billT.rotation.y = 1.55; tendero.rotation.y = -.35; const d = tendero.userData, k = easeOut(prog(lt, .25, .6)); d.armR.rotation.x = lerp(-.3, -1.05, k); d.codoR.rotation.x = lerp(-.3, -.75, k); mT.rotation.set(1.75, 0, 0); mT.position.set(0, -.12, .12); d.armL.rotation.z = -.5 - Math.sin(lt * 4) * .08; d.head.rotation.y = -.3; vida(tendero, t, { hablando: true, expr: "smile" }); billT.userData.head.rotation.y = -.25; vida(billT, t, { fase: 1 }); sT.forEach(([q, s]) => s.position.set(q.position.x, .03, q.position.z)); const e = easeInOut(p); mira(lerp(-.45, .2, e), 1.6, lerp(4.2, 3.8, e), -.08, 1.36, -.5); return tieS; }],
+    [V(16), V(17), (t, lt, p) => { luzTienda(); pon(tendero, .5, -.9, -.4, 1.4); pon(billT, -.72, .15, .5, -.7); billT.rotation.y = 1.55; tendero.rotation.y = -.35; const d = tendero.userData, k = easeOut(prog(lt, .25, .6)); d.armR.rotation.x = lerp(-.3, -.7, k); d.codoR.rotation.x = lerp(-.3, -.75, k); mT.rotation.set(1.75, 0, 0); mT.position.set(0, -.12, .12); d.armL.rotation.z = -.5 - Math.sin(lt * 4) * .08; d.head.rotation.y = -.3; vida(tendero, t, { hablando: true, expr: "smile" }); billT.userData.head.rotation.y = -.25; vida(billT, t, { fase: 1 }); sT.forEach(([q, s]) => s.position.set(q.position.x, .03, q.position.z)); const e = easeInOut(p); mira(lerp(-.45, .2, e), 1.6, lerp(4.2, 3.8, e), -.08, 1.2, -.5); return tieS; }],
     // "Y adentro, una mujer se le acerca"
-    [V(17), V(18), (t, lt, p) => { salon(); circulo(4.4, 0, 3, .3, .2); corro.forEach(c => { c.visible = c.position.z < 0; }); pon(billM, -.42, 3.4, 9, 3.2); billM.rotation.y = .75; pon(dama, lerp(1.9, .5, easeOut(p)), lerp(1.2, 2.75, easeOut(p)), -.4, 3.6); billM.userData.head.rotation.y = .25; vida(billM, t, {}); vida(dama, t, { fase: 1 }); const e = easeInOut(p); mira(lerp(-.5, .1, e), 1.75, lerp(7.2, 6.5, e), .08, 1.55, 2.8); return cierraSalon(t); }],
+    [V(17), V(18), (t, lt, p) => { salon(); circulo(4.4, 0, 3, .3, .2); corro.forEach(c => { c.visible = c.position.z < 0; }); pon(billM, -.42, 3.4, 9, 3.2); billM.rotation.y = .75; pon(dama, lerp(1.9, .5, easeOut(p)), lerp(1.2, 2.75, easeOut(p)), -.4, 3.6); billM.userData.head.rotation.y = .25; vida(billM, t, {}); vida(dama, t, { fase: 1 }); const e = easeInOut(p); mira(lerp(-.5, .1, e), 1.75, lerp(7.2, 6.5, e), .08, 1.36, 2.8); return cierraSalon(t); }],
     // "Le dice que se vaya"
-    [V(18), V(19), (t, lt, p) => { salon(); circulo(4.6, 0, 3, lerp(.2, .9, p), .2); corro.forEach(c => { c.visible = c.position.z < -.5; }); pon(billM, -.36, 3.15, .3, 3); billM.rotation.y = 1.0; pon(dama, .34, 3.0, -.4, 3.2); dama.rotation.y = -.55 + Math.sin(lt * 3) * .04; dama.userData.head.rotation.set(.04, -.12 + (lt > .9 && lt < 1.4 ? .5 : 0), .06); vida(dama, t, { expr: "triste" }); billM.userData.head.rotation.y = -.15; vida(billM, t, {}); const e = easeInOut(p); mira(lerp(.35, .1, e), 1.78, lerp(6.1, 5.8, e), .02, 1.66, 3); return cierraSalon(t); }],
+    [V(18), V(19), (t, lt, p) => { salon(); circulo(4.6, 0, 3, lerp(.2, .9, p), .2); corro.forEach(c => { c.visible = c.position.z < -.5; }); pon(billM, -.36, 3.15, .3, 3); billM.rotation.y = 1.0; pon(dama, .34, 3.0, -.4, 3.2); dama.rotation.y = -.55 + Math.sin(lt * 3) * .04; dama.userData.head.rotation.set(.04, -.12 + (lt > .9 && lt < 1.4 ? .5 : 0), .06); vida(dama, t, { expr: "triste" }); billM.userData.head.rotation.y = -.15; vida(billM, t, {}); const e = easeInOut(p); mira(lerp(.35, .1, e), 1.78, lerp(6.4, 6.1, e), .02, 1.36, 3); return cierraSalon(t); }],
     // "Y él… se queda": la dama ya no está; las máscaras cierran el paso
-    [V(19), V(20), (t, lt, p) => { salon(); circulo(lerp(3.0, 2.0, easeInOut(p)), 0, 3.4, .9, .9); corro.forEach(c => { c.position.z += .3; }); pon(billM, 0, 3.4, 0, 9); billM.userData.head.rotation.y = lerp(.5, 0, easeOut(prog(p, 0, .5))); vida(billM, t + .7, {}); const e = easeInOut(p); mira(lerp(-.4, -.1, e), 1.72, lerp(6.2, 5.6, e), 0, 1.5, 3.2); return cierraSalon(t); }],
+    [V(19), V(20), (t, lt, p) => { salon(); circulo(lerp(3.0, 2.0, easeInOut(p)), 0, 3.4, .9, .9); corro.forEach(c => { c.position.z += .3; }); pon(billM, 0, 3.4, 0, 9); billM.userData.head.rotation.y = lerp(.5, 0, easeOut(prog(p, 0, .5))); vida(billM, t + 1.5, {}); const e = easeInOut(p); mira(lerp(-.4, -.1, e), 1.72, lerp(6.2, 5.6, e), 0, 1.34, 3.2); return cierraSalon(t); }],
     // Kubrick: sala de proyección, silla vacía
     [V(20), V(21), (t, lt, p) => { luzCine(); dir.position.set(0, 0, 1.2); dir.rotation.y = lerp(-.18, .12, p); rollo.visible = false; haz.visible = true; pantM.uniforms.uEmis.value.setScalar(.28 + .05 * (Math.floor(t * 12) % 2)); const e = easeInOut(p); mira(lerp(1.0, .3, e), lerp(1.75, 1.6, e), lerp(5.6, 4.9, e), 0, 1.15, -2); return cinS; }],
     // la función termina: la pantalla se apaga y el rollo deja de girar
@@ -233,12 +235,12 @@ export function build(THREE) {
     // "¿Tú te habrías ido?": desde arriba, Bill en el centro del círculo
     [V(22), V(23), (t, lt, p) => { pantM.uniforms.uColor.value.setScalar(1); salon(); circulo(2.5, 0, 0, 0, 1.0); pon(billM, 0, 0, 0, 9); billM.rotation.y = lerp(-.7, .5, easeInOut(p)); billM.userData.head.rotation.y = lerp(-.3, .3, p); vida(billM, t, {}); const e = easeInOut(p); mira(lerp(1.2, .4, e), lerp(4.6, 3.9, e), lerp(6.6, 5.9, e), 0, 1.0, -.1); return cierraSalon(t); }],
     // "Porque si te quedas…": vuelve al encuadre del cuadro 1
-    [V(23), PL, (t, lt, p) => { const s = gancho(t, 0, 0); const e = easeInOut(p); mira(lerp(-.5, .34, e), 1.72, lerp(5.9, 5.35, e), 0, 1.6, 3.3); return s; }],
+    [V(23), PL, (t, lt, p) => { const s = gancho(t, 0, 0); const e = easeInOut(p); mira(lerp(-.5, .34, e), 1.72, lerp(6.5, 5.85, e), 0, 1.5, 3.3); return s; }],
     [PL, 99, (t) => gancho(0, 0, 0)],
   ];
 
   // zooms de golpe en la palabra fuerte (máx. 1 cada 3 s aprox.)
-  const PUNCH = [[1.2, V(1)], [VOZ[4][0] + 1.0, V(5)], [VOZ[5][0] + 1.0, V(6)], [VOZ[8][0] + 1.2, V(9)], [VOZ[13][0] + .9, V(14)], [VOZ[18][0] + .6, V(19)], [VOZ[19][0] + .5, V(20)], [VOZ[21][0] + .3, VOZ[21][0] + 1.2]];
+  const PUNCH = [[1.2, V(1)], [VOZ[4][0] + 1.0, V(5)], [VOZ[5][0] + 1.0, V(6)], [VOZ[8][0] + 1.2, V(9)], [VOZ[13][0] + 1.3, V(14)], [VOZ[18][0] + .6, V(19)], [VOZ[19][0] + .87, V(20)], [VOZ[21][0] + .3, VOZ[21][0] + 1.2]];
   const zoomAt = t => { const p = PUNCH.find(([a, b]) => t >= a && t < b); return p ? 1 + .1 * easeOut(prog(t, p[0], .15)) : 1; };
   const range = (a, b, st) => { const r = []; for (let x = a; x < b; x += st) r.push(x); return r; };
   const g5 = V(5), TITLES = [
@@ -247,7 +249,7 @@ export function build(THREE) {
     { t0: VOZ[5][0] + 1.0, t1: V(6), lines: ["LO", "RECONOCIERON"], accent: true, size: 112 },
     { t0: V(6), t1: V(7) + 1.1, lines: [], sello: "OJOS BIEN CERRADOS (1999)", selloT: V(6) + .2 },
     { t0: V(9), t1: V(12), lines: ["VIDEOCLUB64"], center: true, size: 130, sello: "JOYITAS DEL CINE · SÍGUEME", selloT: VOZ[10][0] },
-    { t0: VOZ[13][0] + .7, t1: V(14), lines: ["OJOS VENDADOS"], accent: true, size: 110 },
+    { t0: VOZ[13][0] + 1.25, t1: V(14), lines: ["OJOS VENDADOS"], accent: true, size: 110 },
     { t0: VOZ[18][0] + .5, t1: V(19), lines: ["VETE"], size: 150 },
     { t0: VOZ[20][0], t1: V(21), lines: ["OJOS BIEN", "CERRADOS"], size: 120, sello: "(1999) · STANLEY KUBRICK", selloT: VOZ[20][0] + .5 },
     { t0: VOZ[21][0] - .02, t1: V(22), lines: [], sello: "HBO MAX (MÉXICO)", selloT: VOZ[21][0] + .1 },
@@ -259,15 +261,15 @@ export function build(THREE) {
     [V(1), "chime"], [V(2), "steps"], [V(2) + .5, "wind"], [V(3) + .1, "creak"], [V(3), "crickets"], [V(3) + 1.0, "creak"], [V(4), "crickets"], [VOZ[4][0] + .7, "tick"],
     [g5 - 1.3, "riser"], [g5, "impact"], [g5 + .02, "axe"], [g5 + 1.1, "impact"], [g5 + 1.6, "heart"],
     [V(6), "chime"], [V(7) + 1.15, "heart"], [V(7) + 1.8, "heart"], [V(8), "steps"], [V(8), "wind"], [V(9), "steps"], [VOZ[10][0], "pop"], [V(10) + .3, "steps"],
-    [V(12), "swing"], [V(13), "piano"], [VOZ[13][0] + .7, "pop"],
+    [V(12), "swing"], [V(13), "piano"], [VOZ[13][0] + 1.25, "pop"],
     [V(14) + .38, "slap"], [VOZ[15][0] + .98, "tick"], [VOZ[15][0] + .98, "pop"], [VOZ[15][0] + 1.85, "page"],
-    [V(16) - .02, "door"], [V(16) + .4, "chime"], [V(17), "steps"], [V(18), "heart"], [V(18) + .8, "heart"], [VOZ[18][0] + .5, "impact"], [V(18) + 1.6, "heart"], [V(19) - .9, "riser"], [V(19) + .5, "impact"],
+    [V(16) - .02, "door"], [V(16) + .4, "chime"], [V(17), "steps"], [V(18), "heart"], [V(18) + .8, "heart"], [VOZ[18][0] + .5, "impact"], [V(18) + 1.6, "heart"], [V(19) - .9, "riser"], [V(19) + .95, "impact"],
     ...range(V(20), V(21) + .8, .12).map(x => [x, "tick"]), [V(21) + .85, "spotoff"], [V(22), "impact"], [V(23) - .3, "riser"], [V(23), "heart"], [V(23) + .6, "heart"], [PL, "chime"],
   ].filter(([k]) => k >= 0 && k < DUR);
 
   return {
     dur: DUR, voice: VOICE, watermark: "Videoclub64", brillo: 1.12, subStyle: { y: 1130, size: 92, maxWords: 3 }, titles: TITLES, sfx: SFX,
-    subs: VOZ.map(([a, b, s], i, all) => [a - .05, Math.min(b + .15, i < all.length - 1 ? all[i + 1][0] - .02 : b + .3), s]),
+    subs: VOZ.flatMap((v, i) => PARTES[i] || [v]).map(([a, b, s], i, all) => [a - .05, Math.min(b + .15, i < all.length - 1 ? all[i + 1][0] - .02 : b + .3), s]),
     update(t) {
       const s = SH.find(([a, b]) => t >= a && t < b) || SH[SH.length - 1], scene = s[2](t, t - s[0], clamp((t - s[0]) / (s[1] - s[0])));
       const fl = (x, w, a) => Math.max(0, 1 - Math.abs(t - x) * w) * a, negro = t >= V(5) - .14 && t < V(5) ? 1 : 0;

@@ -1,6 +1,6 @@
-# Ojos bien cerrados (1999) · "No te quites la máscara" · guion del teaser (~50 s)
+# Ojos bien cerrados (1999) · "No te quites la máscara" · guion del teaser (48,3 s)
 
-Estado: guion cerrado. Voz: David en ElevenLabs v3 (`elevenlabs.md`). Los tiempos son estimados hasta que llegue el audio; el render final se hace después, uno solo.
+Estado: terminado con la voz de David (ElevenLabs v3, `elevenlabs.md`). Dura 48,3 s.
 
 ## Ganchos
 
@@ -13,34 +13,34 @@ Estado: guion cerrado. Voz: David en ElevenLabs v3 (`elevenlabs.md`). Los tiempo
 
 Se renderizó solo H1.
 
-## Voz, texto e imagen (tiempos estimados)
+## Voz, texto e imagen (tiempos medidos en la voz final)
 
 | Seg | Voz | Texto en pantalla | Qué se ve |
 |---|---|---|---|
-| 0,1–1,7 | No te quites la máscara. | NO TE QUITES LA MÁSCARA | Bill con capa y máscara; su mano sube hacia el borde |
-| 2,1–3,8 | Aquí nadie sabe quién eres. | — | Fila de máscaras que giran la cabeza |
-| 4,2–6,1 | Bill es médico en Nueva York. | — | Bill camina con abrigo y maletín; taxi y luces de Navidad |
-| 6,4–8,1 | Esta noche entra a una mansión | — | La reja se abre; la mansión encendida al fondo |
-| 8,2–10,0 | con una contraseña que no es suya. | NO ES SUYA | Bill frente al guardia, máscara en mano |
-| 10,5–12,3 | Pero alguien ya lo reconoció. | LO RECONOCIERON | **Giro y momento wow:** el salón completo; todas las máscaras giran |
-| 13,0–14,5 | Todo empezó horas antes. | OJOS BIEN CERRADOS (1999) | Departamento con árbol de Navidad |
-| 14,9–16,7 | Su esposa le confiesa un secreto… | (sigue la placa) | Ella habla; él queda helado |
-| 17,1–19,0 | y él se pierde en la noche. | — | Bill de espaldas, avenida con luces |
-| 19,4–23,0 | Esto es Videoclub64: joyitas del cine. Sígueme. | VIDEOCLUB64 · JOYITAS DEL CINE · SÍGUEME | Bill sigue caminando frente a las vitrinas |
-| 23,5–26,1 | Un amigo pianista le cuenta de una fiesta secreta. | — | Mesa en un club de jazz |
-| 26,5–28,3 | Ahí toca con los ojos vendados. | OJOS VENDADOS | El pianista vendado en el salón |
-| 28,7–32,2 | Para entrar necesitas una capa, una máscara y una contraseña. | (servilleta: Fidelio) | Los tres objetos caen uno a uno |
-| 32,6–34,9 | En plena noche, Bill consigue el disfraz. | — | Tienda de disfraces |
-| 35,3–37,4 | Y adentro, una mujer se le acerca. | — | Mujer con capa azul, máscara y plumas |
-| 37,7–39,7 | Le dice que se vaya. Que corre peligro. | VETE | Los dos, de cerca |
-| 40,1–41,3 | Y él… se queda. | — | Las máscaras cierran el círculo |
-| 41,8–44,4 | Ojos bien cerrados fue lo último de Kubrick. | OJOS BIEN CERRADOS · (1999) · STANLEY KUBRICK | Silla de director vacía frente a la pantalla |
-| 44,7–46,4 | Murió días después de mostrarla. | HBO MAX (MÉXICO) | La pantalla se apaga |
-| 46,8–47,8 | ¿Tú te habrías ido? | ¿TE HABRÍAS IDO? | Bill rodeado, visto desde arriba |
-| 48,1–49,1 | Porque si te quedas… | (sigue) | Vuelve al encuadre inicial: empalma con "No te quites la máscara" |
-| 49,2–49,8 | — | Videoclub64 | Cuadro 1 (loop) |
+| 0,1–1,5 | No te quites la máscara. | NO TE QUITES LA MÁSCARA | Bill con capa y máscara; su mano sube hacia el borde |
+| 1,9–3,4 | Aquí nadie sabe quién eres. | — | Fila de máscaras que giran la cabeza |
+| 3,6–5,4 | Bill es médico en Nueva York. | — | Bill camina con abrigo y maletín; taxi y luces de Navidad |
+| 5,6–7,3 | Esta noche entra a una mansión | — | La reja se abre; la mansión encendida al fondo |
+| 7,5–9,6 | con una contraseña que no es suya. | NO ES SUYA | Bill frente al guardia, máscara en mano |
+| 9,9–12,0 | Pero alguien ya lo reconoció. | LO RECONOCIERON | **Giro y momento wow:** el salón completo; todas las máscaras giran |
+| 12,3–13,8 | Todo empezó horas antes. | OJOS BIEN CERRADOS (1999) | Departamento con árbol de Navidad |
+| 13,9–15,8 | Su esposa le confiesa un secreto… | (sigue la placa) | Ella habla; él queda helado |
+| 15,9–17,7 | y él se pierde en la noche. | — | Bill de espaldas, avenida con luces |
+| 17,9–21,8 | Esto es Videoclub64: joyitas del cine. Sígueme. | VIDEOCLUB64 · JOYITAS DEL CINE · SÍGUEME | Bill sigue caminando frente a las vitrinas |
+| 22,0–24,8 | Un amigo pianista le cuenta de una fiesta secreta. | — | Mesa en un club de jazz |
+| 25,0–27,0 | Ahí toca con los ojos vendados. | OJOS VENDADOS | El pianista vendado en el salón |
+| 27,2–31,0 | Para entrar necesitas una capa, una máscara y una contraseña. | (servilleta: Fidelio) | Los tres objetos caen uno a uno |
+| 31,2–33,6 | En plena noche, Bill consigue el disfraz. | — | Tienda de disfraces |
+| 33,8–35,9 | Y adentro, una mujer se le acerca. | — | Mujer con capa azul, máscara y plumas |
+| 36,0–38,2 | Le dice que se vaya. Que corre peligro. | VETE | Los dos, de cerca |
+| 38,6–40,0 | Y él… se queda. | — | Las máscaras cierran el círculo |
+| 40,2–42,8 | Ojos bien cerrados fue lo último de Kubrick. | OJOS BIEN CERRADOS · (1999) · STANLEY KUBRICK | Silla de director vacía frente a la pantalla |
+| 43,0–44,8 | Murió días después de mostrarla. | HBO MAX (MÉXICO) | La pantalla se apaga |
+| 45,1–46,1 | ¿Tú te habrías ido? | ¿TE HABRÍAS IDO? | Bill rodeado, visto desde arriba |
+| 46,4–47,5 | Porque si te quedas… | (sigue) | Vuelve al encuadre inicial: empalma con "No te quites la máscara" |
+| 47,6–48,3 | — | Videoclub64 | Cuadro 1 (loop) |
 
-## Versión limpia para grabar
+## Intención por frase
 `/` pausa corta · `//` pausa larga · **negrita** = palabra fuerte
 
 | Frase | Intención |
