@@ -2,6 +2,8 @@
 
 Este documento es la referencia para CADA video nuevo (YouTube Shorts + Reels de Instagram). Si una sesión de Claude arma un video, debe leer esto primero y cumplirlo completo.
 
+> **Gráfica 3D obligatoria:** `reels-cine/GUIA_3D.md` (motor v2): personajes esculpidos estilo PS1/N64, rasgos por personaje, acabados y revisión antes de animar.
+>
 > **Complemento obligatorio:** `reels-cine/GUIA_VIRAL.md` (v3): viralidad por plataforma (incluye TikTok), biblioteca de ganchos, textos para las 3 redes y checklist bloqueante. Léela junto con este manual.
 
 ## 1. Identidad del canal

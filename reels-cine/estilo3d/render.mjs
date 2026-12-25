@@ -1,10 +1,11 @@
-// Uso: node render.mjs <ruta-escena.js relativa a reels-cine> <salida.mp4> [hook] [--stills=0,1,2]
+// Uso: node render.mjs <ruta-escena.js relativa a reels-cine> <salida.mp4> [hook] [--stills=0,1,2] [--look=n64|ps1|vapor|clasico] [--personajes=v1]
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { spawn, execFileSync } from "node:child_process";
 import { createRequire } from "node:module"; const { chromium } = createRequire(import.meta.url)("playwright");
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const [scenePath, outPath, hook = "H1", ...rest] = process.argv.slice(2);
 const engine = (rest.find(a => a.startsWith("--engine=")) || "--engine=n64").slice(9);
 const stills = (rest.find(a => a.startsWith("--stills=")) || "").slice(9);
+const extra = ["look", "personajes"].map(k => { const a = rest.find(a => a.startsWith(`--${k}=`)); return a ? `&${k}=${a.split("=")[1]}` : ""; }).join("");
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".otf": "font/otf", ".ttf": "font/ttf" };
 const srv = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(req.url.split("?")[0]));
@@ -15,8 +16,8 @@ const port = srv.address().port;
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 page.on("console", m => { if (m.type() === "error") console.error("[page]", m.text()); });
-page.on("pageerror", e => console.error("[pageerror]", e.message));
-await page.goto(`http://127.0.0.1:${port}/estilo3d/stage.html?scene=/${scenePath}&hook=${hook}&engine=${engine}`);
+page.on("pageerror", e => { console.error("[pageerror]", e.stack); process.exit(1); });
+await page.goto(`http://127.0.0.1:${port}/estilo3d/stage.html?scene=/${scenePath}&hook=${hook}&engine=${engine}${extra}`);
 await page.waitForFunction("window.READY === true", null, { timeout: 60000 });
 const dur = await page.evaluate("window.DUR");
 const grab = async t => Buffer.from((await page.evaluate(t => window.frame(t), t)).split(",")[1], "base64");

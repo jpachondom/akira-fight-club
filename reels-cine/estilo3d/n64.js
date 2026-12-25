@@ -2,31 +2,59 @@
 // Render 320x568 escalado con suavizado, texturas chicas con filtro bilineal (borrosas),
 // iluminación por vértice (Gouraud), niebla espesa de color, caras pintadas en textura.
 import * as THREE from "three";
-export { THREE };
+import { persona as personaV2, vida, sentar, caminar, loft, PELOS, sombra } from "./personajes.js";
+export { THREE, vida, sentar, caminar, loft, PELOS, sombra };
+// Acabados de consola. film.look o ?look= elige uno. w×h = resolución interna (se amplía a 1080×1920).
+export const LOOKS = {
+  n64: { w: 360, h: 640, suave: true, filtro: 1, niveles: 40, trama: .7, snap: 0, afin: 0, sat: 1.0, scan: 0 },
+  ps1: { w: 270, h: 480, suave: false, filtro: 2, niveles: 32, trama: 1, snap: 1, afin: .5, sat: 1.05, scan: 0 },
+  vapor: { w: 270, h: 480, suave: false, filtro: 2, niveles: 24, trama: 1, snap: 1, afin: .5, sat: 1.15, scan: .10, sombra: [.16, .04, .30], luz: [1.0, .80, .96] },
+  clasico: { w: 320, h: 568, suave: true, filtro: 0, niveles: 0, trama: 0, snap: 0, afin: 0, sat: 1, scan: 0 },
+};
+export const LOOK_BASE = "ps1";
 export const LOW_W = 320, LOW_H = 568, SMOOTH = true;
+export const AJUSTES = { personajes: "v2" };
 
 const VERT = /* glsl */`
 uniform vec3 uAmb, uSunDir, uSunCol, uPtPos, uPtCol;
-uniform float uPtFall, uFogNear, uFogFar, uRepeat;
-varying vec2 vUv; varying vec3 vLight; varying float vFog;
+uniform float uBase, uPtFall, uFogNear, uFogFar, uRepeat, uRim; uniform vec3 uPant;
+varying vec2 vUv; varying vec3 vUvA; varying vec3 vLight; varying float vFog;
 void main(){
   vec4 wp = modelMatrix * vec4(position, 1.0);
   vec4 mv = viewMatrix * wp;
   gl_Position = projectionMatrix * mv;
-  vUv = uv * uRepeat;
+  if (uPant.z > 0.0 && gl_Position.w > 0.0) { vec2 r = uPant.xy * 0.5; gl_Position.xy = floor(gl_Position.xy / gl_Position.w * r + 0.5) / r * gl_Position.w; } // vértices a la grilla (PS1)
+  vUv = uv * uRepeat; float aw = max(gl_Position.w, 0.001); vUvA = vec3(vUv * aw, aw);
+  #ifndef USE_COLOR
+  vUvA = vec3(vUv, 1.0); // la deformación afín solo va en personajes y utilería: en pisos y techos grandes marea
+  #endif
   vec3 n = normalize(mat3(modelMatrix) * normal);
   vec3 l = uAmb + uSunCol * max(dot(n, normalize(-uSunDir)), 0.0);
   vec3 L = uPtPos - wp.xyz; float d = length(L);
   l += uPtCol * max(dot(n, L / d), 0.0) / (1.0 + d * d * uPtFall);
+  if (abs(n.y) < 0.6) l *= mix(1.0 - uBase, 1.0, clamp(wp.y / 0.7, 0.0, 1.0)); // sombra pintada donde las cosas tocan el suelo
+  if (uRim > 0.0) { vec3 v = normalize(cameraPosition - wp.xyz); float r = 1.0 - max(dot(n, v), 0.0); l += uRim * r * r * r * (uAmb + uSunCol * .5 + uPtCol * .25) * 2.0; }
+  #ifdef USE_COLOR
+  l *= color;
+  #endif
   vLight = l;
   vFog = clamp((-mv.z - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
 }`;
 const FRAG = /* glsl */`
-uniform sampler2D map; uniform float uHasMap, uSepia;
+uniform sampler2D map; uniform float uHasMap, uSepia, uFiltro, uAfin;
 uniform vec3 uColor, uEmis, uFogCol;
-varying vec2 vUv; varying vec3 vLight; varying float vFog;
+varying vec2 vUv; varying vec3 vUvA; varying vec3 vLight; varying float vFog;
+vec4 lee(vec2 uv){
+  vec2 dx = dFdx(uv), dy = dFdy(uv), sz = vec2(textureSize(map, 0));
+  if (uFiltro > 1.5) return textureGrad(map, (floor(uv * sz) + 0.5) / sz, dx, dy);          // PS1: píxel duro
+  if (uFiltro < 0.5) return texture2D(map, uv);
+  vec2 p = uv * sz - 0.5, f = fract(p), b = (floor(p) + 0.5) / sz, e = 1.0 / sz;              // N64: filtro de 3 puntos
+  vec4 c1 = textureGrad(map, b + vec2(e.x, 0.0), dx, dy), c2 = textureGrad(map, b + vec2(0.0, e.y), dx, dy);
+  if (f.x + f.y < 1.0) { vec4 c0 = textureGrad(map, b, dx, dy); return c0 + f.x * (c1 - c0) + f.y * (c2 - c0); }
+  vec4 c3 = textureGrad(map, b + e, dx, dy); return c3 + (1.0 - f.x) * (c2 - c3) + (1.0 - f.y) * (c1 - c3);
+}
 void main(){
-  vec4 tx = uHasMap > 0.5 ? texture2D(map, vUv) : vec4(1.0);
+  vec4 tx = uHasMap > 0.5 ? lee(mix(vUv, vUvA.xy / vUvA.z, uAfin)) : vec4(1.0);
   if (tx.a < 0.5) discard;
   vec3 c = tx.rgb * uColor * vLight + tx.rgb * uEmis;
   if (uSepia > 0.0) { float g = dot(c, vec3(.3,.59,.11)); c = mix(c, vec3(g*1.12, g*0.92, g*0.66), uSepia); }
@@ -43,14 +71,16 @@ export const WORLD = {
   uPtFall: { value: 0.05 },
   uFogNear: { value: 10 }, uFogFar: { value: 60 },
   uFogCol: { value: new THREE.Color(0.1, 0.1, 0.15) },
+  uBase: { value: 0 }, uFiltro: { value: 0 }, uAfin: { value: 0 }, uPant: { value: new THREE.Vector3(320, 568, 0) },
 };
+export function aplicarLook(L) { WORLD.uFiltro.value = L.filtro; WORLD.uBase.value = L.niveles ? .3 : 0; WORLD.uAfin.value = L.afin; WORLD.uPant.value.set(L.w, L.h, L.snap); }
 
-export function mat(color = 0xffffff, { map = null, emis = 0x000000, repeat = 1, sepia = 0, side = THREE.FrontSide } = {}) {
+export function mat(color = 0xffffff, { map = null, emis = 0x000000, repeat = 1, sepia = 0, side = THREE.FrontSide, vc = false, rim = 0 } = {}) {
   return new THREE.ShaderMaterial({
-    vertexShader: VERT, fragmentShader: FRAG, side,
+    vertexShader: VERT, fragmentShader: FRAG, side, vertexColors: vc,
     uniforms: { ...WORLD, map: { value: map }, uHasMap: { value: map ? 1 : 0 },
       uColor: { value: new THREE.Color(color) }, uEmis: { value: new THREE.Color(emis) },
-      uRepeat: { value: repeat }, uSepia: { value: sepia } },
+      uRepeat: { value: repeat }, uSepia: { value: sepia }, uRim: { value: rim } },
   });
 }
 export function setWorld({ amb, sunDir, sunCol, ptPos, ptCol, ptFall, fogNear, fogFar, fogCol }) {
@@ -162,7 +192,7 @@ function cloth(base, { lapels = null, shirt = "#e8e1cf", tie = null, collar = nu
   });
 }
 
-const KINDS = {
+export const KINDS = {
   escritor: { coat: "#6e2128", lap: "#5a1a20", shirt: "#d9cba6", pants: "#2c2a30", hair: "#1e1510", hl: "receding", angry: true, h: 1 },
   esposa: { coat: "#6d8db3", shirt: "#eadfc4", pants: "#3a3f55", hair: "#2b1b10", hl: "part", h: .95, long: true, eye: "#2a3a55" },
   nino: { coat: "#b8322c", pants: "#2f4a7a", hair: "#5b3a1e", hl: "bowl", h: .62, sweater: true, blush: true },
@@ -198,6 +228,7 @@ const KINDS = {
   amir: { coat: "#c8c0b0", pants: "#3a4a6a", hair: "#141010", hl: "side", h: 1.02, skin: "#a8744e" },
   laurie: { coat: "#6a8ac0", pants: "#e8e0d0", hair: "#6a4a2a", hl: "part", h: .93, long: true },
   // Volver al futuro (1985): referencias, no copias
+  doc: { coat: "#f0efe8", pants: "#6a6258", hair: "#f0eee6", hl: "side", h: 1.03 },
   marty: { coat: "#c8282a", lap: "#4a6a9a", shirt: "#8aa0c0", pants: "#5a6e94", hair: "#5a3a20", hl: "side", h: .98, vest: true },
   lorraine: { coat: "#e8a0b8", pants: "#e8a0b8", hair: "#6a3a1e", hl: "part", h: .93, long: true, dress: true, lip: "#c04050", eye: "#4a6a3a" },
   george: { coat: "#d8d0b0", pants: "#4a4a4a", shirt: "#f0f0e8", hair: "#2a2018", hl: "side", h: 1.02, glasses: true },
@@ -253,7 +284,8 @@ const KINDS = {
   musicoC: { coat: "#5a6070", pants: "#2a2a30", hair: "#6a4a2a", hl: "receding", h: 1.03, glasses: true, skin: "#a8744e" },
 };
 
-export function persona(kind) {
+export function persona(kind, opciones) { return AJUSTES.personajes === "v1" ? personaV1(kind) : personaV2(kind, KINDS[kind], opciones); }
+export function personaV1(kind) {
   const P = KINDS[kind], s = P.h, g = new THREE.Group();
   const hairM = mat(0xffffff, { map: plain(P.hair) }), skinM = mat(0xffffff, { map: plain(P.skin || SK.a) });
   const faces = { neutral: face(P, "neutral"), smile: face(P, "smile"), grin: face(P, "grin"), closed: face(P, "closed"), shock: face(P, "shock"), love: face(P, "love") };
