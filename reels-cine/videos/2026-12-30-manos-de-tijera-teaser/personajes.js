@@ -10,25 +10,25 @@ let M = null; const mats = () => M ||= {
 KINDS.mdt_edward = { coat: "#1d1b23", pants: "#1b1a21", hair: "#15121b", h: 1.0, skin: "#eee4e0", eye: "#2c211e", brow: "#1c161c" };
 RASGOS.mdt_edward = { ropa: "liso", manga: "#211f28", zapato: "#121116", bota: true, lip: "#8c5a62",
   pelo: { estilo: "revuelto", g: .035, alto: .05, ruido: .03, borde: [[0, .345], [28, .34], [50, .27], [70, .17], [90, .15], [120, .07], [180, .02]] },
-  cara: { mandibula: .84, ancho: .93, menton: .55, nariz: .9, cejon: .5, pomulos: .8, ojo: 1.08, sep: 10.8, ceja: 1.0, cejaY: -.6, boca: .68, gesto: -1.3 },
-  cuerpo: { tam: 1.0, cabeza: 1.16, hombros: .88, pecho: .88, cintura: .80, cadera: .86, brazo: .86, pierna: .84, piernas: 1.08, brazos: 1.0, torso: .96, ancho: 1.0, mano: 1, pie: 1.3 },
+  tipo: "flaco", cara: { mandibula: .98, menton: 1.0, nariz: .8, ojo: 1.12, ceja: 1.3, boca: .82, gesto: -1.6, parpado: 0, sep: 10.8 },
+  cuerpo: { piernas: 1.05, hombros: .97, mano: .88 },
   // ojeras violeta y cicatrices finas
   marca: (g) => { const l = (c, w, ...p) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
-    for (const s of [-1, 1]) { g.strokeStyle = "rgba(96,66,92,.55)"; g.lineWidth = 2; g.beginPath(); g.arc(32 + s * 10.6, 31.5, 6.6, .35, 2.8); g.stroke(); }
+    for (const s of [-1, 1]) { g.strokeStyle = "rgba(96,66,92,.55)"; g.lineWidth = 2; g.beginPath(); g.arc(32 + s * 10.8, 32.5, 7.2, .3, 2.84); g.stroke(); }
     const k = "#a8676c"; l(k, 1.1, [12, 41], [18, 46]); l(k, 1.1, [47, 39], [52, 44]); l(k, 1, [38, 55], [42, 58]); l(k, 1, [21, 20], [24, 25]); } };
 KINDS.mdt_inventor = { coat: "#6a3a34", lap: "#4e2a28", shirt: "#efe6d2", pants: "#4a4038", hair: "#eceae4", h: 1.0, skin: "#e6bd9c", brow: "#dcd8d0" };
 RASGOS.mdt_inventor = { ropa: "traje", tie: "#3f5a4c", manga: "#8a6a4c", capas: [{ color: "#8a6a4c", largo: .42, grosor: .026, cuello: "#7a5a40", solapa: "#7a5a40" }], bigote: "#eceae4", bigoteTam: .9,
-  pelo: { estilo: "entradas", g: .045, alto: .05, ruido: .02 }, cara: { edad: .8, ancho: .93, mandibula: .9, menton: .8, nariz: 1.5, ceja: 2.3, ojo: 1.05 }, cuerpo: { hombros: .98, piernas: 1.02, ancho: 1.02 } };
+  pelo: { estilo: "entradas", g: .055, alto: .07, ruido: .04 }, tipo: "viejo", cara: { ancho: .95, mandibula: .9, gesto: 1.6 }, cuerpo: { piernas: 1.18, ancho: .94, panza: .15 } };
 KINDS.mdt_peg = { coat: "#b79bc6", pants: "#b79bc6", hair: "#a05a3c", h: .95, dress: true, long: true, skin: "#f0c6a8", eye: "#4a6a5a" };
-RASGOS.mdt_peg = { vuelo: .72, faja: "#8f74a4", ruedo: "#a489b4", manga: "#b79bc6", aros: "#f0ece0", calceta: "#e8cdb8", zapato: "#8f74a4", pelo: { estilo: "melena", g: .05, alto: .06 }, cara: { ojo: 1.15, ancho: 1, mandibula: .92, gesto: 2 }, cuerpo: { cadera: 1.1 } };
+RASGOS.mdt_peg = { vuelo: .72, faja: "#8f74a4", ruedo: "#a489b4", manga: "#b79bc6", aros: "#f0ece0", calceta: "#e8cdb8", zapato: "#8f74a4", pelo: { estilo: "melena", g: .05, alto: .06 }, tipo: "mujer", cara: { ancho: 1.05, mandibula: 1.12, gesto: 2.4 }, cuerpo: { ancho: 1.1, cadera: 1.06, piernas: .92 } };
 KINDS.mdt_kim = { coat: "#f0ece6", pants: "#f0ece6", hair: "#dba868", h: .95, dress: true, long: true, skin: "#f2cbb0", eye: "#5a3c28" };
-RASGOS.mdt_kim = { vuelo: 1.12, faja: "#d8d2dc", ruedo: "#dcd6e0", cuelloBlanco: false, zapato: "#e8e2dc", pelo: { estilo: "largo", g: .042, alto: .05 }, cara: { ojo: 1.18, mandibula: .84 } };
+RASGOS.mdt_kim = { vuelo: 1.12, faja: "#d8d2dc", ruedo: "#dcd6e0", cuelloBlanco: false, zapato: "#e8e2dc", pelo: { estilo: "largo", g: .042, alto: .05 }, tipo: "mujer", cara: { ojo: 1.1, mandibula: .9, ancho: .96 }, cuerpo: { ancho: .9, piernas: 1.12, cabeza: .97 } };
 KINDS.mdt_nina = { coat: "#e6c4cc", pants: "#e6c4cc", hair: "#a8683c", h: .64, dress: true, long: true, skin: "#f2c8a8", eye: "#4a3a2c" };
-RASGOS.mdt_nina = { vuelo: .95, cuelloBlanco: "#f6f0ea", ruedo: "#f6f0ea", zapato: "#c87a84", moño: "#c87a84", moñoY: .42, pelo: { estilo: "melena", g: .04 }, cara: { ojo: 1.12, mandibula: .95 } };
-const vecina = (n, coat, hair, extra = {}) => { KINDS["mdt_" + n] = { coat, pants: coat, hair, h: .94, dress: true, long: true, skin: extra.skin || "#efc3a2" }; RASGOS["mdt_" + n] = { vuelo: .95, sinManga: true, faja: extra.faja || "#f0ece0", aros: extra.aros || "#e8c050", pelo: { estilo: "estirado", g: .022, alto: .03 }, cara: { ojo: 1.1, ...(extra.cara || {}) }, cuerpo: extra.cuerpo || {} }; };
-vecina("vecA", "#d98a5a", "#b8482c", { cara: { boca: 1.2 } });
-vecina("vecB", "#8fb8a4", "#e2c478", { cuerpo: { ancho: 1.25, fondo: 1.25, piernas: .85, brazo: 1.25 }, cara: { ancho: 1.12, mandibula: 1.1 } });
-vecina("vecC", "#d8899a", "#4a3430", { faja: "#8a4a5a", cuerpo: { hombros: .82, piernas: 1.02 } });
+RASGOS.mdt_nina = { vuelo: .95, cuelloBlanco: "#f6f0ea", ruedo: "#f6f0ea", zapato: "#c87a84", moño: "#c87a84", moñoY: .42, pelo: { estilo: "melena", g: .04 }, tipo: "nino" };
+const vecina = (n, coat, hair, extra = {}) => { KINDS["mdt_" + n] = { coat, pants: coat, hair, h: .94, dress: true, long: true, skin: extra.skin || "#efc3a2" }; RASGOS["mdt_" + n] = { vuelo: .95, sinManga: true, faja: extra.faja || "#f0ece0", aros: extra.aros || "#e8c050", pelo: { estilo: "estirado", g: .022, alto: .03 }, tipo: "mujer", cara: { ...(extra.cara || {}) }, cuerpo: extra.cuerpo || {} }; };
+vecina("vecA", "#d98a5a", "#b8482c", { cara: { boca: 1.2, ancho: .94, mandibula: .9 }, cuerpo: { ancho: .9, piernas: 1.14 } });
+vecina("vecB", "#8fb8a4", "#e2c478", { cuerpo: { ancho: 1.24, fondo: 1.24, piernas: .82, brazo: 1.25 }, cara: { ancho: 1.1, mandibula: 1.2 } });
+vecina("vecC", "#d8899a", "#4a3430", { faja: "#8a4a5a", cara: { nariz: 1.8 }, cuerpo: { hombros: .95, piernas: 1.0 } });
 
 // ---------- tijeras: cinco hojas largas en abanico. abre = 0 cerradas .. 1 abiertas ----------
 const HOJAS = [[.25, .050, .62, .024], [.47, .030, .20, .030], [.53, .004, .02, .030], [.45, -.024, -.18, .027], [.33, -.046, -.40, .023]];
@@ -58,17 +58,19 @@ function melenaDisparada(hd) {
   [[-.62, .16], [-.28, .10], [.10, .13], [.45, .15], [.74, .17]].forEach(([a, L], i) => { const o = loft(hd, [[-.02, .030, .018], [L * .5, .022, .013], [L, .002, .002]], peloM, { lados: 5 }); o.position.set(Math.sin(a) * .165, .375, Math.cos(a) * .165); o.quaternion.setFromUnitVectors(up, new THREE.Vector3(Math.sin(a) * .35 + (i % 2 ? .25 : -.2), -.9, Math.cos(a) * .32).normalize()); });
 }
 export function edward() {
-  const p = persona("mdt_edward"), d = p.userData, m = mats(), g = p.children[0], H = .88, B = d.ficha.cuerpo;
-  const R = [[.76, .142, .11, .115], [.86, .145, .115, .118], [1.0, .120, .112, .105], [1.17, .151, .128, .118], [1.27, .163, .132, .124], [1.40, .190, .108, .115]];
+  const p = persona("mdt_edward"), d = p.userData, m = mats(), g = p.children[0], B = d.ficha.cuerpo, H = B.hombros, mx = (a, b, u) => a + (b - a) * u;
+  // mismas medidas del torso que usa el motor, para que las correas queden pegadas al cuerpo con cualquier molde
+  const R = [[.76, .165 * B.cadera, .11, .115], [.86, .168 * B.cadera, .115, .118], [1.0, .150 * B.cintura, .112, .105], [1.17, .182 * B.pecho * mx(1, H, .5), .128, .118], [1.27, .202 * B.pecho * mx(1, H, .7), .132, .124], [1.40, .216 * H, .108, .115]];
   const en = y => { let i = 0; while (i < R.length - 2 && y > R[i + 1][0]) i++; const u = (y - R[i][0]) / (R[i + 1][0] - R[i][0]); return [1, 2, 3].map(k => R[i][k] + (R[i + 1][k] - R[i][k]) * u + .008); };
   // correas del traje con hebillas
   [[.80, 0], [.92, .03], [1.02, -.035], [1.12, .035], [1.22, -.03], [1.33, 0]].forEach(([y, x], i) => { const h = i === 1 ? .022 : .014; loft(g, [[y - h, ...en(y - h), 0, 2.5], [y + h, ...en(y + h), 0, 2.5]], m.cuero, { lados: 12 });
     const b = new THREE.Mesh(new THREE.BoxGeometry(.036, .034, .014), m.plata); b.position.set(x, y, en(y)[1] + .003); g.add(b); const c = new THREE.Mesh(new THREE.BoxGeometry(.018, .016, .016), m.negro); c.position.copy(b.position); c.position.z += .001; g.add(c); });
   loft(g, [[1.40, .10, .10, .11], [1.47, .088, .09, .10], [1.55, .078, .08, .088]], m.cuero, { lados: 12, tapaB: false }); // cuello alto
-  for (const q of ["L", "R"]) { for (const y of [-.10, -.19, -.27]) loft(d["arm" + q], [[y - .012, .062 * B.brazo + .005, .067 * B.brazo + .005], [y + .012, .063 * B.brazo + .005, .069 * B.brazo + .005]], m.cuero, { lados: 8 }); for (const y of [-.08, -.17, -.25]) loft(d["codo" + q], [[y - .012, .052, .056], [y + .012, .052, .056]], m.cuero, { lados: 8 });
-    for (const y of [-.12, -.26]) loft(d["pierna" + q], [[y - .014, .080, .086], [y + .014, .082, .088]], m.cuero, { lados: 8 }); }
+  const n = B.brazo, an = B.pierna;
+  for (const q of ["L", "R"]) { for (const y of [-.10, -.19, -.27]) loft(d["arm" + q], [[y * B.brazos - .012, .064 * n + .006, .070 * n + .006], [y * B.brazos + .012, .064 * n + .006, .070 * n + .006]], m.cuero, { lados: 8 }); for (const y of [-.08, -.17, -.25]) loft(d["codo" + q], [[y * B.brazos - .012, .050 * n + .007, .054 * n + .007], [y * B.brazos + .012, .050 * n + .007, .054 * n + .007]], m.cuero, { lados: 8 });
+    for (const y of [-.10, -.26]) loft(d["pierna" + q], [[y * B.piernas - .014, .086 * an + .007, .093 * an + .007], [y * B.piernas + .014, .087 * an + .007, .094 * an + .007]], m.cuero, { lados: 8 }); }
   melenaDisparada(d.head);
-  const a = tijeras(d.manoL, -1), b = tijeras(d.manoR, 1); d.tijeras = (x, v = 0) => { a(x, v); b(x, -v); }; d.tijeraL = a; d.tijeraR = b;
+  const a = tijeras(d.manoL, -1), b = tijeras(d.manoR, 1); d.tijeras = (x, v = 0) => { a(x, v); b(x, -v); }; d.tijeraL = a; d.tijeraR = b; d.manoBase = B.mano;
   return p;
 }
 // peinados exagerados de las vecinas: antes (pelo inflado común) y después (escultura)
