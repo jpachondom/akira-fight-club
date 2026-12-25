@@ -53,7 +53,7 @@ export const TC = 48;
 function cara(P, expr) {
   const t = tex(TC, g => {
     const F = P.cara, px = (c, x, y, w = 1, h = 1) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
-    const piel = P.skin, som = frio(piel, -.16), som2 = frio(piel, -.32), luz = tono(piel, .22), rub = mezcla(piel, "#f0605a", .38), tinta = "#2b1a22";
+    const piel = P.skin, som = frio(piel, -.16), som2 = frio(piel, -.32), luz = tono(piel, .22), rub = mezcla(piel, "#c0605a", .16), tinta = "#2b1a22";
     px(piel, 0, 0, TC, TC);
     // volumen en dos tonos con borde escalonado
     for (let y = 0; y < TC; y++) { const b = 3 + (y > 28 ? (y - 28) * .30 : 0) + (y < 8 ? (8 - y) * .3 : 0); px(som, 0, y, b, 1); px(som, TC - b, y, b, 1); }
@@ -66,24 +66,24 @@ function cara(P, expr) {
     if (F.pecas) for (const s of [-1, 1]) for (const [a, b] of [[9, 28], [12, 29], [10, 31]]) px(som2, 24 + s * a, b);
     if (F.edad > .3) { for (const s of [-1, 1]) { px(som, 24 + s * 8 - 2, 28, 5, 1); if (F.edad > .6) { px(som, 24 + s * 7, 33, 1, 2); px(som, 24 + s * 8, 35, 1, 2); } } if (F.edad > .6) px(som, 18, 13, 12, 1); }
     if (F.pomulos > .9) for (const s of [-1, 1]) for (let i = 0; i < 4; i++) px(som, 24 + s * (15 - i) - 1, 32 + i, 3, 1);
-    // ojos: bloque alto con párpado, iris de color y un brillo
-    const K = F.ojo, ew = K > 1.25 ? 7 : 6, eh = sorp ? 8 : enojo ? 4 : K > 1.25 ? 8 : K > 1.05 ? 7 : 6, ex = Math.round(F.sep * .75), cy = 24;
-    for (const s of [-1, 1]) { const cx = 24 + s * ex, x0 = Math.round(cx - ew / 2), y0 = Math.round(cy - eh / 2), dentro = s < 0 ? x0 + ew - 1 : x0, fuera = s < 0 ? x0 : x0 + ew - 1;
-      if (cerr) { const a = expr === "love" ? 1 : 0; px(tinta, x0 + 1, cy + 1 - a, ew - 2, 1); px(tinta, x0, cy + a, 1, 1); px(tinta, x0 + ew - 1, cy + a, 1, 1); }
-      else { px("#fbf4ea", x0, y0 + 1, ew, eh - 1); px("#d5cfdf", x0, y0 + 1, ew, 1); px(tinta, x0, y0, ew, 1); if (P.fem) { px(tinta, fuera - s * 0 + s, y0, 1, 2); px(tinta, x0, y0 - 1, ew, 1); }
-        const iw = sorp ? 3 : 4, ih = sorp ? 4 : eh - 1, ix = Math.round(cx - iw / 2 + F.mirada - s * .4), iy = sorp ? y0 + 3 : y0 + 1; px(tono(P.eye, -.2), ix, iy, iw, ih); px(mezcla(P.eye, "#c08a60", .3), ix, iy + ih - 2, iw, sorp ? 1 : 2); px("#140c14", ix + 1, iy + 1, iw - 2, max(1, ih - 3)); px("#ffffff", ix, iy, 2, sorp ? 1 : 2);
-        if (enojo) { px(piel, dentro, y0, 1, 1); px(tinta, dentro - (s > 0 ? 0 : 1), y0 + 1, 2, 1); } if (triste) { px(piel, fuera, y0, 1, 1); px(tinta, fuera - (s < 0 ? 0 : 1), y0 + 1, 2, 1); } px(som, x0 + 1, y0 + eh, ew - 2, 1); }
-      // cejas: 2 o 3 tramos escalonados
-      const h = F.ceja > 2.2 ? 3 : F.ceja > 1.1 ? 2 : 1, by = y0 - 3 - h - (sorp ? 2 : 0) + (enojo ? 2 : 0) - (P.fem ? 1 : 0), d = enojo ? 1 : triste ? -1 : 0, in_ = cx - s * 4, mid = cx, out = cx + s * 3;
-      const xs = Math.round(cx) - 4; for (let i = 0; i < 8; i++) { const q = s < 0 ? 7 - i : i, dy = q < 3 ? d : q < 6 ? 0 : (d ? -d : 1); px(P.brow, xs + i, by + dy, 1, q > 5 && !d ? max(1, h - 1) : h); } }
-    // nariz mínima
-    px(som, 22, 32, 4, 1); if (F.nariz > 1.2) { px(som, 21, 31, 1, 1); px(som, 26, 31, 1, 1); }
+    // cuenca y tabique: dan edad y volumen, sin ojos de dibujo animado
+    const K = F.ojo, ew = K > 1.25 ? 7 : 6, eh = sorp ? 5 : enojo ? 3 : K > 1.25 ? 5 : 4, ex = Math.round(F.sep * .72), cy = 24;
+    for (const s of [-1, 1]) { px(som, 24 + s * ex - 4, 20, 8, 2); px(som, 24 + s * 4 - (s > 0 ? 1 : 0), 21, 1, 4); }
+    for (const s of [-1, 1]) { const cx = 24 + s * ex, x0 = Math.round(cx - ew / 2), y0 = cy - (sorp ? 3 : 2), dentro = s < 0 ? x0 + ew - 1 : x0, fuera = s < 0 ? x0 : x0 + ew - 1;
+      if (cerr) { px(som2, x0, cy, ew, 1); px(tinta, x0, cy + 1, ew, 1); }
+      else { px("#ddd3c6", x0, y0 + 1, ew, eh - 1); px(piel, x0, y0 + eh - 1, 1, 1); px(piel, x0 + ew - 1, y0 + eh - 1, 1, 1); px(tinta, x0, y0, ew, 1); if (P.fem) px(tinta, fuera + s, y0, 1, 1);
+        const iw = sorp ? 2 : 3, ix = Math.round(cx - iw / 2 + F.mirada - s * .3), iy = sorp ? y0 + 2 : y0 + 1, ih = sorp ? 2 : eh - 1; px(mezcla(P.eye, "#3a2a22", .35), ix, iy, iw, ih); px("#120c10", ix + (iw > 2 ? 1 : 0), iy, 1, max(1, ih - 1)); px("#b9aea2", ix, iy, 1, 1);
+        if (enojo) px(tinta, dentro - (s > 0 ? 0 : 1), y0 + 1, 2, 1); if (triste) px(tinta, fuera - (s < 0 ? 0 : 1), y0 + 1, 2, 1); px(som2, x0 + 1, y0 + eh, ew - 2, 1); }
+      const h = F.ceja > 1.7 ? 2 : 1, by = y0 - 2 - h - (sorp ? 2 : 0) + (enojo ? 1 : 0), d = enojo ? 1 : triste ? -1 : 0;
+      const xs = Math.round(cx) - 4; for (let i = 0; i < 8; i++) { const q = s < 0 ? 7 - i : i, dy = q < 3 ? d : q < 6 ? 0 : (d ? -d : 1); px(P.brow, xs + i, by + dy, 1, q > 5 ? 1 : h); } }
+    // nariz con costado en sombra
+    px(luz, 23, 25, 2, 5); px(som, 26, 26, 1, 5); px(som2, 21, 32, 2, 1); px(som2, 25, 32, 2, 1); px(som, 23, 32, 2, 1); if (F.nariz > 1.2) { px(som, 20, 31, 1, 1); px(som, 27, 31, 1, 1); }
     // boca
-    const my = 38, bw = Math.round(5 * F.boca), L = P.fem ? P.lip : mezcla(piel, "#7a2a34", .62), abre = (h, dientes, lengua) => { px("#5a1420", 24 - bw, my - 1, bw * 2, h); px("#5a1420", 24 - bw + 1, my - 1 + h, bw * 2 - 2, 1); if (dientes) px("#fff6ea", 24 - bw + 1, my - 1, bw * 2 - 2, 2); if (lengua) px("#d8606a", 24 - bw + 3, my - 1 + h, bw * 2 - 6, 1); };
-    if (sorp) { px("#5a1420", 21, my - 1, 6, 6); px("#5a1420", 22, my - 2, 4, 8); px("#d8606a", 22, my + 4, 4, 1); }
-    else if (expr === "grin") { px("#5a1420", 24 - bw, my - 1, bw * 2, 2); px("#5a1420", 24 - bw + 1, my + 1, bw * 2 - 2, 1); px("#5a1420", 24 - bw + 2, my + 2, bw * 2 - 4, 1); px("#fff6ea", 24 - bw + 1, my - 1, bw * 2 - 2, 2); px(som, 23 - bw, my - 2, 1, 2); px(som, 24 + bw, my - 2, 1, 2); } else if (expr === "habla") abre(3, true, true); else if (expr === "grita") abre(5, true, true);
-    else if (expr === "rabia") { px("#5a1420", 24 - bw, my - 1, bw * 2, 4); px("#fff6ea", 24 - bw + 1, my, bw * 2 - 2, 2); }
-    else { const u = expr === "smile" || expr === "love" || (P.nino && expr === "neutral") ? 1 : triste || enojo ? -1 : 0; px(L, 24 - bw + 1, my, bw * 2 - 2, 1); if (u) { px(L, 24 - bw, my - u, 1, 1); px(L, 23 + bw, my - u, 1, 1); } if (P.fem) px(L, 22, my + 1, 4, 1); else px(som, 22, my + 2, 4, 1); }
+    const my = 38, bw = Math.round(5 * F.boca), L = P.fem ? P.lip : mezcla(piel, "#6a3434", .5), abre = (h, dientes, lengua) => { px("#3c1418", 24 - bw, my - 1, bw * 2, h); px("#3c1418", 24 - bw + 1, my - 1 + h, bw * 2 - 2, 1); if (dientes) px("#d9cfbf", 24 - bw + 1, my - 1, bw * 2 - 2, 2); if (lengua) px("#8e4a48", 24 - bw + 3, my - 1 + h, bw * 2 - 6, 1); };
+    if (sorp) { px("#3c1418", 21, my - 1, 6, 6); px("#3c1418", 22, my - 2, 4, 8); px("#8e4a48", 22, my + 4, 4, 1); }
+    else if (expr === "grin") { px("#3c1418", 24 - bw, my - 1, bw * 2, 2); px("#3c1418", 24 - bw + 1, my + 1, bw * 2 - 2, 1); px("#3c1418", 24 - bw + 2, my + 2, bw * 2 - 4, 1); px("#d9cfbf", 24 - bw + 1, my - 1, bw * 2 - 2, 2); px(som, 23 - bw, my - 2, 1, 2); px(som, 24 + bw, my - 2, 1, 2); } else if (expr === "habla") abre(3, true, true); else if (expr === "grita") abre(5, true, true);
+    else if (expr === "rabia") { px("#3c1418", 24 - bw, my - 1, bw * 2, 4); px("#d9cfbf", 24 - bw + 1, my, bw * 2 - 2, 2); }
+    else { const u = expr === "smile" || expr === "love" ? 1 : triste || enojo ? -1 : 0; px(L, 24 - bw + 1, my, bw * 2 - 2, 1); if (u) { px(L, 24 - bw, my - u, 1, 1); px(L, 23 + bw, my - u, 1, 1); } px(mezcla(L, piel, .5), 24 - bw + 2, my + 1, bw * 2 - 4, 1); px(som, 21, my + 3, 6, 1); }
     if (P.marca) P.marca(g, px);
   });
   t.colorSpace = THREE.NoColorSpace; return t;
@@ -220,7 +220,7 @@ export function persona(kind, base, opciones = {}) {
     a.userData = { codo: c, mano }; return a; };
   const aL = brazo(-1), aR = brazo(1);
   // --- cabeza ---
-  const hd = new THREE.Group(); hd.scale.set(...(P.nino ? [1.2, 1.08, 1.18] : [1.1, 1.04, 1.1])); hd.position.y = headY; g.add(hd); const R = craneo(F);
+  const hd = new THREE.Group(); hd.scale.set(...(P.nino ? [1.1, 1.0, 1.08] : [1, 1, 1])); hd.position.y = headY; g.add(hd); const R = craneo(F);
   const uvC = (p, i, j, fr) => [fr ? max(.03, min(.97, p[0] / .345 + .5)) : (p[0] < 0 ? .03 : .97), max(.02, min(.98, (p[1] + .02) / .46))];
   const G = R.map(r => Array.from({ length: 12 }, (_, j) => punto(r, j / 12 * TAU)));
   hd.add(new THREE.Mesh(malla(G, uvC, { tapaB: true, k: hs, ao: p => p[1] < 0 ? .7 : 1 }), caraM));

@@ -7,7 +7,7 @@ export { THREE, vida, sentar, caminar, loft, PELOS, sombra };
 // Un solo acabado: "videoclub" = 3D de PS1 con mano de pixel art, luminoso. "clasico" queda para comparar con videos viejos.
 // gama: cuánto se aclaran los escenarios (1 = nada). film.brillo (1 por defecto) lo sube o baja por película.
 export const LOOKS = {
-  videoclub: { w: 270, h: 480, suave: false, filtro: 2, niveles: 32, trama: .45, snap: 0, afin: 0, sat: 1.08, gama: .56, gamaP: .76, bandas: 5 },
+  videoclub: { w: 270, h: 480, suave: false, filtro: 2, niveles: 32, trama: .45, snap: 0, afin: 0, sat: .92, gama: .65, gamaP: .86, bandas: 6, cinta: 1 },
   clasico: { w: 320, h: 568, suave: true, filtro: 0, niveles: 0, trama: 0, snap: 0, afin: 0, sat: 1, gama: 1, gamaP: 1, bandas: 0 },
 };
 export const LOOK_BASE = "videoclub";
@@ -57,7 +57,7 @@ void main(){
   if (tx.a < 0.5) discard;
   vec3 lz = vLight;
   #ifdef USE_COLOR
-  if (uBandas > 0.0) { float m = max(max(lz.r, lz.g), max(lz.b, .001)), mm = min(.40 + .64 * m, 1.12), q = floor(mm * uBandas + .5) / uBandas; lz = mix(lz, vec3(dot(lz, vec3(.3, .59, .11))), .35); lz *= mix(mm, q, .75) / max(max(lz.r, lz.g), max(lz.b, .001)); lz += vec3(.0, .012, .05) * (1.0 - min(q, 1.0)); } // sombras por escalones, algo frías
+  if (uBandas > 0.0) { float m = max(max(lz.r, lz.g), max(lz.b, .001)), mm = min(.30 + .72 * m, 1.1), q = floor(mm * uBandas + .5) / uBandas; lz = mix(lz, vec3(dot(lz, vec3(.3, .59, .11))), .35); lz *= mix(mm, q, .35) / max(max(lz.r, lz.g), max(lz.b, .001)); lz += vec3(.0, .012, .05) * (1.0 - min(q, 1.0)); } // sombras por escalones, algo frías
   #endif
   vec3 c = tx.rgb * uColor * lz + tx.rgb * uEmis;
   if (uSepia > 0.0) { float g = dot(c, vec3(.3,.59,.11)); c = mix(c, vec3(g*1.12, g*0.92, g*0.66), uSepia); }

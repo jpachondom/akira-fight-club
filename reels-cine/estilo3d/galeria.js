@@ -2,10 +2,10 @@
 // t=0 cuerpo entero · t=1 tres cuartos · t=2 cara · t=3 perfil · t=4 espalda · t=5 expresiones (grin) · t=6 rabia · t=7 shock
 import { setWorld, persona, mat, TX, KINDS } from "/estilo3d/n64.js";
 export function build(THREE, hook) {
-  const ks = hook === "H1" ? ["andrew", "fletcher"] : hook === "todos" ? Object.keys(KINDS) : hook.split(/[ +,]/), sc = new THREE.Scene(); sc.background = new THREE.Color(0xbfe0e4);
+  const ks = hook === "H1" ? ["andrew", "fletcher"] : hook === "todos" ? Object.keys(KINDS) : hook.split(/[ +,]/), sc = new THREE.Scene(); sc.background = new THREE.Color(0x5f7076);
   const cam = new THREE.PerspectiveCamera(32, 360 / 640, .05, 100), n = ks.length;
   const f = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), mat(0x8890b0, { map: TX.stone, repeat: 10 })); f.rotation.x = -Math.PI / 2; sc.add(f);
-  setWorld({ amb: new THREE.Color(.55, .55, .62), sunDir: [-.5, -.8, -.9], sunCol: new THREE.Color(.95, .88, .75), ptPos: [-2, 2, -1], ptCol: new THREE.Color(.3, .3, .8), ptFall: .1, fogNear: 900, fogFar: 999, fogCol: 0xbfe0e4 });
+  setWorld({ amb: new THREE.Color(.55, .55, .62), sunDir: [-.5, -.8, -.9], sunCol: new THREE.Color(.95, .88, .75), ptPos: [-2, 2, -1], ptCol: new THREE.Color(.3, .3, .8), ptFall: .1, fogNear: 900, fogFar: 999, fogCol: 0x5f7076 });
   const ps = ks.map((k, i) => { const p = persona(k); sc.add(p); p.position.set(0, 0, 0); return p; });
   const C = Math.max(1, n < 2 ? 1 : n < 9 ? 2 : Math.round(Math.sqrt(n * .9))), R = Math.ceil(n / C);
   return { dur: 8, subs: [], titles: [], sfx: [], update(t) {

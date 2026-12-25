@@ -1,6 +1,6 @@
 # Guía gráfica 3D — Videoclub64 (motor v2, 25-12-2026)
 
-Para todos los teasers con figuras 3D. **Meta:** un punto medio entre el 3D de PlayStation 1 y el pixel art, bonito y luminoso, y que el personaje se reconozca en un segundo. Pedido de Jota: "son todos cuadrados, parecen de Roblox o de Minecraft". Nunca más cabezas de cubo.
+Para todos los teasers con figuras 3D. **Meta:** un punto medio entre el 3D de PlayStation 1 y el pixel art, con nostalgia de videoclub de los 90, y que el personaje se reconozca en un segundo. Pedido de Jota: "son todos cuadrados, parecen de Roblox o de Minecraft". Nunca más cabezas de cubo.
 
 ## 1. Reglas
 1. **Silueta primero.** Si el personaje pintado de negro no se reconoce, falta pelo, ropa u objeto.
@@ -13,11 +13,12 @@ Para todos los teasers con figuras 3D. **Meta:** un punto medio entre el 3D de P
 8. **Revisar la ficha antes de animar** (sección 5).
 
 ## 2. Acabado: uno solo
-Se usa siempre `videoclub`: **3D suave de PS1 con mano de pixel art, luminoso**. Jota lo pidió el 25-12-2026: las caras semirrealistas le parecieron "toscas, más de Wii"; los acabados N64, PS1 y vaporwave "todos más o menos iguales"; el vaporwave no le gusta, y "todos los videos son muy oscuros".
+Se usa siempre `videoclub`: **juego de fines de los 90 visto en una tele de tubo, con una cinta arrendada**. Debe hablarle a quien nació entre los 90 y los 2000. Qué ha dicho Jota (25-12-2026): caras semirrealistas = "toscas, de Wii"; ojos grandes con brillo y mejillas rosadas = "demasiado kawaii"; todo claro y saturado = "demasiado iluminado y exagerado"; todo negro = "muy oscuro"; no le gusta el vaporwave.
 
-- **Cara:** pixel art de 48×48, sin degradados. Ojo = bloque alto con párpado, iris y un brillo. Nariz mínima, boca de una línea, máximo 2 tonos de sombra. Nada de arrugas, labios ni barbas fotográficas.
-- **Color:** sombras por escalones y algo frías, nunca negras. Colores limpios, 3 o 4 dominantes por escena.
-- **Luz:** la escena se entiende con el celular a medio brillo. De día por defecto; de noche solo si la historia lo pide, y aun así con fondo azul o cálido visible, nunca negro. Una película alegre se ve alegre.
+- **Cara:** pixel art de 48×48, adulta y sobria. Ojo bajo y ancho con párpado pesado, cuenca y tabique en sombra, boca de una línea. **Nunca** ojos altos, brillos blancos grandes, rubor marcado ni cabezas agrandadas.
+- **Color:** apagado y cálido: madera, crema, petróleo, mostaza, burdeo. Un solo color fuerte por escena (letrero, chaleco, afiche).
+- **Luz:** una fuente reconocible (ampolleta, letrero, ventana, tele) y el resto en penumbra legible. Ni fondo negro ni todo parejo.
+- **Cinta:** el motor agrega color corrido 1 px, grano leve y líneas suaves. No sumar más efectos encima.
 - `brillo` en lo que devuelve `build()`: 1 normal, 1.2 más claro, .8 para terror o suspenso.
 - `--look=clasico --personajes=v1` devuelve el aspecto antiguo, solo para volver a sacar un video viejo.
 
