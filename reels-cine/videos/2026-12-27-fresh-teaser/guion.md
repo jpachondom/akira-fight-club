@@ -1,6 +1,6 @@
 # Fresh (2022): "No subas a ese auto"
 
-Duración: 46,3 s · SIN VOZ, tiempos estimados. Se ajustan al audio de ElevenLabs que suba Jota.
+Duración: 50,0 s, con la voz de David (ElevenLabs v3). Tiempos medidos sobre el audio.
 Ángulo: tres alertas de una cita demasiado perfecta. Pareja y escenarios inventados por Videoclub64 (Vera y Bruno); no recrean escenas de la película.
 
 ## Ganchos
@@ -12,25 +12,44 @@ Duración: 46,3 s · SIN VOZ, tiempos estimados. Se ajustan al audio de ElevenLa
 | H4 | TE INVITA A UNA CASA SIN SEÑAL | Te invita a una casa… sin señal. | G5 invitación con trampa |
 
 ## Guion con tiempos
-| Seg | Voz | Texto en pantalla | Qué se ve |
-|---|---|---|---|
-| 0,1–1,5 | No subas a ese **auto**. | NO SUBAS A ESE AUTO | Bruno invita con la puerta abierta; Vera, de espaldas con su maleta |
-| 1,8–3,2 | No sabes **adónde** va. | | La cámara empuja hacia el auto |
-| 3,5–6,7 | Llevas meses de citas **horribles**, todas por una **aplicación**. | | Perfiles rechazados y una mala cita en un bar |
-| 7,0–8,9 | Y una noche, sin buscarlo, aparece **él**. | | Lavandería nocturna: Bruno le devuelve un calcetín |
-| 9,1–10,9 | Amable. Divertido. **Perfecto**. | | Primer plano de Bruno |
-| 11,2–12,9 | Pero en redes… **no existe**. | NO EXISTE | GIRO: 0 resultados |
-| 13,2–16,7 | De ese miedo nace **Fresh**, la primera película de Mimi Cave. | FRESH (2022) · DISNEY+ | Vera y Bruno en el bar |
-| 17,0–20,2 | Un viaje **sorpresa**. Una casa hermosa… en medio de la **nada**. | | WOW: la cámara sube y aparece la casa del lago |
-| 20,6–23,4 | Esto es **Videoclub64**: joyitas del cine. **Sígueme**. | | El auto avanza por el bosque |
-| 23,8–25,9 | Primera alerta: no te dice **adónde** van. | ALERTA 1 | Dentro del auto |
-| 26,2–28,4 | Segunda: ningún amigo tuyo lo **conoce**. | ALERTA 2 | Chat de amigas |
-| 28,7–31,6 | Tercera: miras el teléfono… y no hay **señal**. | ALERTA 3 | Vera busca señal; Bruno sonríe detrás |
-| 32,0–34,3 | La película empieza como comedia **romántica**. | | Corazones en una tele |
-| 34,6–38,1 | Tanto, que el título aparece pasada la **media hora**. | +30 MINUTOS | La cámara se acerca a la tele |
-| 38,4–39,9 | Y ahí… ya es **tarde**. | | Estática y corte a negro |
-| 40,6–43,3 | ¿Qué hay en esa casa? Eso **no** te lo cuento. | | Vera frente a una puerta cerrada |
-| 43,7–45,4 | Dime: ¿tú te **subirías**? | Videoclub64 | LOOP al primer cuadro |
+| Seg | Voz |
+|---|---|
+| 0,1–1,5 | No subas a ese **auto**. |
+| 1,9–3,2 | No sabes **adónde** va. |
+| 4,3–6,5 | Llevas meses de citas **horribles**, |
+| 6,7–8,0 | todas por una **aplicación**. |
+| 8,3–10,0 | Y una noche, sin buscarlo, |
+| 10,1–11,0 | aparece **él**. |
+| 11,2–11,9 | Amable. |
+| 12,0–12,8 | Divertido. |
+| 12,9–13,7 | **Perfecto**. |
+| 13,9–14,8 | Pero en redes… |
+| 15,1–15,8 | **no existe**. |
+| 16,1–17,8 | De ese miedo nace **Fresh**, |
+| 18,0–19,9 | la primera película de Mimi Cave. |
+| 20,2–21,2 | Un viaje **sorpresa**. |
+| 21,5–22,7 | Una casa hermosa… |
+| 22,9–24,0 | en medio de la **nada**. |
+| 24,3–26,3 | Esto es **Videoclub64**: |
+| 26,5–27,6 | joyitas del cine. |
+| 27,9–28,4 | **Sígueme**. |
+| 28,7–29,6 | Primera alerta: |
+| 29,8–31,2 | no te dice **adónde** van. |
+| 31,5–32,0 | Segunda: |
+| 32,2–34,0 | ningún amigo tuyo lo **conoce**. |
+| 34,3–34,8 | Tercera: |
+| 35,2–36,2 | miras el teléfono… |
+| 36,5–37,3 | y no hay **señal**. |
+| 37,6–39,9 | La película empieza como comedia **romántica**. |
+| 40,1–43,0 | Tanto, que el título aparece pasada la **media hora**. |
+| 43,3–43,8 | Y ahí… |
+| 44,0–44,8 | ya es **tarde**. |
+| 45,1–46,1 | ¿Qué hay en esa casa? |
+| 46,4–47,4 | Eso **no** te lo cuento. |
+| 47,8–48,1 | Dime: |
+| 48,4–49,2 | ¿tú te **subirías**? |
+
+Planos y textos en pantalla: `storyboard.md`.
 
 ## Voz
 Texto con etiquetas para Eleven v3 (voz David): `elevenlabs.md`.

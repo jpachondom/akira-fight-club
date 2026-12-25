@@ -30,6 +30,6 @@ No subas a ese auto 🚗 Fresh (2022) en Disney+ · película recomendada
 
 ## Notas
 - ⚠️ Confirmar Disney+ en la app (Chile y México) el día de publicar.
-- Etiqueta de IA: si la voz de Jota pasa por el cambio de timbre, responder "sí" cuando la red pregunte por contenido sintético.
+- Etiqueta de IA: la voz es sintética (ElevenLabs). Responder "sí" si la red pregunta por contenido generado o alterado.
 - Variable de prueba: gancho G2 (orden) sobre un objeto.
 - Es para adultos: no recomendarla como película familiar.

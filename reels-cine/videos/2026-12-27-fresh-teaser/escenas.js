@@ -1,6 +1,6 @@
 // Videoclub64 · "No subas a ese auto" — recomendación de Fresh (2022) · look N64
 // Personajes y escenarios ORIGINALES de Videoclub64 (Vera, Bruno, la lavandería, la casa del lago): ilustran la premisa, no recrean la película.
-// SIN VOZ: tiempos estimados. Cuando Jota grabe, se ajustan VOZ y los cortes (SH).
+// Voz: David (ElevenLabs v3) · audio/voz_original.mp3 completo, sin cortes. Tiempos MEDIDOS con silencedetect y Whisper.
 import { mat, setWorld, tex, box, persona, vida, sentar, caminar, sombra, KINDS, easeInOut, easeOut, lerp, clamp } from "/estilo3d/n64.js";
 import { RASGOS } from "/estilo3d/rasgos.js";
 import { tablas, tejas, madera, pasto, tierra, piedra, hormigon, tela, alfombra, follaje, papelMural, fachada, ladrillo, cielo, bloque, suelo, cruz } from "/estilo3d/texturas.js";
@@ -19,26 +19,26 @@ const PLATAFORMA = "DISNEY+";
 export const HOOKS = {
   H1: ["NO SUBAS", "A ESE AUTO"], H2: ["¿ADÓNDE", "TE LLEVA?"], H3: ["ÉL NO EXISTE", "EN REDES"], H4: ["TE INVITA A UNA", "CASA SIN SEÑAL"],
 };
+const VOICE = "videos/2026-12-27-fresh-teaser/audio/voz.wav";
 const VOZ = [
-  [0.1, 1.5, "No subas a ese *auto*."],
-  [1.8, 3.2, "No sabes *adónde* va."],
-  [3.5, 6.7, "Llevas meses de citas *horribles*, todas por una *aplicación*."],
-  [7.0, 8.9, "Y una noche, sin buscarlo, aparece *él*."],
-  [9.1, 10.9, "Amable. Divertido. *Perfecto*."],
-  [11.2, 12.9, "Pero en redes… *no existe*."],
-  [13.2, 16.7, "De ese miedo nace *Fresh*, la primera película de Mimi Cave."],
-  [17.0, 20.2, "Un viaje *sorpresa*. Una casa hermosa… en medio de la *nada*."],
-  [20.6, 23.4, "Esto es *Videoclub64*: joyitas del cine. *Sígueme*."],
-  [23.8, 25.9, "Primera alerta: no te dice *adónde* van."],
-  [26.2, 28.4, "Segunda: ningún amigo tuyo lo *conoce*."],
-  [28.7, 31.6, "Tercera: miras el teléfono… y no hay *señal*."],
-  [32.0, 34.3, "La película empieza como comedia *romántica*."],
-  [34.6, 38.1, "Tanto, que el título aparece pasada la *media hora*."],
-  [38.4, 39.9, "Y ahí… ya es *tarde*."],
-  [40.6, 43.3, "¿Qué hay en esa casa? Eso *no* te lo cuento."],
-  [43.7, 45.4, "Dime: ¿tú te *subirías*?"],
+  [0.05, 1.5, "No subas a ese *auto*."], [1.85, 3.25, "No sabes *adónde* va."],
+  [4.35, 6.46, "Llevas meses de citas *horribles*,"], [6.66, 8.02, "todas por una *aplicación*."],
+  [8.33, 9.97, "Y una noche, sin buscarlo,"], [10.12, 10.96, "aparece *él*."],
+  [11.23, 11.88, "Amable."], [12.04, 12.77, "Divertido."], [12.94, 13.72, "*Perfecto*."],
+  [13.94, 14.84, "Pero en redes…"], [15.06, 15.83, "*no existe*."],
+  [16.15, 17.8, "De ese miedo nace *Fresh*,"], [18.0, 19.87, "la primera película de Mimi Cave."],
+  [20.17, 21.21, "Un viaje *sorpresa*."], [21.5, 22.67, "Una casa hermosa…"], [22.9, 23.99, "en medio de la *nada*."],
+  [24.31, 26.33, "Esto es *Videoclub64*:"], [26.53, 27.63, "joyitas del cine."], [27.91, 28.38, "*Sígueme*."],
+  [28.73, 29.58, "Primera alerta:"], [29.82, 31.19, "no te dice *adónde* van."],
+  [31.48, 32.02, "Segunda:"], [32.22, 34.0, "ningún amigo tuyo lo *conoce*."],
+  [34.3, 34.8, "Tercera:"], [35.17, 36.25, "miras el teléfono…"], [36.52, 37.26, "y no hay *señal*."],
+  [37.62, 39.91, "La película empieza como comedia *romántica*."],
+  [40.11, 43.03, "Tanto, que el título aparece pasada la *media hora*."],
+  [43.29, 43.8, "Y ahí…"], [43.98, 44.81, "ya es *tarde*."],
+  [45.12, 46.09, "¿Qué hay en esa casa?"], [46.42, 47.44, "Eso *no* te lo cuento."],
+  [47.76, 48.12, "Dime:"], [48.4, 49.2, "¿tú te *subirías*?"],
 ];
-const PL = 45.5, DUR = 46.3;
+const PL = 49.25, DUR = 50.0;
 
 export function build(THREE, hook = "H1") {
   const cam = new THREE.PerspectiveCamera(50, 320 / 568, .05, 400);
@@ -103,10 +103,10 @@ export function build(THREE, hook = "H1") {
   { bloque(fon, 9, 7, .2, T(papelMural("#8a6a70", "#7a5a64", "#c88a6a")), 0, 0, -3, 1.4); for (let i = 0; i < 6; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.16, 8, 6), glow(0xffcf88)); b.position.set(-1.9 + i * .75, 1.5 + (i % 2) * .2, -2.7); fon.add(b); } }
   const tel = new THREE.Group(); fon.add(tel); box(tel, 1.12, 2.06, .1, mat(0x33363e), 0, 0, 0); box(tel, 1.16, 1.9, .07, mat(0x6a6e78), 0, 0, 0);
   const pant = new THREE.Mesh(new THREE.PlaneGeometry(1.02, 1.93), new THREE.MeshBasicMaterial({ map: panT, toneMapped: false })); pant.position.z = .056; tel.add(pant);
-  { const piel = mat(0xdca886, { vc: true }), man = mat(0xffffff, { map: tela("#3f7a6c"), vc: true });
+  { const piel = mat(0xe6c2a8, { vc: true }), man = mat(0xffffff, { map: tela("#3f7a6c"), vc: true });
     const mano = new THREE.Group(); tel.add(mano); mano.position.set(.1, -1.25, -.16); loft(mano, [[-.5, .2, .15], [-.1, .3, .15], [.4, .38, .14], [.7, .3, .1]], piel, { lados: 8 }); loft(mano, [[-1.6, .36, .28], [-.4, .3, .24]], man, { lados: 8 });
     for (let i = 0; i < 4; i++) { const d = loft(mano, [[0, .075, .075], [.2, .07, .07], [.34, .03, .03]], piel); d.position.set(-.5, .55 + i * .19, .1); d.rotation.set(0, 0, -1.25); } }
-  const pulgar = loft(tel, [[-.5, .17, .13], [0, .115, .09], [.3, .1, .08], [.5, .1, .07], [.62, .075, .055], [.68, .03, .03]], mat(0xdca886, { vc: true }), { lados: 8 }); 
+  const pulgar = loft(tel, [[-.5, .17, .13], [0, .115, .09], [.3, .1, .08], [.5, .1, .07], [.62, .075, .055], [.68, .03, .03]], mat(0xe6c2a8, { vc: true }), { lados: 8 }); 
   const letra = (s, x, y, px, c = "#fff", al = "center") => { pg.fillStyle = c; pg.font = `900 ${px}px Titular, sans-serif`; pg.textAlign = al; pg.fillText(s, x, y, 166); };
   const barra = (sin = false) => { letra("21:40", 26, 16, 11, "#fff"); for (let i = 0; i < 4; i++) { pg.fillStyle = sin ? "rgba(255,255,255,.3)" : "#fff"; pg.fillRect(138 + i * 7, 16 - (i + 1) * 3, 5, (i + 1) * 3); } };
   const FICHAS = [["#d88a5a", "RULO, 34", "“Mido 1,90”", 0], ["#6a9a8a", "GINO, 29", "“Busco musa”", 1], ["#b06a8a", "TITO, 41", "“Vivo con mamá”", 2], ["#7a7ab0", "KIKE, 33", "“¿Tienes auto?”", 3]];
@@ -114,11 +114,11 @@ export function build(THREE, hook = "H1") {
     pg.fillStyle = ["#e8b890", "#c98f68", "#efd0b0", "#a8744e"][k]; pg.beginPath(); pg.ellipse(0, -44, 34, 42, 0, 0, 7); pg.fill(); pg.fillRect(-14, -10, 28, 30); pg.fillStyle = ["#3a2a1c", "#c86a2a", "#888", "#1a1410"][k]; pg.beginPath(); pg.ellipse(0, -76, 37, 18, 0, 0, 7); pg.fill(); pg.fillRect(-18, -34, 36, k % 2 ? 9 : 4); pg.fillStyle = "#1c1c22"; if (k === 1 || k === 3) { pg.fillRect(-28, -58, 24, 13); pg.fillRect(4, -58, 24, 13); pg.fillRect(-6, -55, 12, 4); } else { pg.fillRect(-18, -54, 8, 7); pg.fillRect(10, -54, 8, 7); } pg.fillStyle = "#8a3a30"; pg.fillRect(-10, -20, 20, 4);
     letra(n, 0, 52, 19, "#2a2430"); letra(f, 0, 68, 13, "#7a6a70"); if (dx < -14) { pg.strokeStyle = "#e04a3a"; pg.lineWidth = 6; pg.strokeRect(-58, -108, 62, 32); letra("NO", -27, -84, 24, "#e04a3a"); } pg.restore(); };
   const PANT = {
-    citas(lt) { pg.fillStyle = "#e8785a"; pg.fillRect(0, 0, 180, 340); barra(); const v = lt / .52, i = Math.floor(v), u = v - i; ficha(i + 1, 0); ficha(i, -easeInOut(clamp((u - .3) / .6)) * 210); pg.fillStyle = "#fff"; for (const x of [52, 128]) { pg.beginPath(); pg.arc(x, 306, 20, 0, 7); pg.fill(); } letra("×", 52, 316, 32, "#e04a3a"); letra("♥", 128, 314, 24, "#4aa87a"); return u; },
+    citas(lt) { pg.fillStyle = "#e8785a"; pg.fillRect(0, 0, 180, 340); barra(); const v = lt / .7, i = Math.floor(v), u = v - i; ficha(i + 1, 0); ficha(i, -easeInOut(clamp((u - .3) / .6)) * 210); pg.fillStyle = "#fff"; for (const x of [52, 128]) { pg.beginPath(); pg.arc(x, 306, 20, 0, 7); pg.fill(); } letra("×", 52, 316, 32, "#e04a3a"); letra("♥", 128, 314, 24, "#4aa87a"); return u; },
     buscar(lt) { pg.fillStyle = "#f4efe6"; pg.fillRect(0, 0, 180, 340); pg.fillStyle = "#3a5a7a"; pg.fillRect(0, 0, 180, 126); barra(); pg.fillStyle = "#fff"; pg.fillRect(12, 86, 156, 32); letra("bruno".slice(0, Math.floor(lt * 14)) + (lt * 4 % 1 < .5 ? "|" : ""), 22, 109, 19, "#2a2a34", "left");
-      if (lt < .55) letra("Buscando…", 90, 290, 18, "#8a8a90"); else { pg.fillStyle = "#d4cdc0"; pg.beginPath(); pg.arc(90, 164, 26, 0, 7); pg.fill(); pg.beginPath(); pg.arc(90, 236, 44, Math.PI, 0); pg.fill(); letra("?", 90, 177, 36, "#f4efe6"); letra("0", 90, 296, 46, "#d0402e"); letra("RESULTADOS", 90, 322, 21, "#d0402e"); } },
-    chat(lt) { pg.fillStyle = "#dfe8dc"; pg.fillRect(0, 0, 180, 340); pg.fillStyle = "#3f7a6c"; pg.fillRect(0, 0, 180, 82); barra(); const YY = [90, 130, 170, 258, 298], G = [[.0, "Me voy con Bruno", 1], [.55, "¿Qué Bruno?", 0], [1.0, "¿Alguien lo conoce?", 0], [1.45, "Yo no", 0], [1.75, "Yo tampoco", 0]]; G.forEach(([a, s, mio], i) => { if (lt < a) return; const k = easeOut(clamp((lt - a) / .15)); pg.fillStyle = mio ? "#a8dcb4" : "#ffffff"; const w = s.length * 8.2 + 18, x = mio ? 172 - w : 8; pg.fillRect(x, YY[i] + (1 - k) * 12, w, 34); letra(s, x + 9, YY[i] + 22 + (1 - k) * 12, 14, "#24302c", "left"); }); },
-    senal(lt) { pg.fillStyle = "#34445c"; pg.fillRect(0, 0, 180, 340); barra(true); for (let i = 0; i < 4; i++) { pg.fillStyle = "#6a7c98"; pg.fillRect(40 + i * 27, 190 - (i + 1) * 21, 20, (i + 1) * 21); } if (lt > .15) { pg.strokeStyle = "#ff5a44"; pg.lineWidth = 11; pg.beginPath(); pg.moveTo(38, 98); pg.lineTo(148, 200); pg.stroke(); } letra("SIN SEÑAL", 90, 296, 32); },
+      if (lt < 1.2) letra("Buscando…", 90, 290, 18, "#8a8a90"); else { pg.fillStyle = "#d4cdc0"; pg.beginPath(); pg.arc(90, 164, 26, 0, 7); pg.fill(); pg.beginPath(); pg.arc(90, 236, 44, Math.PI, 0); pg.fill(); letra("?", 90, 177, 36, "#f4efe6"); letra("0", 90, 296, 46, "#d0402e"); letra("RESULTADOS", 90, 322, 21, "#d0402e"); } },
+    chat(lt) { pg.fillStyle = "#dfe8dc"; pg.fillRect(0, 0, 180, 340); pg.fillStyle = "#3f7a6c"; pg.fillRect(0, 0, 180, 82); barra(); const YY = [90, 130, 170, 258, 298], G = [[.0, "Me voy con Bruno", 1], [.67, "¿Qué Bruno?", 0], [1.17, "¿Alguien lo conoce?", 0], [1.67, "Yo no", 0], [2.02, "Yo tampoco", 0]]; G.forEach(([a, s, mio], i) => { if (lt < a) return; const k = easeOut(clamp((lt - a) / .15)); pg.fillStyle = mio ? "#a8dcb4" : "#ffffff"; const w = s.length * 8.2 + 18, x = mio ? 172 - w : 8; pg.fillRect(x, YY[i] + (1 - k) * 12, w, 34); letra(s, x + 9, YY[i] + 22 + (1 - k) * 12, 14, "#24302c", "left"); }); },
+    senal(lt) { pg.fillStyle = "#34445c"; pg.fillRect(0, 0, 180, 340); barra(true); for (let i = 0; i < 4; i++) { pg.fillStyle = "#6a7c98"; pg.fillRect(40 + i * 27, 190 - (i + 1) * 21, 20, (i + 1) * 21); } if (lt > .6) { pg.strokeStyle = "#ff5a44"; pg.lineWidth = 11; pg.beginPath(); pg.moveTo(38, 98); pg.lineTo(148, 200); pg.stroke(); } letra("SIN SEÑAL", 90, 296, 32); },
   };
   const sTel = (modo, lt, dur) => { setWorld({ amb: 0xa89aa0, sunDir: [-.3, -.8, -.8], sunCol: 0xe8c8a8, ptPos: [1, 1, 2], ptCol: 0x504038, ptFall: .2, fogNear: 10, fogFar: 30, fogCol: 0x54424c }); const u = PANT[modo](lt) || 0; panT.needsUpdate = true; const k = lt / dur;
     pulgar.visible = modo === "citas"; pulgar.position.set(.74 - Math.sin(clamp((u - .2) / .7) * Math.PI) * .42, -.95, .16); pulgar.rotation.z = .55; tel.position.set(0, .16 + Math.sin(lt * 1.7) * .015, 0); tel.rotation.set(-.06, lerp(.22, -.08, k), .03); toma([0, .1, lerp(3.35, 2.75, k)], [0, -.02, 0], 50); return fon; };
@@ -145,11 +145,11 @@ export function build(THREE, hook = "H1") {
   const media = new THREE.Group(); brL.userData.manoR.add(media); box(media, .08, .24, .05, mat(0xe05a48), 0, -.1, .05); box(media, .08, .07, .16, mat(0xe05a48), 0, -.2, .1);
   const sLav = (lt, dur, cerca) => { LUZ.lav(); const k = lt / dur; lav.userData.tamb.forEach((r, i) => r.rotation.z = -lt * (3 + i % 3)); cero(veL); cero(brL); canasto.position.set(-.33, .86, .42); veL.userData.armL.rotation.x = veL.userData.armR.rotation.x = -.62; veL.userData.codoL.rotation.x = veL.userData.codoR.rotation.x = -.75; brL.userData.armR.rotation.x = -.9; brL.userData.codoR.rotation.x = -.8;
     const h = brL.userData.head; if (!cerca) { brL.position.x = lerp(1.7, .5, easeOut(lt / 1.1)); if (lt < 1) caminar(brL, lt, 8, .35); else { brL.userData.piernaL.rotation.x = brL.userData.piernaR.rotation.x = brL.userData.rodillaL.rotation.x = brL.userData.rodillaR.rotation.x = 0; } brL.userData.armR.rotation.x = -.9; veL.userData.head.rotation.y = lerp(-.2, .35, easeInOut((lt - .4) / .5)); vida(brL, lt, { expr: "smile" }); vida(veL, lt, { expr: lt > 1 ? "smile" : "neutral", fase: 2 }); toma(V([-.1, 1.5, 4.0], [.05, 1.45, 3.3], k), [.05, 1.12, -.3], 50); }
-    else { brL.position.x = .5; const e = lt < .62 ? "smile" : lt < 1.25 ? "grin" : "smile"; brL.userData.armR.rotation.x = -.55; h.rotation.set(0, .2, lt > .62 && lt < 1.25 ? .12 : 0); vida(brL, lt, { expr: e }); const w = new THREE.Vector3(); h.getWorldPosition(w); veL.visible = false; canasto.visible = false; toma([w.x - .28, w.y + .16, w.z + lerp(2.25, 1.8, k)], [w.x, w.y + .1, w.z], 44); return lav; } veL.visible = canasto.visible = true; return lav; };
+    else { brL.position.x = .5; const e = lt < .95 ? "smile" : lt < 1.8 ? "grin" : "smile"; brL.userData.armR.rotation.x = -.55; h.rotation.set(0, .2, lt > .95 && lt < 1.8 ? .12 : 0); vida(brL, lt, { expr: e }); const w = new THREE.Vector3(); h.getWorldPosition(w); veL.visible = false; canasto.visible = false; toma([w.x - .28, w.y + .16, w.z + lerp(2.25, 1.8, k)], [w.x, w.y + .1, w.z], 44); return lav; } veL.visible = canasto.visible = true; return lav; };
 
   // ================= 5. BOSQUE, CAMINO Y CASA DEL LAGO (casa triangular de tablas y piedra) =================
   const bos = esc(cieloTarde); { suelo(bos, 160, 160, M.hierba, 0, 0, 0, 3); suelo(bos, 3.4, 90, M.tierra, 0, .02, 22, 2.4); const agua = suelo(bos, 46, 24, mat(0x7a98b4, { map: tex(64, g => { g.fillStyle = "#c8b0b8"; g.fillRect(0, 0, 64, 64); for (let i = 0; i < 50; i++) { g.fillStyle = i % 2 ? "#e8c4a8" : "#8a90b0"; g.fillRect(R(i, 60), R(i + 50, 64), 12, 1); } }) }), 0, .03, -44, 6); agua.name = "agua";
-    let n = 0; for (let i = 0; i < 420; i++) { const x = R(i, 90) - 45, z = R(i + 400, 100) - 32; if (Math.abs(x) < 3.4 || (Math.abs(x) < 7.5 && z < -8 && z > -34)) continue; arbol(bos, n++, x, z, 4.5 + R(i + 900, 4)); } }
+    let n = 0; for (let i = 0; i < 420; i++) { const x = R(i, 90) - 45, z = R(i + 400, 100) - 32; if (Math.abs(x) < 3.4 || (x > 1 && x < 9.5 && z > 13 && z < 32) || (Math.abs(x) < 7.5 && z < -8 && z > -34)) continue; arbol(bos, n++, x, z, 4.5 + R(i + 900, 4)); } }
   function casa(p) { const c = new THREE.Group(); p.add(c); const luz = T(tex(64, g => { const d = g.createLinearGradient(0, 0, 0, 64); d.addColorStop(0, "#ffe0a0"); d.addColorStop(1, "#e89a50"); g.fillStyle = d; g.fillRect(0, 0, 64, 64); g.fillStyle = "rgba(120,60,30,.45)"; g.fillRect(8, 40, 22, 24); g.fillRect(42, 30, 5, 34); g.fillRect(38, 26, 13, 7); }), { emis: 0xb08a58 });
     bloque(c, 9.4, .8, 8.6, M.piedra, 0, .4, 0, 1.6); const tri = (w, h, d, m, y, z) => { const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(0, h); const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }), q = new THREE.Mesh(g, m); q.position.set(0, y, z); c.add(q); return q; };
     tri(7.4, 7.2, 6.6, T(tablas("#a87a50", 5), { repeat: .5 }), .8, -3.6);
@@ -161,6 +161,7 @@ export function build(THREE, hook = "H1") {
   const humo = []; for (let i = 0; i < 6; i++) { const h = new THREE.Mesh(new THREE.SphereGeometry(.5, 7, 5), mat(0xe8d8d4)); bos.add(h); humo.push(h); }
   const sBos = (lt, dur, modo) => { setWorld({ amb: 0x9a98ac, sunDir: [.5, -.6, -.6], sunCol: 0xffd0a0, ptPos: [0, 3, -13], ptCol: 0x5a4028, ptFall: .02, fogNear: 28, fogFar: 95, fogCol: 0xd0a49c }); const k = lt / dur; humo.forEach((h, i) => { const a = (lt * .22 + i / 6) % 1; h.position.set(2.9 + a * 1.6, 8.6 + a * 4, -21.8); h.scale.setScalar(.4 + a); });
     if (modo === "wow") { const e = easeInOut(k); autoB.position.set(0, .0, lerp(9, -3, k)); autoB.rotation.y = Math.PI; toma(V([1.2, 1.6, 15], [0, 10.5, 13], e), V([0, 1.2, 2], [0, 3.6, -20], e), 56); }
+    else if (modo === "lado") { const z = 33 - lt * 4.2; autoB.position.set(0, Math.sin(lt * 17) * .012, z); autoB.rotation.y = Math.PI; toma([5.0, 1.5, lerp(21, 19, k)], [0, 1.1, z - .2], 46); }
     else { const z = 48 - lt * 5; autoB.position.set(0, Math.sin(lt * 17) * .012, z); autoB.rotation.y = Math.PI + Math.sin(lt * 1.5) * .03; toma([lerp(2.7, 1.7, k), lerp(1.5, 1.9, k), z - lerp(6.6, 5.4, k)], [0, .85, z - .4], 50); } return bos; };
 
   // ================= 6. DENTRO DEL AUTO (vista desde el capó) =================
@@ -193,44 +194,44 @@ export function build(THREE, hook = "H1") {
 
   // ---------- montaje ----------
   const SH = [
-    [0, 3.4, (l, d, t) => sCalle(l / d, t)],
-    [3.4, 5.2, (l, d) => sTel("citas", l, d)], [5.2, 7.0, (l, d) => sBar(l, d, false)],
-    [7.0, 9.05, (l, d) => sLav(l, d, false)], [9.05, 11.15, (l, d) => sLav(l, d, true)],
-    [11.15, 13.15, (l, d) => sTel("buscar", l, d)],
-    [13.15, 15.1, (l, d) => sBar(l, d, true, false)], [15.1, 16.95, (l, d) => sBar(l + 1.3, d + 1.3, true, true)],
-    [16.95, 20.5, (l, d) => sBos(l, d, "wow")], [20.5, 23.65, (l, d) => sBos(l, d, "camino")],
-    [23.65, 26.1, (l, d) => sInt(l, d)], [26.1, 28.6, (l, d) => sTel("chat", l, d)],
-    [28.6, 30.4, (l, d) => sSala(l, d)], [30.4, 31.85, (l, d) => sTel("senal", l, d)],
-    [31.85, 34.5, (l, d, t) => sTv(l, d, "amor", t)], [34.5, 38.3, (l, d, t) => sTv(l, d, "reloj", t)], [38.3, 40.5, (l, d, t) => sTv(l, d, "ruido", t)],
-    [40.5, 43.5, (l, d) => sPas(l, d)],
-    [43.5, DUR + 1, (l, d, t) => sCalle(clamp(1 - l / (DUR - 43.5)), Math.abs(t - DUR))],
+    [0, 3.65, (l, d, t) => sCalle(l / d, t)],
+    [3.65, 6.55, (l, d) => sTel("citas", l, d)], [6.55, 8.15, (l, d) => sBar(l, d, false)],
+    [8.15, 11.08, (l, d) => sLav(l, d, false)], [11.08, 13.82, (l, d) => sLav(l, d, true)],
+    [13.82, 16.0, (l, d) => sTel("buscar", l, d)],
+    [16.0, 17.9, (l, d) => sBar(l, d, true, false)], [17.9, 20.05, (l, d) => sBar(l + 1.3, d + 1.3, true, true)],
+    [20.05, 24.15, (l, d) => sBos(l, d, "wow")], [24.15, 26.42, (l, d) => sBos(l, d, "camino")], [26.42, 28.55, (l, d) => sBos(l, d, "lado")],
+    [28.55, 31.33, (l, d) => sInt(l, d)], [31.33, 34.15, (l, d) => sTel("chat", l, d)],
+    [34.15, 35.95, (l, d) => sSala(l, d)], [35.95, 37.45, (l, d) => sTel("senal", l, d)],
+    [37.45, 40.0, (l, d, t) => sTv(l, d, "amor", t)], [40.0, 43.18, (l, d, t) => sTv(l, d, "reloj", t)], [43.18, 45.1, (l, d, t) => sTv(l, d, "ruido", t)],
+    [45.1, 47.6, (l, d) => sPas(l, d)],
+    [47.6, DUR + 1, (l, d, t) => sCalle(clamp(1 - l / (DUR - 47.6)), Math.abs(t - DUR))],
   ];
   const TITLES = [
     { t0: -1, t1: 3.1, lines: HOOKS[hook] || HOOKS.H1, size: 132 },
-    { t0: 11.75, t1: 13.1, lines: ["NO EXISTE"], accent: true, size: 120 },
-    { t0: 13.4, t1: 16.8, lines: [], sello: `FRESH (2022) · ${PLATAFORMA}` },
-    { t0: 23.85, t1: 26.0, lines: ["ALERTA 1"], size: 96 }, { t0: 26.2, t1: 28.5, lines: ["ALERTA 2"], size: 96 }, { t0: 28.7, t1: 31.75, lines: ["ALERTA 3"], size: 96 },
-    { t0: 35.9, t1: 38.2, lines: ["+30 MINUTOS"], accent: true, size: 116 },
+    { t0: 15.06, t1: 15.98, lines: ["NO EXISTE"], accent: true, size: 120 },
+    { t0: 16.3, t1: 20.0, lines: [], sello: `FRESH (2022) · ${PLATAFORMA}` },
+    { t0: 28.73, t1: 31.28, lines: ["ALERTA 1"], size: 96 }, { t0: 31.48, t1: 34.1, lines: ["ALERTA 2"], size: 96 }, { t0: 34.3, t1: 37.4, lines: ["ALERTA 3"], size: 96 },
+    { t0: 41.5, t1: 43.12, lines: ["+30 MINUTOS"], accent: true, size: 116 },
     { t0: PL, t1: DUR + 1, lines: [], sello: "Videoclub64" },
   ];
-  const ZOOM = [1.05, 8.4, 11.8, 18.9, 25.2, 31.2, 37.3, 42.0, 44.9];
+  const ZOOM = [1.05, 10.5, 15.1, 20.7, 30.4, 33.5, 36.85, 42.35, 46.6, 48.65];
   const zoomAt = t => { let z = 1; for (const x of ZOOM) { const d = t - x; if (d >= 0 && d < .75) z = Math.max(z, 1 + .1 * (d < .12 ? easeOut(d / .12) : 1 - easeInOut((d - .12) / .63))); } return z; };
   const SFX = [
-    [0, "impact"], [0, "wind"], [.35, "door"], [1.05, "pop"], [3.35, "whoosh"], ...[3.7, 4.22, 4.74].map(x => [x, "page"]), [5.15, "whoosh"], [5.2, "party"],
-    [6.95, "whoosh"], [7.0, "hum"], [7.1, "steps"], [8.4, "chime"], [9.05, "pop"], [9.7, "pop"], [10.35, "chime"], [10.3, "riser"], [11.2, "type"], [11.75, "impact"], [12.0, "heart"],
-    [13.1, "whoosh"], [13.2, "pad"], [13.4, "pop"], [16.4, "riser"], [16.95, "impact"], [17, "wind"], [17.0, "pad"], [20.45, "whoosh"], [20.5, "wind"], [23.0, "pad"],
-    [23.6, "whoosh"], [23.85, "impact"], [26.05, "whoosh"], [26.2, "impact"], [26.65, "pop"], [27.1, "pop"], [27.55, "pop"], [27.85, "pop"], [28.55, "whoosh"], [28.7, "impact"], [28.8, "crickets"], [30.4, "beep"], [31.2, "heart"],
-    [31.8, "whoosh"], [31.9, "cajita"], [35.9, "tick"], [36.3, "tick"], [36.7, "tick"], [37.1, "tick"], [37.3, "riser"], [38.3, "impact"], [38.35, "hiss"], [38.4, "drone"], [39.2, "heart"],
-    [40.55, "creak"], [40.9, "steps"], [42.0, "heart"], [42.7, "heart"], [43.45, "whoosh"], [43.5, "wind"], [44.9, "pop"], [PL, "tick"],
+    [0, "impact"], [0, "wind"], [.35, "door"], [1.05, "pop"], [3.6, "whoosh"], ...[4.0, 4.7, 5.4, 6.1].map(x => [x, "page"]), [6.5, "whoosh"], [6.55, "party"],
+    [8.1, "whoosh"], [8.15, "hum"], [8.3, "steps"], [10.5, "chime"], [11.05, "pop"], [12.04, "pop"], [12.94, "chime"], [13.9, "riser"], [13.95, "type"], [15.06, "impact"], [15.3, "heart"],
+    [15.95, "whoosh"], [16.0, "pad"], [16.3, "pop"], [19.4, "riser"], [20.05, "impact"], [20.05, "wind"], [20.1, "pad"], [24.1, "whoosh"], [24.2, "wind"], [26.4, "whoosh"], [26.5, "pad"],
+    [28.5, "whoosh"], [28.73, "impact"], [31.28, "whoosh"], [31.48, "impact"], [32.0, "pop"], [32.5, "pop"], [33.0, "pop"], [33.35, "pop"], [34.1, "whoosh"], [34.3, "impact"], [34.3, "crickets"], [36.55, "beep"], [36.9, "heart"],
+    [37.4, "whoosh"], [37.45, "cajita"], [41.5, "tick"], [41.9, "tick"], [42.3, "tick"], [42.7, "tick"], [42.2, "riser"], [43.18, "impact"], [43.2, "hiss"], [43.3, "drone"], [44.1, "heart"],
+    [45.1, "creak"], [45.4, "steps"], [46.5, "heart"], [47.1, "heart"], [47.55, "whoosh"], [47.6, "wind"], [48.65, "pop"], [PL, "tick"],
   ];
   return {
-    dur: DUR, watermark: "Videoclub64", subStyle: { y: 1130, size: 92, maxWords: 3 }, titles: TITLES,
+    dur: DUR, voice: VOICE, watermark: "Videoclub64", subStyle: { y: 1130, size: 92, maxWords: 3 }, titles: TITLES,
     subs: VOZ.map(([a, b, s], i) => [a - .05, Math.min(b + .15, i < VOZ.length - 1 ? VOZ[i + 1][0] - .02 : b + .1), s]),
     sfx: SFX,
     update(t) {
       const s = SH.find(([a, b]) => t >= a && t < b) || SH[SH.length - 1];
       const scene = s[2](t - s[0], s[1] - s[0], t);
-      return { scene, camera: cam, dark: t >= 40.0 && t < 40.5 ? 1 : 0, flash: Math.max(0, 1 - Math.abs(t - 11.75) * 7) * .3, zoom: zoomAt(t) };
+      return { scene, camera: cam, dark: t >= 44.83 && t < 45.1 ? 1 : 0, flash: Math.max(0, 1 - Math.abs(t - 15.06) * 7) * .3, zoom: zoomAt(t) };
     },
   };
 }
