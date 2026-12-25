@@ -1,4 +1,4 @@
-// Demostración del motor v2 (12 s): node estilo3d/render.mjs estilo3d/demo.js /ruta/demo.mp4 H1 --look=ps1|n64|vapor
+// Demostración del motor v2 (12 s): node estilo3d/render.mjs estilo3d/demo.js /ruta/demo.mp4 H1
 import { THREE, mat, setWorld, persona, vida, caminar, sombra, easeInOut, easeOut, prog, lerp, box, TX } from "/estilo3d/n64.js";
 import { baldosas, pared, estante, neon, tele, mostrador, afiche } from "/estilo3d/escenarios.js";
 export function build() {
