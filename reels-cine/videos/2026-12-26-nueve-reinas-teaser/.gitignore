@@ -1,4 +1,3 @@
-render/
-audio/*.wav
-audio/*.mp3
-audio/*.m4a
+render/*
+!render/principal.mp4
+audio/voz.wav

@@ -2,7 +2,7 @@
 Uso: python3 musica.py musica.wav"""
 import sys, wave
 import numpy as np
-SR = 48000; DUR = 48.4; BPM = 104; B = 60 / BPM
+SR = 48000; DUR = 49.6; BPM = 104; B = 60 / BPM
 rng = np.random.default_rng(9); out = np.zeros(int((DUR + 3) * SR))
 f = lambda m: 440 * 2 ** ((m - 69) / 12)
 def pon(t, s, g=1.0):
@@ -45,15 +45,16 @@ def groove(a, b, mel=False, suave=False):
 def tictac(a, b, notas, paso, g=.16):
     t, k = a, 0
     while t < b - .02: pon(t, pizz(notas[k % len(notas)]), g); t += paso; k += 1
-tictac(0, 7.6, [57, 64, 60, 64, 56, 64, 59, 64], B / 2); pon(0, golpe(), .3); pon(0, fuelle((45, 52), 3.0), .10); pon(3.1, fuelle((41, 53), 2.0), .10); pon(5.2, fuelle((40, 56, 59), 2.4), .12)
-tictac(7.7, 9.9, [57, 60, 64, 68], B / 4, .13); pon(7.7, fuelle((56, 59, 62, 65), 2.2), .12)
-pon(10.2, golpe(), .55); pon(10.2, fuelle((45, 57, 60, 63), 2.2), .17)
-groove(12.5, 19.3)
-pon(19.4, fuelle((57, 60, 63, 66), 1.05), .13); pon(20.45, golpe(), .6); pon(20.45, fuelle((44, 56, 62, 65), 1.7), .2)
-groove(22.2, 33.3, mel=True); tictac(33.45, 36.1, [69, 68], .22, .12); pon(33.45, fuelle((53, 56, 59, 62), 2.6), .13)
-groove(36.2, 40.6, suave=True); pon(36.2, fuelle((57, 60), 2.2), .08); pon(38.4, fuelle((56, 59, 65), 2.2), .10)
-pon(40.75, golpe(), .4); pon(40.75, fuelle((45, 57, 61, 64, 69), 3.0), .19); [pon(41.2 + i * B, bajo(m), .28) for i, m in enumerate((45, 49, 52, 57))]
-tictac(43.8, 46.4, [57, 64, 60, 64], B / 2, .16); pon(43.8, golpe(), .3); pon(45.2, golpe(), .35); pon(46.45, fuelle((56, 59, 62, 65), 1.8), .13); tictac(46.45, 48.35, [57, 60, 64, 68], B / 4, .1)
+# cortes medidos sobre la voz (tiempos.js)
+tictac(0, 6.6, [57, 64, 60, 64, 56, 64, 59, 64], B / 2); pon(0, golpe(), .3); pon(0, fuelle((45, 52), 2.4), .10); pon(2.36, fuelle((41, 53), 2.3), .10); pon(4.8, fuelle((40, 56, 59), 1.9), .12)
+tictac(6.7, 9.2, [57, 60, 64, 68], B / 4, .13); pon(6.7, fuelle((56, 59, 62, 65), 2.5), .12)
+pon(9.54, golpe(), .55); pon(9.54, fuelle((45, 57, 60, 63), 2.8), .17); pon(11.88, golpe(), .4)
+groove(12.5, 20.0)
+pon(20.14, fuelle((57, 60, 63, 66), .8), .13); pon(20.98, golpe(), .6); pon(20.98, fuelle((44, 56, 62, 65), 1.9), .2)
+groove(23.0, 34.9, mel=True); tictac(35.02, 37.5, [69, 68], .22, .12); pon(35.02, fuelle((53, 56, 59, 62), 2.5), .13)
+groove(37.58, 41.7, suave=True); pon(37.58, fuelle((57, 60), 2.0), .08); pon(39.3, fuelle((56, 59, 65), 2.4), .10)
+pon(41.84, golpe(), .4); pon(41.84, fuelle((45, 57, 61, 64, 69), 3.0), .19); [pon(42.2 + i * B, bajo(m), .28) for i, m in enumerate((45, 49, 52, 57))]
+tictac(44.88, 48.0, [57, 64, 60, 64], B / 2, .16); pon(46.06, golpe(), .3); pon(46.98, golpe(), .35); pon(48.06, fuelle((56, 59, 62, 65), 1.5), .13); tictac(48.06, 49.5, [57, 60, 64, 68], B / 4, .1)
 eco = int(.19 * SR); out[eco:] += out[:-eco] * .14; out[2 * eco:] += out[:-2 * eco] * .06
 x = out[:int(DUR * SR)]; x = np.tanh(x * 1.25) * .8
 with wave.open(sys.argv[1], "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32000).astype(np.int16).tobytes())

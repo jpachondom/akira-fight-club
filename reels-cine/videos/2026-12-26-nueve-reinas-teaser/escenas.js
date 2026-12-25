@@ -1,39 +1,13 @@
-// Videoclub64 · "¿Cuál es la falsa?" — Nueve reinas (2000) · 48,4 s · look N64, familia "actores"
-// SIN VOZ: los tiempos de VOZ son estimados (≈2,7 palabras por segundo). Cuando llegue el audio de ElevenLabs se reemplazan por los medidos y se activa VOICE.
+// Videoclub64 · "¿Cuál es la falsa?" — Nueve reinas (2000) · 49,6 s · look N64, caricatura estándar (GUIA_3D.md)
+// Voz: David (ElevenLabs v3). Los tiempos MEDIDOS y los efectos están en tiempos.js; las fichas, en personajes_nr.js. Render: render.sh
 import { mat, setWorld, tex, box, persona, prog, easeInOut, easeOut, lerp, clamp } from "/estilo3d/n64.js";
 import { madera, hormigon, tela, alfombra, cielo, bloque, suelo, cruz, follaje, piedra, papelMural, tablas } from "/estilo3d/texturas.js";
 import { baldosas } from "/estilo3d/escenarios.js";
 import { loft, vida, caminar, sentar } from "/estilo3d/personajes.js";
 import "./personajes_nr.js";
+import { VOZ, PL, DUR, C, SFX } from "./tiempos.js";
 
 const PLATAFORMA = "DISNEY+";
-const VOICE = null; // "videos/2026-12-26-nueve-reinas-teaser/audio/voz.wav"
-export const VOZ = [
-  [0.0, 1.5, "¿Cuál es la *falsa*?"],
-  [1.7, 2.9, "Míralas *bien*."],
-  [3.2, 5.0, "Con estas *estampillas*,"],
-  [5.1, 7.5, "hay en juego *medio* *millón* de dólares."],
-  [7.9, 10.1, "Pero lo difícil no es encontrar la *falsa*…"],
-  [10.4, 12.4, "es saber cuál de *ellos dos* miente."],
-  [12.7, 14.7, "Juan estafa a una cajera… y lo *atrapan*."],
-  [14.9, 16.2, "Un *policía* se lo lleva."],
-  [16.4, 17.6, "Pero *no* es policía."],
-  [17.7, 19.2, "Es Marcos: *otro* estafador."],
-  [19.5, 22.0, "Y en esta ciudad, *cualquiera* puede ser el próximo."],
-  [22.3, 25.3, "Esto es *Videoclub64*: joyitas del cine. *Sígueme*."],
-  [25.6, 28.2, "Marcos le propone ser socios. Un solo *día*."],
-  [28.5, 30.4, "Y ahí les cae el *golpe* de sus vidas:"],
-  [30.5, 33.3, "venderle estampillas *falsas* a un *millonario*."],
-  [33.6, 36.0, "Pero el comprador se va del país *mañana*."],
-  [36.3, 38.0, "Así que Juan tiene *horas*"],
-  [38.1, 40.5, "para decidir si confía en un *mentiroso*."],
-  [40.9, 42.2, "Se llama: *Nueve* *reinas*."],
-  [42.3, 43.7, "Y está en *Disney* *Plus*."],
-  [44.0, 46.3, "¿En quién confiarías: en *Juan* o en *Marcos*?"],
-  [46.5, 47.5, "Y ahora *dime*…"],
-];
-const PL = 47.5, DUR = 48.4;
-
 export function build(THREE) {
   const cam = new THREE.PerspectiveCamera(50, 360 / 640, 0.04, 900);
   const R = (i, m = 1) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return (x - Math.floor(x)) * m; };
@@ -100,7 +74,7 @@ export function build(THREE) {
     lupa.position.set(lx, .34, lz); lupa.rotation.y = -.3 + lx * .12; const s = lx < 0 ? sV : sF; lente.material.uniforms.map.value = lx < 0 ? luV : luF; const c = Math.cos(lupa.rotation.y), sn = Math.sin(lupa.rotation.y), Z = 1.5;
     for (let i = 0; i < lentePos.count; i++) { const x = lentePos.getX(i), z = -lentePos.getY(i), wx = (lx + (x * c + z * sn) / Z) - s.position.x, wz = (lz + (-x * sn + z * c) / Z) - s.position.z; lenteUv.setXY(i, (wx / .92 * SW + (SW + 60) / 2) / (SW + 60), (-wz / 1.15 * SH2 + (SH2 + 60) / 2) / (SH2 + 60)); } lenteUv.needsUpdate = true;
     camara([0, 3.95 - z0, 1.75], [0, 3.7 - z0, 1.6], k, [0, 0, .1]); return mesa; };
-  const lupaEn = t => { const k = easeInOut(prog(t, .25, 1.2)), b = easeInOut(prog(t, 1.75, .9)); return [lerp(lerp(-.5, .5, k), -.4, b), lerp(lerp(-.04, -.1, k), -.16, b)]; };
+  const lupaEn = t => { const k = easeInOut(prog(t, .15, .85)), b = easeInOut(prog(t, 1.3, .8)); return [lerp(lerp(-.5, .5, k), -.4, b), lerp(lerp(-.04, -.1, k), -.16, b)]; };
 
   // ================= MALETÍN (medio millón) =================
   const mal = new THREE.Scene(); mal.background = new THREE.Color(0x3a2c26);
@@ -144,7 +118,7 @@ export function build(THREE) {
   const ciuLuz = tarde => { ciu.background = tarde ? TARDE : DIA; if (tarde) setWorld({ amb: 0xbcacac, sunDir: [.5, -.5, -.75], sunCol: 0xffe0c0, ptPos: [0, 3, 6], ptCol: 0x000000, ptFall: .1, fogNear: 30, fogFar: 130, fogCol: 0xe8b088 }); else setWorld({ amb: 0xc0bebe, sunDir: [-.5, -.8, -.7], sunCol: 0xfff0d4, ptPos: [0, 3, 6], ptCol: 0x000000, ptFall: .1, fogNear: 34, fogFar: 150, fogCol: 0xdde4e4 }); };
   const ciuCero = () => { porta.visible = true; gente.forEach(p => p.visible = false); jC.visible = mC.visible = true; };
   // maletín de cuero que lleva Marcos en la mano
-  const porta = new THREE.Group(); mC.userData.manoR.add(porta); bloque(porta, .07, .3, .44, cuero, 0, -.27, .04, .4); box(porta, .03, .03, .14, mat(0xe0b850), 0, -.11, .04); porta.rotation.set(0, 0, 0);
+  const porta = new THREE.Group(); mC.userData.manoR.add(porta); bloque(porta, .07, .3, .44, cuero, 0, -.27, .04, .4); box(porta, .03, .03, .14, mat(0xe0b850), 0, -.11, .04); porta.scale.setScalar(1 / 1.5); porta.position.y = -.05;
 
   // ================= MINIMERCADO DE LA ESTACIÓN DE SERVICIO =================
   const tie = new THREE.Scene(); tie.background = new THREE.Color(0x2a3850);
@@ -158,14 +132,14 @@ export function build(THREE) {
   plane(tie, 7.4, 2.5, mat(0x606060, { map: surtT, emis: 0x8a8a8a }), 0, 1.55, 3.95, Math.PI); for (const x of [-3.6, -1.25, 1.25, 3.6]) bloque(tie, .1, 2.6, .1, T(hormigon("#c8c4b8")), x, 1.5, 3.88, 1); for (const y of [.25, 2.85]) bloque(tie, 7.4, .12, .12, T(hormigon("#c8c4b8")), 0, y, 3.88, 1);
   for (const x of [-2.5, 2.5]) { bloque(tie, 1.1, 1.5, 2.4, T(prodT), x, .75, 1.7, 1.8); bloque(tie, 1.16, .07, 2.46, T(hormigon("#d8d4c8")), x, 1.52, 1.7, 1); }
   // mostrador con caja y golosinas
-  bloque(tie, 3.4, .95, .62, T(tablas("#c84a3a", 4)), 0, .475, -.2, 1.2); bloque(tie, 3.5, .06, .74, T(madera("#d8b07c", 2)), 0, .98, -.2, 1.2);
-  const caja = new THREE.Group(); tie.add(caja); caja.position.set(-.95, 1.01, -.22); bloque(caja, .46, .2, .42, T(hormigon("#8a9096")), 0, .1, 0, .6); { const c = bloque(caja, .42, .26, .1, T(pint(64, 48, g => { g.fillStyle = "#5a6068"; g.fillRect(0, 0, 64, 48); g.fillStyle = "#1c3428"; g.fillRect(6, 5, 52, 15); g.fillStyle = "#8af0a0"; g.font = "900 13px Titular"; g.fillText("$ 19", 16, 17); for (let i = 0; i < 12; i++) { g.fillStyle = "#e8e2d2"; g.fillRect(8 + (i % 6) * 8.4, 25 + Math.floor(i / 6) * 10, 6, 7); } })), 0, .3, -.05, .42); c.rotation.x = .25; c.rotation.y = Math.PI; }
-  for (let i = 0; i < 3; i++) { const f = cil(tie, .1, .08, .24, mat([0xd8c090, 0xb8d0c8, 0xe0b0a0][i]), .75 + i * .25, 1.12, -.3, 10); for (let j = 0; j < 6; j++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.035, 6, 5), mat([0xc83a3a, 0xf0c040, 0x3a9a60][(i + j) % 3])); b.position.set(f.position.x + Math.cos(j) * .05, 1.26, f.position.z + Math.sin(j) * .05); tie.add(b); } }
+  bloque(tie, 3.4, .78, .62, T(tablas("#c84a3a", 4)), 0, .39, -.2, 1.2); bloque(tie, 3.5, .06, .74, T(madera("#d8b07c", 2)), 0, .81, -.2, 1.2);
+  const caja = new THREE.Group(); tie.add(caja); caja.position.set(-.95, .84, -.22); bloque(caja, .46, .2, .42, T(hormigon("#8a9096")), 0, .1, 0, .6); { const c = bloque(caja, .42, .26, .1, T(pint(64, 48, g => { g.fillStyle = "#5a6068"; g.fillRect(0, 0, 64, 48); g.fillStyle = "#1c3428"; g.fillRect(6, 5, 52, 15); g.fillStyle = "#8af0a0"; g.font = "900 13px Titular"; g.fillText("$ 19", 16, 17); for (let i = 0; i < 12; i++) { g.fillStyle = "#e8e2d2"; g.fillRect(8 + (i % 6) * 8.4, 25 + Math.floor(i / 6) * 10, 6, 7); } })), 0, .3, -.05, .42); c.rotation.x = .25; c.rotation.y = Math.PI; }
+  for (let i = 0; i < 3; i++) { const f = cil(tie, .1, .08, .24, mat([0xd8c090, 0xb8d0c8, 0xe0b0a0][i]), .95 + i * .25, .95, -.3, 10); for (let j = 0; j < 6; j++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.035, 6, 5), mat([0xc83a3a, 0xf0c040, 0x3a9a60][(i + j) % 3])); b.position.set(f.position.x + Math.cos(j) * .05, 1.09, f.position.z + Math.sin(j) * .05); tie.add(b); } }
   const jT = nuevo(tie, "juan"), mT = nuevo(tie, "marcos"), cT = nuevo(tie, "cajera"), eT = nuevo(tie, "encargado");
-  const bill = (p, s = 1) => plane(p, .3 * s, .14 * s, T(billeteT, { side: THREE.DoubleSide, emis: 0x20241c }), 0, 0, 0); const bJ = bill(jT.userData.manoR); bJ.position.set(0, -.15, .06); bJ.rotation.set(-1.3, 0, Math.PI); bJ.scale.x = -1;
+  const bill = (p, s = 1) => plane(p, .3 * s, .14 * s, T(billeteT, { side: THREE.DoubleSide, emis: 0x20241c }), 0, 0, 0); const bJ = bill(jT.userData.manoR); bJ.position.set(0, -.15, .06); bJ.rotation.set(-1.3, 0, Math.PI); bJ.scale.set(-.85, .85, 1);
   // placa trucha en una billetera
   const placaT = pint(64, 64, g => { g.fillStyle = "#2c1c14"; g.fillRect(0, 0, 64, 64); g.fillStyle = "#e8c050"; g.beginPath(); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283, r = i % 2 ? 17 : 26; g.lineTo(32 + Math.cos(a) * r, 32 + Math.sin(a) * r); } g.fill(); g.fillStyle = "#3a5a8a"; g.beginPath(); g.arc(32, 32, 11, 0, 7); g.fill(); g.fillStyle = "#fbf4e2"; g.font = "900 15px Titular"; g.textAlign = "center"; g.fillText("9", 32, 38); });
-  const placaEn = p => { const g = new THREE.Group(); p.userData.manoL.add(g); plane(g, .2, .22, T(placaT, { side: THREE.DoubleSide, emis: 0x302c20 }), 0, 0, 0); g.position.set(0, -.18, .05); g.rotation.set(Math.PI / 2 + .15, 0, 0);  return g; }; const plT = placaEn(mT);
+  const placaEn = p => { const g = new THREE.Group(); p.userData.manoL.add(g); plane(g, .2, .22, T(placaT, { side: THREE.DoubleSide, emis: 0x302c20 }), 0, 0, 0); g.position.set(0, -.18, .05); g.rotation.set(Math.PI / 2 + .15, 0, 0); g.scale.setScalar(.85);  return g; }; const plT = placaEn(mT);
   const tieLuz = () => setWorld({ amb: 0xbcbab4, sunDir: [-.35, -.6, .8], sunCol: 0xe4dccc, ptPos: [0, 2.6, .6], ptCol: 0x807868, ptFall: .2, fogNear: 12, fogFar: 40, fogCol: 0x8a9098 });
 
   // ================= ESTACIÓN DE SERVICIO, AMANECER =================
@@ -201,12 +175,12 @@ export function build(THREE) {
   const vistaT = pint(192, 128, g => { const r = g.createLinearGradient(0, 0, 0, 128); r.addColorStop(0, "#5a86bc"); r.addColorStop(.75, "#f0c898"); r.addColorStop(1, "#e8a878"); g.fillStyle = r; g.fillRect(0, 0, 192, 128); for (let i = 0; i < 22; i++) { const h = 20 + R(i, 56), x = i * 9; g.fillStyle = ["#7a7488", "#8c8290", "#6a667c"][i % 3]; g.fillRect(x, 128 - h, 9, h); g.fillStyle = "#ffe0a0"; for (let j = 0; j < 5; j++) if (R(i * 5 + j) > .45) g.fillRect(x + 2 + (j % 2) * 4, 132 - h + j * 7, 2, 3); } });
   plane(sui, 3.4, 2, mat(0xa0a0a0, { map: vistaT, emis: 0x585858 }), 0, 2.0, -3.92); for (const x of [-1.75, 0, 1.75]) bloque(sui, .1, 2.1, .1, T(madera("#e6dfd0", 2)), x, 2, -3.88, 1); for (const y of [.98, 3.04]) bloque(sui, 3.6, .1, .12, T(madera("#e6dfd0", 2)), 0, y, -3.88, 1);
   const cort = T(tela("#8a3038", "#a84a48")); for (const q of [-1, 1]) for (let i = 0; i < 5; i++) bloque(sui, .15, 2.7, .12 + (i % 2) * .08, cort, q * (1.9 + i * .14), 1.75, -3.78, .7); bloque(sui, 5.6, .12, .16, T(madera("#c89c50", 1)), 0, 3.14, -3.74, 1);
-  const escr = new THREE.Group(); sui.add(escr); bloque(escr, 2.0, .09, .95, T(madera("#7a4428", 3)), 0, .82, 0, 1.2); bloque(escr, 1.8, .16, .8, T(madera("#5e3420", 1)), 0, .7, 0, 1); for (const x of [-.86, .86]) for (const z of [-.36, .36]) cil(escr, .045, .03, .78, mat(0x5e3420), x, .39, z, 6); escr.position.set(0, 0, .5);
-  const plS = acost(sui, .36, .45, planM, .12, .875, .52, .1), lampB = new THREE.Group(); sui.add(lampB); lampB.position.set(-.76, .87, .3); cil(lampB, .1, .13, .05, mat(0xd8a848), 0, .02, 0); cil(lampB, .02, .02, .34, mat(0xd8a848), 0, .2, 0, 6); { const c = new THREE.Mesh(new THREE.CylinderGeometry(.1, .19, .17, 10, 1, true), mat(0x406a50, { emis: 0x607858, side: THREE.DoubleSide })); c.position.y = .4; lampB.add(c); }
-  const gS = nuevo(sui, "comprador"), jS = nuevo(sui, "juan"), mS = nuevo(sui, "marcos"); const lupS = new THREE.Group(); gS.userData.manoL.add(lupS); { const a = new THREE.Mesh(new THREE.TorusGeometry(.09, .013, 6, 14), mat(0xe0b850)); a.position.y = -.33; lupS.add(a); const v = new THREE.Mesh(new THREE.CircleGeometry(.085, 14), new THREE.MeshBasicMaterial({ color: 0xcfe8f4, transparent: true, opacity: .4, side: THREE.DoubleSide })); v.position.y = -.33; lupS.add(v); cil(lupS, .016, .02, .18, mat(0x4a2818), 0, -.16, 0, 6); }
+  const escr = new THREE.Group(); sui.add(escr); bloque(escr, 2.0, .09, .95, T(madera("#7a4428", 3)), 0, .82, 0, 1.2); bloque(escr, 1.8, .16, .8, T(madera("#5e3420", 1)), 0, .7, 0, 1); for (const x of [-.86, .86]) for (const z of [-.36, .36]) cil(escr, .045, .03, .78, mat(0x5e3420), x, .39, z, 6); escr.position.set(0, 0, .5); escr.scale.y = .76;
+  const plS = acost(sui, .36, .45, planM, .12, .668, .52, .1), lampB = new THREE.Group(); sui.add(lampB); lampB.position.set(-.76, .87, .3); cil(lampB, .1, .13, .05, mat(0xd8a848), 0, .02, 0); cil(lampB, .02, .02, .34, mat(0xd8a848), 0, .2, 0, 6); { const c = new THREE.Mesh(new THREE.CylinderGeometry(.1, .19, .17, 10, 1, true), mat(0x406a50, { emis: 0x607858, side: THREE.DoubleSide })); c.position.y = .4; lampB.add(c); }
+  const gS = nuevo(sui, "comprador"), jS = nuevo(sui, "juan"), mS = nuevo(sui, "marcos"); const lupS = new THREE.Group(); gS.userData.manoL.add(lupS); lupS.scale.setScalar(.75); { const a = new THREE.Mesh(new THREE.TorusGeometry(.09, .013, 6, 14), mat(0xe0b850)); a.position.y = -.33; lupS.add(a); const v = new THREE.Mesh(new THREE.CircleGeometry(.085, 14), new THREE.MeshBasicMaterial({ color: 0xcfe8f4, transparent: true, opacity: .4, side: THREE.DoubleSide })); v.position.y = -.33; lupS.add(v); cil(lupS, .016, .02, .18, mat(0x4a2818), 0, -.16, 0, 6); }
   // maletas y reloj (el comprador se va)
   const valij = (w, h, d, c, x, y, z, ry) => { const g = new THREE.Group(); sui.add(g); g.position.set(x, y, z); g.rotation.y = ry; bloque(g, w, h, d, T(tela(c)), 0, h / 2, 0, .5); for (const q of [-.3, .3]) bloque(g, .06, h + .012, d + .012, mat(0xc89858), q * w, h / 2, 0, 1); for (const a of [-1, 1]) for (const b of [0, 1]) box(g, .09, .09, d + .02, mat(0xe0b850), a * (w / 2 - .03), .04 + b * (h - .08), 0); const m = new THREE.Mesh(new THREE.TorusGeometry(.09, .018, 6, 10, Math.PI), mat(0x4a2818)); m.position.y = h; g.add(m); plane(g, .22, .14, T(pint(64, 40, k => { k.fillStyle = "#f4ecd8"; k.fillRect(0, 0, 64, 40); k.fillStyle = "#c8443a"; k.fillRect(0, 0, 64, 11); k.fillStyle = "#2a2a34"; k.font = "900 17px Titular"; k.textAlign = "center"; k.fillText("VUELO", 32, 32); })), 0, h * .55, d / 2 + .012); return g; };
-  const vals = [valij(.95, .62, .3, "#8a5a34", -.62, 0, 2.35, .12), valij(.7, .48, .28, "#3c5a6a", -.66, .63, 2.33, -.06), valij(.55, .8, .3, "#a83c3e", .5, 0, 2.2, -.2)];
+  const vals = [valij(.95, .62, .3, "#8a5a34", -.5, 0, 2.35, .12), valij(.7, .48, .28, "#3c5a6a", -.52, .63, 2.33, -.06), valij(.55, .8, .3, "#a83c3e", .5, 0, 2.2, -.2)];
   const relT = pint(128, 128, g => { g.fillStyle = "#f6efdc"; g.beginPath(); g.arc(64, 64, 63, 0, 7); g.fill(); g.fillStyle = "#2a2420"; g.font = "900 19px Titular"; g.textAlign = "center"; for (let i = 1; i <= 12; i++) { const a = i / 12 * 6.283; g.fillText(String(i), 64 + Math.sin(a) * 47, 71 - Math.cos(a) * 47); } });
   const relo = new THREE.Group(); sui.add(relo); { const c = new THREE.Mesh(new THREE.CircleGeometry(.5, 28), T(relT, { emis: 0x302c24 })); relo.add(c); const a = new THREE.Mesh(new THREE.TorusGeometry(.52, .06, 8, 28), T(madera("#7a4428", 2))); relo.add(a); } const agH = new THREE.Group(), agM = new THREE.Group(); relo.add(agH, agM); box(agH, .045, .28, .02, mat(0x2a2420), 0, .12, .02); box(agM, .03, .42, .02, mat(0xa83434), 0, .18, .035); relo.position.set(-2.0, 2.05, .2);
   const suiLuz = () => setWorld({ amb: 0xb0aaa4, sunDir: [-.3, -.7, -.9], sunCol: 0xffe4c0, ptPos: [-.6, 1.7, 1.2], ptCol: 0x6a5a48, ptFall: .35, fogNear: 10, fogFar: 30, fogCol: 0x3a2c28 });
@@ -214,95 +188,90 @@ export function build(THREE) {
 
   // ================= TOMAS =================
   const parada = (p, x, z, ry) => { p.position.set(x, 0, z); p.rotation.y = ry; };
-  const SH = [
-    // 0–3,1 · GANCHO: dos estampillas casi iguales y una lupa que ya se está moviendo
-    [0, 3.1, t => mesaToma(...lupaEn(t), easeOut(t / 3.1))],
-    // 3,1–5,1 · la plancha de nueve sellos baja sobre los billetes
-    [3.1, 5.1, t => { const l = t - 3.1; setWorld({ amb: 0xa09890, sunDir: [-.4, -1, -.4], sunCol: 0xffe8c4, ptPos: [.4, 2, .8], ptCol: 0x906840, ptFall: .4, fogNear: 7, fogFar: 20, fogCol: 0x3a2c26 }); tapaPiv.rotation.x = -1.85; planch.visible = true; planch.position.set(0, lerp(1.3, .5, easeOut(prog(l, 0, .6))), .1); planch.rotation.set(lerp(.5, .05, easeOut(prog(l, 0, .7))), lerp(-.4, .06, easeOut(prog(l, 0, .9))), 0); billetes.forEach(b => b.position.y = -9); camara([.5, 2.5, 1.9], [.1, 1.75, 1.35], easeInOut(l / 2), [0, .4, .05]); return mal; }],
-    // 5,1–7,7 · "medio millón": el maletín se abre de golpe y vuelan billetes
-    [5.1, 7.7, t => { const l = t - 5.1; setWorld({ amb: 0xa09890, sunDir: [-.4, -1, -.4], sunCol: 0xffe8c4, ptPos: [0, 1.6, .6], ptCol: 0x906840, ptFall: .4, fogNear: 7, fogFar: 20, fogCol: 0x3a2c26 }); planch.visible = false; tapaPiv.rotation.x = -1.9 * easeOut(prog(l, .12, .5));
-      billetes.forEach((b, i) => { const u = l - .35 - R(i, .25); if (u < 0) { b.position.y = -9; return; } const a = R(i + 5, 6.28), v = 2.6 + R(i + 8, 1.4); b.position.set(Math.cos(a) * u * .8, Math.max(.05, .5 + v * u - 2.1 * u * u), -.1 + Math.sin(a) * u * .6); b.rotation.set(u * 3 + i, u * 2 + i, i); }); camara([-1.2, 1.7, 3.1], [-.3, 2.3, 2.7], easeInOut(l / 2.6), [0, .55, 0]); return mal; }],
-    // 7,7–10,2 · giro: vuelve la mesa, la lupa sube hacia la cámara…
-    [7.7, 10.2, t => { const l = t - 7.7; return mesaToma(lerp(.5, -.5, easeInOut(l / 2.2)), -.1, .6 + l * .1, l * .22); }],
-    // 10,35–12,5 · …y en el lugar de las dos estampillas están ellos dos
-    [10.2, 12.5, t => { const l = t - 10.2; ciuLuz(false); ciuCero(); gente.forEach((p, i) => { if (i > 9) return; p.visible = true; parada(p, p.userData.base[0] * 1.2, -5 - i * .9, i); pose(p); caminar(p, t + i); });
-      parada(mC, -.37, 3.0, .16); parada(jC, .37, 2.92, -.16); pose(mC, { h: [0, l > 1.1 ? .55 : 0] }); pose(jC, { h: [0, l > 1.35 ? -.55 : 0] }); vida(mC, t, { expr: l > 1.1 ? "smile" : "neutral" }); vida(jC, t, { expr: "smile", fase: 2 }); camara([0, 1.62, 6.35], [0, 1.64, 5.85], easeInOut(l / 2.3), [0, 1.68, 3]); return ciu; }],
-    // 12,5–13,9 · Juan y el billete, desde el lado de la cajera
-    [12.5, 13.9, t => { const l = t - 12.5; tieLuz(); mT.visible = eT.visible = false; jT.visible = cT.visible = true; bJ.visible = true; parada(jT, .08, .55, Math.PI + .1); jT.rotation.y = Math.PI - .12; parada(cT, -.42, -.95, .3); pose(jT, { RR: [-1.25, -.12], cR: -.35 + Math.sin(t * 5) * .06, L: [-.3, 0], cL: -.9 }); pose(cT, { L: [-.4, 0], RR: [-.8, 0], cR: -.6 }); vida(jT, t, { expr: "grin", hablando: l > .3 }); camara([.5, 1.62, -2.0], [.42, 1.6, -1.75], easeInOut(l / 1.4), [-.02, 1.52, .4]); return tie; }],
-    // 13,9–14,8 · lo atrapan: el encargado lo agarra del hombro
-    [13.9, 14.8, t => { const l = t - 13.9; tieLuz(); mT.visible = false; eT.visible = jT.visible = true; cT.visible = false; bJ.visible = false; parada(jT, .2, .55, Math.PI - .2); parada(eT, -.42, 1.15, Math.PI - .65); pose(jT, { RR: [-1.5, .5], L: [-1.5, -.5], cL: -.7, cR: -.7, h: [0, .4] }); pose(eT, { RR: [-1.35, .1], cR: -.1, L: [-1.0, 0], cL: -1.5 }); vida(jT, t, { expr: "shock" }); vida(eT, t, { expr: "rabia", hablando: true }); const s = Math.max(0, .3 - l) * .12; camara([.3 + Math.sin(t * 60) * s, 1.6, -2.15], [.2, 1.6, -1.95], easeOut(l / .5), [-.06, 1.6, .7]); return tie; }],
-    // 14,8–16,3 · entra el "policía" con la placa en alto
-    [14.8, 16.3, t => { const l = t - 14.8; tieLuz(); eT.visible = cT.visible = false; mT.visible = jT.visible = plT.visible = true; bJ.visible = false; const k = easeOut(prog(l, 0, .4)); parada(mT, lerp(1.1, .38, k), lerp(1.4, .72, k), Math.PI + .1); parada(jT, -.38, .85, Math.PI - .25); pose(mT, { L: [-1.25 * k, .02], cL: -.95, RR: [-1.0, .75], cR: -.5 }); pose(jT, { L: [-.2, 0], RR: [-.2, 0], h: [.2, -.4] }); vida(mT, t, { expr: "neutral", hablando: l > .3 && l < 1.1 }); vida(jT, t, { expr: "triste" }); camara([.24, 1.6, -2.5], [.22, 1.6, -2.3], easeInOut(l / 1.5), [.2, 1.6, .75]); return tie; }],
-    // 16,3–17,65 · afuera, amanecer: la placa vuela a la basura
-    [16.3, 17.65, t => { const l = t - 16.3; estLuz(); plE.visible = l < .5; plV.visible = l >= .5; { const u = l - .5; plV.position.set(-.32 - u * 1.3, 1.5 + u * 2.4 - u * u * 5.5, 1.0 + u * .8); plV.rotation.set(u * 9, u * 5, 0); } parada(mE, -.36, .3 + l * .5, .1); parada(jE, .42, .1 + l * .5, -.05); pose(mE); pose(jE); caminar(mE, t, 6, .38); caminar(jE, t + .5, 6, .38); if (l < .8) { mE.userData.armL.rotation.set(lerp(-1.0, -1.7, easeOut(prog(l, .3, .2))), 0, .25); mE.userData.codoL.rotation.x = -1.0; } jE.userData.head.rotation.y = -.45; vida(mE, t, { expr: "smile" }); vida(jE, t, { expr: "neutral", fase: 1 }); camara([.15, 1.4, 4.3], [.05, 1.45, 4.05], easeInOut(l / 1.35), [0, 1.42, .4]); return est; }],
-    // 17,65–19,4 · "es Marcos: otro estafador": primer plano con sonrisa
-    [17.65, 19.4, t => { const l = t - 17.65; estLuz(); plE.visible = plV.visible = false; parada(mE, -.12, 1.1, .12); parada(jE, .56, .3, -.2); pose(mE, { h: [0, .12], L: [-.2, 0], RR: [-.2, 0] }); pose(jE, { h: [0, -.4] }); vida(mE, t, { expr: l > .5 ? "grin" : "smile", fase: .4 }); vida(jE, t, { expr: "shock" }); camara([-.05, 1.6, 3.2], [-.02, 1.62, 2.8], easeInOut(l / 1.75), [.1, 1.5, 1.1]); return est; }],
-    // 19,4–22,2 · WOW: la cámara sube sobre la avenida; de golpe todos se dan vuelta y miran
-    [19.4, 22.2, t => { const l = t - 19.4, k = easeInOut(prog(l, 0, 2.2)), v = easeOut(prog(l, 1.05, .22)); ciuLuz(false); ciuCero(); taxis.forEach((x, i) => x.visible = i !== 4);
-      parada(mC, -.45, 2.6, .05); parada(jC, .45, 2.6, -.05); pose(mC, { h: [0, l < 1.05 ? .4 : 0] }); pose(jC, { h: [0, l < 1.05 ? -.5 : 0] }); vida(mC, t, { expr: "smile", fase: .8 }); vida(jC, t, { expr: "neutral", fase: 1.1 });
-      gente.forEach((p, i) => { p.visible = true; const [x, z] = p.userData.base, g = p.userData.giro, w = Math.min(l, 1.05) - 1.05, X = x + Math.sin(g) * w * 1.1, Z = z + Math.cos(g) * w * 1.1; const at = Math.atan2(cam.position.x - X, 14 - Z); p.position.set(X, 0, Z); let d = at - g; d = Math.atan2(Math.sin(d), Math.cos(d)); p.rotation.y = g + d * v; pose(p); if (l < 1.05) caminar(p, t + i, 7); else p.userData.head.rotation.x = -.12; p.userData.face(l < 1.05 ? "neutral" : "smile"); });
-      camara([0, 1.6, 5.4], [0, 4.6, 9.4], k, [0, 1.4, 2.4], [0, 2.35, -8]); return ciu; }],
-    // 22,2–25,5 · LLAMADO: caminan por la vereda, la historia sigue
-    [22.2, 25.5, t => { const l = t - 22.2; ciuLuz(false); ciuCero(); taxis.forEach(x => x.visible = true); const z = -8 + l * 1.15; parada(mC, 11.35, z + .1, -.28); parada(jC, 10.55, z + .3, -.1); mC.position.y = jC.position.y = .14; pose(mC); pose(jC); caminar(mC, t, 6.2, .42); caminar(jC, t + .5, 6.2, .42); mC.userData.armL.rotation.x = -.7 + Math.sin(t * 5) * .2; mC.userData.codoL.rotation.x = -1.1; mC.userData.head.rotation.y = -.35; jC.userData.head.rotation.y = .4; vida(mC, t, { expr: "smile", hablando: true }); vida(jC, t, { expr: "smile", fase: 1 });
-      gente.slice(0, 5).forEach((p, i) => { p.visible = true; parada(p, 10.2 + (i % 3) * 1.1, z - 5 - i * 2.4 + l * .4, i % 2 ? 0 : Math.PI); p.position.y = .14; pose(p); caminar(p, t + i); }); camara([9.6, 1.6, z + 3.6], [10.1, 1.62, z + 3.45], easeInOut(l / 3.3), [10.95, 1.36, z]); return ciu; }],
-    // 25,5–28,3 · el trato: apretón de manos frente al café
-    [25.5, 28.3, t => { const l = t - 25.5; ciuLuz(false); ciuCero(); const k = easeOut(prog(l, .5, .5)), sac = l > 1 ? Math.sin((l - 1) * 11) * .07 * Math.max(0, 1 - (l - 1) * .8) : 0; parada(mC, 11.3, .3, -Math.PI / 2 + .95); parada(jC, 10.28, .3, Math.PI / 2 - .95); mC.position.set(11.42, .14, 1.0); jC.position.set(10.38, .14, 1.0); mira(mC, 10.6, 1.65); mira(jC, 11.2, 1.65); pose(mC, { L: [-1.0 * k + sac, .28 * k], cL: -.45 * k - .18, h: [0, -.25] }); pose(jC, { RR: [-1.0 * k + sac, -.28 * k], cR: -.45 * k - .18, h: [0, .3] }); vida(mC, t, { expr: "grin", hablando: l < .9 }); vida(jC, t, { expr: l > 1 ? "smile" : "neutral", fase: 2 }); camara([10.9, 1.6, 4.75], [10.9, 1.6, 4.2], easeInOut(l / 2.8), [10.9, 1.58, 1]); return ciu; }],
-    // 28,3–30,45 · el golpe: el atrio del hotel, gigante
-    [28.3, 30.45, t => { const l = t - 28.3; hotLuz(); vH.visible = true; asc.position.set(0, 3 + l * 1.6, -18.2); parada(vH, 2.3, -7.4, -.2); pose(vH, { L: [-.6, 0], RR: [-.6, 0], cL: -.8, cR: -.8, h: [0, -.2] }); vida(vH, t); hu.forEach((p, i) => { p.visible = true; parada(p, [-2.2, -2.9, 1.2][i], [-9, -4.6, -13][i], [1, 2.4, 3][i]); pose(p); vida(p, t, { fase: i }); });
-      const z = 2.2 - l * 1.0; parada(mH, -.42, z, Math.PI); parada(jH, .42, z + .15, Math.PI); pose(mH); pose(jH); caminar(mH, t, 6, .4); caminar(jH, t + .5, 6, .4); jH.userData.head.rotation.set(-.35, .4, 0); camara([.2, .75, 6.2], [0, 1.3, 5.6], easeInOut(l / 2.1), [0, 3.2, -4], [0, 4.4, -6]); return hot; }],
-    // 30,45–33,45 · el comprador mira la plancha con lupa; los dos, detrás, sin respirar
-    [30.45, 33.45, t => { const l = t - 30.45; suiLuz(); suiVer(false, false, true); jS.visible = mS.visible = true; parada(gS, .05, -.25, 0); gS.position.y = 0; const m = l > 1.9; pose(gS, { L: [-1.0, .32], cL: -.95, RR: [-.75, 0], cR: -.75, h: [m ? .02 : .42, m ? -.25 : 0] }); vida(gS, t, { expr: m ? "neutral" : "neutral", hablando: false }); parada(mS, -.66, -1.2, .3); parada(jS, .7, -1.3, -.3); pose(mS, { h: [0, .15] }); pose(jS, { h: [0, -.2] }); vida(mS, t, { expr: "smile", fase: 1 }); vida(jS, t, { expr: m ? "shock" : "neutral", fase: 2 }); camara([.35, 1.75, 3.0], [.1, 1.62, 2.35], easeInOut(l / 3), [.02, 1.2, 0], [0, 1.28, 0]); return sui; }],
-    // 33,45–36,2 · se va mañana: el reloj vuela y las maletas ya están listas
-    [33.45, 36.2, t => { const l = t - 33.45; suiLuz(); suiVer(true, true, true); jS.visible = mS.visible = false; relo.position.set(-.62, 2.02, .9); relo.scale.setScalar(.78); relo.rotation.y = .08; const a = l * 3.2; agM.rotation.z = -a * 6.283 * .55; agH.rotation.z = -a * 6.283 * .55 / 12 - 1.6; parada(gS, .5, 1.2, -.22); pose(gS, { RR: [-.3, 0], L: [-1.1, .3], cL: -1.4, h: [.1, -.25] }); vida(gS, t, { expr: "neutral", hablando: l > .4 && l < 1.8 }); camara([.1, 1.5, 5.6], [.05, 1.45, 5.0], easeInOut(l / 2.75), [-.04, 1.18, 1.4]); return sui; }],
-    // 36,2–38,1 · Juan solo, dudando, y Valeria lo observa desde la recepción
-    [36.2, 38.1, t => { const l = t - 36.2; hotLuz(); hu.forEach(p => p.visible = false); vH.visible = true; mH.visible = true; asc.position.y = 14; parada(jH, 2.05, -3.6, .1); parada(vH, 2.95, -5.35, -.35); parada(mH, -2, -12, 0); pose(jH, { h: [.1, l > .8 ? .5 : -.2], L: [-.3, 0], RR: [-.8, -.42], cR: -2.0 }); pose(vH, { L: [.1, -.42], RR: [.1, .42], cL: 0, cR: 0, h: [0, -.05] }); vH.userData.codoL.rotation.z = 1.35; vH.userData.codoR.rotation.z = -1.35; vida(jH, t, { expr: "triste", fase: .6 }); vida(vH, t, { expr: "rabia", fase: 1 }); camara([2.4, 1.55, -1.1], [2.38, 1.56, -1.45], easeInOut(l / 1.9), [2.42, 1.42, -4]); return hot; }],
-    // 38,1–40,7 · Marcos al oído, sonriendo: "confía en un mentiroso"
-    [38.1, 40.7, t => { const l = t - 38.1; ciuLuz(true); ciuCero(); taxis.forEach((x, i) => x.visible = i < 4); porta.visible = false; parada(jC, .27, 2.95, -.05); parada(mC, -.31, 2.62, .28); pose(jC, { h: [.04, l > 1.3 ? -.3 : .05] }); pose(mC, { RR: [-1.15, .3], cR: -.45, h: [0, .22] }); vida(jC, t, { expr: l > 1.3 ? "shock" : "neutral", fase: 1 }); vida(mC, t, { expr: "smile", hablando: l < 1.4 }); camara([.1, 1.6, 5.6], [.03, 1.6, 5.05], easeInOut(l / 2.6), [.05, 1.5, 2.8]); return ciu; }],
-    // 40,7–43,8 · recompensa: título y plataforma; se van caminando hacia el obelisco
-    [40.7, 43.8, t => { const l = t - 40.7; ciuLuz(true); ciuCero(); taxis.forEach((x, i) => x.visible = i < 4); const z = 1.5 - l * .9; parada(mC, -.45, z, Math.PI); parada(jC, .45, z, Math.PI); pose(mC); pose(jC); caminar(mC, t, 6, .4); caminar(jC, t + .5, 6, .4); mC.userData.head.rotation.y = l > 1.7 ? .6 : 0; camara([0, 1.1, 6.0], [0, 1.9, 6.6], easeInOut(l / 3.1), [0, 2.6, -10], [0, 5.2, -20]); return ciu; }],
-    // 43,8–46,4 · ¿Juan o Marcos?: un primer plano para cada uno
-    [43.8, 45.2, t => { const l = t - 43.8; ciuLuz(true); ciuCero(); mC.visible = false; parada(jC, 0, 3, 0); pose(jC, { h: [0, .1] }); vida(jC, t, { expr: l > .8 ? "smile" : "neutral" }); camara([.12, 1.55, 4.75], [.06, 1.55, 4.55], easeOut(l / 1.4), [0, 1.72, 3]); return ciu; }],
-    [45.2, 46.45, t => { const l = t - 45.2; ciuLuz(true); ciuCero(); jC.visible = false; parada(mC, 0, 3, 0); pose(mC, { h: [0, -.1] }); vida(mC, t, { expr: l > .55 ? "grin" : "smile" }); camara([-.12, 1.62, 4.8], [-.06, 1.62, 4.6], easeOut(l / 1.25), [0, 1.72, 3]); return ciu; }],
-    // 46,45–fin · CIERRE Y LOOP: la lupa llega a la posición del cuadro 1
-    [46.45, 99, t => { const k = easeInOut(prog(t, 46.45, PL + .7 - 46.45)); return mesaToma(lerp(.45, -.5, k), lerp(-.1, -.04, k), 0); }],
+  const malLuz = () => setWorld({ amb: 0xa09890, sunDir: [-.4, -1, -.4], sunCol: 0xffe8c4, ptPos: [.2, 1.8, .7], ptCol: 0x906840, ptFall: .4, fogNear: 7, fogFar: 20, fogCol: 0x3a2c26 });
+  // caminata por la vereda (dos ángulos de la misma acción); devuelve la z de la pareja
+  const vereda = (l, t) => { ciuLuz(false); ciuCero(); taxis.forEach(x => x.visible = true); const z = -8 + l * 1.15; parada(mC, 11.38, z + .1, -.28); parada(jC, 10.48, z + .3, -.1); mC.position.y = jC.position.y = .14; pose(mC); pose(jC); caminar(mC, t, 6.2, .42); caminar(jC, t + .5, 6.2, .42); mC.userData.armL.rotation.x = -.7 + Math.sin(t * 5) * .2; mC.userData.codoL.rotation.x = -1.1; mC.userData.head.rotation.set(-.12, -.35, 0); jC.userData.head.rotation.set(.12, .4, 0); vida(mC, t, { expr: "smile", hablando: true, fase: 1 }); vida(jC, t, { expr: "smile", fase: 2 });
+    gente.slice(0, 5).forEach((p, i) => { p.visible = true; parada(p, 10.2 + (i % 3) * 1.1, z - 5 - i * 2.4 + l * .4, i % 2 ? 0 : Math.PI); p.position.y = .14; pose(p); caminar(p, t + i); }); return z; };
+  // cada toma recibe l = segundos desde su corte, k = avance 0..1 y t = tiempo del video
+  const TOMAS = [
+    // 0 · GANCHO: dos estampillas casi iguales y una lupa que ya se está moviendo
+    (l, k, t) => mesaToma(...lupaEn(t), easeOut(k)),
+    // 1 · la plancha de nueve sellos baja sobre los billetes
+    (l, k) => { malLuz(); tapaPiv.rotation.x = -1.85; planch.visible = true; planch.position.set(0, lerp(1.3, .5, easeOut(prog(l, 0, .6))), .1); planch.rotation.set(lerp(.5, .05, easeOut(prog(l, 0, .7))), lerp(-.4, .06, easeOut(prog(l, 0, .9))), 0); billetes.forEach(b => b.position.y = -9); camara([.5, 2.5, 1.9], [.1, 1.75, 1.35], easeInOut(k), [0, .4, .05]); return mal; },
+    // 2 · "medio millón": el maletín se abre de golpe y vuelan billetes
+    (l, k) => { malLuz(); planch.visible = false; tapaPiv.rotation.x = -1.9 * easeOut(prog(l, .04, .4));
+      billetes.forEach((b, i) => { const u = l - .25 - R(i, .25); if (u < 0) { b.position.y = -9; return; } const a = R(i + 5, 6.28), v = 2.6 + R(i + 8, 1.4); b.position.set(Math.cos(a) * u * .8, Math.max(.05, .5 + v * u - 2.1 * u * u), -.1 + Math.sin(a) * u * .6); b.rotation.set(u * 3 + i, u * 2 + i, i); }); camara([-1.2, 1.7, 3.1], [-.3, 2.3, 2.7], easeInOut(k), [0, .55, 0]); return mal; },
+    // 3 · giro: vuelve la mesa…
+    (l, k) => mesaToma(lerp(.5, -.5, easeInOut(l / 2.2)), -.1, .6 + l * .1, l * .22),
+    // 4 · …y en el lugar de las dos estampillas están ellos dos. Se miran de reojo en "ellos dos"
+    (l, k, t) => { ciuLuz(false); ciuCero(); gente.forEach((p, i) => { if (i > 9) return; p.visible = true; parada(p, p.userData.base[0] * 1.2, -5 - i * .9, i); pose(p); caminar(p, t + i); });
+      parada(mC, -.42, 3.0, .16); parada(jC, .42, 2.95, -.16); pose(mC, { h: [l > 1.1 ? -.12 : 0, l > 1.1 ? .55 : 0] }); pose(jC, { h: [l > 1.4 ? .12 : 0, l > 1.4 ? -.55 : 0] }); vida(mC, t, { expr: l > 1.1 ? "smile" : "neutral", fase: 1 }); vida(jC, t, { expr: l > 2.3 ? "shock" : "smile", fase: 2 }); camara([0, 1.62, 6.75], [0, 1.62, 6.25], easeInOut(k), [0, 1.62, 3]); return ciu; },
+    // 5 · Juan y el billete, por sobre el hombro de la cajera
+    (l, k, t) => { tieLuz(); mT.visible = eT.visible = false; jT.visible = cT.visible = true; bJ.visible = true; parada(jT, .22, .5, Math.PI - .1); parada(cT, -.12, -.85, .15); pose(jT, { RR: [-1.2, -.05], cR: -.45 + Math.sin(t * 5) * .06, L: [-.3, 0], cL: -.9 }); pose(cT, { L: [-.5, 0], RR: [-.7, 0], cR: -.6, cL: -.5 }); vida(jT, t, { expr: "grin", hablando: true }); vida(cT, t); camara([.85, 1.85, -2.75], [.8, 1.82, -2.55], easeInOut(k), [.06, 1.48, 0]); return tie; },
+    // 6 · lo atrapan: el encargado lo agarra
+    (l, k, t) => { tieLuz(); mT.visible = cT.visible = false; eT.visible = jT.visible = true; bJ.visible = false; parada(jT, .3, .5, Math.PI - .15); parada(eT, -.42, .72, Math.PI - .55); pose(jT, { RR: [-1.5, .5], L: [-1.5, -.5], cL: -.7, cR: -.7, h: [.1, .45] }); pose(eT, { RR: [-2.0, .1], cR: -.2, L: [-1.75, -.35], cL: -.1, h: [-.2, -.35] }); vida(jT, t, { expr: "shock", fase: 1 }); vida(eT, t, { expr: "rabia", hablando: true }); const s = Math.max(0, .3 - l) * .12; camara([.1 + Math.sin(t * 60) * s, 1.65, -2.6], [.05, 1.62, -2.35], easeOut(l / .5), [-.03, 1.47, .6]); return tie; },
+    // 7 · entra el "policía" con la placa en alto
+    (l, k, t) => { tieLuz(); eT.visible = cT.visible = false; mT.visible = jT.visible = plT.visible = true; bJ.visible = false; const q = easeOut(prog(l, 0, .35)); parada(mT, lerp(1.2, .36, q), lerp(1.2, .55, q), Math.PI + .05); parada(jT, -.42, .8, Math.PI - .2); pose(mT, { L: [-1.45 * q, .02], cL: -1.0, RR: [-1.35, .75], cR: -.3 }); pose(jT, { L: [-.2, 0], RR: [-.2, 0], h: [.25, -.4] }); vida(mT, t, { expr: "neutral", hablando: l > .25 && l < 1.0, fase: 1 }); vida(jT, t, { expr: "triste", fase: 2 }); camara([.24, 1.68, -2.85], [.2, 1.66, -2.65], easeInOut(k), [.18, 1.55, .6]); return tie; },
+    // 8 · afuera, amanecer: la placa vuela
+    (l, k, t) => { estLuz(); plE.visible = l < .55; plV.visible = l >= .55; { const u = l - .55; plV.position.set(-.55 - u * 1.2, 1.6 + u * 2.6 - u * u * 5.5, 1.0 + u * .8); plV.rotation.set(u * 9, u * 5, 0); } parada(mE, -.42, .3 + l * .5, .1); parada(jE, .44, .1 + l * .5, -.05); pose(mE); pose(jE); caminar(mE, t, 6, .38); caminar(jE, t + .5, 6, .38); if (l < .8) { mE.userData.armL.rotation.set(lerp(-1.2, -2.0, easeOut(prog(l, .3, .22))), 0, -.1); mE.userData.codoL.rotation.x = -.9; } jE.userData.head.rotation.y = -.45; jE.userData.head.rotation.x = .12; vida(mE, t, { expr: "smile", fase: 1 }); vida(jE, t, { expr: "neutral", fase: 2 }); camara([.12, 1.45, 4.7], [.05, 1.5, 4.45], easeInOut(k), [0, 1.52, .4]); return est; },
+    // 9 · "es Marcos: otro estafador": primer plano con sonrisa
+    (l, k, t) => { estLuz(); plE.visible = plV.visible = false; parada(mE, -.14, 1.1, .12); parada(jE, .56, .3, -.2); pose(mE, { h: [0, .12], L: [-.2, 0], RR: [-.2, 0] }); pose(jE, { h: [.18, -.4] }); vida(mE, t, { expr: l > .95 ? "grin" : "smile", fase: .7 }); vida(jE, t, { expr: l > .95 ? "shock" : "neutral" }); camara([-.02, 1.5, 3.55], [.02, 1.52, 3.1], easeInOut(k), [.07, 1.5, 1.1]); return est; },
+    // 10 · WOW: la cámara sube sobre la avenida; en "cualquiera" todos se dan vuelta y te miran
+    (l, k, t) => { const V = .82, q = easeInOut(prog(l, 0, 2.2)), v = easeOut(prog(l, V, .22)); ciuLuz(false); ciuCero(); taxis.forEach((x, i) => x.visible = i !== 4);
+      parada(mC, -.48, 2.6, .05); parada(jC, .48, 2.6, -.05); pose(mC, { h: [0, l < V ? .4 : 0] }); pose(jC, { h: [0, l < V ? -.5 : 0] }); vida(mC, t, { expr: "smile", fase: 1.5 }); vida(jC, t, { expr: l < V ? "neutral" : "smile", fase: 1.1 });
+      gente.forEach((p, i) => { p.visible = true; const [x, z] = p.userData.base, g = p.userData.giro, w = Math.min(l, V) - V, X = x + Math.sin(g) * w * 1.1, Z = z + Math.cos(g) * w * 1.1; const at = Math.atan2(-X, 14 - Z); p.position.set(X, 0, Z); let d = at - g; d = Math.atan2(Math.sin(d), Math.cos(d)); p.rotation.y = g + d * v; pose(p); if (l < V) caminar(p, t + i, 7); else p.userData.head.rotation.x = -.12; p.userData.face(l < V ? "neutral" : "smile"); });
+      camara([0, 1.7, 5.7], [0, 4.7, 9.4], q, [0, 1.55, 2.4], [0, 2.35, -8]); return ciu; },
+    // 11 · LLAMADO: caminan por la vereda, la historia sigue
+    (l, k, t) => { const z = vereda(l, t); camara([9.55, 1.7, z + 3.95], [10.05, 1.72, z + 3.75], easeInOut(k), [10.93, 1.62, z]); return ciu; },
+    // 12 · LLAMADO, segundo ángulo: de frente y desde abajo
+    (l, k, t) => { const z = vereda(l + 2.14, t); camara([11.5, .95, z + 4.2], [11.2, 1.05, z + 3.8], easeInOut(k), [10.93, 1.66, z]); return ciu; },
+    // 13 · el trato: apretón de manos frente al café, en "socios"
+    (l, k, t) => { ciuLuz(false); ciuCero(); const q = easeOut(prog(l, .7, .45)), sac = l > 1.2 ? Math.sin((l - 1.2) * 11) * .07 * Math.max(0, 1 - (l - 1.2) * .8) : 0; mC.position.set(11.4, .14, 1.0); jC.position.set(10.4, .14, 1.0); mira(mC, 10.6, 1.5); mira(jC, 11.2, 1.5); pose(mC, { L: [-1.35 * q + sac, .16 * q], cL: -.2 * q - .18, h: [-.12, -.25] }); pose(jC, { RR: [-.85 * q + sac, -.16 * q], cR: -.35 * q - .18, h: [.14, .3] }); vida(mC, t, { expr: "grin", hablando: l < 1.1, fase: 1 }); vida(jC, t, { expr: l > 1.3 ? "smile" : "neutral", fase: 2 }); camara([10.9, 1.65, 5.0], [10.9, 1.65, 4.45], easeInOut(k), [10.9, 1.62, 1]); return ciu; },
+    // 14 · el golpe: el atrio del hotel, gigante
+    (l, k, t) => { hotLuz(); vH.visible = true; asc.position.set(0, 3 + l * 1.6, -18.2); parada(vH, 2.3, -7.4, -.2); pose(vH, { L: [-.6, 0], RR: [-.6, 0], cL: -.8, cR: -.8, h: [0, -.2] }); vida(vH, t); hu.forEach((p, i) => { p.visible = true; parada(p, [-2.2, -2.9, 1.2][i], [-9, -4.6, -13][i], [1, 2.4, 3][i]); pose(p); vida(p, t, { fase: i }); });
+      const z = 2.2 - l * 1.0; parada(mH, -.45, z, Math.PI); parada(jH, .45, z + .15, Math.PI); pose(mH); pose(jH); caminar(mH, t, 6, .4); caminar(jH, t + .5, 6, .4); jH.userData.head.rotation.set(-.35, .4, 0); camara([.2, .75, 6.5], [0, 1.3, 5.9], easeInOut(k), [0, 3.2, -4], [0, 4.4, -6]); return hot; },
+    // 15 · el comprador mira la plancha con lupa; los dos, detrás, sin respirar
+    (l, k, t) => { suiLuz(); suiVer(false, false, true); jS.visible = mS.visible = true; parada(gS, .05, -.3, 0); const m = l > 1.75; pose(gS, { L: [-1.0, .32], cL: -.95, RR: [-.75, 0], cR: -.75, h: [m ? .02 : .4, m ? -.25 : 0] }); vida(gS, t, { expr: "neutral" }); parada(mS, -.68, -1.2, .3); parada(jS, .66, -1.3, -.3); pose(mS, { h: [0, .15] }); pose(jS, { h: [.12, -.2] }); vida(mS, t, { expr: "smile", fase: 1 }); vida(jS, t, { expr: m ? "shock" : "neutral", fase: 2 }); camara([.35, 1.75, 3.3], [.1, 1.62, 2.65], easeInOut(k), [.02, 1.22, 0], [0, 1.3, 0]); return sui; },
+    // 16 · se va mañana: el reloj vuela y las maletas ya están listas
+    (l, k, t) => { suiLuz(); suiVer(true, true, true); jS.visible = mS.visible = false; relo.position.set(-.62, 2.02, .9); relo.scale.setScalar(.78); relo.rotation.y = .08; const a = l * 3.2; agM.rotation.z = -a * 6.283 * .55; agH.rotation.z = -a * 6.283 * .55 / 12 - 1.6; parada(gS, .48, 1.2, -.22); pose(gS, { RR: [-.3, 0], L: [-1.1, .3], cL: -1.4, h: [.05, -.25] }); vida(gS, t, { expr: "neutral", hablando: l > .3 && l < 1.7 }); camara([.1, 1.5, 5.7], [.05, 1.45, 5.1], easeInOut(k), [-.04, 1.18, 1.4]); return sui; },
+    // 17 · Juan solo, dudando, y Valeria lo observa desde la recepción
+    (l, k, t) => { hotLuz(); hu.forEach(p => p.visible = false); vH.visible = mH.visible = true; asc.position.y = 14; parada(jH, 2.0, -3.6, .1); parada(vH, 2.95, -5.2, -.35); parada(mH, -2, -12, 0); pose(jH, { h: [.1, l > .7 ? .5 : -.2], L: [-.3, 0], RR: [-.62, -.4], cR: -1.75 }); pose(vH, { L: [.1, -.42], RR: [.1, .42], cL: 0, cR: 0, h: [-.05, -.05] }); vH.userData.codoL.rotation.z = 1.35; vH.userData.codoR.rotation.z = -1.35; vida(jH, t, { expr: "triste", fase: .6 }); vida(vH, t, { expr: "neutral", fase: 1.6 }); camara([2.5, 1.7, -.6], [2.45, 1.7, -.95], easeInOut(k), [2.42, 1.55, -4]); return hot; },
+    // 18 · Marcos al oído, sonriendo: "confía en un mentiroso"
+    (l, k, t) => { ciuLuz(true); ciuCero(); taxis.forEach((x, i) => x.visible = i < 4); porta.visible = false; parada(jC, .32, 2.95, -.05); parada(mC, -.4, 2.68, .3); const m = l > 1.65; pose(jC, { h: [.06, m ? -.35 : .05] }); pose(mC, { RR: [.1, 1.05], cR: -.2, h: [-.14, .25] }); vida(jC, t, { expr: m ? "shock" : "neutral", fase: 1 }); vida(mC, t, { expr: "smile", hablando: l < 1.3, fase: 2 }); camara([.08, 1.68, 6.1], [.02, 1.68, 5.5], easeInOut(k), [0, 1.58, 2.8]); return ciu; },
+    // 19 · recompensa: título y plataforma; se van caminando hacia el obelisco
+    (l, k, t) => { ciuLuz(true); ciuCero(); taxis.forEach((x, i) => x.visible = i < 4); const z = 1.5 - l * .9; parada(mC, -.48, z, Math.PI); parada(jC, .48, z, Math.PI); pose(mC); pose(jC); caminar(mC, t, 6, .4); caminar(jC, t + .5, 6, .4); mC.userData.head.rotation.y = l > 1.7 ? .6 : 0; camara([0, 1.1, 6.2], [0, 1.9, 6.8], easeInOut(k), [0, 2.6, -10], [0, 5.2, -20]); return ciu; },
+    // 20 · ¿en quién confiarías?: los dos te miran
+    (l, k, t) => { ciuLuz(true); ciuCero(); porta.visible = false; parada(mC, -.42, 3.0, .12); parada(jC, .42, 2.95, -.12); pose(mC); pose(jC); vida(mC, t, { expr: "smile", fase: 1 }); vida(jC, t, { expr: "smile", fase: 2 }); camara([0, 1.65, 6.5], [0, 1.65, 6.15], easeOut(k), [0, 1.5, 3]); return ciu; },
+    // 21 y 22 · un primer plano para cada uno
+    (l, k, t) => { ciuLuz(true); ciuCero(); mC.visible = false; parada(jC, 0, 3, 0); pose(jC, { h: [0, .1] }); vida(jC, t, { expr: l > .45 ? "grin" : "smile", fase: 1 }); camara([.12, 1.75, 5.15], [.06, 1.75, 4.95], easeOut(k), [0, 1.78, 3]); return ciu; },
+    (l, k, t) => { ciuLuz(true); ciuCero(); jC.visible = false; parada(mC, 0, 3, 0); pose(mC, { h: [0, -.1] }); vida(mC, t, { expr: l > .5 ? "grin" : "smile", fase: 1 }); camara([-.12, 1.5, 5.0], [-.06, 1.5, 4.8], easeOut(k), [0, 1.5, 3]); return ciu; },
+    // 23 · CIERRE Y LOOP: la lupa llega a la posición del cuadro 1
+    l => { const q = easeInOut(l / 1.4); return mesaToma(lerp(.45, -.5, q), lerp(-.1, -.04, q), 0); },
   ];
 
-  const PUNCH = [[5.75, 6.6], [11.4, 12.3], [16.5, 17.3], [20.45, 21.3], [27.4, 28.2], [31.9, 32.8], [35.1, 35.9], [39.6, 40.5]];
+  const PUNCH = [[4.95, 5.8], [11.88, C[5]], [16.92, 17.7], [20.98, 21.8], [29.5, C[14]], [34.3, C[16]], [36.56, C[17]], [41.12, C[19]]];
   const zoomAt = t => { const p = PUNCH.find(([a, b]) => t >= a && t < b); return p ? 1 + .1 * easeOut(prog(t, p[0], .15)) : 1; };
-  const range = (a, b, st) => { const r = []; for (let x = a; x < b; x += st) r.push(x); return r; };
-  const cuts = SH.slice(1).map(s => s[0]);
   const TITLES = [
-    { t0: -1, t1: 3.1, lines: ["¿CUÁL ES", "LA FALSA?"], size: 132 },
-    { t0: 5.7, t1: 7.7, lines: ["US$ 500.000"], accent: true, size: 120 },
-    { t0: 10.4, t1: 12.5, lines: ["¿CUÁL DE LOS", "DOS MIENTE?"], accent: true, size: 104 },
-    { t0: 12.7, t1: 15.9, lines: [], sello: `NUEVE REINAS (2000) · ${PLATAFORMA}`, selloT: 12.8 },
-    { t0: 16.45, t1: 17.65, lines: ["NO ES POLICÍA"], size: 112 },
-    { t0: 22.35, t1: 25.5, lines: ["VIDEOCLUB64"], size: 124, sello: "JOYITAS DEL CINE · SÍGUEME", selloT: 23.4 },
-    { t0: 27.2, t1: 28.3, lines: ["UN SOLO DÍA"], size: 116 },
-    { t0: 40.9, t1: 43.8, lines: ["NUEVE REINAS"], size: 124, sello: `(2000) · VELA EN ${PLATAFORMA}`, selloT: 42.2 },
-    { t0: 43.9, t1: 45.2, lines: ["¿JUAN…"], size: 150 },
-    { t0: 45.2, t1: 46.45, lines: ["…O MARCOS?"], size: 140 },
+    { t0: -1, t1: C[1], lines: ["¿CUÁL ES", "LA FALSA?"], size: 132 },
+    { t0: 4.95, t1: C[3], lines: ["US$ 500.000"], accent: true, size: 120 },
+    { t0: 9.75, t1: C[5], lines: ["¿CUÁL DE LOS", "DOS MIENTE?"], accent: true, size: 104 },
+    { t0: 12.6, t1: C[8], lines: [], sello: `NUEVE REINAS (2000) · ${PLATAFORMA}`, selloT: 12.7 },
+    { t0: 16.9, t1: C[9], lines: ["NO ES POLICÍA"], size: 112 },
+    { t0: 23.1, t1: C[13], lines: ["VIDEOCLUB64"], size: 124, sello: "JOYITAS DEL CINE · SÍGUEME", selloT: 25.25 },
+    { t0: 29.0, t1: C[14], lines: ["UN SOLO DÍA"], size: 116 },
+    { t0: 42.2, t1: C[20], lines: ["NUEVE REINAS"], size: 124, sello: `(2000) · VELA EN ${PLATAFORMA}`, selloT: 43.64 },
+    { t0: 46.1, t1: C[22], lines: ["¿JUAN…"], size: 150 },
+    { t0: C[22], t1: C[23], lines: ["…O MARCOS?"], size: 140 },
     { t0: PL, t1: DUR + .2, lines: ["Videoclub64"], size: 112 },
-  ];
-  const SFX = [
-    [0, "impact"], [.1, "page"], [1.75, "tick"], ...cuts.map(c => [c - .08, "whoosh"]),
-    [3.3, "page"], [3.7, "pop"], [5.22, "door"], [5.65, "impact"], ...range(5.8, 7.3, .3).map(x => [x, "page"]),
-    [8.3, "riser"], [10.2, "impact"], [10.2, "axe"], [11.35, "tick"], [11.6, "tick"],
-    [12.6, "beep"], [13.2, "page"], [13.9, "slap"], [13.95, "impact"], [14.85, "steps"], [15.15, "tick"], [15.3, "pop"],
-    [16.35, "wind"], [16.9, "clang"], [17.75, "pop"], [18.2, "tick"],
-    [19.4, "riser"], [20.45, "impact"], [20.45, "axe"], [20.5, "drone"], [23.4, "pop"], [22.3, "steps"], [24.2, "steps"],
-    [26.5, "slap"], [27.25, "pop"], [28.4, "chime"], [28.4, "steps"], [30.9, "tick"], [32.35, "heart"], [32.9, "heart"],
-    ...range(33.5, 36.1, .22).map(x => [x, "tick"]), [35.1, "impact"], [36.4, "heart"], [37.0, "heart"], [37.6, "heart"], [38.2, "wind"], [39.5, "impact"],
-    [40.75, "impact"], [42.2, "pop"], [43.9, "pop"], [45.2, "pop"], [45.4, "riser"], [46.5, "page"],
   ];
 
   return {
-    dur: DUR, voice: VOICE, watermark: "Videoclub64", subStyle: { y: 1290, size: 88, maxWords: 3 }, titles: TITLES,
-    subs: VOZ.map(([a, b, s], i, all) => [a - .05, Math.min(b + .15, i < all.length - 1 ? all[i + 1][0] - .02 : b + .3), s]),
-    sfx: SFX,
+    dur: DUR, watermark: "Videoclub64", subStyle: { y: 1290, size: 88, maxWords: 3 }, titles: TITLES, sfx: SFX,
+    subs: VOZ.map(([a, b, x], i, all) => [a - .05, Math.min(b + .15, i < all.length - 1 ? all[i + 1][0] + .0 : b + .3), x]),
     update(t) {
-      const s = SH.find(([a, b]) => t >= a && t < b) || SH[SH.length - 1], scene = s[2](t), fl = (x, w, a) => Math.max(0, 1 - Math.abs(t - x) * w) * a;
-      return { scene, camera: cam, dark: t >= 9.95 && t < 10.2 ? 1 : 0, flash: fl(10.22, 6, .35) + fl(20.47, 7, .3), zoom: zoomAt(t) };
+      let i = C.length - 1; while (i > 0 && t < C[i] - 1e-6) i--;
+      const l = t - C[i], scene = TOMAS[i](l, l / ((C[i + 1] ?? DUR) - C[i]), t), fl = (x, w, a) => Math.max(0, 1 - Math.abs(t - x) * w) * a;
+      return { scene, camera: cam, dark: t >= C[4] - .26 && t < C[4] ? 1 : 0, flash: fl(C[4] + .02, 6, .35) + fl(20.98, 7, .3), zoom: zoomAt(t) };
     },
   };
 }

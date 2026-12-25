@@ -3,7 +3,7 @@
 Plataforma: Disney+ en Chile y México (detalle en `fuentes.md`). ⚠️ Confirmar en la app el día de publicar.
 
 ## Portada (igual en las 3 redes)
-¿CUÁL ES LA FALSA?  → sale del cuadro 0 del render final (`portada.png`, pendiente)
+¿CUÁL ES LA FALSA?  → archivo `portada.png` (cuadro 0 del video)
 
 ## YouTube Shorts
 **Título:** ¿Cuál de estas estampillas es falsa? 🔍

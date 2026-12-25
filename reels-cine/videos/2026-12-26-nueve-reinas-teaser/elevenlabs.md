@@ -2,6 +2,7 @@
 
 Modelo **Eleven v3**, voz David. Se pega tal cual; las etiquetas entre corchetes no se leen en voz alta.
 Escritos como se pronuncian: Dísni Plas (Disney Plus), Videoclub sesenta y cuatro.
+Toma usada: 54,0 s → 49,0 s al recortar pausas.
 Meta: 45–50 s. Si sale más larga no importa: las pausas se recortan al montar.
 
 ```
