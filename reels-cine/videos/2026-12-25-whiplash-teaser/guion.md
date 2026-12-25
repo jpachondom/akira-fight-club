@@ -1,7 +1,7 @@
 # Whiplash (2014) — "No pares de tocar" · teaser N64 con llamado al video largo
 
 Modelo: `2026-12-21-pianista-teaser/` (mismo formato: teaser + llamado al video largo del canal, ~60–65 s).
-Estado: **guion para aprobar** (no se anima hasta que Jota apruebe el guion y el hook).
+Estado: guion aprobado; video renderizado con la voz de David (render/principal.mp4).
 
 ## Hooks (0–3 s)
 

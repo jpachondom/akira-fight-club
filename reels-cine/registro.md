@@ -18,3 +18,4 @@
 | 2026-12-22 | Buscando (Searching, 2018) | VIDEOCLUB64 v3 (N64) | "NO CONTESTA" (situación, joyita de suspenso; Netflix CL y MX verificado en TMDB) | 45,9 s | | | | |
 | 2026-12-23 | E.T., el extraterrestre (1982) | VIDEOCLUB64 v3 (N64) | "ESCÓNDELO" (orden, famosa/nostalgia; HBO Max CL y MX verificado en TMDB) | 44,6 s | | | | |
 | 2026-12-24 | Klaus (2019) | VIDEOCLUB64 v3 (N64) | "NADIE ESCRIBE CARTAS AQUÍ" (situación, joyita navideña; Netflix CL y MX verificado en fichas oficiales) | 42,9 s | | | | |
+| 2026-12-25 | Whiplash (2014) | VIDEOCLUB64 v3 (N64) | "NO PARES DE TOCAR" (orden, con llamado al video largo del canal; Prime Video + canal Sony One CL y MX) | 53,3 s | | | | |

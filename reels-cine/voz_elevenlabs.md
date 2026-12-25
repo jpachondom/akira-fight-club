@@ -302,7 +302,8 @@ Escritos como se pronuncian: Í Tí (E.T.), Éliot (Elliott), Espílberg (Spielb
 Toma de David (v3) de 43,1 s → pausas ajustadas (dramáticas hasta 0,5 s), sin cambio de velocidad = 42,05 s. Sin frases cortadas.
 Escritos como se pronuncian: Kláus (Klaus), Ánni (Annie).
 
-## 14. Whiplash — "No pares de tocar" (Videoclub64 v3, con llamado al video largo) · PARA APROBAR
+## 14. Whiplash — "No pares de tocar" (Videoclub64 v3, 52,7 s tras recortar, con llamado al video largo)
+Toma de David (v3) de 59,9 s → pausas a ~0,15 s (dramáticas 0,35 s) y +7 % de velocidad = 52,7 s. Sin frases cortadas.
 Modelo **Eleven v3**, voz David. Escritos como se pronuncian: Güíplash (Whiplash), Flécher (Fletcher), Chárli Párker (Charlie Parker), Máils Téler (Miles Teller), Práim Vídeo (Prime Video), Sóni Uán (Sony One), Videoclub sesenta y cuatro, laik (like).
 
 ```

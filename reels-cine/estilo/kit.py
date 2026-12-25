@@ -481,6 +481,43 @@ def sfx(kind, rng=np.random.default_rng(1)):
             m = (tt >= d) & (tt < d + L); u = tt[m] - d
             out[m] += (np.sin(2 * np.pi * f * u) + .4 * np.sin(4 * np.pi * f * u)) * np.minimum(1, u * 40) * np.exp(-u * 2)
         return out * 0.04
+    if kind == "snare":  # golpe de caja (0,25 s): cuerpo de 190 Hz + bordonero (ruido)
+        n = int(0.25 * SR); tt = np.arange(n) / SR
+        body = np.sin(2 * np.pi * (190 * tt + 60 * tt * np.exp(-tt * 40))) * np.exp(-tt * 28)
+        return (body * .6 + rng.standard_normal(n) * np.exp(-tt * 22) * .5) * 0.32
+    if kind == "slap":  # cachetada (0,2 s): chasquido seco con algo de cuerpo
+        n = int(0.2 * SR); tt = np.arange(n) / SR
+        return (rng.standard_normal(n) * np.exp(-tt * 70) + np.sin(2 * np.pi * 140 * tt) * np.exp(-tt * 30) * .5) * 0.35
+    if kind == "cymbal":  # platillo suave que se apaga (2 s), sin estridencia
+        n = int(2 * SR); tt = np.arange(n) / SR; x = rng.standard_normal(n); out = np.zeros(n); a = 0.0
+        for i in range(n): a += .35 * (x[i] - a); out[i] = x[i] - a
+        return out * np.exp(-tt * 2.2) * _env(n, 0.004, 0.3) * 0.07
+    if kind == "clang":  # platillo que cae al suelo y vibra (1,4 s)
+        n = int(1.4 * SR); tt = np.arange(n) / SR; out = np.zeros(n)
+        for d, a in ((0, 1), (.18, .55), (.33, .35), (.45, .25), (.54, .18)):
+            m = tt >= d; u = tt[m] - d
+            out[m] += a * (rng.standard_normal(m.sum()) * np.exp(-u * 25) * .4 + sum(np.sin(2 * np.pi * f * u) for f in (523, 811, 1263)) * np.exp(-u * 9) * .15)
+        return out * 0.22
+    if kind == "chairfly":  # silla metálica que pasa y choca (1,2 s)
+        n = int(1.2 * SR); tt = np.arange(n) / SR; out = np.zeros(n); i0 = int(.55 * SR); u = tt[i0:] - .55
+        out[i0:] = (rng.standard_normal(n - i0) * np.exp(-u * 18) * .6 + np.sin(2 * np.pi * 330 * u) * np.exp(-u * 12) * .3 + np.sin(2 * np.pi * 517 * u) * np.exp(-u * 15) * .2)
+        return out * 0.25
+    if kind == "swing":  # 4 s de jazz original: platillo ride en swing + contrabajo caminando (re menor), suave
+        bpm = 120; b = 60 / bpm; n = int(8 * b * SR); tt = np.arange(n) / SR; out = np.zeros(n)
+        hits = []
+        for k in range(8):
+            hits.append((k * b, 1 if k % 2 == 0 else .8))
+            if k % 2 == 1: hits.append((k * b + b * 2 / 3, .55))
+        for d, a in hits:
+            m = (tt >= d) & (tt < d + .5); u = tt[m] - d
+            out[m] += a * rng.standard_normal(m.sum()) * np.exp(-u * 9) * .05 + a * sum(np.sin(2 * np.pi * f * u) for f in (2950, 4120)) * np.exp(-u * 7) * .012
+        for k, f in enumerate([73.4, 87.3, 98.0, 110.0, 116.5, 110.0, 98.0, 82.4]):
+            m = (tt >= k * b) & (tt < k * b + b); u = tt[m] - k * b
+            out[m] += (np.sin(2 * np.pi * f * u) + .35 * np.sin(4 * np.pi * f * u)) * np.minimum(1, u * 80) * np.exp(-u * 3.5) * .16
+        for k in (1, 3, 5, 7):  # hi-hat con el pie
+            m = (tt >= k * b) & (tt < k * b + .08); u = tt[m] - k * b
+            out[m] += rng.standard_normal(m.sum()) * np.exp(-u * 60) * .03
+        return out
     raise ValueError(kind)
 
 

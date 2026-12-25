@@ -243,6 +243,14 @@ const KINDS = {
   lizLab: { coat: "#f2f2ee", lap: "#e2e2dc", shirt: "#c8d4dc", pants: "#5a6070", hair: "#c8a46a", hl: "part", h: .95, long: true, skin: SK.pale, eye: "#3a5a7a", lip: "#b86a6a" },
   actrizA: { coat: "#2a2a3a", pants: "#2a2a3a", hair: "#4a2e1a", hl: "part", h: .95, long: true, eye: "#3a2a1e", lip: "#a04050" },
   actrizB: { coat: "#3a3a40", pants: "#1e1e22", hair: "#1a1410", hl: "part", h: .95, long: true, skin: SK.pale, eye: "#3a4a5a" },
+  // Whiplash (2014): referencias, no copias
+  andrew: { coat: "#e6e1d6", pants: "#2a2c34", shirt: "#e6e1d6", hair: "#2a1c14", hl: "side", h: .98, eye: "#2a2018" },
+  fletcher: { coat: "#18181c", pants: "#18181c", hair: "#c99a78", hl: "none", h: 1.02, skin: "#d8a888", angry: true, brow: "#6a5a4a", eye: "#3a3a3a" },
+  saxofonista: { coat: "#3a3048", lap: "#2a2234", shirt: "#f0ece0", tie: "#8a2a2a", pants: "#3a3048", hair: "#141010", hl: "side", h: 1, skin: "#7a4e34", eye: "#1a1410" },
+  bateristaViejo: { coat: "#4a4038", lap: "#3a3028", shirt: "#ece6d4", tie: "#2a2a2a", pants: "#3a3028", hair: "#1a1410", hl: "receding", h: 1.02, skin: "#6a4430", mustache: "#1a1410", eye: "#1a1410" },
+  musicoA: { coat: "#ece8de", pants: "#1e1e22", hair: "#3a2a1c", hl: "side", h: 1, eye: "#2a2018" },
+  musicoB: { coat: "#26262c", pants: "#1e1e22", hair: "#141010", hl: "part", h: .97, long: true, eye: "#2a2018" },
+  musicoC: { coat: "#5a6070", pants: "#2a2a30", hair: "#6a4a2a", hl: "receding", h: 1.03, glasses: true, skin: "#a8744e" },
 };
 
 export function persona(kind) {
