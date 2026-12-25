@@ -279,7 +279,7 @@ export function build(THREE) {
     [40.49, 44.79, t => { const lt = t - 40.49; roomLight("lamp"); lamp.visible = true; shade.material.uniforms.uEmis.value.set(0xffd890); winR.material.uniforms.uEmis.value.set(0x1a2440); rain.forEach(r => r.visible = false);
       cO.visible = true; eO.visible = cY.visible = eY.visible = false; seat(cO, -.7); cO.userData.face(lt > 2.6 ? "shock" : "neutral"); cO.userData.head.rotation.set(.45, 0, 0);
       lapBook.visible = true; lapBook.rotation.z = lt > 2.0 ? -Math.sin(prog(lt, 2.0, 1.6) * Math.PI) * .25 : 0;
-      const k = easeInOut(lt / 3.9); cam.position.set(lerp(.4, -.5, k), lerp(1.7, 1.35, k), lerp(2.6, 1.35, k)); cam.lookAt(-.7, lerp(1.1, .95, k), .2); return roomS; }],
+      const k = easeInOut(lt / 3.9); cam.position.set(lerp(.4, -.45, k), lerp(1.7, 1.4, k), lerp(2.9, 2.0, k)); cam.lookAt(-.68, lerp(1.15, 1.16, k), .2); return roomS; }],
     // 44,79–46,57 · "mándaselo a quien lloró con Up": la casa volando entre nubes al atardecer
     [44.79, 46.57, t => { const lt = t - 44.79; skyLight(SKY_SUN); cloudAnim(t); rus.visible = cS.visible = false; sHouse.position.set(0, 0, 0); sHouse.rotation.z = Math.sin(t) * .04; sBalls(1, t);
       const a = lerp(.6, .2, easeInOut(lt / 1.8)); cam.position.set(Math.sin(a) * 18, 2, Math.cos(a) * 18); cam.lookAt(0, 3.5, 0); return skyS; }],
