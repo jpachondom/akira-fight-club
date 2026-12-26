@@ -1,6 +1,6 @@
 # Créditos y fuentes — El cisne negro (Videoclub 64)
 
-Estado (2026-12-24): guion listo para grabar (`guion.html`). `scripts/render.py` todavía es la plantilla de Whiplash.
+Estado (2026-12-26): guion versión larga (`guion.html`), para un video de 12 a 15 minutos, como pidió Jota. Ritmo medido en Whiplash: 204 palabras por minuto. `scripts/render.py` todavía es la plantilla de Whiplash.
 
 ## Dónde verla
 
@@ -26,6 +26,20 @@ Leídas como resultados y resúmenes de búsqueda; no se abrió cada artículo c
 | Millepied: coreógrafo y príncipe; boda 2012, divorcio 2024 | https://www.imdb.com/title/tt0947798/fullcredits |
 | 5 nominaciones, 1 Oscar | https://www.oscars.org/oscars/ceremonies/2011 |
 | Polémica de la doble: 5 %, 139/111/28, créditos, discurso | https://en.wikipedia.org/wiki/Black_Swan_dance_double_controversy · https://www.hollywoodreporter.com/news/darren-aronofsky-defends-natalie-portman-171944 |
+| *El lago de los cisnes*: 1877, malas críticas, reposición de 1895 | https://en.wikipedia.org/wiki/Swan_Lake |
+| Cuerpo de baile del Pennsylvania Ballet | https://pointemagazine.com/issuesdecemberjanuary-2011price-perfection/ |
+| Apertura de Venecia 2010 | https://m.washingtontimes.com/news/2010/sep/1/black-swan-opens-venice-film-festival/ |
+| Colores de vestuario | https://catalog.afi.com/Film/66179-BLACK-SWAN · https://clothesonfilm.net/?p=936 |
+| 220 planos con efectos, equipo borrado de los espejos, reemplazos de cara | https://www.fxguide.com/fxfeatured/black_swan_takes_wings/ · https://www.awn.com/vfxworld/going-backstage-black-swan |
+| Winona Ryder se identificó con Beth | https://www.accessonline.com/articles/black-swans-winona-ryder-talks-aging-in-hollywood-93727 |
+| Créditos con doble nombre (reina, caballero, cisne moribundo) | https://m.imdb.com/title/tt0947798/fullcredits/cast |
+| Música de Mansell, no elegible al Oscar | https://en.wikipedia.org/wiki/Black_Swan:_Original_Motion_Picture_Soundtrack |
+| Opinión de bailarines, Gillian Murphy | https://www.ctvnews.ca/ballet-dancers-bothered-by-black-swan-stereotypes-1.589665 · https://houston.culturemap.com/news/entertainment/01-26-11-black-swan-dancers |
+| Kunis por Skype, sin audición | https://www.kyivpost.com/post/7652 |
+| Cartas de Barbara Hershey | https://www.sheknows.com/entertainment/articles/820805/natalie-portman-and-mila-kunis-dish-black-swan/2/ |
+| Una sola película con *El luchador* | https://www.slashfilm.com/510909/darren-aronofskys-black-swan-and-the-wrestler-started-as-one-movie/ |
+
+Escenas contadas de memoria, sin fuente que las confirme (revisar al ver la película): robo del labial y los aros de Beth, Thomas contando el final del ballet al principio, Lily pidiéndole al director que afloje, la mamá cortándole las uñas, el encierro antes del estreno y la caída en el primer acto.
 
 La polémica se cuenta como dos versiones, sin acusar a nadie de mentir.
 
