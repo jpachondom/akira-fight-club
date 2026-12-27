@@ -134,3 +134,11 @@ El primer minuto aprobado más el resto de la voz grabada, con el mismo estilo. 
 - **Antes de publicar:** volver a comprobar que siga en Disney+ (Chile y México).
 - **Música:** los discos ya citados de Lilith Nyx, Felted Classics y KonstantinPazuzuStudio (CC BY 3.0). No se usa *Human Being*.
 - **Falta grabar:** desde «Primera pista: los colores».
+
+## Preview 3: correcciones de Jota (6:09, 2026-12-27)
+
+- **Dónde verla:** la tarjeta dice solo «Disney+», sin países (hay público de Argentina y Colombia). Confirmado en Chile y México. Colombia: JustWatch la lista en Disney+ (https://www.justwatch.com/co/pelicula/cisne-negro). Argentina: **sin confirmar**.
+- **Ruido de «radio antigua»:** era un aire de sala artificial que agregaba la mezcla. Quitado; la voz viene limpia y no lo necesita.
+- **Respiraciones:** `sin_aire()` en `scripts/video.py` las apaga entre frases. Además se quitó *Distant Thunder*: trae truenos y viento que sonaban como respiración entre 4:14 y 4:56.
+- **Gancho:** música unos 6 dB más fuerte que en el resto, golpes graves en los remates, dos pausas donde la música sube sola y tres planos nuevos (049 y tráiler 121,1 y 122,3 s).
+- **Música vigente:** solo Lilith Nyx, *My Crime Story* (también Gritty Noir y Police Interrogation) y Felted Classics, *Felted Memories*, CC BY 3.0.

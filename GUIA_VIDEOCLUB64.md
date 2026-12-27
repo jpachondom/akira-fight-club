@@ -150,3 +150,10 @@ Jota rechazó el preview 1 de *El cisne negro* por romperla: hablaba del Oscar y
   - calle 52.
 - **Jo Jones:** licencia dudosa (**REVISAR LICENCIA**).
 - **Dónde verla:** Prime Video, con canal Sony One (CL) y Sony One o Howdy (MX).
+
+### Sonido: aprendido en El cisne negro (27-12-2026)
+- **Nunca agregar ruido o "aire" artificial a la mezcla.** Jota lo escuchó como radio antigua.
+- **Quitar las respiraciones** entre frases, sin cortar los finales suaves de palabra (revisar con transcripción).
+- **Revisar que la música no traiga lluvia, viento ni truenos:** se confunden con respiraciones y ruido.
+- **El gancho es lo más fuerte del video:** música claramente audible (unos 15 dB bajo la voz, no 22) y golpes en los remates. El resto sigue en 21-25 dB.
+- **Dónde verla:** nombrar la plataforma sin limitarla a países; hay público en Chile, México, Argentina y Colombia.

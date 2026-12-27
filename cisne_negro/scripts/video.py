@@ -14,12 +14,12 @@ s = lambda t, k, **o: (t, "s", k, o)
 c = lambda t, k, **o: (t, k, None, o)
 # (tiempo de voz, tipo, fuente, opciones). tx = [(palabra, segundo de voz, color)], cap = rótulo
 P = [   # gancho 1,5-2 s por plano; historia más calmada
- f(0, "os", 37.95, 39.55, cap="NATALIE PORTMAN", sub="Premios Oscar, 2011"), c(1.22, "oscar"),
+ f(0, "os", 37.95, 39.55, cap="NATALIE PORTMAN", sub="Premios Oscar, 2011"), c(1.22, "oscar"), s(1.93, "049", z0=.12),
  f(2.75, "sl", 332.6, 342, cap="SARAH LANE", sub="Su doble de baile"), c(4.0, "titular"), f(5.92, "sl", 518.36, 520.1, tx=[("ERA", 5.92, 0), ("DE ELLA", 6.2, 1)]),
  f(7.04, "ro", 137.6, 140.95), f(9.2, "tr", 106.23, 107.65), f(10.9, "ro", 151.7, 152.98, tx=[("SU", 11.7, 0), ("LUGAR", 11.9, 1)]),
  c(12.52, "vs", a=("ro", 118.36, 119.95), b=("sl", 259.2, 262.6), tx=[("¿QUIÉN", 12.52, 0), ("BAILÓ?", 12.75, 0)]),
  c(13.78, "vs", a=("ro", 65.4, 71), b=("sl", 233, 243), na="NATALIE", nb="SARAH", tx=[("TÚ", 15.3, 0), ("DECIDES", 15.5, 1)]),
- f(16.2, "tr", 77.4, 78.6), f(17.75, "tr", 141.6, 143.0), f(19.4, "tr", 139.75, 141.1), f(20.72, "tr", 99.2, 100.35, tx=[("TE", 21.0, 0), ("ENGAÑA", 21.2, 1)]), f(21.75, "tr", 38.0, 41.1),
+ f(16.2, "tr", 77.4, 78.6), f(17.75, "tr", 141.6, 143.0), f(19.4, "tr", 139.75, 141.1), f(20.72, "tr", 99.2, 100.35, tx=[("TE", 21.0, 0), ("ENGAÑA", 21.2, 1)]), f(21.75, "tr", 38.0, 41.1), f((22.45, .2), "tr", 122.27, 122.62), f((22.45, .85), "tr", 121.13, 121.62),
  c(22.72, "logo"), c(25.05, "titulo"),
  f(27.2, "ro", 154.1, 156.35, cap="NINA SAYERS", sub="Natalie Portman", ct=28.35), f(29.42, "tr", 49.6, 50.63), f(30.75, "tr", 67.55, 69.33, cap="NUEVA YORK", ct=31.1),
  f(32.1, "tr", 53.75, 55.0), f(33.3, "tr", 80.97, 82.3, cap="ERICA, SU MAMÁ"), s(34.78, "092"), c(35.9, "peluches"),
@@ -33,7 +33,7 @@ def _tras(t):
     for q, g in GAPS:
         if g > 0 and 0 < q-t < .3: return q+.005
     return t
-P = [(0. if p[0] == 0 else V(_tras(p[0])),)+p[1:] for p in P]; ST = [p[0] for p in P]+[DUR]
+P = [(0. if p[0] == 0 else V(p[0][0])+p[0][1] if isinstance(p[0], tuple) else V(_tras(p[0])),)+p[1:] for p in P]; ST = [p[0] for p in P]+[DUR]
 FT = R+"/assets/fonts/"
 @lru_cache(None)
 def arc(z, w=900, wd=118):
@@ -102,7 +102,7 @@ def cuadro(tn):
     i = max(k for k in range(len(P)) if ST[k] <= tn+1e-6); t0, k, d, o = P[i]; tl = tn-t0; p = tl/(ST[i+1]-t0); n = int(round(tl*FPS)); im = np.zeros((H, W, 3), np.uint8)
     if k == "v":
         a = clip(i); a = a[min(n, len(a)-1)]; im[(H-a.shape[0])//2:(H+a.shape[0])//2] = a
-    elif k == "s": im = llena(film(d), W, H, p, cy=o.get("cy", .4), cx=o.get("cx", .5))
+    elif k == "s": im = llena(film(d), W, H, p, cy=o.get("cy", .4), cx=o.get("cx", .5), z0=o.get("z0", .03))
     elif k == "oscar":                                        # la foto real: Portman con el Oscar en la mano
         a = img(R+"/assets/archivo/portman_oscar.jpg"); im = (cv2.GaussianBlur(llena(a, W, H), (0, 0), 45)*.45).astype(np.uint8); w = 800; q = llena(a, w, H, p, cy=.6); im[:, W-w-60:W-60] = q
         for j, (t, q0) in enumerate((("OSCAR", 1.38), ("MEJOR ACTRIZ", 1.6))):
@@ -258,18 +258,35 @@ def chequeo():
             need = ST[i+1]-p[0]; v = (p[2][2]-p[2][1])/need
             if v < .6: print("LENTO", i, p[2], round(need, 2), round(v, 2))
     ks = [p[2] for p in P if p[1] == "s"]; vs = sorted((p[2] for p in P if p[1] == "v")); [print("SE PISAN", a, b) for a, b in zip(vs, vs[1:]) if a[0] == b[0] and b[1] < a[1]+min(a[2]-a[1], 3)-.02]; print("planos", len(P), "video", sum(p[1] in ("v", "vs", "titulo") for p in P), "fotos", len(ks), "medio", round(DUR/len(P), 2), "dur", round(DUR, 2), "repetidas", len(ks)-len(set(ks)))
+def sin_aire(v, h=480):
+    """Apaga respiraciones y aire entre frases: solo pasa lo que supera -49 dB, con margen para no cortar consonantes."""
+    e = np.sqrt((v[:len(v)//h*h].reshape(-1, h)**2).mean(1)); q = 20*np.log10(np.convolve(e, np.ones(3)/3, "same")+1e-9); on = q > -49; i = 0
+    while i < len(on):                                       # chasquidos sueltos de menos de 50 ms
+        j = i
+        while j < len(on) and on[j] == on[i]: j += 1
+        if on[i] and j-i < 5: on[i:j] = False
+        i = j
+    for r in (range(1, len(on)), range(len(on)-2, -1, -1)):  # finales suaves de palabra: siguen mientras no bajen de -56 dB
+        d = 1 if r.step == 1 else -1
+        for k in r: on[k] |= on[k-d] and q[k] > -56
+    m = on.copy()
+    for d in range(1, 9): m[d:] |= on[:-d]                   # 80 ms de cola
+    for d in range(1, 6): m[:-d] |= on[d:]                   # 50 ms de entrada
+    g = np.convolve(np.where(m, 1., .02), np.ones(4)/4, "same"); return v*np.interp(np.arange(len(v)), np.arange(len(g))*h+h/2, g)
 def audio():
-    import sonido as S; sr = S.SR; n = int(DUR*sr); voz = np.zeros(n); vz = S.leer(R+"/audio/voz.wav"); cs = [0]+[q for q, g in GAPS if q < FINV]+[FINV]
+    import sonido as S; sr = S.SR; n = int(DUR*sr); voz = np.zeros(n); vz = sin_aire(S.leer(R+"/audio/voz.wav")); cs = [0]+[q for q, g in GAPS if q < FINV]+[FINV]
     for a, b in zip(cs[:-1], cs[1:]):
         if abs(a-CORTE[0]) > .01: S.add(voz, V(a), vz[int(a*sr):int(b*sr)])
     e = np.sqrt(np.convolve(voz**2, np.ones(4800)/4800, "same")[::480]); voz *= S.db(-18)/np.sqrt((e[e > e.max()*.08]**2).mean())
     mus = np.zeros(n); tt = V(25.05)
-    MUS = ((0, V(6.0), "nyx_09_crime_scene_investigation", 45), (V(7.0), tt+.3, "nyx_02_suspect_profiling", 30), (tt, V(61.7), "thunder_10_lightning_on_the_strings", 30),
-           (V(61.7), V(94.55), "nyx_05_missing_person", 20), (V(95.2), V(110.3), "felted_07_gymnop_eacute_die_no_2__satie", 8), (V(110.4), V(150.7), "nyx_08_evidence_review", 15), (V(150.7), V(183.1), "thunder_01_first_rumble", 25),
-           (V(183.1), V(198.5), "nyx_01_unsolved_mystery", 30), (V(198.7), V(226.4), "felted_09_gnossienne_no_3__satie", 0), (V(226.4), V(249.0), "nyx_10_cold_case_in_london", 30), (V(250.1), V(290.2), "thunder_03_distant_thunder", 30), (V(294.0), V(326.55), "nyx_04_my_crime_story", 40),
-           (V(332.0), V(347.0), "felted_01_clair_de_lune__debussy", 60), (V(347.5), DUR, "thunder_10_lightning_on_the_strings", 100))
-    for a, b, k, ss in MUS:
-        x = S.leer(S.MU+k+".mp3", ss, b-a+.2)[:int((b-a)*sr)]; x = x*S.db(-20)/np.sqrt((x**2).mean()); g = int(.05*sr); x[:g] *= np.linspace(0, 1, g); x[-g:] *= np.linspace(1, 0, g); S.add(mus, a, x)
+    # (inicio, fin, pista, desde, dB bajo el nivel base). Fuera "Distant Thunder": trae truenos y viento que suenan a respiración y a radio vieja
+    MUS = ((0, V(6.6), "nyx_01_unsolved_mystery", 145.4, 8), (V(6.6)+.5, tt+.3, "nyx_01_unsolved_mystery", 152.5, 8), (tt, V(61.7), "nyx_06_gritty_noir", 62, 2),
+           (V(61.7), V(94.55), "nyx_05_missing_person", 20, 1.5), (V(95.2), V(110.3), "felted_07_gymnop_eacute_die_no_2__satie", 8, 1.5), (V(110.4), V(150.7), "nyx_08_evidence_review", 15, 1.5), (V(150.7), V(183.1), "nyx_03_police_interrogation", 50, 1.5),
+           (V(183.1), V(198.5), "nyx_01_unsolved_mystery", 30, 1.5), (V(198.7), V(226.4), "felted_09_gnossienne_no_3__satie", 0, 1.5), (V(226.4), V(249.0), "nyx_10_cold_case_in_london", 30, 1.5), (V(250.1), V(290.2), "nyx_02_suspect_profiling", 100, 1.5), (V(291.95), V(326.55), "nyx_04_my_crime_story", 40, 2),
+           (V(328.4), V(347.0), "felted_01_clair_de_lune__debussy", 60, 1.5), (V(347.5), DUR, "nyx_09_crime_scene_investigation", 60, 2))
+    MUS = [(a, MUS[i+1][0]-.12 if i+1 < len(MUS) and .12 < MUS[i+1][0]-b < 2.5 and i not in (0, 11) else b, k, ss, dB) for i, (a, b, k, ss, dB) in enumerate(MUS)]     # sin huecos mudos
+    for a, b, k, ss, dB in MUS:
+        x = S.leer(S.MU+k+".mp3", ss, b-a+.2)[:int((b-a)*sr)]; x = x*S.db(-20+dB)/np.sqrt((x**2).mean()); g = int(.05*sr); x[:g] *= np.linspace(0, 1, g); x[-g:] *= np.linspace(1, 0, g); S.add(mus, a, x)
     ve = np.repeat(e > e.max()*.05, 480)[:n].astype(float); ve = np.pad(ve, (0, n-len(ve))); q = int(.3*sr); ve = np.convolve(ve[::48], np.ones(q//48)/(q//48), "same").repeat(48)[:n]; ve = np.pad(ve, (0, n-len(ve)), "edge"); mus *= S.db(-22)*(1+.8*(1-ve))
     fx = np.zeros(n); ct, cl = S.claqueta(), S.clic()
     for t, k, d, o in P:
@@ -286,8 +303,10 @@ def audio():
     for q in (1.38, 1.6, 4.1, 4.5, 26.0, 56.3, 59.4, 104.3, 105.0, 106.4, 130.3, 132.2, 132.9, 133.5, 142.3, 143.7, 146.7, 148.2, 148.6, 149.0, 149.8, 183.3, 189.2, 190.9, 191.8, 192.4, 193.0, 196.52, 196.8, 204.8, 205.5, 209.8, 211.3, 246.1, 247.3, 249.1, 249.5, 348.7): S.add(fx, V(q), ct)
     for q in (327.65, 327.95, 328.12): S.add(fx, V(q), S.toc())
     S.add(fx, V(185.7), S.caja()); S.add(fx, V(347.6), S.rebob())
+    for q, g in ((.02, -19), (1.38, -16), (5.92, -15), (12.52, -16), (15.5, -16), (21.24, -15)): S.add(fx, V(q), S.grave(g))      # gancho: golpes graves
+    S.add(fx, V(12.52)-1.3, S.riser(1.3), 1.5); S.add(fx, V(22.45)-.6, S.riser(2.1), 2.2); S.add(fx, V(22.45)+.85, S.grave(-16))
     for q in (55.2, 58.32): S.add(fx, V(q), S.pluma(.3, -29))
-    piso = S.M.lp(S.rg(1).standard_normal(n), 600)*S.db(-62)/.1; m = voz+mus+fx+piso; m[-int(.25*sr):] *= np.linspace(1, 0, int(.25*sr)); act = ve > .8
+    m = voz+mus+fx; m[-int(.25*sr):] *= np.linspace(1, 0, int(.25*sr)); act = ve > .8
     print("voz-música dB", round(20*np.log10(np.sqrt((voz[act]**2).mean()/(mus[act]**2).mean())), 1))
     w = lambda x, p, af: subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f64le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", af, "-c:a", "pcm_s24le", p], input=x.tobytes())
     w(m, R+"/render/mix0.wav", "anull"); L = subprocess.run(["ffmpeg", "-hide_banner", "-i", R+"/render/mix0.wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
