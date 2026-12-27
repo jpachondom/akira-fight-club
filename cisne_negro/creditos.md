@@ -1,6 +1,6 @@
 # Créditos y fuentes — El cisne negro (Videoclub 64)
 
-Estado (2026-12-27): guion con los cambios de Jota; falta su voz, no armar el video todavía. Versión larga (`guion.html`), para un video de 12 a 15 minutos, como pidió Jota. Ritmo medido en Whiplash: 204 palabras por minuto. `scripts/render.py` todavía es la plantilla de Whiplash.
+Estado (2026-12-27): guion con los cambios de Jota; Jota grabó hasta el inicio de «Las pistas»; preview 1 armado con esa parte. Versión larga (`guion.html`), para un video de 12 a 15 minutos, como pidió Jota. Ritmo medido en Whiplash: 204 palabras por minuto. `scripts/render.py` todavía es la plantilla de Whiplash.
 
 ## Estilo
 
@@ -70,7 +70,8 @@ La polémica se cuenta como dos versiones, sin acusar a nadie de mentir.
   - Black Swan press 2010.jpg
   - Sarah Lane y Benjamin Millepied: sin foto encontrada todavía.
 - **«Rebobinemos»:** hay material para la cámara (083, 028), las alas (089) y la sombra (011). Faltan la piel con plumas que brotan y los brazos a medio transformar: buscarlos en el tráiler o pedírselos a Jota.
-- **Tráiler y voz:** pendientes.
+- **Tráiler:** pendiente, y es lo más urgente: el preview 1 ya usa cerca de 100 fotogramas y no alcanzan sin repetir para la segunda mitad.
+- **Voz:** falta desde «Primera pista: los colores».
 
 ### Música preseleccionada (por escuchar y bajar)
 
@@ -84,3 +85,16 @@ Elegida por género y etiquetas, todavía sin escuchar. Todas permiten uso comer
 | Alucinaciones | Sublustris Nox, *Human Being* (ambient oscuro) | CC BY-SA 3.0 | https://archive.org/details/jamendo-129335 |
 
 No usar la banda sonora de Clint Mansell. No encontré una grabación orquestal libre de *El lago de los cisnes*; la obra es de dominio público, pero cada grabación tiene sus derechos.
+
+## Preview 1 (2026-12-27)
+
+- Voz: `scripts/cortes.py` + `scripts/voz.py`. Sin WPE ni expansor (la grabación viene seca y sin ruido); EQ fija: pasa-altos 70 Hz, −2,5 dB en 230 Hz, +3,5 dB en 3,2 kHz, +2,5 dB sobre 8,5 kHz; ganancia fija y limitador.
+- Plan visual en `scripts/plan.py`, motor en `scripts/render.py`, mezcla en `scripts/sonido.py`. Tipografía Bodoni Moda (OFL).
+- Reservadas para «Rebobinemos»: 011, 028, 089, 095, 125.
+- Otras imágenes de TMDB (`assets/extra/`, no van a git), como cita para comentario: retratos de Darren Aronofsky y Natalie Portman; *Requiem for a Dream* (2000); *The Wrestler* (2008); y *Swan Lake* en las versiones de TMDB 1235836 (2014), 271217 (2005), 371228 (1966) y 798767 (1963). **REVISAR LICENCIA** de los retratos: TMDB no indica fotógrafo.
+- Música usada:
+  - Lilith Nyx, *My Crime Story* (CC BY 3.0): Suspect Profiling, Missing Person, Evidence Review, Crime Scene Investigation, Cold Case in London, Unsolved Mystery.
+  - Felted Classics, *Felted Memories* (CC BY 3.0): Gnossienne 3, Gymnopédies 1 y 2, Clair de lune.
+  - KonstantinPazuzuStudio, *Distant Thunder* (CC BY 3.0): First Rumble, Lightning on the Strings.
+  - Sublustris Nox, *Human Being* (CC BY-SA 3.0): Lost in the Woods. Ojo: es «compartir igual»; si complica la publicación, cambiarla.
+- Efectos: sintetizados en `scripts/sonido.py`.

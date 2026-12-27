@@ -112,6 +112,13 @@ En este orden, sin índice:
 5. Página de publicación con formato (HTML, no .md).
 6. Short vertical.
 
+## 8b. Lo que dicen las estadísticas (video de 5:40, primeras 48 h, 27-12-2026)
+
+- 555 vistas, 15.000 impresiones, **1,0 % de clics**, retención media 46 % (2:39), 64 % exploración, 31 % sugeridos. México 15 %, Argentina 8 %.
+- La retención cae a cerca de 70 % en los primeros 15 segundos y después queda casi plana (alrededor de 50 %) hasta la pantalla final. El cuerpo del video funciona: hay que cuidar **el gancho y la miniatura**.
+- En la práctica: voz desde el primer cuadro, sin fundido ni tarjeta de título al inicio, y un cambio de imagen cada 1,5 a 2,5 s durante los primeros 15 s.
+- Son datos de un solo video: usarlos como pista, no como regla.
+
 ## 9. Estado de Whiplash (24-12-2026)
 
 - **Preview v9:** aprobada como "espectacular". Falta el render final en 1080p y los entregables.
