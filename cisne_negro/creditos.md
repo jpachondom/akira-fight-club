@@ -1,6 +1,6 @@
 # Créditos y fuentes — El cisne negro (Videoclub 64)
 
-Estado (2026-12-27): guion con los cambios de Jota; las dos grabaciones de Jota están completas y el video entero está armado (14:08), a la espera de su revisión. Versión larga (`guion.html`), para un video de 12 a 15 minutos, como pidió Jota. Ritmo medido en Whiplash: 204 palabras por minuto. El motor vigente es `scripts/video.py`.
+Estado (2026-12-27): video completo aprobado por Jota (14:09). Textos y miniaturas para YouTube en `publicacion/`. Falta publicarlo. Versión larga (`guion.html`), para un video de 12 a 15 minutos, como pidió Jota. Ritmo medido en Whiplash: 204 palabras por minuto. El motor vigente es `scripts/video.py`.
 
 ## Estilo
 
