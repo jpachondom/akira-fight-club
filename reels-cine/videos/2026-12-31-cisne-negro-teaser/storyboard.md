@@ -18,3 +18,11 @@ Tiempos exactos en `escenas.js` (cada toma se engancha a su frase con `V(i)`).
 | 53–58 | Vuelve al espejo y empalma con el cuadro 0 | Videoclub64 |
 
 Duración sobre 50 s a propósito: incluye el llamado al video largo, como Whiplash (53,3 s) y El pianista (65,6 s).
+
+## Revisión del render final
+- [x] Cuadro 0 con sujeto grande, texto del gancho, voz desde 0 s y golpe sonoro.
+- [x] Giro a los 11,8 s; wow a los 12,5 s; marca entre 17 y 21 s; loop con el cuadro 0.
+- [x] Sin spoilers del final; polémica contada como dos versiones.
+- [x] 1080×1920, 58,0 s, −13,5 LUFS, pico −2 dB, sin silencios de más de 0,8 s; voz entendible con la mezcla.
+- [ ] Duración 40–50 s: se pasa a propósito por el llamado al video largo.
+- [ ] Disney+ por confirmar en la app el día de publicar.
