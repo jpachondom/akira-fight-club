@@ -89,7 +89,7 @@ No usar la banda sonora de Clint Mansell. No encontré una grabación orquestal 
 ## Preview 1 (2026-12-27)
 
 - Voz: `scripts/cortes.py` + `scripts/voz.py`. Sin WPE ni expansor (la grabación viene seca y sin ruido); EQ fija: pasa-altos 70 Hz, −2,5 dB en 230 Hz, +3,5 dB en 3,2 kHz, +2,5 dB sobre 8,5 kHz; ganancia fija y limitador.
-- Plan visual en `scripts/plan.py`, motor en `scripts/render.py`, mezcla en `scripts/sonido.py`. Tipografía Bodoni Moda (OFL).
+- Plan visual en `scripts/plan.py`, motor en `scripts/render.py`, mezcla en `scripts/sonido.py`. Descartado: Jota lo rechazó (solo fotos, tipografía Bodoni, imágenes que no calzaban).
 - Reservadas para «Rebobinemos»: 011, 028, 089, 095, 125.
 - Otras imágenes de TMDB (`assets/extra/`, no van a git), como cita para comentario: retratos de Darren Aronofsky y Natalie Portman; *Requiem for a Dream* (2000); *The Wrestler* (2008); y *Swan Lake* en las versiones de TMDB 1235836 (2014), 271217 (2005), 371228 (1966) y 798767 (1963). **REVISAR LICENCIA** de los retratos: TMDB no indica fotógrafo.
 - Música usada:
@@ -98,3 +98,17 @@ No usar la banda sonora de Clint Mansell. No encontré una grabación orquestal 
   - KonstantinPazuzuStudio, *Distant Thunder* (CC BY 3.0): First Rumble, Lightning on the Strings.
   - Sublustris Nox, *Human Being* (CC BY-SA 3.0): Lost in the Woods. Ojo: es «compartir igual»; si complica la publicación, cambiarla.
 - Efectos: sintetizados en `scripts/sonido.py`.
+
+## Preview del primer minuto (2026-12-27)
+
+Motor: `scripts/minuto.py` (usa los tiempos de `plan.py` y los sonidos de `sonido.py`). Tipografía Archivo (OFL). Video en `assets/video/` (no va a git), sin su audio.
+
+| Material | Uso | Fuente y licencia |
+|---|---|---|
+| Portman en la alfombra roja, Oscar 2011 | Gancho | LifeMinute, *Fashion Faves: Oscars 2011*, https://archive.org/details/LifeMinute-FashionFavesOscars2011682 (marcado dominio público en archive.org; **REVISAR LICENCIA**) |
+| Portman con el Oscar | Gancho | Staff Sgt. Carlos Lazo, U.S. Army, 27-02-2011, dominio público, https://commons.wikimedia.org/wiki/File:Natalie_Portman_AA_2011.jpg |
+| Sarah Lane: entrevista, ensayo, rodaje y titular del Daily Mail (27-03-2011) | Gancho | *Meet Sarah Lane*, Dance Channel TV, https://archive.org/details/bliptv-20131013-074246-Arsenio26-MeetSarahLane656. Incluye imágenes de ABC 20/20. Cita para comentario; **REVISAR LICENCIA** |
+| Tráiler oficial, dos escenas y entrevista a Portman | Todo el minuto | *Charlie Rose*, 01-12-2010, https://archive.org/details/Charlie-Rose-2010-12-01. Película: Fox Searchlight. Cita para comentario |
+| Fotogramas | 061, 092, 105, 012, 021, 077, 038, 001, 109, 067 | TMDB, cita para comentario |
+
+Música: Lilith Nyx, *My Crime Story* (Crime Scene Investigation, Suspect Profiling) y KonstantinPazuzuStudio, *Distant Thunder* (Lightning on the Strings), CC BY 3.0.

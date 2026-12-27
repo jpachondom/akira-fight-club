@@ -22,3 +22,6 @@ assets/musica/*.flac
 fuente/
 assets/musica/jamendo/
 assets/extra/
+assets/video/
+assets/archivo/*.jpg
+assets/archivo/*.png

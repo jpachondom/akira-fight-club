@@ -15,7 +15,8 @@ Esta guía junta todo lo aprendido con *El pianista* (`pianista/`) y *Whiplash* 
    - Si el archivo es pesado, lo sube a Google Drive. Bájalo con enlace público temporal (`drive.usercontent.google.com`).
    - Después recuérdale volver a poner el archivo en "Restringido".
 4. **Pedir lo que falte** en una lista corta, de 5 cosas como máximo.
-5. **Hacer previews a crf 30** hasta que Jota apruebe. Después va el render final en 1080p y, al final, los entregables.
+5. **Primero, un preview de 1 minuto** (el primero del video). Solo cuando Jota aprueba el estilo se monta el resto. Así no se gasta de más.
+6. **Hacer previews a crf 30** hasta que Jota apruebe. Después va el render final en 1080p y, al final, los entregables.
 
 ## 2. Estructura del video (unos 5–6 min)
 
@@ -54,6 +55,20 @@ En este orden, sin índice:
   - En Whiplash al final no se usaron porque no le gustó cómo quedó el fondo editado. Pregúntale antes de contar con ellas.
 
 ## 4. Imagen
+
+### REGLA N.º 1, INNEGOCIABLE: lo que se dice es lo que se ve
+
+Jota rechazó el preview 1 de *El cisne negro* por romperla: hablaba del Oscar y no salía ningún Oscar; hablaba del Festival de Venecia y salía una foto del director. **No puede volver a pasar.**
+
+- **Oscar** → el Oscar, esa noche, esa persona con la estatuilla. **Festival de Venecia** → Venecia, ese festival, ese año. **Una persona** → esa persona. **Un titular o una declaración** → el titular real o la entrevista real. **Un lugar u objeto** → ese lugar u objeto.
+- **Prohibido el relleno:** ninguna foto "parecida", de otra ocasión o de otra persona para tapar un hueco. Tampoco inventar imágenes.
+- **Si falta la imagen exacta**, en este orden: buscarla; pedírsela a Jota; y si no aparece, una tarjeta de texto. Nunca otra foto.
+- **Siempre con video real:** tráiler, entrevistas, alfombra roja, detrás de cámaras. Un preview hecho solo con fotos no se entrega.
+- **Antes de renderizar**, tabla frase por frase "se dice / se ve". Si una fila no calza, no se renderiza.
+- **Dónde hay video:** archive.org (entrevistas de Charlie Rose, que a veces incluyen el tráiler completo; LifeMinute para alfombras rojas; canales de danza, música, etc.) y Commons. No usar copias piratas de la película.
+- **Tipografía:** nada de letras de revista con serifa fina (Bodoni le pareció "espantosa"). Letra gruesa, moderna y con impacto.
+
+### Reglas generales
 
 - 1920×1080 a 30 fps. Pantalla quieta: sin temblor, sin zoom de golpe y sin destellos. Las fotos llevan zoom lento de 2,5 %.
 - Un plano cada 2–4 s, con imágenes **literales** de lo que se dice.
@@ -111,6 +126,8 @@ En este orden, sin índice:
 4. Descripción con créditos (el texto listo está al final de `creditos.md`).
 5. Página de publicación con formato (HTML, no .md).
 6. Short vertical.
+
+**Control antes de entregar cualquier preview:** ¿cada frase muestra lo que nombra?, ¿hay video real y no solo fotos?, ¿ningún plano repetido?, ¿la transcripción de la mezcla está limpia?
 
 ## 8b. Lo que dicen las estadísticas (video de 5:40, primeras 48 h, 27-12-2026)
 

@@ -84,4 +84,4 @@ def mezcla():
     def esc(x, p, af=None): subprocess.run(["ffmpeg","-v","error","-y","-f","f64le","-ar",str(SR),"-ac","1","-i","-"]+(["-af",af] if af else [])+["-c:a","pcm_s24le",p], input=x.tobytes())
     esc(mix, R+"/render/m0.wav"); L = subprocess.run(["ffmpeg","-hide_banner","-i",R+"/render/m0.wav","-af","ebur128","-f","null","-"],capture_output=True,text=True).stderr
     I = float([l for l in L.splitlines() if " I:" in l][-1].split()[1]); print("I", I); esc(mix, R+"/render/mix.wav", f"volume={-15.2-I:.2f}dB,aresample=192000,alimiter=limit=0.82:attack=4:release=70:level=false,aresample=48000")
-mezcla()
+if __name__ == "__main__": mezcla()
