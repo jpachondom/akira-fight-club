@@ -1,6 +1,6 @@
 # Créditos y fuentes — El cisne negro (Videoclub 64)
 
-Estado (2026-12-27): guion con los cambios de Jota; Jota grabó hasta el inicio de «Las pistas»; preview 1 armado con esa parte. Versión larga (`guion.html`), para un video de 12 a 15 minutos, como pidió Jota. Ritmo medido en Whiplash: 204 palabras por minuto. `scripts/render.py` todavía es la plantilla de Whiplash.
+Estado (2026-12-27): guion con los cambios de Jota; Jota grabó hasta el inicio de «Las pistas»; preview 1 armado con esa parte. Versión larga (`guion.html`), para un video de 12 a 15 minutos, como pidió Jota. Ritmo medido en Whiplash: 204 palabras por minuto. El motor vigente es `scripts/video.py`.
 
 ## Estilo
 
@@ -89,7 +89,7 @@ No usar la banda sonora de Clint Mansell. No encontré una grabación orquestal 
 ## Preview 1 (2026-12-27)
 
 - Voz: `scripts/cortes.py` + `scripts/voz.py`. Sin WPE ni expansor (la grabación viene seca y sin ruido); EQ fija: pasa-altos 70 Hz, −2,5 dB en 230 Hz, +3,5 dB en 3,2 kHz, +2,5 dB sobre 8,5 kHz; ganancia fija y limitador.
-- Plan visual en `scripts/plan.py`, motor en `scripts/render.py`, mezcla en `scripts/sonido.py`. Descartado: Jota lo rechazó (solo fotos, tipografía Bodoni, imágenes que no calzaban).
+- Plan visual en `scripts/plan.py`, motor antiguo (borrado), mezcla en `scripts/sonido.py`. Descartado: Jota lo rechazó (solo fotos, tipografía Bodoni, imágenes que no calzaban).
 - Reservadas para «Rebobinemos»: 011, 028, 089, 095, 125.
 - Otras imágenes de TMDB (`assets/extra/`, no van a git), como cita para comentario: retratos de Darren Aronofsky y Natalie Portman; *Requiem for a Dream* (2000); *The Wrestler* (2008); y *Swan Lake* en las versiones de TMDB 1235836 (2014), 271217 (2005), 371228 (1966) y 798767 (1963). **REVISAR LICENCIA** de los retratos: TMDB no indica fotógrafo.
 - Música usada:
@@ -101,7 +101,7 @@ No usar la banda sonora de Clint Mansell. No encontré una grabación orquestal 
 
 ## Preview del primer minuto (2026-12-27)
 
-Motor: `scripts/minuto.py` (usa los tiempos de `plan.py` y los sonidos de `sonido.py`). Tipografía Archivo (OFL). Video en `assets/video/` (no va a git), sin su audio.
+Motor: hoy `scripts/video.py` (usa los tiempos de `plan.py` y los sonidos de `sonido.py`). Tipografía Archivo (OFL). Video en `assets/video/` (no va a git), sin su audio.
 
 | Material | Uso | Fuente y licencia |
 |---|---|---|
@@ -112,3 +112,25 @@ Motor: `scripts/minuto.py` (usa los tiempos de `plan.py` y los sonidos de `sonid
 | Fotogramas | 092, 124, 012, 038, 001, 109, 067 | TMDB, cita para comentario |
 
 Música: Lilith Nyx, *My Crime Story* (Crime Scene Investigation, Suspect Profiling) y KonstantinPazuzuStudio, *Distant Thunder* (Lightning on the Strings), CC BY 3.0.
+
+## Preview 2: todo lo grabado (6:07, 2026-12-27)
+
+El primer minuto aprobado más el resto de la voz grabada, con el mismo estilo. Plan frase por frase en `scripts/guion_visual.py`; motor en `scripts/video.py` (`--chequeo`, `--ver salida.jpg seg...`, `--tramo i n`, `--audio`; máximo 3 tramos a la vez por memoria). 152 planos, 2,4 s en promedio, ninguna foto repetida.
+
+| Material nuevo | Uso | Fuente y licencia |
+|---|---|---|
+| Aronofsky y Portman entrevistados | La historia detrás | *Charlie Rose*, 01-12-2010 (misma fuente del minuto 1). Cita para comentario |
+| Tráiler de *Réquiem por un sueño* (2000) | «El mismo de...» | https://archive.org/details/requiem-for-a-dream-2000-720p-trailer. Cita para comentario |
+| Tráiler de *El luchador* (2008) | «El mismo de...» | Emitido en *Charlie Rose*, 12-02-2009, https://archive.org/details/Charlie-Rose-2009-02-12. Cita para comentario |
+| Portman en mesa redonda de Newsweek | «Imagínate esperar 10 años», «de niña» | https://archive.org/details/youtube-hNC0P7lzZXw. **REVISAR LICENCIA** |
+| Aronofsky en el rodaje; monitores del rodaje | «El director se llama», «casi 10 años después», «42 días» | Dance Channel TV / ABC 20/20 (misma fuente del minuto 1). **REVISAR LICENCIA** |
+| Retratos de Dostoievski, Chaikovski y Petipa | El doble, Moscú 1877, San Petersburgo 1895 | TMDB; personas del siglo XIX, falta confirmar autor de cada foto |
+| *Whiplash* (2014) y *El pianista* (2002) | «Joyitas del cine» | TMDB, cita para comentario |
+| *El lago de los cisnes* en escena | La historia del ballet | TMDB 1235836, 271217, 371228 y 798767, cita para comentario |
+
+- **Sin imagen real, va texto:** Venecia 2010, estreno de Moscú 1877, el pedazo de piel del dedo, Lily de cisne negro en el camarino.
+- **Representaciones:** la hoja «The Understudy» es un gráfico nuestro, no el guion original. Los bailarines con el rótulo «Ballet de Pensilvania» son un fotograma de la película.
+- **Toma quitada:** en 86,4-88,8 s de la voz había un intento fallido («No esperes una película... bueno, no»).
+- **Antes de publicar:** volver a comprobar que siga en Disney+ (Chile y México).
+- **Música:** los discos ya citados de Lilith Nyx, Felted Classics y KonstantinPazuzuStudio (CC BY 3.0). No se usa *Human Being*.
+- **Falta grabar:** desde «Primera pista: los colores».

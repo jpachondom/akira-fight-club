@@ -74,7 +74,7 @@ Jota rechazó el preview 1 de *El cisne negro* por romperla: hablaba del Oscar y
 - Un plano cada 2–4 s, con imágenes **literales** de lo que se dice.
   - **Ritmo (El cisne negro, 27-12-2026):** con ~1 s por plano parejo en todo el minuto, Jota sintió que las imágenes iban "muy rápido". Gancho 1,5–2 s; historia 2–3 s o más, con un plano claro por idea. Fuera los planos de paso de medio segundo. Dinamismo es contraste de ritmo, no cortar siempre rápido.
   - Si un clip es corto, buscar primero una toma más larga; cámara lenta solo hasta ~0,75×.
-- **Nunca repetir** una foto o un clip. `chequeo()` en `render.py` lo verifica.
+- **Nunca repetir** una foto o un clip. `chequeo()` en el motor lo verifica.
 - **Prioridad del material.** Lo más importante: "que parezca un video de LA película", no una historia contada con imágenes genéricas.
   1. **Clips del tráiler oficial**, de 3 s como máximo y sin su audio. Jota manda una grabación de pantalla; YouTube no se puede bajar.
      - Detecta los cortes del tráiler por diferencia de cuadros.
