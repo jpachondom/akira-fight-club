@@ -158,7 +158,7 @@ def cuadro(tn):
     if "cap" in o: rotulo(im, o["cap"], o.get("sub"), tn-V(o["ct"]) if "ct" in o else tl)
     if "tx" in o: frase(im, o["tx"], tn, y=o.get("ty", 965))
     return im
-marca.TS = TS; marca.T.update(a_ti=V(793.95), p2=V(797.25), tipea=V(799.35), leo=V(800.6), mientras=V(802.95), c1=V(803.3), c2=V(804.35), c3=V(805.4), clic_sub=V(806.95), clic_like=V(808.15), sube=V(810.95), distinta=V(811.3),
+marca.TS = TS; marca.T.update(a_ti=V(793.95), p2=V(797.25), tipea=V(799.35), leo=V(800.6), mientras=V(802.55), c1=V(803.3), c2=V(804.35), c3=V(805.4), clic_sub=V(806.95), clic_like=V(808.15), sube=V(810.95), distinta=V(811.3),
     peli="EL CISNE NEGRO", pregunta="¿Nina se muere o no?", pregunta2="¿Portman o Sarah Lane?", comentario="Se muere. Y yo le creo a...")
 def cierre(k, tn, t0, t1, tl):                              # el mismo cierre de El pianista y Whiplash (marca.py)
     rgb, its = marca.marca_frame(k, tn, t0, t1, tl, int(tn*FPS)); L = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(L)
@@ -338,6 +338,6 @@ if __name__ == "__main__":
     if a[0] == "--chequeo": chequeo()
     if a[0] == "--tramo":
         j, m = int(a[1]), int(a[2]); N = int(DUR*FPS); r = range(N*j//m, N*(j+1)//m)
-        pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-threads", "1", f"{R}/render/v{j:02d}.mp4"], stdin=subprocess.PIPE)
+        pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20" if (N*j//m)/FPS < TS-30 else "25", "-pix_fmt", "yuv420p", "-threads", "1", f"{R}/render/v{j:02d}.mp4"], stdin=subprocess.PIPE)
         for i in r: pr.stdin.write(cuadro(i/FPS).tobytes())
         pr.stdin.close(); pr.wait(); print("ok", j)

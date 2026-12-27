@@ -27,7 +27,7 @@ P3 = [
  # rebobinemos
  c(481.95, "rebobina2"), s(483.6, "083"), N(485.4, "PRIMERO", "LA CÁMARA", ta=485.9), f(486.95, "sl", 283.2, 286.6), s(490.1, "028", z0=.1), X(493.4, [("NO ESTÁS VIENDO", 150, 500, 493.5, BL), ("BAILAR A NINA", 190, 730, 494.1, BL)]), s(494.95, "125", z0=.1), X(496.7, [("SEGUNDO", 100, 330, 496.75, RO), ("LAS PLUMAS", 230, 660, 497.0, BL)], bg="091"), s(498.0, "076"), s(498.85, "005", cx=.9), s(500.0, "089", z0=.08),
  s(502.0, "119"), s(504.25, "103", tx=[("ELLA", 505.0, 0), ("Y TÚ", 505.5, 1)]), N(506.15, "TERCERO", "DE LEJOS", ta=507.5), c(508.4, "sombra"),
- f(513.25, "ro", 146.0, 147.6), s(515.35, "068"), X(518.2, [("ALGO INCÓMODO", 190, 600, 518.9, BL)]), s(519.85, "130"), X(521.8, [("Y TÚ TAMBIÉN", 150, 500, 521.9, BL), ("APLAUDÍAS", 230, 740, 522.8, BL)], rojo=1),
+ f(513.25, "ro", 146.0, 147.5), s(515.35, "068"), X(518.2, [("ALGO INCÓMODO", 190, 600, 518.9, BL)]), s(519.85, "130"), X(521.8, [("Y TÚ TAMBIÉN", 150, 500, 521.9, BL), ("APLAUDÍAS", 230, 740, 522.8, BL)], rojo=1),
  # ¿el ballet es así?
  X(524.4, [("UNA PREGUNTA JUSTA", 80, 300, 524.5, G), ("¿EL BALLET ES ASÍ", 160, 560, 525.85, BL), ("DE VERDAD?", 160, 750, 526.8, RO)]), f(527.75, "sl", 100, 103.2, cap="BAILARINES PROFESIONALES", sub="Sarah Lane en escena", ct=527.8), f(530.1, "sl", 200, 203, cap="BAILARINES PROFESIONALES", sub="Sarah Lane en escena", ct=527.8, sigue=1),
  c(532.0, "opina"), s(537.6, "020"), f(539.8, "sl", 34.5, 37.5, tx=[("NO ES DOCUMENTAL", 540.2, 0)]), s(541.7, "078"), s(543.75, "066"), X(544.7, [("POR UN TRABAJO", 140, 380, 544.8, BL), ("POR UNA CARRERA", 140, 590, 545.75, BL), ("POR LAS NOTAS", 140, 800, 546.6, BL)]),
@@ -48,15 +48,15 @@ P3 = [
  f(683.77, "nw", 2.8, 3.95), f(685.5, "nw", 168, 171), f(687.45, "ro", 114.95, 116.2, tx=[("EN UN AÑO", 688.4, 0)]), f(689.3, "ro", 133.87, 134.76), X(690.3, [("GANÓ", 170, 380, 690.7, BL), ("SUBIÓ AL ESCENARIO", 130, 590, 691.4, BL), ("AGRADECIÓ", 170, 820, 692.5, BL)]), X(694.3, [("A SARAH LANE", 150, 500, 694.4, BL), ("NO LA NOMBRÓ", 200, 740, 695.3, RO)]),
  f(696.4, "sl", 448, 452, tx=[("UN MES DESPUÉS", 696.45, 0)]), c(698.1, "cinco"), f(704.7, "sl", 484, 488, tx=[("NO HABLAR", 706.4, 0), ("DEL TEMA", 707.0, 1)]),
  c(707.6, "millepied"), s(709.75, "043", cap="EL PRÍNCIPE", sub="Benjamin Millepied", ct=711.3, cx=0), f(713.7, "tr", 70.25, 71.45), f(715.8, "os", 35.72, 37.68),
- f(718.3, "x1", 262, 266), c(720.45, "planos"), c(728.45, "vs", a=("ro", 39, 43), b=("sl", 170, 176), na="NATALIE", nb="SARAH", tx=[("¿QUIÉN", 728.5, 0), ("MIENTE?", 728.8, 1)]),
+ f(718.3, "x1", 262, 266), c(720.45, "planos"), c(728.45, "vs", a=("ro", 39, 43), b=("sl", 170.45, 176), na="NATALIE", nb="SARAH", tx=[("¿QUIÉN", 728.5, 0), ("MIENTE?", 728.8, 1)]),
  f(731.0, "sl", 592, 595, tx=[("CUERPO ENTERO", 731.8, 0)]), s(732.7, "121"), f(733.7, "x1", 219, 223), s(735.2, "048", tx=[("LA CARA", 735.75, 0), ("Y LOS BRAZOS", 736.2, 0)]), X(737.0, [("5 % Y 139", 200, 420, 737.1, RO), ("LOS DOS PUEDEN", 130, 660, 737.7, BL), ("SER CIERTOS", 130, 830, 738.4, BL)]),
  c(739.85, "revisa"), c(741.75, "cara"), c(748.25, "lista"), X(755.46, [("¿PORTMAN MERECÍA", 140, 500, 755.5, BL), ("EL OSCAR?", 230, 750, 756.5, RO)]), X(757.55, [("YO CREO", 180, 480, 757.7, BL), ("QUE SÍ", 260, 760, 759.0, BL)]), f(759.9, "tr", 69.35, 70.2), s(761.2, "027", z0=.08), f(764.15, "sl", 568, 572, tx=[("NO COSTABA NADA", 765.3, 0)]),
  f(766.6, "tr", 107.73, 108.61), f(768.25, "ro", 163.67, 166.1), f(770.6, "tr", 51.72, 52.85), f(771.5, "sl", 664, 667.5, tx=[("LE QUITARON EL SUYO", 772.8, 1)]),
  # cierre
  X(774.0, [("¿CUÁNTO CUESTA", 160, 500, 774.2, BL), ("SER PERFECTO?", 190, 730, 775.0, BL)]), f(776.75, "sl", 742, 746, tx=[("¿QUIÉN PAGA?", 777.4, 1)]),
- c(778.75, "logo"), X(781.65, [("PARA LLEVAR", 220, 520, 782.4, BL), ("OTRA PELÍCULA", 130, 740, 783.5, RO)]), f(784.6, "wr", 21.38, 22.3, cap="EL LUCHADOR", sub="2008", ct=784.7), f(786.05, "x1", 270.5, 274, cap="DARREN ARONOFSKY", ct=786.1), c(787.25, "mismo"), f(789.75, "wr", 98.95, 99.95), f(791.3, "wr", 126.0, 127.2, tx=[("POR UN APLAUSO", 791.5, 1)]),
+ c(778.75, "logo"), X(781.65, [("PARA LLEVAR", 220, 520, 782.4, BL), ("OTRA PELÍCULA", 130, 740, 783.5, RO)]), f(784.6, "wr", 21.38, 22.18, cap="EL LUCHADOR", sub="2008", ct=784.7), f(786.05, "x1", 270.5, 274, cap="DARREN ARONOFSKY", ct=786.1), c(787.25, "mismo"), f(789.75, "wr", 98.95, 99.95), f(791.3, "wr", 126.0, 127.2, tx=[("POR UN APLAUSO", 791.5, 1)]),
  # cierre de marca: igual que en El pianista y Whiplash
- c(792.75, "turno"), c(794.8, "pregunta"), c(801.5, "cintas"), c(806.05, "suscribir"), c(809.95, "semana"), c(812.15, "final"),
+ c(792.75, "turno"), c(794.8, "pregunta"), c(802.5, "cintas"), c(806.05, "suscribir"), c(809.95, "semana"), c(812.15, "final"),
 ]
 def _sin_vacio(P_, tope):
     """Ninguna tarjeta parte vacía: si el primer texto tarda poco, entra con la tarjeta; si tarda más, la tarjeta espera."""
