@@ -15,16 +15,28 @@ No un resumen: de esos ya hay muchos. Una pregunta:
 - Frank Herbert, 1979: «beware of heroes». **Verificar en la fuente original antes de usarla.**
 - Dato por verificar: que escribiera *El mesías de Dune* porque los lectores no entendieron a Paul. No se encontró fuente primaria.
 
-## Estructura (12 a 15 min)
-1. Gancho: el salvador que termina iniciando una guerra santa.
-2. Dune en 60 segundos, para quien no la vio: casas, especia, Arrakis, Fremen.
-3. Dónde verla.
-4. La historia detrás: la película que nadie podía hacer (Jodorowsky, Lynch 1984, Villeneuve).
-5. Spoilers de la 1 y la 2.
-6. Cinco pistas de que Paul no es el héroe: las visiones, la profecía plantada por las Bene Gesserit, el agua de la vida, Chani, el final.
-7. Datos de rodaje: el gusano, el sonido, el desierto, los trajes.
-8. Qué recordar antes de entrar a la 3. **Sin contar nada de la 3.**
-9. Cierre de marca.
+## Estructura (14 a 15 min, cambiada por Jota el 27-12-2026)
+Jota pidió: un resumen corto, el análisis, decir que él todavía no ha visto la tercera, y dar mucho espacio a Jodorowsky y a Lynch.
+Eje: **tres directores, tres Paul**. Cada versión responde distinto a la pregunta del gancho.
+
+| # | Bloque | Tiempo |
+|---|---|---|
+| 1 | Gancho: ¿y si el héroe es el villano? | 0:25 |
+| 2 | Logo. «Todavía no veo la tercera»: por eso este es el momento de repasar | 0:25 |
+| 3 | Dune en un minuto, sin spoilers | 1:10 |
+| 4 | Dónde verla, joyitas del cine | 0:25 |
+| 5 | **Jodorowsky: la Dune que nunca existió** | 2:15 |
+| 6 | **David Lynch, 1984: la Dune de la que él renegó** | 2:15 |
+| 7 | Villeneuve: la tercera vez | 0:45 |
+| 8 | Aviso de spoilers y resumen de la 1 y la 2 | 1:30 |
+| 9 | Análisis: las pistas de que Paul no es el héroe | 2:30 |
+| 10 | Datos de rodaje, cortos | 1:00 |
+| 11 | Tres finales, tres Paul. Paga la promesa del gancho | 1:00 |
+| 12 | Qué espero de la tercera, sin haberla visto. Cierre de marca | 0:50 |
+
+- Nada de la 3 en todo el video: ni trama, ni reacciones, ni imágenes que revelen algo.
+- Los finales de Jodorowsky y de Lynch van después del aviso de spoilers.
+- Imagen: el bloque de Jodorowsky depende de lo que haya en video (documental de 2013, entrevistas, dibujos de Moebius, Foss y Giger). Es el bloque con más riesgo de quedar en puras fotos.
 
 ## Dónde verla (confirmar en la app el día de publicar)
 - **HBO Max** en Chile y México, las dos. Fuentes: eCartelera (Chile), Milenio y Reporte Índigo (México, diciembre de 2026).
