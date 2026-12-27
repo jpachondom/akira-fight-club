@@ -1,4 +1,4 @@
-# Dune: propuesta (27-12-2026, por aprobar)
+# Dune: propuesta (27-12-2026, estructura pedida por Jota; guion en `guion.html`, esperando su voz)
 
 **Dune (2021) y Dune: Parte Dos (2024) en un solo video**, aprovechando que la tercera está en cines.
 
