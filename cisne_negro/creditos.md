@@ -108,7 +108,7 @@ Motor: `scripts/minuto.py` (usa los tiempos de `plan.py` y los sonidos de `sonid
 | Portman en la alfombra roja, Oscar 2011 | Gancho | LifeMinute, *Fashion Faves: Oscars 2011*, https://archive.org/details/LifeMinute-FashionFavesOscars2011682 (marcado dominio público en archive.org; **REVISAR LICENCIA**) |
 | Portman con el Oscar | Gancho | Staff Sgt. Carlos Lazo, U.S. Army, 27-02-2011, dominio público, https://commons.wikimedia.org/wiki/File:Natalie_Portman_AA_2011.jpg |
 | Sarah Lane: entrevista, ensayo, rodaje y titular del Daily Mail (27-03-2011) | Gancho | *Meet Sarah Lane*, Dance Channel TV, https://archive.org/details/bliptv-20131013-074246-Arsenio26-MeetSarahLane656. Incluye imágenes de ABC 20/20. Cita para comentario; **REVISAR LICENCIA** |
-| Tráiler oficial, dos escenas y entrevista a Portman | Todo el minuto | *Charlie Rose*, 01-12-2010, https://archive.org/details/Charlie-Rose-2010-12-01. Película: Fox Searchlight. Cita para comentario |
-| Fotogramas | 061, 092, 105, 012, 021, 077, 038, 001, 109, 067 | TMDB, cita para comentario |
+| Tráiler oficial, escenas de la película y entrevista a Portman | Todo el minuto | *Charlie Rose*, 01-12-2010, https://archive.org/details/Charlie-Rose-2010-12-01. Película: Fox Searchlight. Cita para comentario |
+| Fotogramas | 092, 124, 012, 038, 001, 109, 067 | TMDB, cita para comentario |
 
 Música: Lilith Nyx, *My Crime Story* (Crime Scene Investigation, Suspect Profiling) y KonstantinPazuzuStudio, *Distant Thunder* (Lightning on the Strings), CC BY 3.0.

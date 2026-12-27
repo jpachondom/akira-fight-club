@@ -12,24 +12,20 @@ f = lambda t, s, ss, lim, **o: (t, "v", (s, ss, lim), o)
 s = lambda t, k, **o: (t, "s", k, o)
 c = lambda t, k, **o: (t, k, None, o)
 # (tiempo de voz, tipo, fuente, opciones). tx = [(palabra, segundo de voz, color)], cap = rótulo
-P = [
- f(0, "os", 38.25, 39.55, cap="NATALIE PORTMAN", sub="Premios Oscar, 2011"), c(1.0, "oscar"), f(1.98, "tr", 127.97, 128.37), s(2.28, "061", cy=.25),
- f(2.75, "sl", 332.6, 342, cap="SARAH LANE", sub="Su doble de baile"), c(3.62, "titular"), f(4.68, "sl", 518.36, 520.1, tx=[("CUERPO", 5.05, 0), ("ENTERO", 5.3, 0)]), c(5.92, "triptico"),
- # "la película trata justo de ese miedo..."
- f(7.04, "tr", 96.17, 97.03), f(7.86, "tr", 97.07, 97.5), f(8.28, "tr", 122.36, 122.67), f(8.62, "tr", 98.33, 99.17), f(9.45, "tr", 111.83, 112.45),
- f(10.15, "tr", 106.23, 107.65), f(11.25, "ro", 151.7, 152.98, tx=[("SU", 11.7, 0), ("LUGAR", 11.9, 1)]),
+P = [   # gancho 1,5-2 s por plano; historia más calmada
+ f(0, "os", 37.95, 39.55, cap="NATALIE PORTMAN", sub="Premios Oscar, 2011"), c(1.22, "oscar"),
+ f(2.75, "sl", 332.6, 342, cap="SARAH LANE", sub="Su doble de baile"), c(4.0, "titular"), f(5.92, "sl", 518.36, 520.1, tx=[("ERA", 5.92, 0), ("DE ELLA", 6.2, 1)]),
+ f(7.04, "ro", 137.6, 140.95), f(9.2, "tr", 106.23, 107.65), f(10.9, "ro", 151.7, 152.98, tx=[("SU", 11.7, 0), ("LUGAR", 11.9, 1)]),
  c(12.52, "vs", a=("ro", 118.36, 119.95), b=("sl", 259.2, 262.6), tx=[("¿QUIÉN", 12.52, 0), ("BAILÓ?", 12.75, 0)]),
  c(13.78, "vs", a=("ro", 65.4, 71), b=("sl", 233, 243), na="NATALIE", nb="SARAH", tx=[("TÚ", 15.3, 0), ("DECIDES", 15.5, 1)]),
- f(16.2, "tr", 77.4, 78.6), f(17.35, "tr", 79.95, 80.93), f(18.3, "tr", 141.6, 143.0), f(19.45, "tr", 139.75, 141.1), f(20.55, "tr", 107.7, 108.62, tx=[("TE", 21.0, 0), ("ENGAÑA", 21.2, 1)]), f(21.62, "tr", 38.0, 41.1),
+ f(16.2, "tr", 77.4, 78.6), f(17.75, "tr", 141.6, 143.0), f(19.4, "tr", 139.75, 141.1), f(20.72, "tr", 99.2, 100.35, tx=[("TE", 21.0, 0), ("ENGAÑA", 21.2, 1)]), f(21.75, "tr", 38.0, 41.1),
  c(22.72, "logo"), c(25.05, "titulo"),
- # qué es
- f(27.2, "ro", 121.85, 123.83), f(28.42, "tr", 51.75, 52.93, cap="NINA SAYERS", sub="Natalie Portman"), f(29.42, "tr", 49.6, 50.63), f(30.4, "tr", 74.86, 75.67), f(31.0, "tr", 67.55, 69.33, cap="NUEVA YORK"),
- f(32.1, "tr", 53.75, 55.0), f(33.3, "tr", 52.96, 53.7, cap="ERICA, SU MAMÁ"), f(34.0, "tr", 80.97, 82.3, cap="ERICA, SU MAMÁ"), s(34.78, "092"), c(35.62, "peluches"),
- f(37.1, "tr", 97.53, 98.3), f(37.86, "tr", 99.2, 100.3), f(38.85, "tr", 55.03, 56.03), f(39.6, "tr", 104.5, 106.2), f(40.9, "tr", 127.3, 127.93, tx=[("PERFECTA", 41.3, 0)]), s(41.62, "105", tx=[("PERFECTA", 0, 0)]),
- f(42.36, "tr", 119.55, 120.05), f(43.02, "tr", 123.23, 123.7), s(43.58, "012", tx=[("EL LAGO", 43.6, 0), ("DE LOS CISNES", 44.0, 0)]),
- f(44.82, "ro", 116.72, 118.33, cap="THOMAS, EL DIRECTOR", sub="Vincent Cassel"), f(46.1, "tr", 50.66, 51.7), f(47.0, "tr", 69.36, 70.27),
- s(47.72, "021", cap="BETH", sub="Winona Ryder"), s(48.75, "077"), f(49.9, "be", 8.8, 10.1), f(51.2, "be", 18.75, 20.1, tx=[("LA ESTÁN", 51.4, 0), ("SACANDO", 51.8, 1)]),
- f(52.66, "tr", 60.13, 61.0), f(53.5, "tr", 61.05, 63.1, tx=[("PAPEL", 54.4, 0), ("DOBLE", 54.7, 1)]), c(55.2, "dual"),
+ f(27.2, "ro", 154.1, 156.35, cap="NINA SAYERS", sub="Natalie Portman", ct=28.35), f(29.42, "tr", 49.6, 50.63), f(30.75, "tr", 67.55, 69.33, cap="NUEVA YORK", ct=31.1),
+ f(32.1, "tr", 53.75, 55.0), f(33.3, "tr", 80.97, 82.3, cap="ERICA, SU MAMÁ"), s(34.78, "092"), c(35.9, "peluches"),
+ s(37.1, "124"), f(39.2, "tr", 104.5, 106.2), f(40.9, "tr", 75.7, 77.35, tx=[("PERFECTA", 41.3, 0)]),
+ s(42.36, "012", tx=[("EL LAGO", 43.6, 0), ("DE LOS CISNES", 44.0, 0)]), f(44.82, "ro", 156.45, 158.85, cap="THOMAS, EL DIRECTOR", sub="Vincent Cassel"),
+ f(47.72, "be", 12.65, 16.1, cap="BETH", sub="Winona Ryder"), f(49.9, "be", 29.1, 32.9, tx=[("LA ESTÁN", 51.4, 0), ("SACANDO", 51.8, 1)]),
+ f(52.66, "tr", 61.05, 63.1, tx=[("PAPEL", 54.4, 0), ("DOBLE", 54.7, 1)]), c(55.2, "dual"),
 ]
 def _tras(t):
     for q, g in GAPS:
@@ -68,11 +64,10 @@ def rotulo(im, cap, sub, tl):
 FILM = "crop=648:284:36:82,scale=1920:842:flags=lanczos,unsharp=5:5:.7"
 def _lee(src, ss, n, disp, w, h, vf):
     """n cuadros; si el plano real es más corto se ralentiza lo justo"""
-    v = min(1., disp/(n/FPS)); r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-t", f"{disp+.2:.3f}", "-i", f"{R}/assets/video/{VD[src]}", "-an", "-vf", f"{vf},setpts=PTS/{v:.4f},fps={FPS}", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    v = min(1., disp/(n/FPS)); r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-t", f"{disp+.2:.3f}", "-i", f"{R}/assets/video/{VD[src]}", "-an", "-vf", f"{vf},setpts=PTS/{v:.4f},{'framerate' if v < .95 else 'fps'}=fps={FPS}", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
     a = np.frombuffer(r, np.uint8).reshape(-1, h, w, 3); return a if len(a) >= n else np.concatenate([a, np.repeat(a[-1:], n-len(a), 0)])
 def niv(a, piso=.62):                                       # planos oscuros: levanta solo la luz, sin ensuciar el color
     m = np.percentile(a[::7, ::9, ::9].max(-1), 88)/255; g = 1. if m > .6 else max(piso, np.log(.62)/np.log(max(m, .05)))
-    if piso < .6: g = piso                                   # la gala viene casi negra: se fuerza
     if g >= 1: return a
     L = (np.linspace(0, 1, 256)**g*255).astype(np.uint8); out = np.empty_like(a)
     for k, q in enumerate(a):
@@ -81,7 +76,8 @@ def niv(a, piso=.62):                                       # planos oscuros: le
 @lru_cache(3)
 def clip(i):
     t0, _, (src, ss, lim), o = P[i]; n = int(round((ST[i+1]-t0)*FPS))+2
-    if src in ("tr", "ro", "be"): return niv(_lee(src, ss, n, lim-ss, 1920, 842, FILM), .5 if src == "be" else .62)
+    if src == "be": return _lee(src, ss, n, lim-ss, 1920, 842, "eq=gamma=2:saturation=1.25,"+FILM)
+    if src in ("tr", "ro"): return niv(_lee(src, ss, n, lim-ss, 1920, 842, FILM))
     return _lee(src, ss, n, lim-ss, 1920, 1080, "scale=1920:1080:flags=lanczos,unsharp=5:5:.6")
 @lru_cache(3)
 def lado(i, k):
@@ -138,7 +134,7 @@ def cuadro(tn):
             if tn >= t2: poner(im, capa(n1, 132, (BL, RO)[j]), X+50, 930, ea((tn-t2)/.2+.12))
             t3 = V((56.7, 60.1)[j])
             if tn >= t3: poner(im, capa(n2, 46, BL, 600, 100), X+54, 1000, ea((tn-t3)/.2+.12))
-    if "cap" in o: rotulo(im, o["cap"], o.get("sub"), tl)
+    if "cap" in o: rotulo(im, o["cap"], o.get("sub"), tn-V(o["ct"]) if "ct" in o else tl)
     if "tx" in o: frase(im, o["tx"], tn)
     if tn > DUR-.3: im = (im*max(0, (DUR-tn)/.3)).astype(np.uint8)
     return im
@@ -152,7 +148,7 @@ def chequeo():
     for i, p in enumerate(P):
         if p[1] == "v":
             need = ST[i+1]-p[0]; v = (p[2][2]-p[2][1])/need
-            if v < .72: print("LENTO", i, p[2], round(need, 2), round(v, 2))
+            if v < .75: print("LENTO", i, p[2], round(need, 2), round(v, 2))
     ks = [p[2] for p in P if p[1] == "s"]; print("planos", len(P), "video", sum(p[1] in ("v", "vs", "titulo") for p in P), "fotos", len(ks), "medio", round(DUR/len(P), 2), "dur", round(DUR, 2), "repetidas", len(ks)-len(set(ks)))
 def audio():
     import sonido as S; sr = S.SR; n = int(DUR*sr); voz = np.zeros(n); vz = S.leer(R+"/audio/voz.wav"); cs = [0]+[q for q, g in GAPS if q < FINV]+[FINV]
@@ -165,7 +161,7 @@ def audio():
     fx = np.zeros(n); ct, cl = S.claqueta(), S.clic()
     for t, k, d, o in P:
         for w, q, _ in o.get("tx", []): q and S.add(fx, V(q), ct)
-        if "cap" in o: S.add(fx, t+.1, ct, .6)
+        if "cap" in o: S.add(fx, V(o["ct"]) if "ct" in o else t+.1, ct, .6)
         if k in ("oscar", "s", "titular"): S.add(fx, t, cl, 1.6)
         if k == "triptico": [S.add(fx, t+j*.13, cl, 1.8) for j in range(3)]; S.add(fx, V(5.95), S.grave(-20))
         if k == "vs": S.add(fx, t, S.pluma(.3, -29))
