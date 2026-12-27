@@ -73,6 +73,7 @@ En este orden, sin índice:
   - Las palabras clave entran de golpe (SLAMS).
   - Si se menciona otra película (por ejemplo La La Land), su tarjeta lleva una foto de esa película de fondo.
 - **Estilo propio para cada película.** No copies el look anterior.
+  - El estilo Nintendo 64 es solo para los Shorts. Los videos largos no llevan 3D.
   - *El pianista*: solemne, monocromo cálido en la historia real y color en la película.
   - *Whiplash*: rudo y con energía, Anton y Bebas Neue, negro, ámbar y rojo, cortes al golpe.
 
