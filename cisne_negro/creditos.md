@@ -1,6 +1,6 @@
 # Créditos y fuentes — El cisne negro (Videoclub 64)
 
-Estado (2026-12-27): guion con los cambios de Jota; Jota grabó hasta el inicio de «Las pistas»; preview 1 armado con esa parte. Versión larga (`guion.html`), para un video de 12 a 15 minutos, como pidió Jota. Ritmo medido en Whiplash: 204 palabras por minuto. El motor vigente es `scripts/video.py`.
+Estado (2026-12-27): guion con los cambios de Jota; las dos grabaciones de Jota están completas y el video entero está armado (14:08), a la espera de su revisión. Versión larga (`guion.html`), para un video de 12 a 15 minutos, como pidió Jota. Ritmo medido en Whiplash: 204 palabras por minuto. El motor vigente es `scripts/video.py`.
 
 ## Estilo
 
@@ -142,3 +142,23 @@ El primer minuto aprobado más el resto de la voz grabada, con el mismo estilo. 
 - **Respiraciones:** `sin_aire()` en `scripts/video.py` las apaga entre frases. Además se quitó *Distant Thunder*: trae truenos y viento que sonaban como respiración entre 4:14 y 4:56.
 - **Gancho:** música unos 6 dB más fuerte que en el resto, golpes graves en los remates, dos pausas donde la música sube sola y tres planos nuevos (049 y tráiler 121,1 y 122,3 s).
 - **Música vigente:** solo Lilith Nyx, *My Crime Story* (también Gritty Noir y Police Interrogation) y Felted Classics, *Felted Memories*, CC BY 3.0.
+
+## Video completo (14:08, 2026-12-27)
+
+La parte nueva va desde «Primera pista: los colores» hasta la despedida. Plan en `scripts/guion_final.py`; voz en `scripts/cortes.py` (`TRAMOS2`, segunda grabación). 343 planos, 2,5 s en promedio.
+
+| Material nuevo | Uso | Fuente y licencia |
+|---|---|---|
+| Tráiler de *El joven manos de tijera* (1990) | Winona Ryder en los 90 | https://archive.org/details/EdwardScissorhandsTrailer. Cita para comentario |
+| *Reality Bites* (1994) | Winona Ryder en los 90 | TMDB 2788. Cita para comentario |
+| *La sustancia* (2024) | «Es muy parecido a La sustancia» | TMDB 933260. Cita para comentario |
+| *Perfect Blue* (1997) | Dato 4 | TMDB 10494. Cita para comentario |
+| Retratos de Ryder, Mansell, Hershey y Kunis | Cuando se les nombra | TMDB (1920, 6377, 10767, 18973). **REVISAR LICENCIA** |
+| Sarah Lane en escena y entrevistada | Dato 6 | Dance Channel TV / ABC (misma fuente del minuto 1). **REVISAR LICENCIA** |
+| Alfombra roja de los Oscar 2011 | Kunis; Portman y Millepied | LifeMinute.tv (misma fuente de antes). **REVISAR LICENCIA** |
+
+- **Ilustraciones nuestras, no material real:** el equipo de filmación en los espejos, el trozo de espejo, la onda de la música, la videollamada por Skype y la carta de la mamá (estas dos con el rótulo «Ilustración»).
+- **Cuerpo + cara digital:** dos fotos reales lado a lado. No se fabricó el montaje.
+- **Cifras:** 5 % «según Lane» y 139 = 111 + 28 «según el director», siempre atribuidas en pantalla.
+- **Sin imagen real, va texto:** ventanas del metro, labial y aretes, discurso del Oscar, Oscar a mejor banda sonora.
+- **Quitado de la voz:** la frase «Nunca vimos a una compañía montando El lago…» (al grabar Jota dijo «no, eso no va») y los intentos repetidos.

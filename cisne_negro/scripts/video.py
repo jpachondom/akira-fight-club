@@ -7,8 +7,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from plan import GAPS, CORTE, LV, V, R
 from logo import logo_frame
 cv2.setNumThreads(1)
-W, H, FPS = 1920, 1080, 30; BL, RO = (255, 255, 255), (226, 24, 40); FINV = LV; DUR = V(FINV)+2.2
-VD = {"tr": "trailer.mp4", "ro": "r2120.mp4", "be": "r2715.mp4", "os": "fashion.mp4", "sl": "sarah.mov", "x1": "r1810.mp4", "x3": "r2810.mp4", "nw": "newsweek.mp4", "rq": "requiem.mp4", "wr": "luchador.mp4"}
+W, H, FPS = 1920, 1080, 30; BL, RO = (255, 255, 255), (226, 24, 40); FINV = LV; DUR = V(FINV)+6.0
+VD = {"tr": "trailer.mp4", "ro": "r2120.mp4", "be": "r2715.mp4", "os": "fashion.mp4", "sl": "sarah.mov", "x1": "r1810.mp4", "x3": "r2810.mp4", "nw": "newsweek.mp4", "rq": "requiem.mp4", "wr": "luchador.mp4", "es": "manos.mp4"}
 f = lambda t, s, ss, lim, **o: (t, "v", (s, ss, lim), o)
 s = lambda t, k, **o: (t, "s", k, o)
 c = lambda t, k, **o: (t, k, None, o)
@@ -29,6 +29,7 @@ P = [   # gancho 1,5-2 s por plano; historia más calmada
  f(52.66, "tr", 61.05, 63.1, tx=[("PAPEL", 54.4, 0), ("DOBLE", 54.7, 1)]), c(55.2, "dual"),
 ]
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "guion_visual.py")).read()); P += P2
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "guion_final.py")).read()); P += P3
 def _tras(t):
     for q, g in GAPS:
         if g > 0 and 0 < q-t < .3: return q+.005
@@ -79,11 +80,12 @@ def niv(a, piso=.62):                                       # planos oscuros: le
 @lru_cache(1)
 def clip(i):
     t0, _, (src, ss, lim), o = P[i]; n = int(round((ST[i+1]-t0)*FPS))+2
-    if src == "be": return _lee(src, ss, n, lim-ss, 1920, 842, "eq=gamma=2:saturation=1.25,"+FILM)
+    if src == "be" and ss < 55: return _lee(src, ss, n, lim-ss, 1920, 842, "eq=gamma=2:saturation=1.25,"+FILM)
     if src == "nw": return _lee(src, ss, n, lim-ss, 1920, 1080, "crop=1060:596:60:20,scale=1920:1080:flags=lanczos")
     if src == "rq": return niv(_lee(src, ss, n, lim-ss, 1920, 1080, "crop=1250:703:15:8,scale=1920:1080:flags=lanczos"))
     if src == "wr": return _lee(src, ss, n, lim-ss, 1920, 842, "eq=gamma=1.45,crop=648:284:36:84,scale=1920:842:flags=lanczos,unsharp=5:5:.7")
-    if src == "x1" and ss < 291: return _lee(src, ss, n, lim-ss, 1920, 1080, ENTR)
+    if src == "es": return _lee(src, ss, n, lim-ss, 1920, 1080, "crop=630:314:46:70,scale=1920:1080:flags=lanczos,unsharp=5:5:.6")
+    if src == "x3" or (src == "be" and ss > 55) or src == "x1" and ss < 291: return _lee(src, ss, n, lim-ss, 1920, 1080, ENTR)
     if src in ("tr", "ro", "x1"): return niv(_lee(src, ss, n, lim-ss, 1920, 842, FILM))
     return _lee(src, ss, n, lim-ss, 1920, 1080, "scale=1920:1080:flags=lanczos,unsharp=5:5:.6")
 @lru_cache(2)
@@ -283,7 +285,10 @@ def audio():
     MUS = ((0, V(6.6), "nyx_01_unsolved_mystery", 145.4, 8), (V(6.6)+.5, tt+.3, "nyx_01_unsolved_mystery", 152.5, 8), (tt, V(61.7), "nyx_06_gritty_noir", 62, 2),
            (V(61.7), V(94.55), "nyx_05_missing_person", 20, 1.5), (V(95.2), V(110.3), "felted_07_gymnop_eacute_die_no_2__satie", 8, 1.5), (V(110.4), V(150.7), "nyx_08_evidence_review", 15, 1.5), (V(150.7), V(183.1), "nyx_03_police_interrogation", 50, 1.5),
            (V(183.1), V(198.5), "nyx_01_unsolved_mystery", 30, 1.5), (V(198.7), V(226.4), "felted_09_gnossienne_no_3__satie", 0, 1.5), (V(226.4), V(249.0), "nyx_10_cold_case_in_london", 30, 1.5), (V(250.1), V(290.2), "nyx_02_suspect_profiling", 100, 1.5), (V(291.95), V(326.55), "nyx_04_my_crime_story", 40, 2),
-           (V(328.4), V(347.0), "felted_01_clair_de_lune__debussy", 60, 1.5), (V(347.5), DUR, "nyx_09_crime_scene_investigation", 60, 2))
+           (V(328.4), V(347.0), "felted_01_clair_de_lune__debussy", 60, 1.5), (V(347.5), V(397.3), "nyx_09_crime_scene_investigation", 60, 2),
+           (V(397.4), V(414.0), "felted_05_1st_mov", 30, 1.5), (V(414.1), V(444.9), "felted_04_r_ecirc_verie__debussy", 10, 1.5), (V(445.0), V(481.8), "nyx_02_suspect_profiling", 30, 1.5), (V(482.0), V(524.3), "nyx_06_gritty_noir", 10, 2),
+           (V(524.4), V(551.4), "felted_08_gymnop_eacute_die_no_1__satie", 10, 1.5), (V(551.5), V(597.5), "felted_06_gymnop_eacute_die_no_3__satie", 5, 1.5), (V(597.6), V(638.0), "nyx_04_my_crime_story", 90, 2), (V(638.1), V(671.0), "nyx_08_evidence_review", 70, 1.5),
+           (V(671.1), V(728.4), "nyx_10_cold_case_in_london", 70, 1.5), (V(728.5), V(773.9), "nyx_05_missing_person", 60, 1.5), (V(774.0), V(792.6), "felted_03_arabesque_no_1__debussy", 20, 1.5), (V(792.8), DUR, "nyx_01_unsolved_mystery", 60, 1.5))
     MUS = [(a, MUS[i+1][0]-.12 if i+1 < len(MUS) and .12 < MUS[i+1][0]-b < 2.5 and i not in (0, 11) else b, k, ss, dB) for i, (a, b, k, ss, dB) in enumerate(MUS)]     # sin huecos mudos
     for a, b, k, ss, dB in MUS:
         x = S.leer(S.MU+k+".mp3", ss, b-a+.2)[:int((b-a)*sr)]; x = x*S.db(-20+dB)/np.sqrt((x**2).mean()); g = int(.05*sr); x[:g] *= np.linspace(0, 1, g); x[-g:] *= np.linspace(1, 0, g); S.add(mus, a, x)
@@ -300,13 +305,13 @@ def audio():
         if k == "vidrio": S.add(fx, V(313.5), S.vidrio())
         if k == "txt": S.add(fx, t-.05, S.pluma(.3, -30))
         if k == "titulo": S.add(fx, V(26.6)-1.5, S.riser()); S.add(fx, V(26.6), S.grave(-18))
-    for q in (1.38, 1.6, 4.1, 4.5, 26.0, 56.3, 59.4, 104.3, 105.0, 106.4, 130.3, 132.2, 132.9, 133.5, 142.3, 143.7, 146.7, 148.2, 148.6, 149.0, 149.8, 183.3, 189.2, 190.9, 191.8, 192.4, 193.0, 196.52, 196.8, 204.8, 205.5, 209.8, 211.3, 246.1, 247.3, 249.1, 249.5, 348.7): S.add(fx, V(q), ct)
+    for q in (1.38, 1.6, 4.1, 4.5, 26.0, 56.3, 59.4, 104.3, 105.0, 106.4, 130.3, 132.2, 132.9, 133.5, 142.3, 143.7, 146.7, 148.2, 148.6, 149.0, 149.8, 183.3, 189.2, 190.9, 191.8, 192.4, 193.0, 196.52, 196.8, 204.8, 205.5, 209.8, 211.3, 246.1, 247.3, 249.1, 249.5, 348.7)+TICS: S.add(fx, V(q), ct)
     for q in (327.65, 327.95, 328.12): S.add(fx, V(q), S.toc())
-    S.add(fx, V(185.7), S.caja()); S.add(fx, V(347.6), S.rebob())
+    S.add(fx, V(185.7), S.caja()); S.add(fx, V(347.6), S.rebob()); S.add(fx, V(481.95), S.rebob()); [S.add(fx, V(q)-1.3, S.riser(1.3), .8) for q in (598.9, 674.9)]; [S.add(fx, V(q), S.grave(-20)) for q in (495.0, 522.8, 550.3, 598.9, 674.9, 695.3, 756.5)]
     for q, g in ((.02, -19), (1.38, -16), (5.92, -15), (12.52, -16), (15.5, -16), (21.24, -15)): S.add(fx, V(q), S.grave(g))      # gancho: golpes graves
     S.add(fx, V(12.52)-1.3, S.riser(1.3), 1.5); S.add(fx, V(22.45)-.6, S.riser(2.1), 2.2); S.add(fx, V(22.45)+.85, S.grave(-16))
     for q in (55.2, 58.32): S.add(fx, V(q), S.pluma(.3, -29))
-    m = voz+mus+fx; m[-int(.25*sr):] *= np.linspace(1, 0, int(.25*sr)); act = ve > .8
+    m = voz+mus+fx; m[-int(2.5*sr):] *= np.linspace(1, 0, int(2.5*sr))**1.5; act = ve > .8
     print("voz-música dB", round(20*np.log10(np.sqrt((voz[act]**2).mean()/(mus[act]**2).mean())), 1))
     w = lambda x, p, af: subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f64le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", af, "-c:a", "pcm_s24le", p], input=x.tobytes())
     w(m, R+"/render/mix0.wav", "anull"); L = subprocess.run(["ffmpeg", "-hide_banner", "-i", R+"/render/mix0.wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr

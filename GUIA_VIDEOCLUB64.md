@@ -157,3 +157,9 @@ Jota rechazó el preview 1 de *El cisne negro* por romperla: hablaba del Oscar y
 - **Revisar que la música no traiga lluvia, viento ni truenos:** se confunden con respiraciones y ruido.
 - **El gancho es lo más fuerte del video:** música claramente audible (unos 15 dB bajo la voz, no 22) y golpes en los remates. El resto sigue en 21-25 dB.
 - **Dónde verla:** nombrar la plataforma sin limitarla a países; hay público en Chile, México, Argentina y Colombia.
+
+### Armado del video completo: aprendido en El cisne negro (27-12-2026)
+- **Ninguna tarjeta parte vacía.** Si el primer texto tarda, la tarjeta entra después y el plano anterior se alarga (`_sin_vacio` en `cisne_negro/scripts/guion_final.py`).
+- **Fotos distintas de verdad:** el control automático no detecta dos archivos de la misma foto o del mismo afiche. Revisarlo a ojo en la hoja de contactos.
+- **Ilustraciones nuestras** (carta, videollamada) llevan el rótulo «Ilustración».
+- **Al recibir la voz**, buscar tomas repetidas que la transcripción esconde y respetar lo que Jota descarta hablando («no, eso no va»).

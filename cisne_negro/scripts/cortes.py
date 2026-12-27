@@ -17,5 +17,23 @@ TRAMOS = [
     (350.57, 383.70), # la princesa (2.ª toma) hasta "pausa"
     (385.25, 452.25), # spoilers
     (460.83, 495.35), # "Esconde el cuerpo..." (2.ª toma) hasta "que fue perfecto"
-    (509.15, 516.40), # las pistas (2.ª toma)
+    (509.15, 514.72), # "Ahora que sabemos cómo termina..." (2.ª toma)
+]
+# Segunda grabación (parte final, audio/crudo2.wav). Fuera, además: "Nunca vimos a una compañía montando...", que Jota descartó al grabar ("no, eso no va").
+TRAMOS2 = [
+    (14.65, 59.05),   # pistas 1 y 2
+    (65.00, 70.40),   # "Y piensa en qué objeto..." (2.ª toma)
+    (92.40, 160.95),  # pistas 3 a 5 (mamá: última toma)
+    (164.60, 167.10), # "O sea, a la música..." (2.ª toma)
+    (172.93, 197.40), # "Y tiene su ironía..." (2.ª toma), pista 6
+    (219.40, 235.80), # rebobinemos, la cámara
+    (247.95, 281.20), # las plumas (2.ª toma) hasta "aplaudiendo"
+    (282.50, 361.40), # ¿el ballet es así?, ¿se muere?, la enemiga
+    (367.58, 422.25), # la frase (2.ª toma), datos 1 a 3
+    (435.38, 454.70), # dato 4 (2.ª toma)
+    (476.95, 492.50), # dato 5 (2.ª toma)
+    (494.10, 534.90), # dato 6
+    (559.95, 633.20), # el coreógrafo (3.ª toma), los números, el Oscar
+    (653.00, 658.60), # cierre (2.ª toma)
+    (682.35, 721.60), # recomendación (última toma) y despedida
 ]
