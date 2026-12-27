@@ -123,7 +123,7 @@ Jota rechazó el preview 1 de *El cisne negro* por romperla: hablaba del Oscar y
 ## 8. Entregables finales
 
 1. Video 1080p de menos de 400 MB.
-2. Miniatura.
+2. Miniatura. Siempre con el estilo de Whiplash y El pianista: fotograma oscuro a pantalla completa, sombra, letra grande con borde negro (blanco + rojo o amarillo), bajada chica y logo abajo a la derecha. Nada de bloques de color ni fondos claros. El texto es un gancho que parece demasiado bueno para ser cierto, pero que el video cumple.
 3. Título.
 4. Descripción con créditos (el texto listo está al final de `creditos.md`).
 5. Página de publicación con formato (HTML, no .md).

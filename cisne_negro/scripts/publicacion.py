@@ -4,9 +4,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *p: os.path.join(ROOT, *p)
 b64 = lambda f: base64.b64encode(open(P("publicacion", f), "rb").read()).decode()
 TITULOS = [
-    ("El cisne negro: ¿quién bailó de verdad? Final explicado", "Recomendado: va con la miniatura A y promete lo que paga el dato 6"),
-    ("El final de El cisne negro, explicado: ¿Nina se muere?", "Alternativa: para quien busca el final. Va con la miniatura B"),
-    ("Ganó el Oscar por El cisne negro. ¿Quién bailó?", "Alternativa: la más corta, se lee entera en el celular"),
+    ("¿Ganó el Oscar sin bailar? La polémica de El cisne negro", "Recomendado: va con la miniatura A"),
+    ("El cisne negro: es su cara, ¿pero es su cuerpo?", "Alternativa: va con la miniatura B"),
+    ("El cisne negro: el final que NO viste, explicado", "Alternativa: va con la miniatura C"),
 ]
 DESC = """Natalie Portman ganó el Oscar por El cisne negro. Un mes después, su doble de baile dijo que casi todo el baile de cuerpo entero era de ella. El director lo negó con números. ¿A quién le crees?
 
@@ -65,7 +65,7 @@ PENDIENTE = """<li><b>Derechos:</b> lo de más riesgo es Sarah Lane (Dance Chann
 <li><b>Disney+:</b> revisa ese mismo día que siga en Chile y México. En Argentina no está confirmado.</li>
 <li><b>Pantalla final:</b> desde el <b>13:57</b> están los recuadros. En YouTube Studio, Pantalla final, pon ahí dos videos (por ejemplo Whiplash y El pianista).</li>
 <li><b>Capítulos:</b> YouTube los detecta solo desde la descripción.</li>
-<li><b>Miniatura:</b> si tu canal tiene «Probar y comparar», sube la A y la B. El video anterior tuvo 1 % de clics, así que ahí está lo que más conviene probar.</li>"""
+<li><b>Miniatura:</b> si tu canal tiene «Probar y comparar», sube las tres. El video anterior tuvo 1 % de clics, así que ahí está lo que más conviene probar.</li>"""
 
 def copiable(id_, texto, filas=None):
     t = html.escape(texto)
@@ -105,8 +105,9 @@ ul.pend{{background:#1d1214;border:1px solid #6b2028;border-radius:10px;padding:
 
 <h2>Miniatura (1280×720)</h2>
 <div class="minis">
-<figure><img src="data:image/jpeg;base64,{b64('miniatura_A.jpg')}" alt="Miniatura A"><figcaption><b>Recomendada (A).</b> Rostro y rojo sobre fondo claro: se distingue en chico. Es la misma pregunta con la que parte el video.</figcaption></figure>
-<figure><img src="data:image/jpeg;base64,{b64('miniatura_B.jpg')}" alt="Miniatura B"><figcaption><b>Alternativa (B).</b> Para quien busca el final explicado.</figcaption></figure>
+<figure><img src="data:image/jpeg;base64,{b64('miniatura_A.jpg')}" alt="Miniatura A"><figcaption><b>Recomendada (A).</b> La polémica del Oscar. Se responde en 11:34.</figcaption></figure>
+<figure><img src="data:image/jpeg;base64,{b64('miniatura_B.jpg')}" alt="Miniatura B"><figcaption><b>Alternativa (B).</b> El reemplazo digital de cara. Se cuenta en 12:43.</figcaption></figure>
+<figure><img src="data:image/jpeg;base64,{b64('miniatura_C.jpg')}" alt="Miniatura C"><figcaption><b>Alternativa (C).</b> El final explicado. Se responde en 9:28.</figcaption></figure>
 </div>
 
 <h2>Título</h2>
