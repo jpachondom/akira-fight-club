@@ -1,171 +1,239 @@
-# Guía Videoclub 64 — videos largos de películas
+# Guía Videoclub 64: videos largos
 
-Canal de YouTube **Videoclub 64** (@videoclub64), de Jota (Santiago de Chile). Público: Chile y México.
-Esta guía junta todo lo aprendido con *El pianista* (`pianista/`) y *Whiplash* (`whiplash/`, la plantilla más completa). Úsala para que cada película nueva salga igual de bien desde el primer preview.
+Canal de YouTube **Videoclub 64** (@videoclub64), de Jota (Santiago de Chile). Público: Chile, México, Argentina y Colombia.
+Versión 2 (27-12-2026). Junta lo aprendido con *El pianista*, *Whiplash* y *El cisne negro*. **La plantilla vigente es `cisne_negro/`**: video de 14:09, aprobado.
+Los Shorts tienen su propia guía: `reels-cine/GUIA_VIRAL.md` y `reels-cine/GUIA_3D.md`.
+
+**Las 5 reglas que no se rompen**
+1. Lo que se dice es lo que se ve.
+2. Mucho video, mucha foto, poco texto. El texto va **sobre** la imagen, casi nunca en su lugar.
+3. Ningún plano se repite y ninguno dura milisegundos.
+4. La voz de Jota manda: se limpia de tomas malas y ruidos, y nada compite con ella.
+5. Primero 1 minuto. El resto se arma cuando Jota aprueba ese minuto.
 
 ---
 
-## 1. Cómo empezar una película nueva
+## 1. Proceso, paso a paso
 
-1. **Elegir la película.**
-   - Verifica la plataforma en Chile **y** en México. Usa eCartelera y WebSearch; JustWatch está bloqueado.
-   - Si no hay una fuente concreta para los dos países, no se recomienda.
-2. **Copiar la carpeta.** Copia `whiplash/` a `<pelicula>/` y conserva `scripts/`, `assets/fonts`, `marca.py` y `logo.py`.
-3. **Recibir el material de Jota.** Normalmente graba la voz (en bruto, con tomas repetidas) y a veces video a cámara.
-   - Si el archivo es pesado, lo sube a Google Drive. Bájalo con enlace público temporal (`drive.usercontent.google.com`).
-   - Después recuérdale volver a poner el archivo en "Restringido".
-4. **Pedir lo que falte** en una lista corta, de 5 cosas como máximo.
-5. **Primero, un preview de 1 minuto** (el primero del video). Solo cuando Jota aprueba el estilo se monta el resto. Así no se gasta de más.
-6. **Hacer previews a crf 30** hasta que Jota apruebe. Después va el render final en 1080p y, al final, los entregables.
+| # | Quién | Qué | Resultado |
+|---|---|---|---|
+| 1 | Claude | Verifica plataforma en Chile y México, ángulo y material de video disponible | Propuesta de una página |
+| 2 | Jota | Aprueba película y ángulo | |
+| 3 | Claude | Guion completo, datos con fuente y tabla "se dice / se ve" | `guion.html`, `creditos.md` |
+| 4 | Jota | Graba, cambiando lo que quiera al hablar | Audio en Drive |
+| 5 | Claude | Transcribe, corta tomas malas y ruidos | `audio/voz.wav` |
+| 6 | Claude | Baja y clasifica video, foto y música | `assets/` |
+| 7 | Claude | **Preview de 1 minuto** | Jota aprueba el estilo |
+| 8 | Claude | Video completo, medición y control (sección 9) | Preview completo |
+| 9 | Jota | Una ronda de correcciones en lista | |
+| 10 | Claude | Render final, miniaturas, textos y Short | Entrega |
 
-## 2. Estructura del video (unos 5–6 min)
+- El guion es un punto de partida: **se monta sobre lo que Jota dijo**, no sobre lo escrito.
+- Lo que falte se pide en una lista de 5 cosas como máximo.
+- Si el audio llega por Drive con enlace público, recordarle volver a dejarlo en "Restringido".
+- Herramientas pagadas (Higgsfield y similares) solo si Jota lo pide.
 
-En este orden, sin índice:
+## 2. Elegir la película
 
-1. **Gancho.** Un dato fuerte y una promesa ("al final te digo por qué").
-2. **Qué es.** La película aparece temprano.
-3. **Dónde verla.** Tarjeta "PRIME VIDEO · CANAL SONY ONE" o la que corresponda, sin nombrar países, con "*VERIFICA EN TU PAÍS" abajo. Luego viene el logo del canal: cuando Jota dice "joyitas del cine" queda el logo de Videoclub 64 con "SUSCRÍBETE · DALE LIKE".
-4. **La historia detrás.**
-5. **Spoilers.** Con aviso.
-6. **7 datos.** El último paga la promesa del gancho.
-7. **Cierre de marca.** Exactamente como en `pianista/scripts/parte4.py`, extraído a `marca.py`: pregunta a la audiencia, comentarios, suscripción y pantalla final de unos 15 s. Es obligatorio y no cambia de una película a otra: la música se frena como un cassette, entra el groove de la marca (`groove.py`) y salen la pregunta, los cassettes, suscribirse, la repisa y los dos recuadros para otros videos, con la misma tipografía (Inter). Solo cambian la pregunta, el comentario y el nombre en la repisa.
+- Plataforma verificada con fuente en Chile **y** México. JustWatch está bloqueado: usar eCartelera, SensaCine y prensa. Si no hay fuente, no se recomienda.
+- Tiene que haber **video**: tráilers, entrevistas, detrás de cámaras. Buscar en archive.org *antes* de proponerla.
+- Tiene que haber una **pregunta** que la gente quiera ver respondida. Un resumen no es un ángulo.
+- Suma si hay un motivo para verla ahora (estreno, aniversario, premio).
 
-## 3. Voz de Jota (lo más delicado)
+## 3. Estructura
 
-- **Edición.**
-  - Saca las tomas malas y deja la última toma buena.
-  - Sin muletillas repetidas ("bueno…", "voy de nuevo").
-  - Pausas de 0,4 s como máximo, más los silencios narrativos que se agregan a propósito (`GAPS` en `render.py`).
-  - Usa `scripts/editar_voz.py` y revisa con **faster-whisper medium** palabra por palabra.
-- **Tropiezos.** Whisper no los ve, así que hay que mirar la envolvente de energía. Ejemplo: en Whiplash había un "Da…" abortado antes de "Damien Chazelle"; se quitó con `CUTV` en `render.py`.
-- **Procesamiento.** Prohibido usar limpieza con IA y loudnorm dinámico sobre su voz. Se permite esto, todo procesamiento clásico:
-  - quitar eco con **WPE** (`scripts/dereverb.py`, predicción lineal, taps 60, delay 3);
-  - EQ fija (−3,5 dB en 350 Hz, +2 dB en 4 kHz);
-  - expansor suave;
-  - ganancia fija y limitador.
-- **Mezcla final.** Unos −15/−16 LUFS, con ganancia fija medida con ebur128 y `alimiter` en 0.79.
-- **Lecciones de Whiplash.**
-  - Una pausa narrativa **nunca** puede caer dentro de una palabra. Pon el gap después del final real de la palabra (mira el `end` de Whisper y la energía). Si no, suena "a la cabez… a".
-  - Las finales de palabra suaves se las come el expansor; en ese tramo usa la voz sin expansor.
-  - Nunca dejes silencio digital total. Si un corte de música coincide con una pausa de la voz, suena a que "se corta el video".
-- **Antes de entregar,** transcribe la mezcla final completa con Whisper.
-- **Tomas a cámara de Jota.**
-  - Solo donde mira a cámara, la mejor de las repetidas, de 5 s como máximo y 5–6 apariciones en total.
-  - Se le entregan aparte, cortadas y con el audio arreglado.
-  - En Whiplash al final no se usaron porque no le gustó cómo quedó el fondo editado. Pregúntale antes de contar con ellas.
+El largo se acuerda por película: *El cisne negro* se pidió de 12 a 15 minutos; los anteriores duraron 5 a 6. Jota habla a unas 204 palabras por minuto en montaje.
 
-## 4. Imagen
+| Bloque | Tiempo aprox. (video de 14 min) | Qué lleva |
+|---|---|---|
+| **Gancho** | 0:00–0:25 | La polémica o pregunta más fuerte y una promesa. Voz desde el primer cuadro, sin fundido ni título antes |
+| **Logo y título** | 0:25–0:32 | Marca y nombre de la película |
+| **Qué es, sin spoilers** | 0:32–1:50 | Personajes con nombre y actor, conflicto, a quién le va a gustar |
+| **Dónde verla** | 1:50 | Plataforma, sin limitarla a países, y aviso de que vienen spoilers |
+| **Joyitas del cine** | 2:00 | Logo y suscripción, corto |
+| **La historia detrás** | 2:10–3:50 | Cómo se hizo: dinero, años, obstáculos |
+| **Lo que hay que saber** | 3:50–4:50 | El contexto que hace entender el final |
+| **Spoilers** | 4:50 | Tarjeta de aviso con tiempo para pausar |
+| **El final y las pistas** | 5:00–9:20 | "Rebobinemos": 3 a 5 pistas, cada una con prueba en pantalla |
+| **Datos** | 9:20–13:20 | De menor a mayor. **El último paga la promesa del gancho** |
+| **Cierre de marca** | 13:30 al final | Siempre igual (sección 8) |
 
-### REGLA N.º 1, INNEGOCIABLE: lo que se dice es lo que se ve
+- Español neutro: dinero, cuarto, camerino.
+- Cada dato con fuente en `creditos.md`. Si algo está en disputa, se cuentan las dos versiones.
+- Lo que dicen las estadísticas (video de 5:40, 48 h, un solo caso): 1,0 % de clics y retención media de 46 %. La caída fuerte es en los primeros 15 segundos. Lo que más hay que cuidar es **el gancho y la miniatura**.
 
-Jota rechazó el preview 1 de *El cisne negro* por romperla: hablaba del Oscar y no salía ningún Oscar; hablaba del Festival de Venecia y salía una foto del director. **No puede volver a pasar.**
+## 4. Imagen: lo que se dice es lo que se ve
 
-- **Oscar** → el Oscar, esa noche, esa persona con la estatuilla. **Festival de Venecia** → Venecia, ese festival, ese año. **Una persona** → esa persona. **Un titular o una declaración** → el titular real o la entrevista real. **Un lugar u objeto** → ese lugar u objeto.
-- **Prohibido el relleno:** ninguna foto "parecida", de otra ocasión o de otra persona para tapar un hueco. Tampoco inventar imágenes.
-- **Si falta la imagen exacta**, en este orden: buscarla; pedírsela a Jota; y si no aparece, una tarjeta de texto. Nunca otra foto.
-- **Siempre con video real:** tráiler, entrevistas, alfombra roja, detrás de cámaras. Un preview hecho solo con fotos no se entrega.
-- **Antes de renderizar**, tabla frase por frase "se dice / se ve". Si una fila no calza, no se renderiza.
-- **Dónde hay video:** archive.org (entrevistas de Charlie Rose, que a veces incluyen el tráiler completo; LifeMinute para alfombras rojas; canales de danza, música, etc.) y Commons. No usar copias piratas de la película.
-- **Tipografía:** nada de letras de revista con serifa fina (Bodoni le pareció "espantosa"). Letra gruesa, moderna y con impacto.
+Jota rechazó un preview por romper esto. No puede volver a pasar.
 
-### Reglas generales
+- **Oscar** → el Oscar, esa noche, esa persona. **Venecia** → ese festival, ese año. **Una persona** → esa persona. **Un titular** → el titular real. **Un objeto** → un objeto real, no dibujado.
+- Prohibido el relleno: ninguna foto "parecida" ni de otra persona.
+- Si falta la imagen exacta: buscarla; pedírsela a Jota; si no aparece, texto sobre un plano de la película. Nunca otra foto.
+- Antes de renderizar, tabla frase por frase "se dice / se ve".
+- Nunca IA para falsificar archivo real ni personas reales. Las ilustraciones propias llevan el rótulo «Ilustración».
+- Los videos largos **no llevan 3D**. El estilo Nintendo 64 es solo de los Shorts.
 
-- 1920×1080 a 30 fps. Pantalla quieta: sin temblor, sin zoom de golpe y sin destellos. Las fotos llevan zoom lento de 2,5 %.
-- Un plano cada 2–4 s, con imágenes **literales** de lo que se dice.
-  - **Ritmo (El cisne negro, 27-12-2026):** con ~1 s por plano parejo en todo el minuto, Jota sintió que las imágenes iban "muy rápido". Gancho 1,5–2 s; historia 2–3 s o más, con un plano claro por idea. Fuera los planos de paso de medio segundo. Dinamismo es contraste de ritmo, no cortar siempre rápido.
-  - Si un clip es corto, buscar primero una toma más larga; cámara lenta solo hasta ~0,75×.
-- **Nunca repetir** una foto o un clip. `chequeo()` en el motor lo verifica.
-- **Prioridad del material.** Lo más importante: "que parezca un video de LA película", no una historia contada con imágenes genéricas.
-  1. **Clips del tráiler oficial**, de 3 s como máximo y sin su audio. Jota manda una grabación de pantalla; YouTube no se puede bajar.
-     - Detecta los cortes del tráiler por diferencia de cuadros.
-     - Evita las tarjetas de críticos y los laureles.
-     - Revisa que no haya tirones de la grabación (cuadros congelados).
-  2. **Fotogramas de TMDB** (image.tmdb.org; la lista de imágenes sale de la página web de themoviedb.org).
-  3. **Fotos reales de Commons** de las personas nombradas, cada vez que se nombran: director, actores, personas históricas. Llevan rótulo con el nombre.
-     - Commons bloquea a menudo la IP del servidor (429, "robot policy"). Usa un User-Agent identificado y pausas largas.
-     - Si no baja, pídele a Jota que las baje desde su navegador y te pase los nombres exactos de los archivos.
-  4. **Stock de Mixkit**, solo la licencia Free y como último recurso. Jota lo rechazó: "no parece un video de Whiplash".
-- **Tarjetas de texto.**
-  - Poco texto, pero las preguntas retóricas clave van escritas en grande (por ejemplo "¿ES UN FINAL FELIZ?").
-  - Las palabras clave entran de golpe (SLAMS).
-  - Si se menciona otra película (por ejemplo La La Land), su tarjeta lleva una foto de esa película de fondo.
-- **Estilo propio para cada película.** No copies el look anterior.
-  - El estilo Nintendo 64 es solo para los Shorts. Los videos largos no llevan 3D.
-  - *El pianista*: solemne, monocromo cálido en la historia real y color en la película.
-  - *Whiplash*: rudo y con energía, Anton y Bebas Neue, negro, ámbar y rojo, cortes al golpe.
+## 5. Más video, más foto, menos texto (meta desde el próximo video)
 
-## 5. Sonido
+Medido con `scripts/medir.py`:
 
-- La música va **muy por debajo** de la voz, unos 23–25 dB abajo, con ducking. Si se nota que compite, está fuerte.
-- Música **real con licencia CC** (Jamendo vía archive.org). Cambia de pista según la sección (arco narrativo); usar una sola música todo el video le resulta monótono.
-- **Cortes de música en seco** en 2–3 remates (por ejemplo "…te la cuenta… mal."), y luego la música sigue. A Jota le encanta. Revisa que el corte no deje silencio total.
-- **Textos que entran:** claqueta suave, a unos −21 dB. **Premios:** también claqueta; un "chime" le pareció ridículo. **Presupuesto o plata:** caja registradora suave.
-- Clic de cámara suave en las fotos y risers sutiles en los cambios de sección.
-- Nada estrepitoso: ni platillos, ni golpes de batería fuertes, ni música que desconcentre.
+| | El cisne negro | **Meta** |
+|---|---|---|
+| Video en movimiento | 28 % | **45–55 %** |
+| Foto o fotograma a pantalla completa | 29 % | **30–35 %** |
+| Tarjeta con foto o gráfica | 21 % | **10 % máx.** |
+| **Tarjeta solo texto** | 16 % (52 tarjetas) | **5 % máx. (unas 12 a 15)** |
+| Marca y cierre | 7 % | 7 % |
 
-## 6. Licencias y créditos
+**Cómo se llega**
+- **El texto se monta encima del plano.** Donde antes iba una tarjeta negra con una frase, va un clip que siga corriendo y la frase encima.
+- **Tarjeta solo texto, únicamente para:** título, aviso de spoilers, inicio de sección y una o dos frases de remate. Incluso ahí, con un plano oscurecido detrás (`bg=` en `X(...)`).
+- **Nada de medio cuadro negro.** Una foto vertical no se deja sola a un lado del fondo gris: va grande, con su propia versión desenfocada detrás, o en pareja con otra foto o clip.
+- **Números y premios** sobre video: la alfombra roja, el rodaje, la sala.
+- **Un dato, dos o tres imágenes.** Si una frase dura más de 4 s, cambia el plano dentro de la frase.
+- Correr `medir.py` antes de cada preview. Si la tarjeta solo texto pasa de 5 %, se corrige antes de renderizar.
 
-- Todo queda en `<pelicula>/creditos.md`.
-  - TMDB y el tráiler: como cita para comentario.
-  - Commons: autor y licencia leídos en la página del archivo (`index.php?action=raw`).
-  - Música CC con su atribución.
-  - Lo que manda Jota se marca **REVISAR LICENCIA**.
-- Nunca usar IA para falsificar material de archivo real ni a personas reales.
-- Herramientas pagadas (Higgsfield, etc.) solo si Jota lo pide.
+**Ritmo**
 
-## 7. Git y archivos
+| Parte | Segundos por plano | En El cisne negro |
+|---|---|---|
+| Gancho (0–30 s) | 1,5–2 | 1,6 |
+| Presentación (30 s–2 min) | 2–2,5 | 2,1 |
+| Resto | 2–3, hasta 4 si el plano lo aguanta | 2,6 |
 
-- La voz de Jota y los mp4 **no se suben a git**. Se suben scripts, json y créditos.
-- Commit y push solo a la rama de trabajo que indique la sesión.
-- Render: `python3 scripts/render.py --chunk i 16` en 4 procesos paralelos (unos 5 min por chunk), luego concat y remux con `render/mix.wav` (`--audio`).
-- Si cambia un tramo, vuelve a renderizar solo los chunks afectados.
+- Dinamismo es contraste, no cortar siempre rápido. A Jota 1 s parejo le resultó "muy rápido".
+- Ningún plano bajo 0,6 s. Un clip nunca cruza un corte interno del tráiler: aparecen cuadros sueltos de otro plano.
+- Pantalla quieta: sin temblor, sin zoom de golpe, sin destellos. Las fotos llevan zoom lento de 2,5–3 %.
+- Cámara lenta solo hasta 0,75×.
+- Planos oscuros: se levanta la luz (`niv()`), no el color.
 
-## 8. Entregables finales
+**De dónde sale, en orden**
+1. **Tráilers oficiales en alta calidad** y videos oficiales de rodaje, en archive.org. Clips cortos, sin su audio. Detectar los cortes internos y evitar tarjetas de críticos.
+2. **Entrevistas** (Charlie Rose, festivales, alfombra roja), en archive.org.
+3. **Fotogramas** sacados de esos tráilers. TMDB sirvió antes, pero el 27-12-2026 respondió con un bloqueo a robots: no contar con él; si hace falta, que Jota baje las imágenes.
+4. **Fotos reales** de Commons para personas y lugares, con rótulo. Commons limita las descargas (error 429): ir despacio, o pedírselas a Jota.
+5. **Pexels y Mixkit** (licencia gratuita) solo para objetos y lugares genéricos. Último recurso: "no parece un video de Whiplash".
 
-1. Video 1080p de menos de 400 MB.
-2. Miniatura. Siempre con el estilo de Whiplash y El pianista: fotograma oscuro a pantalla completa, sombra, letra grande con borde negro (blanco + rojo o amarillo), bajada chica y logo abajo a la derecha. Nada de bloques de color ni fondos claros. El texto es un gancho que parece demasiado bueno para ser cierto, pero que el video cumple.
-3. Título.
-4. Descripción con créditos (el texto listo está al final de `creditos.md`).
-5. Página de publicación con formato (HTML, no .md).
-6. Short vertical.
+No usar copias piratas de la película.
 
-**Control antes de entregar cualquier preview:** ¿cada frase muestra lo que nombra?, ¿hay video real y no solo fotos?, ¿ningún plano repetido?, ¿la transcripción de la mezcla está limpia?
+## 6. Tipografía: Archivo, la letra del canal
 
-## 8b. Lo que dicen las estadísticas (video de 5:40, primeras 48 h, 27-12-2026)
+Aprobada en *El cisne negro*. Es la letra fija de los videos largos: gruesa, ancha y moderna. Es variable, así que **cambia un poco con cada película sin dejar de ser la misma**. Está en `assets/fonts/Archivo.ttf` (licencia OFL).
 
-- 555 vistas, 15.000 impresiones, **1,0 % de clics**, retención media 46 % (2:39), 64 % exploración, 31 % sugeridos. México 15 %, Argentina 8 %.
-- La retención cae a cerca de 70 % en los primeros 15 segundos y después queda casi plana (alrededor de 50 %) hasta la pantalla final. El cuerpo del video funciona: hay que cuidar **el gancho y la miniatura**.
-- En la práctica: voz desde el primer cuadro, sin fundido ni tarjeta de título al inicio, y un cambio de imagen cada 1,5 a 2,5 s durante los primeros 15 s.
-- Son datos de un solo video: usarlos como pista, no como regla.
+| Uso | Peso | Ancho | Tamaño (1080p) |
+|---|---|---|---|
+| Palabras sobre la imagen | 900 | 118 | 170–210 px, línea base en 965 |
+| Título de tarjeta | 900 | 118 | 190–330 px |
+| Número de sección | 900 | 118 | 100 px, color de acento |
+| Rótulo: nombre | 800 | 118 | 50 px |
+| Rótulo: detalle | 500 | 100 | 30 px, gris claro |
 
-## 9. Estado de Whiplash (24-12-2026)
+**Qué puede cambiar por película:** ancho entre 100 y 125, peso entre 800 y 900, espacio entre letras y una textura leve.
+**Qué no cambia:** la familia Archivo, las mayúsculas en frases grandes, el blanco como color base y un solo color de acento.
+**Prohibido:** serifas finas de revista (Bodoni le pareció "espantosa").
 
-- **Preview v9:** aprobada como "espectacular". Falta el render final en 1080p y los entregables.
-- **Fotos de Commons pendientes.** Commons bloqueó el servidor; hoy van fotogramas de la película como reemplazo, vía `FALLBACK` en `render.py`. Si Jota las manda, se ponen en `assets/archivo/` y se re-renderizan solo esos chunks:
-  - Parker: 1947, Carnegie Hall ×2, con Dizzy;
-  - Miles Teller 2014;
-  - Chazelle (12186671286);
-  - Cooper/Chazelle/Teller;
-  - Stone/Hurwitz/Chazelle;
-  - calle 52.
-- **Jo Jones:** licencia dudosa (**REVISAR LICENCIA**).
-- **Dónde verla:** Prime Video, con canal Sony One (CL) y Sony One o Howdy (MX).
+**Cómo entra el texto**
+- Palabra por palabra, sincronizada con la voz, subiendo desde una máscara en 0,2 s.
+- De 1 a 4 palabras. La clave, en color de acento.
+- Escribir solo lo que suma: preguntas, remates, fechas, cifras y nombres. Nunca lo que ya se ve o se oye igual.
+- Al menos 1,3 s en pantalla; 2 s si tiene dos líneas.
+- Rótulo de personas: abajo a la izquierda, caja oscura y barra de acento. Uno por persona, la primera vez.
+- Ninguna tarjeta parte vacía.
 
-### Sonido: aprendido en El cisne negro (27-12-2026)
-- **Nunca agregar ruido o "aire" artificial a la mezcla.** Jota lo escuchó como radio antigua.
-- **Quitar las respiraciones** entre frases, sin cortar los finales suaves de palabra (revisar con transcripción).
-- **Revisar que la música no traiga lluvia, viento ni truenos:** se confunden con respiraciones y ruido.
-- **El gancho es lo más fuerte del video:** música claramente audible (unos 15 dB bajo la voz, no 22) y golpes en los remates. El resto sigue en 21-25 dB.
-- **Dónde verla:** nombrar la plataforma sin limitarla a países; hay público en Chile, México, Argentina y Colombia.
+El cierre de marca usa **Inter** y no se toca. Las miniaturas usan **Anton** y Bebas Neue.
 
-### Armado del video completo: aprendido en El cisne negro (27-12-2026)
-- **Ninguna tarjeta parte vacía.** Si el primer texto tarda, la tarjeta entra después y el plano anterior se alarga (`_sin_vacio` en `cisne_negro/scripts/guion_final.py`).
-- **Fotos distintas de verdad:** el control automático no detecta dos archivos de la misma foto o del mismo afiche. Revisarlo a ojo en la hoja de contactos.
-- **Ilustraciones nuestras** (carta, videollamada) llevan el rótulo «Ilustración».
-- **Objeto real, no dibujado.** Si se nombra una puerta, una cámara o un equipo de rodaje, va una foto o un video real (Pexels, Mixkit, Commons). Jota rechazó la puerta y las cámaras dibujadas.
-- **Sin planos relámpago.** Un clip no puede cruzar un corte interno del tráiler: aparecen 2 a 10 cuadros de otro plano. Antes de entregar se buscan los cortes de escena que caigan dentro de cada plano, y se corrigen todos.
-- **Rostros:** cada foto con nombre se mira ampliada para confirmar que es esa persona y que no quedó fuera del encuadre.
-- **Textos sobre imagen, solo los que suman:** preguntas, remates, fechas y nombres. Fuera los que repiten lo que ya se ve o se oye. Un rótulo dura al menos 1,3 s, y más si tiene dos líneas (apuntar a 2 s).
-- **Oír la voz completa buscando ruidos:** suspiros, tos, saliva y frases que parten y se abandonan. Se cortan en `CORTES` (`cisne_negro/scripts/plan.py`).
-- **Sin efectos de sonido gratuitos:** el vidrio quebrándose quedó fuera.
-- **Al recibir la voz**, buscar tomas repetidas que la transcripción esconde y respetar lo que Jota descarta hablando («no, eso no va»).
+## 7. Color: cambia con cada película
+
+Cada película tiene cuatro colores: fondo, texto, acento y apoyo. Salen **de la propia película**. El acento cubre poco: una palabra, una barra, un número.
+
+| Película o tono | Fondo | Texto | Acento | Apoyo |
+|---|---|---|---|---|
+| *El pianista* | negro cálido | crema | ámbar tenue | gris sepia |
+| *Whiplash* | negro | blanco | ámbar | rojo |
+| *El cisne negro* | `#221F24` | `#FFFFFF` | `#E21828` | `#BEBAB4` |
+| *Dune* (propuesta) | `#17110B` | `#F6EBD6` | `#F08A2C` | `#3E8EDE` |
+| Terror | `#0E1412` | `#EEF2EC` | `#B7E03A` | `#6E7F78` |
+| Romance o nostalgia | `#2A1622` | `#FFF1E8` | `#FF7A8A` | `#E8B66B` |
+| Ciencia ficción fría | `#0B1420` | `#EAF4FF` | `#37D0E6` | `#7C93AD` |
+
+- En el código: `BL` (texto), `RO` (acento) y `fondo()` en `scripts/video.py`; `G` (apoyo) en `scripts/guion_visual.py`.
+- El color puede avanzar con la historia: *El pianista* usa monocromo cálido en la historia real y color en la película.
+- El texto siempre se lee: blanco o crema sobre imagen, con sombra. Probar el acento sobre un plano claro y uno oscuro.
+
+## 8. Marca
+
+- **Logo**: después del gancho (`scripts/logo.py`) y al decir "joyitas del cine".
+- **Cierre obligatorio e idéntico en todos los videos** (`scripts/marca.py`, `scripts/groove.py`): la música se frena como cassette, entra el groove de la marca, "AHORA TE TOCA A TI", pregunta, cassettes, suscribirse, repisa y pantalla final con dos recuadros para otros videos. Solo cambian la pregunta, el comentario y el nombre en la repisa.
+
+## 9. Voz
+
+- Quitar tomas malas y dejar la última buena. Ojo con las repetidas que la transcripción esconde y con lo que Jota descarta hablando ("no, eso no va").
+- Pausas de 0,4 s como máximo, más los silencios narrativos puestos a propósito (`_G` en `plan.py`). Una pausa **nunca** cae dentro de una palabra (`snap()` la lleva al silencio más cercano).
+- Quitar respiraciones entre frases, suspiros, tos, saliva y frases que parten y se abandonan (`CORTES` en `plan.py`). No cortar los finales suaves.
+- Prohibido limpiar con IA, loudnorm dinámico y agregar "aire" o ruido: suena a radio antigua.
+- Permitido: EQ fija, ganancia fija, limitador; WPE (`dereverb.py`) si la sala tiene eco.
+- Mezcla final a unos −15 LUFS. **Transcribir la mezcla completa antes de entregar.**
+- Tomas de Jota a cámara: preguntarle antes de contar con ellas. Solo mirando a cámara, 5 s como máximo.
+
+## 10. Música y sonido
+
+- Música real con licencia CC (Jamendo vía archive.org), distinta según la sección. Una sola pista todo el video le resulta monótona.
+- **Gancho: lo más fuerte del video.** Música a unos 15 dB bajo la voz y golpes graves en los remates. **El resto, 21 a 25 dB abajo.**
+- 2 a 5 cortes de música en seco en remates. Nunca silencio digital total.
+- Revisar que la música no traiga lluvia, viento ni truenos.
+- Textos: clic suave. Fotos: clic de cámara suave. Dinero: caja registradora suave. Cambio de sección: riser sutil.
+- Fuera: platillos, golpes fuertes, vidrio quebrándose y efectos gratuitos.
+
+## 11. Control antes de entregar
+
+- [ ] Cada frase muestra lo que nombra.
+- [ ] `python3 scripts/medir.py`: video 45 % o más, tarjeta solo texto 5 % o menos.
+- [ ] `python3 scripts/video.py --chequeo`: sin clips repetidos ni demasiado lentos.
+- [ ] Hoja de contactos mirada a ojo (`--hoja`): sin la misma foto en dos archivos, sin medio cuadro vacío.
+- [ ] Sin cuadros sueltos de otro plano dentro de un clip.
+- [ ] Cada rostro con nombre, ampliado: es esa persona y está dentro del cuadro.
+- [ ] Mezcla completa transcrita y escuchada entre palabras.
+- [ ] Cierre de marca intacto.
+- [ ] `creditos.md` al día.
+
+## 12. Entregables
+
+1. **Video** 1080p a 30 fps, menos de 400 MB.
+2. **Miniatura**, 3 opciones. Estilo de *Whiplash* y *El pianista*: fotograma oscuro a pantalla completa, sombra, letra grande con borde negro (blanco y rojo o amarillo), bajada chica, logo abajo a la derecha. Sin bloques de color ni fondos claros. Una pregunta que parezca demasiado buena para ser real **y que el video responda**. Elegida en El cisne negro: "¿GANÓ EL OSCAR SIN BAILAR?".
+3. **Título** a juego con la miniatura.
+4. **Página de publicación** en HTML: descripción, capítulos, créditos, etiquetas y comentario fijado (`scripts/publicacion.py`).
+5. **Short** en 3D N64 que lleve al video largo. Modelo: `reels-cine/videos/2026-12-31-cisne-negro-teaser/`. Se publica después del largo, enlazado como "Video relacionado".
+
+## 13. Empezar una película nueva (técnico)
+
+1. Copiar `cisne_negro/` a `<pelicula>/`. Conservar `scripts/`, `assets/fonts` y `assets/marca`; vaciar el resto.
+2. Reescribir lo propio de cada película: `cortes.py`, `plan.py`, `guion_visual.py`, `guion_final.py`, `recortes.py`, `VD` y `P` en `video.py`, la lista `MUS`, y la pregunta y la repisa en `marca.py`.
+3. Colores y ancho de letra: secciones 6 y 7.
+
+| Paso | Archivo |
+|---|---|
+| Transcribir | `transcribir.py` (faster-whisper medium) |
+| Editar la voz | `cortes.py` → `voz.py` |
+| Pausas y cortes finos | `plan.py` |
+| Qué se ve en cada segundo | `video.py`, `guion_visual.py`, `guion_final.py` |
+| Hoja de contactos | `video.py --hoja i n salida.jpg` |
+| Medir la mezcla de imagen | `medir.py` |
+| Sonido | `video.py --audio` (usa `sonido.py`) |
+| Render | `video.py --tramo i n`, en 4 procesos; luego unir con `render/mix.wav` |
+| Miniaturas y textos | `miniatura.py`, `publicacion.py` |
+
+- Tipos de plano: `f` = clip, `s` = foto, `c` = tarjeta especial, `X` = tarjeta de texto. `tx` = palabras sobre la imagen, `cap` y `sub` = rótulo.
+- Si cambia un tramo, se renderizan solo los tramos afectados.
+
+## 14. Licencias, git y archivos
+
+- `creditos.md`: tráiler y fotogramas como cita para comentario; Commons con autor y licencia leídos en la página del archivo; música CC con atribución. Lo dudoso, **REVISAR LICENCIA**.
+- **No se suben a git** la voz de Jota, los mp4, las imágenes de la película ni `assets/video/`. Sí scripts, json y créditos.
+- El contenedor se borra: lo que no se entrega o no está en git, se pierde. Mandar siempre el video final a Jota.
+- Commit y push solo a la rama de trabajo de la sesión.
+
+## 15. Estado
+
+- **El cisne negro**: video largo, miniatura A y Short entregados y aprobados. Falta publicar. `cisne_negro/`.
+- **Whiplash**: preview v9 aprobada el 24-12-2026. En esa fecha faltaban el render final y las fotos de Commons pendientes (Parker 1947, Miles Teller 2014, Chazelle). Está en la rama `claude/adoring-darwin-18a8tx`.
+- **Dune**: propuesta en `dune/propuesta.md`, por aprobar.
