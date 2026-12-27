@@ -4,11 +4,12 @@ import sys, os, subprocess, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 from functools import lru_cache
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from plan import GAPS, CORTE, LV, V, R
+from plan import GAPS, CORTES, LV, V, R
 from logo import logo_frame
+import marca, groove
 cv2.setNumThreads(1)
-W, H, FPS = 1920, 1080, 30; BL, RO = (255, 255, 255), (226, 24, 40); FINV = LV; DUR = V(FINV)+6.0
-VD = {"tr": "trailer.mp4", "ro": "r2120.mp4", "be": "r2715.mp4", "os": "fashion.mp4", "sl": "sarah.mov", "x1": "r1810.mp4", "x3": "r2810.mp4", "nw": "newsweek.mp4", "rq": "requiem.mp4", "wr": "luchador.mp4", "es": "manos.mp4"}
+W, H, FPS = 1920, 1080, 30; BL, RO = (255, 255, 255), (226, 24, 40); FINV = LV; DUR = V(FINV)+13.0; TS = V(792.75)
+VD = {"tr": "trailer.mp4", "ro": "r2120.mp4", "be": "r2715.mp4", "os": "fashion.mp4", "sl": "sarah.mov", "x1": "r1810.mp4", "x3": "r2810.mp4", "nw": "newsweek.mp4", "rq": "requiem.mp4", "wr": "luchador.mp4", "es": "manos.mp4", "k1": "camara1.mp4", "k2": "camara2.mp4", "k3": "camara3.mp4"}
 f = lambda t, s, ss, lim, **o: (t, "v", (s, ss, lim), o)
 s = lambda t, k, **o: (t, "s", k, o)
 c = lambda t, k, **o: (t, k, None, o)
@@ -19,13 +20,13 @@ P = [   # gancho 1,5-2 s por plano; historia más calmada
  f(7.04, "ro", 137.6, 140.95), f(9.2, "tr", 106.23, 107.65), f(10.9, "ro", 151.7, 152.98, tx=[("SU", 11.7, 0), ("LUGAR", 11.9, 1)]),
  c(12.52, "vs", a=("ro", 118.36, 119.95), b=("sl", 259.2, 262.6), tx=[("¿QUIÉN", 12.52, 0), ("BAILÓ?", 12.75, 0)]),
  c(13.78, "vs", a=("ro", 65.4, 71), b=("sl", 233, 243), na="NATALIE", nb="SARAH", tx=[("TÚ", 15.3, 0), ("DECIDES", 15.5, 1)]),
- f(16.2, "tr", 77.4, 78.6), f(17.75, "tr", 141.6, 143.0), f(19.4, "tr", 139.75, 141.1), f(20.72, "tr", 99.2, 100.35, tx=[("TE", 21.0, 0), ("ENGAÑA", 21.2, 1)]), f(21.75, "tr", 38.0, 41.1), f((22.45, .2), "tr", 122.27, 122.62), f((22.45, .85), "tr", 121.13, 121.62),
+ f(16.2, "tr", 77.4, 78.6), f(17.75, "tr", 141.6, 143.0), f(19.4, "tr", 139.75, 141.1), f(20.72, "tr", 99.2, 100.35, tx=[("TE", 21.0, 0), ("ENGAÑA", 21.2, 1)]), f(21.75, "tr", 38.0, 41.1), f((22.45, .2), "tr", 122.36, 122.66), f((22.45, .85), "tr", 121.22, 121.7),
  c(22.72, "logo"), c(25.05, "titulo"),
- f(27.2, "ro", 154.1, 156.35, cap="NINA SAYERS", sub="Natalie Portman", ct=28.35), f(29.42, "tr", 49.6, 50.63), f(30.75, "tr", 67.55, 69.33, cap="NUEVA YORK", ct=31.1),
+ f(27.2, "ro", 154.1, 156.35, cap="NINA SAYERS", sub="Natalie Portman", ct=28.35), f(29.42, "tr", 49.6, 50.63), f(30.75, "tr", 67.55, 69.33),
  f(32.1, "tr", 53.75, 55.0), f(33.3, "tr", 80.97, 82.3, cap="ERICA, SU MAMÁ"), s(34.78, "092"), c(35.9, "peluches"),
- s(37.1, "124"), f(39.2, "tr", 104.5, 106.2), f(40.9, "tr", 75.7, 77.35, tx=[("PERFECTA", 41.3, 0)]),
+ s(37.1, "124"), f(39.2, "tr", 104.5, 106.2), f(40.9, "tr", 75.7, 77.18),
  s(42.36, "012", tx=[("EL LAGO", 43.6, 0), ("DE LOS CISNES", 44.0, 0)]), f(44.82, "ro", 156.45, 158.85, cap="THOMAS, EL DIRECTOR", sub="Vincent Cassel"),
- f(47.72, "be", 12.65, 16.1, cap="BETH", sub="Winona Ryder"), f(49.9, "be", 29.1, 32.9, tx=[("LA ESTÁN", 51.4, 0), ("SACANDO", 51.8, 1)]),
+ f(47.72, "be", 12.65, 16.1, cap="BETH", sub="Winona Ryder"), f(49.9, "be", 29.1, 32.9),
  f(52.66, "tr", 61.05, 63.1, tx=[("PAPEL", 54.4, 0), ("DOBLE", 54.7, 1)]), c(55.2, "dual"),
 ]
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "guion_visual.py")).read()); P += P2
@@ -152,11 +153,19 @@ def cuadro(tn):
             if tn >= t2: poner(im, capa(n1, 132, (BL, RO)[j]), X+50, 930, ea((tn-t2)/.2+.12))
             t3 = V((56.7, 60.1)[j])
             if tn >= t3: poner(im, capa(n2, 46, BL, 600, 100), X+54, 1000, ea((tn-t3)/.2+.12))
+    if k in marca.BRAND: return cierre(k, tn, t0, ST[i+1], tl)
     if "gris" in o: im = cv2.cvtColor(cv2.cvtColor(im, cv2.COLOR_RGB2GRAY), cv2.COLOR_GRAY2RGB)
     if "cap" in o: rotulo(im, o["cap"], o.get("sub"), tn-V(o["ct"]) if "ct" in o else tl)
     if "tx" in o: frase(im, o["tx"], tn, y=o.get("ty", 965))
-    if tn > DUR-.3: im = (im*max(0, (DUR-tn)/.3)).astype(np.uint8)
     return im
+marca.TS = TS; marca.T.update(a_ti=V(793.95), p2=V(797.25), tipea=V(799.35), leo=V(800.6), mientras=V(802.95), c1=V(803.3), c2=V(804.35), c3=V(805.4), clic_sub=V(806.95), clic_like=V(808.15), sube=V(810.95), distinta=V(811.3),
+    peli="EL CISNE NEGRO", pregunta="¿Nina se muere o no?", pregunta2="¿Portman o Sarah Lane?", comentario="Se muere. Y yo le creo a...")
+def cierre(k, tn, t0, t1, tl):                              # el mismo cierre de El pianista y Whiplash (marca.py)
+    rgb, its = marca.marca_frame(k, tn, t0, t1, tl, int(tn*FPS)); L = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(L)
+    for s_, f_, c_, x, y, al, an in its:
+        if al > 0: d.text((x+3, y+4), s_, font=f_, fill=(0, 0, 0, int(170*al)), anchor=an); d.text((x, y), s_, font=f_, fill=c_+(int(255*al),), anchor=an)
+    a = marca.vhs(marca.sobre(rgb, np.asarray(L, np.float32)/255), tl); a = a+np.repeat(np.repeat(marca.grains[int(tn*FPS) % 4], 2, 0), 2, 1)[..., None]*.026
+    return (np.clip(a*min(1, max(0, DUR-.8-tn)/1.5), 0, 1)*255).astype(np.uint8)
 @lru_cache(1)
 def PEL(): return niv(_lee("tr", 124.4, 1, .1, 1640, 560, "crop=328:112:384:81,scale=1640:560:flags=lanczos,unsharp=5:5:.7"))[0]
 @lru_cache(1)
@@ -243,8 +252,8 @@ def grietas(im, q, cx=980, cy=430):
 def c_vidrio(tn, tl, a, b, o):
     im = llena(film("052"), W, H, tl/(b-a), cy=.6).copy(); tn > V(313.5) and grietas(im, ea((tn-V(313.5))/.25)); return im
 def c_puerta(tn, tl, a, b, o):
-    im = fondo().copy(); im[:] = (im*.5).astype(np.uint8); im[110:1010, 700:1220] = (30, 27, 27); im[116:1004, 706:1214] = (17, 15, 16); im[560:584, 1160:1184] = (150, 140, 120); im[1004:1012, 706:1214] = (255, 214, 160)
-    for j, q in enumerate((327.65, 327.95, 328.12)): tc(im, "TOC", (150, 190, 230)[j], (420, 640, 900)[j], q, tn, BL if j < 2 else RO, x=(400, 1530, 420)[j])
+    im = llena(film("e:puerta"), W, H, tl/(b-a)).copy()         # puerta real, a oscuras
+    for j, q in enumerate((327.65, 327.95, 328.12)): tc(im, "TOC", (150, 190, 230)[j], (400, 660, 930)[j], q, tn, BL if j < 2 else RO, x=(330, 680, 420)[j])
     return im
 @lru_cache(1)
 def TIRA():                                                 # el propio video, para rebobinarlo
@@ -278,7 +287,7 @@ def sin_aire(v, h=480):
 def audio():
     import sonido as S; sr = S.SR; n = int(DUR*sr); voz = np.zeros(n); vz = sin_aire(S.leer(R+"/audio/voz.wav")); cs = [0]+[q for q, g in GAPS if q < FINV]+[FINV]
     for a, b in zip(cs[:-1], cs[1:]):
-        if abs(a-CORTE[0]) > .01: S.add(voz, V(a), vz[int(a*sr):int(b*sr)])
+        if all(abs(a-c[0]) > .01 for c in CORTES): S.add(voz, V(a), vz[int(a*sr):int(b*sr)])
     e = np.sqrt(np.convolve(voz**2, np.ones(4800)/4800, "same")[::480]); voz *= S.db(-18)/np.sqrt((e[e > e.max()*.08]**2).mean())
     mus = np.zeros(n); tt = V(25.05)
     # (inicio, fin, pista, desde, dB bajo el nivel base). Fuera "Distant Thunder": trae truenos y viento que suenan a respiración y a radio vieja
@@ -288,7 +297,7 @@ def audio():
            (V(328.4), V(347.0), "felted_01_clair_de_lune__debussy", 60, 1.5), (V(347.5), V(397.3), "nyx_09_crime_scene_investigation", 60, 2),
            (V(397.4), V(414.0), "felted_05_1st_mov", 30, 1.5), (V(414.1), V(444.9), "felted_04_r_ecirc_verie__debussy", 10, 1.5), (V(445.0), V(481.8), "nyx_02_suspect_profiling", 30, 1.5), (V(482.0), V(524.3), "nyx_06_gritty_noir", 10, 2),
            (V(524.4), V(551.4), "felted_08_gymnop_eacute_die_no_1__satie", 10, 1.5), (V(551.5), V(597.5), "felted_06_gymnop_eacute_die_no_3__satie", 5, 1.5), (V(597.6), V(638.0), "nyx_04_my_crime_story", 90, 2), (V(638.1), V(671.0), "nyx_08_evidence_review", 70, 1.5),
-           (V(671.1), V(728.4), "nyx_10_cold_case_in_london", 70, 1.5), (V(728.5), V(773.9), "nyx_05_missing_person", 60, 1.5), (V(774.0), V(792.6), "felted_03_arabesque_no_1__debussy", 20, 1.5), (V(792.8), DUR, "nyx_01_unsolved_mystery", 60, 1.5))
+           (V(671.1), V(728.4), "nyx_10_cold_case_in_london", 70, 1.5), (V(728.5), V(773.9), "nyx_05_missing_person", 60, 1.5), (V(774.0), TS+1.3, "felted_03_arabesque_no_1__debussy", 20, 1.5))
     MUS = [(a, MUS[i+1][0]-.12 if i+1 < len(MUS) and .12 < MUS[i+1][0]-b < 2.5 and i not in (0, 11) else b, k, ss, dB) for i, (a, b, k, ss, dB) in enumerate(MUS)]     # sin huecos mudos
     for a, b, k, ss, dB in MUS:
         x = S.leer(S.MU+k+".mp3", ss, b-a+.2)[:int((b-a)*sr)]; x = x*S.db(-20+dB)/np.sqrt((x**2).mean()); g = int(.05*sr); x[:g] *= np.linspace(0, 1, g); x[-g:] *= np.linspace(1, 0, g); S.add(mus, a, x)
@@ -297,12 +306,11 @@ def audio():
     for t, k, d, o in P:
         for L_ in o.get("li", []): S.add(fx, V(L_[3]), ct)
         for w, q, _ in o.get("tx", []): q and S.add(fx, V(q), ct)
-        if "cap" in o: S.add(fx, V(o["ct"]) if "ct" in o else t+.1, ct, .6)
+        if "cap" in o and not o.get("sigue"): S.add(fx, V(o["ct"]) if "ct" in o else t+.1, ct, .6)
         if k in ("oscar", "s", "titular"): S.add(fx, t, cl, 1.6)
         if k == "triptico": [S.add(fx, t+j*.13, cl, 1.8) for j in range(3)]; S.add(fx, V(5.95), S.grave(-20))
         if k == "vs": S.add(fx, t, S.pluma(.3, -29))
         if k == "logo": S.add(fx, t-.05, S.sfx_vhs(sr), 1.)
-        if k == "vidrio": S.add(fx, V(313.5), S.vidrio())
         if k == "txt": S.add(fx, t-.05, S.pluma(.3, -30))
         if k == "titulo": S.add(fx, V(26.6)-1.5, S.riser()); S.add(fx, V(26.6), S.grave(-18))
     for q in (1.38, 1.6, 4.1, 4.5, 26.0, 56.3, 59.4, 104.3, 105.0, 106.4, 130.3, 132.2, 132.9, 133.5, 142.3, 143.7, 146.7, 148.2, 148.6, 149.0, 149.8, 183.3, 189.2, 190.9, 191.8, 192.4, 193.0, 196.52, 196.8, 204.8, 205.5, 209.8, 211.3, 246.1, 247.3, 249.1, 249.5, 348.7)+TICS: S.add(fx, V(q), ct)
@@ -311,7 +319,9 @@ def audio():
     for q, g in ((.02, -19), (1.38, -16), (5.92, -15), (12.52, -16), (15.5, -16), (21.24, -15)): S.add(fx, V(q), S.grave(g))      # gancho: golpes graves
     S.add(fx, V(12.52)-1.3, S.riser(1.3), 1.5); S.add(fx, V(22.45)-.6, S.riser(2.1), 2.2); S.add(fx, V(22.45)+.85, S.grave(-16))
     for q in (55.2, 58.32): S.add(fx, V(q), S.pluma(.3, -29))
-    m = voz+mus+fx; m[-int(2.5*sr):] *= np.linspace(1, 0, int(2.5*sr))**1.5; act = ve > .8
+    mus = groove.tape_stop(mus, TS-.05); gr = groove.groove_marca(DUR-TS); gr *= S.db(-18-13)/np.sqrt((gr[:int(15*sr)]**2).mean()); fi_ = np.interp(np.arange(len(gr))/sr+TS, [V(FINV)-.2, V(FINV)+.8], [1, S.db(6)]); S.add(mus, TS, gr*fi_)      # cierre: cassette que se frena y groove de la marca
+    S.add(fx, TS-.08, S.sfx_vhs(sr), 1.); [S.add(fx, marca.T[q], S.clic(), 2.) for q in ("clic_sub", "clic_like")]
+    m = voz+mus+fx; m[-int(1.5*sr):] *= np.linspace(1, 0, int(1.5*sr)); act = ve > .8
     print("voz-música dB", round(20*np.log10(np.sqrt((voz[act]**2).mean()/(mus[act]**2).mean())), 1))
     w = lambda x, p, af: subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f64le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", af, "-c:a", "pcm_s24le", p], input=x.tobytes())
     w(m, R+"/render/mix0.wav", "anull"); L = subprocess.run(["ffmpeg", "-hide_banner", "-i", R+"/render/mix0.wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr

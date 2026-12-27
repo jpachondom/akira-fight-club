@@ -28,7 +28,7 @@ En este orden, sin índice:
 4. **La historia detrás.**
 5. **Spoilers.** Con aviso.
 6. **7 datos.** El último paga la promesa del gancho.
-7. **Cierre de marca.** Exactamente como en `pianista/scripts/parte4.py`, extraído a `marca.py`: pregunta a la audiencia, comentarios, suscripción y pantalla final de unos 15 s.
+7. **Cierre de marca.** Exactamente como en `pianista/scripts/parte4.py`, extraído a `marca.py`: pregunta a la audiencia, comentarios, suscripción y pantalla final de unos 15 s. Es obligatorio y no cambia de una película a otra: la música se frena como un cassette, entra el groove de la marca (`groove.py`) y salen la pregunta, los cassettes, suscribirse, la repisa y los dos recuadros para otros videos, con la misma tipografía (Inter). Solo cambian la pregunta, el comentario y el nombre en la repisa.
 
 ## 3. Voz de Jota (lo más delicado)
 
@@ -162,4 +162,10 @@ Jota rechazó el preview 1 de *El cisne negro* por romperla: hablaba del Oscar y
 - **Ninguna tarjeta parte vacía.** Si el primer texto tarda, la tarjeta entra después y el plano anterior se alarga (`_sin_vacio` en `cisne_negro/scripts/guion_final.py`).
 - **Fotos distintas de verdad:** el control automático no detecta dos archivos de la misma foto o del mismo afiche. Revisarlo a ojo en la hoja de contactos.
 - **Ilustraciones nuestras** (carta, videollamada) llevan el rótulo «Ilustración».
+- **Objeto real, no dibujado.** Si se nombra una puerta, una cámara o un equipo de rodaje, va una foto o un video real (Pexels, Mixkit, Commons). Jota rechazó la puerta y las cámaras dibujadas.
+- **Sin planos relámpago.** Un clip no puede cruzar un corte interno del tráiler: aparecen 2 a 10 cuadros de otro plano. Antes de entregar se buscan los cortes de escena que caigan dentro de cada plano, y se corrigen todos.
+- **Rostros:** cada foto con nombre se mira ampliada para confirmar que es esa persona y que no quedó fuera del encuadre.
+- **Textos sobre imagen, solo los que suman:** preguntas, remates, fechas y nombres. Fuera los que repiten lo que ya se ve o se oye. Un rótulo dura al menos 1,3 s, y más si tiene dos líneas (apuntar a 2 s).
+- **Oír la voz completa buscando ruidos:** suspiros, tos, saliva y frases que parten y se abandonan. Se cortan en `CORTES` (`cisne_negro/scripts/plan.py`).
+- **Sin efectos de sonido gratuitos:** el vidrio quebrándose quedó fuera.
 - **Al recibir la voz**, buscar tomas repetidas que la transcripción esconde y respetar lo que Jota descarta hablando («no, eso no va»).

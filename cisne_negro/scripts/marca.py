@@ -94,7 +94,8 @@ def marca_frame(tipo, tn, t0, t1, tl, i):
             d.rounded_rectangle([bx0, by0, bx0 + 1240, by0 + 150], radius=26, fill=(255, 255, 255, int(26 * ab)), outline=(255, 255, 255, int(110 * ab)), width=2)
             d.ellipse([bx0 + 34, by0 + 33, bx0 + 118, by0 + 117], fill=YEL + (int(255 * ab),))
         rgb = sobre(rgb, dibujar(dl))
-        items.append((T['pregunta'], inter(96, "ExtraBold"), WHITE, W / 2, H * 0.36, ease(fade(tn, t0, 0.25)), "ms"))
+        seg = 'p2' in T and tn >= T['p2']                    # si la voz hace dos preguntas, la segunda reemplaza a la primera
+        items.append((T['pregunta2' if seg else 'pregunta'], inter(96, "ExtraBold"), WHITE, W / 2, H * 0.36, ease(fade(tn, T['p2'] if seg else t0, 0.25)), "ms"))
         items.append(("64", inter(40, "Black"), NAVYT, bx0 + 76, by0 + 75, ab, "mm"))
         txt = T['comentario']
         nch = int(max(0.0, tn - T['tipea']) * 22)
@@ -155,7 +156,7 @@ def marca_frame(tipo, tn, t0, t1, tl, i):
             A_ = int(255 * a)
             if k == 3:
                 d.rounded_rectangle([xa, ya, xa + sw, ybot - up], radius=8, fill=YEL + (A_,))
-                t = Image.new("RGBA", (sh_ - 40, sw), (0, 0, 0, 0)); ImageDraw.Draw(t).text(((sh_ - 40) / 2, sw / 2), T['peli'], font=inter(56, "Black"), fill=NAVYT + (A_,), anchor="mm")
+                t = Image.new("RGBA", (sh_ - 40, sw), (0, 0, 0, 0)); ImageDraw.Draw(t).text(((sh_ - 40) / 2, sw / 2), T['peli'], font=inter(56 if len(T['peli']) < 11 else 46, "Black"), fill=NAVYT + (A_,), anchor="mm")
                 t = t.rotate(90, expand=True); lay.alpha_composite(t, (int(xa), int(ya + 20)))
             else:
                 d.rounded_rectangle([xa, ya, xa + sw, ybot], radius=8, fill=(28, 28, 38, A_), outline=(70, 70, 86, A_), width=2)

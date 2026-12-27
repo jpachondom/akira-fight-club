@@ -157,8 +157,22 @@ La parte nueva va desde «Primera pista: los colores» hasta la despedida. Plan 
 | Sarah Lane en escena y entrevistada | Dato 6 | Dance Channel TV / ABC (misma fuente del minuto 1). **REVISAR LICENCIA** |
 | Alfombra roja de los Oscar 2011 | Kunis; Portman y Millepied | LifeMinute.tv (misma fuente de antes). **REVISAR LICENCIA** |
 
-- **Ilustraciones nuestras, no material real:** el equipo de filmación en los espejos, el trozo de espejo, la onda de la música, la videollamada por Skype y la carta de la mamá (estas dos con el rótulo «Ilustración»).
+- **Ilustraciones nuestras, no material real:** el trozo de espejo, la onda de la música, la videollamada por Skype y la carta de la mamá (estas dos con el rótulo «Ilustración»).
 - **Cuerpo + cara digital:** dos fotos reales lado a lado. No se fabricó el montaje.
 - **Cifras:** 5 % «según Lane» y 139 = 111 + 28 «según el director», siempre atribuidas en pantalla.
 - **Sin imagen real, va texto:** ventanas del metro, labial y aretes, discurso del Oscar, Oscar a mejor banda sonora.
 - **Quitado de la voz:** la frase «Nunca vimos a una compañía montando El lago…» (al grabar Jota dijo «no, eso no va») y los intentos repetidos.
+
+## Correcciones de Jota al video completo (14:10, 2026-12-27)
+
+| Material nuevo | Uso | Fuente y licencia |
+|---|---|---|
+| Puerta a oscuras (foto) | «Toc, toc, toc» | https://www.pexels.com/photo/steel-door-handle-on-door-147634/. Licencia Pexels |
+| Cámaras y equipo de rodaje (3 videos) | El equipo en los espejos | Mixkit 1512, 13241 y 22994, https://mixkit.co/free-stock-video/. Licencia gratuita de Mixkit. No es el rodaje de *El cisne negro* |
+
+- **Voz, tres cortes nuevos (`CORTES`):** suspiro (375,3 s de la voz), tos y frase abandonada (682,4 s), partida falsa con saliva (753,5 s).
+- **Planos relámpago:** 27 clips cruzaban un corte del video original; se ajustaron todos, no solo los tres que marcó Jota.
+- **Créditos de la película:** Thomas y Beth ahora se ven en su línea.
+- **Cierre:** el de El pianista y Whiplash (`marca.py`, `groove.py`, sintetizado). Como la voz hace dos preguntas, la segunda reemplaza a la primera.
+- **Textos sobre imagen:** se quitaron unos 45 que repetían lo que ya se veía.
+- **Sonido:** fuera el vidrio quebrándose.
