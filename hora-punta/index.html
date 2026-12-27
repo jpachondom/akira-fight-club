@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Hora punta WR4</title>
+<meta name="claude:search" content="Juego de barista de We Are Four (WR4) para celular. Eliges la bolsa de café, mantienes apretado para sacar el shot y la leche, y sueltas en el punto justo antes de que el cliente se aburra. Turnos de 75 segundos, puntaje, racha y un café recomendado al final. Fondo blanco, barra negra, máquina roja y clientes dibujados; arcade de cafetería.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#FAB513;--g:#48B592;--r:#E3423B;--b:#0497CD;--k:#111;--w:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--w);color:var(--k);font:700 16px/1.35 'BW Modelica',Nunito,Poppins,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+h1,h2{margin:0;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:4px solid var(--b);outline-offset:3px}
+#app{height:100%;display:flex;flex-direction:column;overflow:hidden;position:relative}
+header{display:flex;align-items:center;gap:14px;padding:10px 16px;width:100%;max-width:560px;margin:auto;flex:none;position:relative;z-index:2}
+/* Provisorio: reemplazar por el isologo oficial cuando haya un archivo sano */
+.wr{font-size:26px;font-weight:900;line-height:1;margin-right:auto}
+.stat{text-align:right;line-height:1}
+.stat b{display:block;font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px}
+#mute{width:44px;height:44px;border:3px solid var(--k);border-radius:50%;background:var(--w);padding:7px}
+#scene{flex:1;min-height:0;position:relative;width:100%;max-width:560px;margin:auto}
+#svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#bub{position:absolute;top:0;right:16px;width:min(62%,300px);background:var(--w);border:3px solid var(--k);border-radius:14px;padding:10px 12px;z-index:1}
+#bub::after{content:"";position:absolute;left:-13px;top:44px;width:20px;height:20px;background:var(--w);border:solid var(--k);border-width:0 0 3px 3px;transform:rotate(45deg)}
+#bub h2{font-size:25px}
+#bean{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:17px}
+#bean i{width:18px;height:22px;border:2px solid var(--k);border-radius:3px}
+#line{font-size:14px;line-height:1.25}
+#pat{height:10px;border:2px solid var(--k);border-radius:9px;margin-top:7px;overflow:hidden}
+#pat i{display:block;height:100%;background:var(--k);transform-origin:0 0}
+#bub.low #pat i{background:var(--r)}
+#title{position:absolute;inset:0 16px auto;z-index:1;display:flex;gap:16px;align-items:center}
+#title h1{font-size:clamp(44px,14vw,82px);line-height:.86}
+#title p{font-size:clamp(15px,4.2vw,20px);line-height:1.25;max-width:17ch}
+#pop{position:absolute;left:0;right:0;top:44%;text-align:center;font-weight:900;font-size:34px;text-transform:uppercase;z-index:3;pointer-events:none}
+#pop span{display:inline-block;background:var(--k);color:var(--w);padding:4px 16px;transform:rotate(-4deg)}
+#pop.go span{animation:pop .25s ease-out}
+@keyframes pop{from{transform:rotate(-4deg) scale(.4)}}
+#ctl{flex:none;background:var(--k);color:var(--w);position:relative;z-index:2;padding:14px 16px max(16px,env(safe-area-inset-bottom))}
+#ctl>div{max-width:528px;margin:auto;min-height:182px;display:flex;flex-direction:column;gap:12px}
+#say{font-size:18px;font-weight:800}
+#bags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex:1}
+#bags button{border:0;border-radius:6px 6px 12px 12px;padding:26px 5px 10px;background:linear-gradient(#0003 0 14px,transparent 14px) var(--c);display:flex;flex-direction:column;justify-content:center;min-height:138px}
+#bags button:active{transform:translateY(3px)}
+#bags span{background:var(--w);color:var(--k);width:100%;padding:14px 0;font-size:clamp(13px,3.7vw,17px);font-weight:900;border-radius:3px}
+#bags .no{animation:no .3s}
+@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#gau{height:42px;position:relative;background:#fff;border-radius:6px;overflow:hidden;color:var(--k)}
+#gau .ok,#gau .top{position:absolute;top:0;bottom:0}
+#gau .ok{background:repeating-linear-gradient(45deg,var(--g) 0 5px,#fff 5px 11px)}
+#gau .top{background:var(--g)}
+#mark{position:absolute;top:0;bottom:0;left:0;width:6px;margin-left:-3px;background:var(--k)}
+#num{position:absolute;left:10px;top:0;line-height:42px;font-weight:900;font-size:20px;font-variant-numeric:tabular-nums}
+.big{border:0;border-radius:10px;background:var(--y);color:var(--k);font-weight:900;font-size:22px;text-transform:uppercase;min-height:60px;padding:10px 16px;width:100%}
+#hold{flex:1;min-height:88px;touch-action:none}
+#hold.on{background:var(--w);transform:translateY(3px)}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;flex:1;align-content:center}
+ol li{display:flex;gap:12px;align-items:center;font-size:16px;line-height:1.25}
+ol svg{width:32px;height:32px;flex:none}
+#end{position:absolute;inset:0;z-index:5;overflow:auto;background:var(--w);color:var(--k)}
+#end>div{min-height:100%;max-width:560px;margin:auto;padding:18px 16px 22px;display:flex;flex-direction:column;gap:16px}
+#pts{font-size:clamp(68px,23vw,120px);line-height:.85;font-weight:900;letter-spacing:-.04em}
+#sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--k);color:var(--w);border-radius:10px;padding:12px 4px;text-align:center;font-size:13px}
+#sum b{display:block;font-size:30px;font-weight:900;line-height:1.05}
+#you{background:linear-gradient(var(--c) 0 0) 0/126px 100% no-repeat var(--w)!important;display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;margin-block:auto;background:var(--w);border:3px solid var(--k);border-radius:14px;padding:14px}
+#you h2{font-size:31px;margin-block:2px 6px}
+#acts{display:grid;gap:10px}
+#acts .big{background:var(--k);color:var(--w)}
+#acts .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.alt{border:3px solid var(--k);border-radius:10px;background:var(--w);color:var(--k);font-weight:900;min-height:52px;display:grid;place-items:center;text-align:center;text-decoration:none;padding:6px}
+.in{animation:in .28s ease-out}
+@keyframes in{from{transform:translateX(-130px)}}
+@media(max-height:600px){#ctl>div{min-height:150px;gap:8px}#bags button{min-height:104px}#hold{min-height:62px}#title h1{font-size:42px}#title p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <b class="wr">WR4</b>
+  <div class="stat"><span>Puntos</span><b id="score">0</b></div>
+  <div class="stat"><span>Segundos</span><b id="time">75</b></div>
+  <button id="mute" aria-label="Sonido" aria-pressed="true"></button>
+</header>
+<main id="scene">
+  <svg id="svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
+  <div id="title"><h1>Hora<br>punta</h1><p>Son las 8:30, la fila crece y la barra es toda tuya.</p></div>
+  <div id="bub" hidden><h2 id="drink"></h2><div id="bean"><i></i><span></span></div><p id="line"></p><div id="pat"><i></i></div></div>
+  <div id="pop" role="status"></div>
+</main>
+<section id="ctl"><div>
+  <p id="say" hidden></p>
+  <ol id="how">
+    <li><svg viewBox="0 0 32 32"><path d="M6 3h20v5l2 3v18H4V11l2-3z" fill="#FAB513"/><path d="M8 15h16v8H8z" fill="#fff"/></svg>Toca la bolsa que te piden.</li>
+    <li><svg viewBox="0 0 32 32"><circle cx="16" cy="17" r="13" fill="#fff"/><path d="M16 17V8M16 17l6 5" stroke="#111" stroke-width="3.5" stroke-linecap="round"/></svg>Mantén apretado y suelta el shot entre 25 y 30 segundos.</li>
+    <li><svg viewBox="0 0 32 32"><path d="M7 5h18l-3 24H10z" fill="#fff"/><path d="M8.2 15h15.6L22 29H10z" fill="#48B592"/></svg>Lo mismo con la leche: suelta en lo verde.</li>
+  </ol>
+  <div id="bags" hidden></div>
+  <div id="gau" hidden><i class="ok"></i><i class="top"></i><i id="mark"></i><b id="num"></b></div>
+  <button id="hold" class="big" hidden>Mantén apretado</button>
+  <button id="go" class="big">Abrir la barra</button>
+</div></section>
+<section id="end" hidden><div>
+  <b class="wr">WR4</b>
+  <div><p id="rec"></p><div id="pts"></div></div>
+  <div id="sum"></div>
+  <div id="you"></div>
+  <div id="acts"><button class="big" id="again">Otro turno</button>
+  <div class="two"><button class="alt" id="copy">Copiar resultado</button><a class="alt" href="https://wr4.cl" target="_blank" rel="noopener">Ir a wr4.cl</a></div></div>
+</div></section>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);
+/* ---------- Ajustes del juego ---------- */
+const TURN=75;                       // segundos por turno
+const SHOT={max:40,top:[25,30],ok:[22,33]};
+const BEANS=[
+ {id:'Valentina',c:'#E3423B',t:'Rápido e intenso: despachas antes de que alcancen a pedir. Como el Valentina, con harta acidez y dulzor.'},
+ {id:'27',c:'#FAB513',t:'Ni acelerado ni dormido: mantienes la barra en equilibrio. Como el 27, balanceado de principio a fin.'},
+ {id:'Plutonio',c:'#0497CD',t:'Mano fina y pulso firme: casi nada te sale amargo. Como el Plutonio, de bajo amargor.'},
+ {id:'Camaleón',c:'#48B592',t:'Te cae de todo encima y sigues sirviendo. Como el Camaleón, te adaptas a lo que venga.'}];
+// base: cuánto del vaso ocupa el shot; milk: zona perfecta de leche en %
+const DRINKS={
+ espresso:{n:'Espresso',base:.6,h:58,w:62},
+ cortado:{n:'Cortado',base:.42,h:78,w:72,milk:[42,56]},
+ latte:{n:'Latte',base:.2,h:108,w:80,milk:[72,86]},
+ nada:{n:'Cortado sin café',base:0,h:78,w:72,milk:[72,86]}};
+const LINES=['Cortito, que me espera el jefe.','¿Tienes vuelto de 20 lucas?','Lo mismo de siempre. Es mi primera vez.','Vengo por el café, me quedo por el wifi.','Necesito despertar. Al tiro.','Hoy es lunes, aunque sea jueves.','Es para mi pareja. Bueno, es para mí.','Tengo reunión en dos minutos.','Hoy sí que tomo uno solo.','Me lo recomendó mi dentista.'];
+const LOOKS=[
+ {s:'#E8B48C',h:'#2b1a12',t:'#0497CD',k:'bun',a:'glasses'},
+ {s:'#8D5A3B',h:'#111',t:'#fff',k:'curly',a:'phones'},
+ {s:'#F2C9A5',h:'#A8481f',t:'#48B592',k:'long'},
+ {s:'#C98A5E',h:'#111',t:'#E3423B',k:'beanie',a:'beard'},
+ {s:'#F0C19A',h:'#fff',t:'#111',k:'short',a:'glasses'},
+ {s:'#6B4029',h:'#111',t:'#48B592',k:'short',a:'beard'},
+ {s:'#E0A67A',h:'#111',t:'#fff',k:'long',a:'phones'}];
+const pick=a=>a[Math.random()*a.length|0], clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- Dibujo ---------- */
+function person(p,m){
+ const L='stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+ const back={bun:`<circle cy="-88" r="19" fill="${p.h}" ${L}/>`,long:`<path d="M-44-20C-52-90 52-90 44-20L48 42H-48Z" fill="${p.h}" ${L}/>`,curly:[[-36,-40],[-28,-66],[0,-78],[28,-66],[36,-40]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="20" fill="${p.h}"/>`).join('')}[p.k]||'';
+ const top={beanie:`<path d="M-41-34C-42-88 42-88 41-34Z" fill="#0497CD" ${L}/><rect x="-45" y="-44" width="90" height="17" rx="7" fill="#fff" ${L}/>`,short:`<path d="M-41-22C-46-84 46-84 41-22C32-46 6-50-12-46C-28-44-36-36-41-22Z" fill="${p.h}" ${L}/>`}[p.k]||`<path d="M-39-26C-38-74 38-74 39-26C22-34 4-44-4-54C-12-40-26-30-39-26Z" fill="${p.h}" ${L}/>`;
+ const eye=m=='happy'?'<path d="M-22-10q7-9 14 0M8-10q7-9 14 0" fill="none" '+L+'/>':`<circle cx="-15" cy="-10" r="4.5"/><circle cx="15" cy="-10" r="4.5"/>${m=='mad'?`<path d="M-25-25l16 7M25-25l-16 7" fill="none" ${L}/>`:''}`;
+ const mouth={happy:`<path d="M-14 9h28c0 20-28 20-28 0Z" fill="#fff" ${L}/>`,mad:`<path d="M-12 20q12-13 24 0" fill="none" ${L}/>`}[m]||`<path d="M-9 14h18" ${L}/>`;
+ return `${back}<path d="M-64 170C-68 80-50 52-20 48H20C50 52 68 80 64 170Z" fill="${p.t}" ${L}/><path d="M30 51c24 12 35 50 32 119H40C44 110 42 70 30 51Z" fill="#0002"/><path d="M-13 28h26v24q-13 12-26 0Z" fill="${p.s}" ${L}/><rect x="-40" y="-60" width="80" height="98" rx="38" fill="${p.s}" ${L}/>`
+ +(p.a=='beard'?`<path d="M-39-2C-38 52 38 52 39-2C28 6 14 2 0 2S-28 6-39-2Z" fill="${p.k=='beanie'?'#5a2f1a':p.h}"/>`:'')
+ +top+eye+(p.a=='beard'&&!m?`<path d="M-9 14h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`:mouth)
+ +(p.a=='glasses'?`<g fill="none" ${L}><circle cx="-16" cy="-10" r="12"/><circle cx="16" cy="-10" r="12"/><path d="M-4-10h8"/></g>`:'')
+ +(p.a=='phones'?`<path d="M-42-12C-46-92 46-92 42-12" fill="none" stroke="#111" stroke-width="8"/><rect x="-50" y="-24" width="16" height="32" rx="7" fill="#E3423B" ${L}/><rect x="34" y="-24" width="16" height="32" rx="7" fill="#E3423B" ${L}/>`:'');
+}
+const bag=(b,w=104)=>`<svg width="${w}" viewBox="0 0 104 140" aria-hidden="true"><path d="M12 4H92V22L100 34V136H4V34L12 22Z" fill="${b.c}" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M84 34H98V134H84Z" fill="#0002"/><path d="M12 22H92" stroke="#111" stroke-width="4"/><rect x="14" y="54" width="76" height="50" fill="#fff"/><text x="52" y="86" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="${b.id.length>3?15:30}">${b.id}</text></svg>`;
+$('svg').innerHTML=`<rect x="-1500" y="222" width="3400" height="80" fill="#FAB513"/>
+<g id="q2" transform="translate(178 198) scale(.62)"></g><g id="q1" transform="translate(22 192) scale(.7)"></g>
+<g transform="translate(92 174) scale(.98)"><g id="front"></g></g>
+<rect x="-1500" y="292" width="3400" height="500" fill="#111"/><rect x="-1500" y="284" width="3400" height="16" fill="#fff" stroke="#111" stroke-width="4"/>
+<g stroke="#111" stroke-width="4" stroke-linejoin="round">
+<path d="M196 158h190l8 14v196H188V172Z" fill="#E3423B"/><path d="M370 160h15l7 13v193h-22Z" fill="#0002" stroke="none"/>
+<rect x="206" y="222" width="158" height="130" fill="#fff"/>
+<rect x="196" y="350" width="190" height="16" fill="#fff"/><path d="M210 358h160" stroke-dasharray="8 8"/>
+<rect x="318" y="180" width="54" height="28" rx="4" fill="#111"/>
+<path d="M258 222h54v14h-54Z" fill="#111"/><path d="M252 226h-34" stroke-width="11" stroke-linecap="round"/><path d="M277 236h16v8h-16Z" fill="#111"/></g>
+<text x="210" y="206" font-family="Nunito,sans-serif" font-weight="900" font-size="32" fill="#fff">WR4</text>
+<text id="led" x="345" y="201" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#FAB513">0</text>
+<g id="cup"></g>
+<g id="jug"><g transform="translate(338 240) rotate(-38)"><path d="M-6-20L-22-24L-14-6L-18 40H34L28-20Z" fill="#111" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M31-10c26-2 26 38 3 36" fill="none" stroke="#111" stroke-width="7"/></g></g>`;
+$('jug').style.display='none';
+$('bags').innerHTML=BEANS.map((b,i)=>`<button style="--c:${b.c}" data-i="${i}" id="bag${i}"><span>${b.id}</span></button>`).join('');
+
+function drawCup(){
+ const o=S.o; if(!o){$('cup').innerHTML='';return}
+ const d=o.d,x=285,by=350,H=d.h,W=d.w,shot=o.shot/27.5*d.base,m=o.milk/100;
+ const lv=clamp(shot+m*(1-d.base),0,1),h=lv*(H-6),k=d.base?clamp(m*(1-d.base)/.5,0,1):1;
+ const mix=[[62,30,16],[205,150,100]],col=d.base?`rgb(${mix[0].map((v,i)=>Math.round(v+(mix[1][i]-v)*k))})`:'#fff7e8';
+ const X=y=>W/2-8*(y/H); // medio ancho a "profundidad" y desde arriba
+ const poly=(a,b)=>{const p=X(H-b),q=X(H-a);return `M${x-p} ${by-b}H${x+p}L${x+q} ${by-a}H${x-q}Z`};
+ let s=`<path d="${poly(0,H)}" fill="#fff"/>`;
+ if(h>0)s+=`<path d="${poly(0,h)}" fill="${col}"/>`;
+ if(h>5&&(m>.04||d.base&&o.shot>4))s+=`<path d="${poly(h-5,h)}" fill="${m>.04?'#fff':'#C98A3C'}"/>`;
+ if(S.step=='milk'){const y=v=>(shot+v/100*(1-d.base))*(H-6);s+=`<path d="${poly(y(d.milk[0]),y(d.milk[1]))}" fill="#48B592" fill-opacity=".55"/><path d="M${x-W/2-10} ${by-y(d.milk[0])}h${W+20}M${x-W/2-10} ${by-y(d.milk[1])}h${W+20}" stroke="#111" stroke-width="2.5" stroke-dasharray="5 4"/>`}
+ s+=`<path d="${poly(0,H)}" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>`;
+ if(S.hold){const y=by-h;s=(S.step=='shot'?`<path d="M281 244V${y}M289 244V${y}" stroke="#3E1E10" stroke-width="4"/>`:`<path d="M306 246Q292 250 292 ${y}" fill="none" stroke="#111" stroke-width="11"/><path d="M306 246Q292 250 292 ${y}" fill="none" stroke="#fff" stroke-width="6"/>`)+s}
+ $('cup').innerHTML=s;
+}
+
+/* ---------- Sonido ---------- */
+let AC,hiss,sound=true; try{sound=localStorage.wr4sound!='0'}catch{}
+function wake(){try{AC??=new (window.AudioContext||window.webkitAudioContext)();if(AC.state!='running')AC.resume().catch(()=>{})}catch{}}
+function tone(f,t=0,l=.12,type='triangle',v=.16){if(!sound||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+l);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+l)}
+function noise(on,f){if(hiss){hiss.stop();hiss=null}if(!on||!sound||!AC)return;const b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;hiss=AC.createBufferSource();hiss.buffer=b;hiss.loop=true;const q=AC.createBiquadFilter(),g=AC.createGain();q.type='bandpass';q.frequency.value=f;g.gain.value=.07;hiss.connect(q).connect(g).connect(AC.destination);hiss.start()}
+function drawMute(){$('mute').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z" fill="#111"/>${sound?'<path d="M17 9q3 3 0 6"/>':'<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`;$('mute').setAttribute('aria-pressed',sound)}
+$('mute').onclick=()=>{sound=!sound;if(!sound)noise(false);try{localStorage.wr4sound=sound?'1':'0'}catch{}drawMute()};drawMute();
+
+/* ---------- Partida ---------- */
+let S={on:false},raf,last;
+const look=not=>pick(LOOKS.filter(l=>!not.includes(l)));
+function start(){
+ wake();noise(false);cancelAnimationFrame(raf);
+ S={on:true,t:TURN,score:0,streak:0,best:0,n:0,served:0,perfect:0,bad:0,gone:0,speed:0,q:[],step:'',warm:true};
+ while(S.q.length<3)S.q.push(look(S.q));
+ for(const i of['title','how','go','end'])$(i).hidden=true;
+ $('say').hidden=false;$('pop').innerHTML='';next();last=performance.now();raf=requestAnimationFrame(tick);
+}
+function next(){
+ const n=S.n++;let k=n==0?'espresso':n==1?'cortado':pick(['espresso','cortado','cortado','latte','latte']);
+ const joke=n>3&&!S.joked&&Math.random()<.22;if(joke){S.joked=true;k='nada'}
+ const rush=!joke&&n>2&&Math.random()<.16,hard=1-S.t/TURN;
+ S.o={k,d:DRINKS[k],b:pick(BEANS),shot:0,milk:0,q:[],rush,left:1,wait:(11.5-3.5*hard)*(rush?.65:1),sp:1+.6*hard,who:S.q[0],mood:''};
+ $('drink').textContent=S.o.d.n;$('bean').hidden=joke;
+ $('bean').firstChild.style.background=S.o.b.c;$('bean').lastChild.textContent='con '+S.o.b.id;
+ $('line').textContent=joke?'Sí, leí bien la carta. Sin café.':rush?'¡Voy atrasado! Te pago doble.':n==0?'Tranqui, el primero no corre el reloj.':pick(LINES);
+ $('bub').hidden=false;$('front').innerHTML=`<g class="in">${person(S.o.who,'')}</g>`;
+ $('q1').innerHTML=person(S.q[1],'');$('q2').innerHTML=person(S.q[2],'');
+ go(joke?'milk':'bean');
+}
+function go(step){
+ S.step=step;S.hold=false;$('hold').classList.remove('on');
+ const bean=step=='bean',o=S.o,g=step=='shot'||step=='milk';
+ $('bags').hidden=!bean;$('gau').hidden=$('hold').hidden=bean;$('jug').style.display=step=='milk'?'':'none';
+ $('say').textContent={bean:'Toca la bolsa: '+o.b.id,shot:'Suelta el shot entre 25 y 30 s',milk:o.k=='cortado'?'Leche: poquita, es un cortado':o.k=='latte'?'Leche: harta, es un latte':'Pura leche. No preguntes.',done:o.msg}[step];
+ if(g){const [a,b,c]=step=='shot'?[SHOT.ok,SHOT.top,SHOT.max]:[[o.d.milk[0]-7,o.d.milk[1]+7],o.d.milk,100];
+  const z=(e,r)=>{e.style.left=r[0]/c*100+'%';e.style.width=(r[1]-r[0])/c*100+'%'};z($('gau').children[0],a);z($('gau').children[1],b);
+  $('hold').textContent=step=='shot'?'Mantén: sacar shot':'Mantén: echar leche'}
+ if(step!='done')meter();drawCup();
+}
+function meter(){const s=S.step=='milk',v=s?S.o.milk:S.o.shot;$('mark').style.left=clamp(v/(s?100:SHOT.max)*100,1,99)+'%';$('num').textContent=s?Math.round(v)+'%':Math.floor(v)+' s';$('led').textContent=Math.floor(S.o.shot)}
+function bagTap(i){
+ if(!S.on||S.step!='bean')return;wake();
+ if(BEANS[i]==S.o.b){tone(520,0,.08);go('shot')}
+ else{const e=$('bag'+i);e.classList.remove('no');void e.offsetWidth;e.classList.add('no');if(!S.warm)S.o.left-=.15;tone(150,0,.15,'square',.07);$('say').textContent='Esa no. Te pidieron '+S.o.b.id}
+}
+function press(){if(!S.on||S.hold||S.step!='shot'&&S.step!='milk')return;wake();S.hold=true;$('hold').classList.add('on');noise(true,S.step=='shot'?900:3800)}
+function pause(){if(!S.hold)return;S.hold=false;$('hold').classList.remove('on');noise(false);drawCup()}
+function release(){
+ if(!S.hold)return;pause();const o=S.o,milk=S.step=='milk',v=milk?o.milk:o.shot;
+ if(v<(milk?6:3))return;                       // toque accidental: puede seguir
+ const top=milk?o.d.milk:SHOT.top,ok=milk?[top[0]-7,top[1]+7]:SHOT.ok;
+ const r=v>=top[0]&&v<=top[1]?2:v>=ok[0]&&v<=ok[1]?1:0;o.q.push(r);
+ if(!r)return finish(milk?(v<ok[0]?'Le faltó leche':o.k=='cortado'?'Sabe a leche, no a café':'Se te rebalsó la leche'):v<ok[0]?'Shot corto: quedó ácido':'Shot largo: quedó amargo');
+ tone(r==2?880:660,0,.1);
+ if(!milk&&o.d.milk)go('milk');else finish();
+}
+function finish(fail){
+ const o=S.o;noise(false);let txt;
+ if(fail){o.msg=fail;o.mood='mad';S.streak=0;if(o.gone){S.gone++;txt='Se fue'}else{S.bad++;txt='¡Güateaste!'}tone(196,0,.18,'square',.07);tone(140,.16,.28,'square',.07)}
+ else{const p=o.q.every(r=>r==2);S.served++;S.speed+=o.left;if(p)S.perfect++;
+  const pts=Math.round((p?100:60)+50*o.left)*(o.rush?2:1);S.streak++;S.best=Math.max(S.best,S.streak);
+  const tot=Math.round(pts*(1+.1*Math.min(S.streak-1,10)));S.score+=tot;o.mood='happy';txt='+'+tot;
+  o.msg=(p?'¡Perfecto!':'Pasa, pero puede quedar mejor')+(S.streak>2?' Racha de '+S.streak:'');
+  tone(660,0,.1);tone(p?990:780,.09,.2)}
+ $('pop').innerHTML=`<span>${txt}</span>`;$('pop').className='';void $('pop').offsetWidth;$('pop').className='go';
+ $('score').textContent=S.score;$('line').textContent=fail||(o.rush?'¡Me salvaste!':'¡Gracias! Vuelvo mañana.');
+ $('front').innerHTML=person(o.who,o.mood);go('done');S.rest=fail?1:.7;
+}
+function tick(now){
+ if(!S.on)return;const dt=Math.min((now-last)/1000,.05);last=now;const o=S.o;
+ if(!S.warm)S.t-=dt;
+ if(S.step=='done'){S.rest-=dt;if(S.rest<=0){S.warm=false;$('pop').innerHTML='';S.q.shift();S.q.push(look(S.q));if(S.t>0)next()}}
+ else{
+  if(!S.warm)o.left-=dt/o.wait;
+  if(S.hold){
+   if(S.step=='shot')o.shot+=dt*SHOT.max/2.9*o.sp;else o.milk+=dt*100/2.4*o.sp;
+   meter();drawCup();if(o.shot>=SHOT.max||o.milk>=100)release();
+  }
+  if(S.step!='done'){if(o.left<.35&&!o.mood){o.mood='mad';$('front').innerHTML=person(o.who,'mad')}
+   if(o.left<=0){pause();o.gone=true;finish('Se aburrió de esperar')}}
+ }
+ $('pat').firstChild.style.transform=`scaleX(${clamp(S.o.left,0,1)})`;$('bub').classList.toggle('low',S.o.left<.35);
+ $('time').textContent=Math.max(0,Math.ceil(S.t));
+ if(S.t<=0)return end();
+ raf=requestAnimationFrame(tick);
+}
+let share='';
+function end(){
+ S.on=false;S.hold=false;noise(false);
+ const tot=S.served+S.bad+S.gone,fast=S.served?S.speed/S.served:0;
+ const b=BEANS[S.served&&S.perfect/tot>=.6?2:S.served>=8&&fast>=.55?0:S.bad+S.gone>=3?3:1];
+ let rec=0;try{rec=+localStorage.wr4best||0;if(S.score>rec)localStorage.wr4best=S.score}catch{}
+ $('rec').textContent=S.score>rec?(rec?'¡Nuevo récord! Tu turno cerró en':'Tu primer turno cerró en'):`Tu récord es ${rec}. Este turno cerró en`;
+ $('pts').textContent=S.score;$('end').style.setProperty('--c',b.c);
+ $('sum').innerHTML=[[S.served,'servidos'],[S.perfect,'perfectos'],[S.bad,'güateados'],[S.gone,'se fueron']].map(r=>`<div><b>${r[0]}</b>${r[1]}</div>`).join('');
+ $('you').innerHTML=bag(b)+`<div><p>Lo tuyo es</p><h2>${b.id}</h2><p>${b.t}</p></div>`;
+ share=`Hora punta en WR4: ${S.score} puntos, ${S.served} cafés servidos y ${S.bad} güateados. Lo mío es ${b.id}. ¿Me ganas?`;
+ $('copy').textContent='Copiar resultado';$('end').hidden=false;$('end').scrollTop=0;
+ [523,659,784].forEach((f,i)=>tone(f,i*.12,.25));
+}
+$('go').onclick=$('again').onclick=start;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(share);$('copy').textContent='¡Copiado!'}catch{$('copy').textContent='No se pudo copiar'}};
+$('bags').onclick=e=>{const b=e.target.closest('button');if(b)bagTap(+b.dataset.i)};
+const H=$('hold');
+H.onpointerdown=e=>{e.preventDefault();try{H.setPointerCapture(e.pointerId)}catch{}press()};
+H.onpointerup=release;H.onpointercancel=pause;
+addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>document.hidden&&pause());
+addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(!S.on)return;if('1234'.includes(e.key))bagTap(e.key-1);if(e.key==' '&&(S.step=='shot'||S.step=='milk')){e.preventDefault();if(!e.repeat)press()}});
+addEventListener('keyup',e=>{if(e.key==' '&&S.hold){e.preventDefault();release()}});
+/* Portada: la fila ya está esperando */
+$('front').innerHTML=person(LOOKS[3],'');$('q1').innerHTML=person(LOOKS[2],'mad');$('q2').innerHTML=person(LOOKS[1],'');
+S.o={d:DRINKS.latte,shot:27,milk:78};drawCup();S.o=null;
+}
+</script>
+</body>
+</html>
