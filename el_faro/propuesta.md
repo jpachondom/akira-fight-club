@@ -1,6 +1,6 @@
 # El faro (Robert Eggers, 2019): propuesta
 
-28-12-2026. Paso 1 de `GUIA_VIDEOCLUB64.md` v3. **Por aprobar por Jota.** Todavía no hay guion.
+28-12-2026. Paso 1 de `GUIA_VIDEOCLUB64.md` v3. **Aprobada por Jota el 28-12-2026 con un cambio:** se entra por la historia real de los dos Thomas (Smalls, 1801) y la luz queda para el final. Puede pasar de 15 minutos. La estructura vigente es la de `guion.html`; la tabla de abajo es la original.
 
 ## Por qué ahora
 - *Werwulf*, la nueva de Eggers, también con Willem Dafoe, llega a cines en **México el 1 de enero de 2027** (Universal México, citado por escenaviva.com y revistaflow.com) y en **Chile el 7 de enero** (cinemark.cl, andesfilms.cl).
@@ -11,7 +11,7 @@
 - **MUBI**, desde el 15-12-2026, en un especial de Robert Eggers junto a *La bruja* (micropsiacine.com, cinepremiere.com.mx).
 - **Chile:** destacada en la cartelera de MUBI Chile (mubi.com/es/cl/showing), leída a través del buscador.
 - **México:** destacada en la cartelera de MUBI México (mubi.com/es/mx/showing), igual. También Prime Video (eCartelera México, comprobado el 9-11-2026).
-- No se pudo abrir la ficha chilena: MUBI redirige este servidor a la versión de Estados Unidos. **Falta que Jota le dé play en su app.**
+- No se pudo abrir la ficha chilena: MUBI redirige este servidor a la versión de Estados Unidos. Jota no paga MUBI y decidió arriesgarse. «La encuentras en MUBI» se graba como frase suelta para poder cortarla.
 - Volver a revisar el día de publicar.
 
 ## El ángulo
