@@ -123,7 +123,7 @@ def marca_frame(tipo, tn, t0, t1, tl, i):
         yb = H * 0.75; lx, sx = W / 2 - 330, W / 2 + 190
         c1, c2 = T['clic_sub'], T['clic_like']
         # cursor: entra, aprieta suscribirme, luego me gusta
-        if tn < c1: q = ease(fade(tn, t0 + 0.15, c1 - t0 - 0.2)); cx_, cy_ = W * 0.66 + (sx - W * 0.66) * q, H * 1.05 + (yb - H * 1.05) * q
+        if tn < c1: ci = max(t0 + 0.15, c1 - 1.3); q = ease(fade(tn, ci, c1 - ci - 0.05)); cx_, cy_ = W * 0.66 + (sx - W * 0.66) * q, H * 1.05 + (yb - H * 1.05) * q
         else: q = ease(fade(tn, c1 + 0.35, c2 - c1 - 0.4)); cx_, cy_ = sx + (lx - 10 - sx) * q, yb
         sub = tn >= c1; liked = tn >= c2
         pr1 = 0.94 if c1 <= tn < c1 + 0.12 else 1.0; pr2 = 0.94 if c2 <= tn < c2 + 0.12 else 1.0

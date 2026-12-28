@@ -4,7 +4,7 @@ import sys, os, subprocess, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 from functools import lru_cache
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from plan import GAPS, CORTES, LV, V, R, DUR, TS
+from plan import GAPS, CORTES, TROZOS, LV, V, R, DUR, TS
 from logo import logo_frame
 import marca, groove, fuentes
 cv2.setNumThreads(1)
@@ -62,7 +62,7 @@ def _ajusta(p, d):
     return out
 P = [y for i, p in enumerate(P) for y in _ajusta(p, ST[i+1]-ST[i])]; ST = [p[0] for p in P]+[DUR]
 # entradas y salidas corridas a mano: el fundido a negro o el cambio de toma venía dentro del clip
-RECORTE = {("a2", 107.75): (107.95, 108.62), ("cu", 6.95): (7.25, 8.57), ("ca", 104.2): (104.55, 106.6), ("fu", 118.7): (118.98, 120.7), ("ka", 95.2): (95.2, 97.6), ("ti", 5.7): (7.45, 10.0), ("ti", 13.0): (12.2, 14.5), ("lm", 90.2): (92.4, 94.0),
+RECORTE = {("a2", 107.75): (107.95, 108.62), ("cu", 6.95): (7.25, 8.57), ("ca", 104.2): (104.55, 106.6), ("fu", 118.7): (118.98, 120.7), ("ti", 5.7): (7.45, 10.0), ("ti", 13.0): (12.2, 14.5), ("lm", 90.2): (92.4, 94.0),
     ("ka", 221.7): (221.95, 224.0), ("ld", 54.0): (54.45, 57.0), ("lt", 95.85): (95.85, 97.1), ("lt", .6): (1.8, 4.5), ("lb", 170.5): (174.2, 177.0), ("mu", 87.0): (87.9, 90.5), ("ld", 20.5): (20.65, 21.9), ("b2", 19.15): (19.65, 21.25), ("b3", 141.1): (141.6, 143.7),
     ("b3", 73.05): (73.3, 74.49), ("b3", 74.59): (74.59, 75.75), ("ca", 19.65): (19.95, 21.74), ("de", 38.67): (38.95, 41.24), ("ve", 25.3): (25.55, 26.95), ("a1", 20.05): (20.22, 21.2), ("a2", 128.13): (128.4, 129.99), ("b3", 32.1): (32.1, 34.25), ("b3", 131.1): (131.35, 132.55),
     ("b2", 51.75): (52.0, 53.12), ("b1", 27.7): (28.1, 30.45), ("de", 6.47): (6.47, 7.35), ("ca", 70.9): (71.05, 73.1), ("ca", 82.9): (83.05, 85.4), ("in", 257.01): (257.3, 260.33), ("ca", 224.55): (224.85, 226.87), ("ca", 235.59): (235.85, 238.16), ("fu", 70.95): (71.15, 72.65),
@@ -202,8 +202,11 @@ def cuadro(tn):
     return im
 marca.TS = TS; marca.T.update(a_ti=V(747.3), p2=V(750.2), tipea=V(752.3), leo=V(756.7), mientras=V(761.2), c1=V(762.1), c2=V(763.1), c3=V(764.0), clic_sub=V(765.0), clic_like=V(766.9), sube=V(769.2), distinta=V(769.6),
     peli="DUNE", pregunta="¿Paul es héroe o villano?", pregunta2="¿Qué versión te habría gustado ver?", comentario="La de Jodorowsky. Imagínate a Dalí...")
+CLIC1 = dict(clic_sub=V(126.2), clic_like=V(126.85))
 def cierre(k, tn, t0, t1, tl):                              # el mismo cierre de El cisne negro (marca.py)
-    rgb, its = marca.marca_frame(k, tn, t0, t1, tl, int(tn*FPS)); L = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(L)
+    T_ = dict(marca.T)
+    if tn < TS: marca.T.update(CLIC1)                        # el like y suscribir del principio tiene sus propios clics
+    rgb, its = marca.marca_frame(k, tn, t0, t1, tl, int(tn*FPS)); marca.T.update(T_); L = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(L)
     for s_, f_, c_, x, y, al, an in its:
         if al > 0: d.text((x+3, y+4), s_, font=f_, fill=(0, 0, 0, int(170*al)), anchor=an); d.text((x, y), s_, font=f_, fill=c_+(int(255*al),), anchor=an)
     a = marca.vhs(marca.sobre(rgb, np.asarray(L, np.float32)/255), tl); a = a+np.repeat(np.repeat(marca.grains[int(tn*FPS) % 4], 2, 0), 2, 1)[..., None]*.026
@@ -242,21 +245,34 @@ def sin_aire(v, h=480):
     for d in range(1, 9): m[d:] |= on[:-d]                   # 80 ms de cola
     for d in range(1, 6): m[:-d] |= on[d:]                   # 50 ms de entrada
     g = np.convolve(np.where(m, 1., .02), np.ones(4)/4, "same"); return v*np.interp(np.arange(len(v)), np.arange(len(g))*h+h/2, g)
+CENSURA = [("muere", 419.73, 419.91), ("muerte", 428.75, 428.88), ("matado", 430.20, 430.315), ("mata", 431.65, 431.74), ("mata", 458.31, 458.40), ("mata", 459.32, 459.42), ("matarlo", 554.91, 555.03),
+           ("mató", 561.02, 561.115), ("matan", 660.80, 660.905), ("muere", 666.98, 667.10), ("morir", 692.10, 692.215), ("mataron", 720.62, 720.72)]
 def audio():
     import sonido as S; sr = S.SR; n = int(DUR*sr); voz = np.zeros(n); vz = sin_aire(S.leer(R+"/audio/voz.wav")); cs = [0]+[q for q, g in GAPS if q < FINV]+[FINV]
     for a, b in zip(cs[:-1], cs[1:]): S.add(voz, V(a), vz[int(a*sr):int(b*sr)])
+    for q, a, b in TROZOS:                                       # se repone lo que un corte se había comido, con la misma ecualización de voz.py
+        y = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-ss", str(a), "-t", str(b-a), "-i", R+"/audio/crudo.wav", "-ac", "1", "-ar", str(sr), "-af", "highpass=f=70,equalizer=f=230:t=q:w=0.9:g=-2.5,equalizer=f=3200:t=q:w=0.8:g=3.5,treble=f=8500:g=2.5", "-f", "f32le", "-"], capture_output=True).stdout, np.float32).astype(np.float64); g = int(.012*sr)
+        i0 = int(V(q)*sr); voz[i0:i0+g] *= np.linspace(1, 0, g); voz[i0+g:i0+len(y)] = 0; y[:g] *= np.linspace(0, 1, g); y[-g:] *= np.linspace(1, 0, g); S.add(voz, V(q), y)
     e = np.sqrt(np.convolve(voz**2, np.ones(4800)/4800, "same")[::480]); voz *= S.db(-18)/np.sqrt((e[e > e.max()*.08]**2).mean())
+    pit = np.zeros(n)
+    for q, a, b in CENSURA:                                      # censura suave: un pitido corto y bajo tapa el centro de la palabra
+        i0, i1 = int(V(a)*sr), int(V(b)*sr); g = int(.008*sr); z = np.ones(i1-i0); z[:g] = np.linspace(1, 0, g); z[-g:] = np.linspace(0, 1, g); z[g:-g] = 0; voz[i0:i1] *= z
+        S.add(pit, a and V(a), np.sin(2*np.pi*900*np.arange(i1-i0)/sr)*(1-z)*S.db(-25))
     ct, cl = S.claqueta(), S.clic(); mus = np.zeros(n); tl_ = V(31.42); tt = V(33.5); cf = V(34.98)
-    # (inicio, fin, pista, desde, dB sobre el nivel base): el gancho va ~15 dB bajo la voz; el resto, ~22. Corte en seco en "¿el villano?"
-    MUS = ((0, V(11.95)+.1, "gullin_3", 60, 7), (V(12.16), tl_-.1, "gullin_5", 40, 7), (tt, cf-.1, "gullin_5", 14, 5), (cf, V(57.2), "wisdom", 62, 1),
-           (V(57.5), V(120.2), "promesas", 40, 1), (V(120.4), V(152.4), "pulso", 12, .5), (V(152.65), V(194.9), "ritual_1", 45, 1), (V(195.05), V(235.2), "ritual_2", 30, 1), (V(235.45), V(256.0), "gullin_2", 60, 1),
-           (V(256.3), V(301.5), "ritual_5", 60, 1), (V(301.65), V(336.35), "ritual_3", 40, 1), (V(336.8), V(355.7), "gullin_1", 90, 1), (V(355.95), V(401.3), "ritual_4", 40, 1), (V(401.5), V(434.1), "epica", 30, 1.5),
-           (V(434.35), V(472.6), "accion", 18, 1), (V(472.75), V(488.2), "wisdom", 170, 1), (V(488.45), V(532.2), "ritual_3", 130, 1), (V(532.6), V(562.5), "gullin_2", 170, 1), (V(562.75), V(611.8), "ritual_5", 170, 1),
-           (V(612.1), V(653.35), "pulso", 72, .5), (V(653.95), V(692.7), "promesas", 170, 1), (V(692.95), V(715.45), "ritual_4", 130, 1), (V(715.95), TS+1.3, "wisdom", 215, 1.5))
-    SECO = [V(q) for q in (336.8, 488.45, 653.95, 715.95)]      # remates: la música para en seco antes de estas frases
-    MUS = [(a, MUS[i+1][0]-(.12 if min(abs(MUS[i+1][0]-q) for q in SECO) > .01 else .42) if 3 < i+1 < len(MUS) and .12 < MUS[i+1][0]-b < 2.5 else b, k, ss, dB) for i, (a, b, k, ss, dB) in enumerate(MUS)]
-    for a, b, k, ss, dB in MUS:
+    # la intro queda como estaba; el resto usa la misma música (Gullinburste 3 y 5) y dos pistas casi gemelas del mismo autor. Ningún tramo se repite
+    # (inicio, pista, desde): cada sección dura hasta la siguiente
+    INTRO = ((0, V(11.95)+.1, "gullin_3", 60, 7), (V(12.16), tl_-.1, "gullin_5", 40, 7), (tt, cf-.1, "gullin_5", 14, 5))
+    SEC = [(34.98, "gullin_3", 79), (57.5, "gullin_3", 104.5), (120.4, "gullin_5", 62), (152.65, "idavoll_10", 28), (195.05, "gullin_5", 243), (235.45, "gullin_3", 1), (256.3, "ljosalf_1", 92), (301.65, "gullin_3", 172), (336.8, "gullin_5", 288),
+           (355.95, "idavoll_10", 76), (401.5, "ljosalf_1", 142), (434.35, "gullin_5", 188), (472.75, "gullin_5", 20), (488.45, "gullin_3", 210), (532.6, "ljosalf_1", 180), (562.75, "gullin_3", 258), (612.1, "idavoll_10", 126), (653.95, "gullin_5", 310),
+           (692.95, "ljosalf_1", 216), (715.95, "gullin_3", 24)]
+    SECO = (336.8, 488.45, 653.95, 715.95)                       # remates: la música para en seco antes de estas frases
+    for a, b, k, ss, dB in INTRO:
         x = S.leer(S.MU+k+".mp3", ss, b-a+.2)[:int((b-a)*sr)]; x = x*S.db(-20+dB)/np.sqrt((x**2).mean()); g = int(.05*sr); x[:g] *= np.linspace(0, 1, g); x[-g:] *= np.linspace(1, 0, g); S.add(mus, a, x)
+    for i, (q, k, ss) in enumerate(SEC):
+        q1 = SEC[i+1][0] if i+1 < len(SEC) else None; a = cf if i == 0 else V(q); seco = q1 in SECO; b = TS+1.3 if q1 is None else V(q1)-.42 if seco else V(q1)+1.; g0 = .05 if q in SECO or i == 0 else 1.; ss = max(0, ss-(0 if g0 < 1 else 0))
+        x = S.leer(S.MU+k+".mp3", ss, b-a+.1)[:int((b-a)*sr)]; assert len(x) >= (b-a-.05)*sr, (q, k, "se acaba la pista", len(x)/sr, b-a)
+        w = 4*sr; h = 480; e_ = np.sqrt(np.convolve(np.pad(x[:len(x)//h*h].reshape(-1, h).__pow__(2).mean(1), w//h//2, "reflect"), np.ones(w//h)/(w//h), "same")[w//h//2:-(w//h//2)]); gl = np.interp(np.arange(len(x)), np.arange(len(e_))*h, (e_/np.median(e_))**-.7); x = x*np.clip(gl, .4, 2.5)
+        x = x*S.db(-19)/np.sqrt((x**2).mean()); n0, n1 = int(g0*sr), int((.05 if seco or q1 is None else 1.)*sr); x[:n0] *= np.sin(np.linspace(0, np.pi/2, n0)); x[-n1:] *= np.cos(np.linspace(0, np.pi/2, n1)); S.add(mus, a, x)
     ve = np.repeat(e > e.max()*.05, 480)[:n].astype(float); ve = np.pad(ve, (0, n-len(ve))); q = int(.3*sr); ve = np.convolve(ve[::48], np.ones(q//48)/(q//48), "same").repeat(48)[:n]; ve = np.pad(ve, (0, n-len(ve)), "edge"); mus *= S.db(-22)*(1+.8*(1-ve))
     fx = np.zeros(n)
     for t, k, d, o in P:
@@ -275,6 +291,7 @@ def audio():
     S.add(fx, V(488.45), S.rebob()); [S.add(fx, V(q), ct) for q in (734.9, 735.9)]
     mus = groove.tape_stop(mus, TS-.05); gr = groove.groove_marca(DUR-TS); gr *= S.db(-18-13)/np.sqrt((gr[:int(15*sr)]**2).mean()); fi_ = np.interp(np.arange(len(gr))/sr+TS, [V(FINV)-.2, V(FINV)+.8], [1, S.db(6)]); S.add(mus, TS, gr*fi_)      # cierre: cassette que se frena y groove de la marca
     S.add(fx, TS-.08, S.sfx_vhs(sr), 1.); [S.add(fx, marca.T[q], S.clic(), 2.) for q in ("clic_sub", "clic_like")]
+    S.add(fx, CLIC1['clic_sub'], S.clic(), 2.); S.add(fx, CLIC1['clic_like'], S.clic(), 2.); fx += pit
     m = voz+mus+fx; m[-int(1.5*sr):] *= np.linspace(1, 0, int(1.5*sr)); act = ve > .8
     for a, b, t in ((0, tl_, "gancho"), (cf, TS, "resto"), (TS, V(FINV), "cierre")): z = act.copy(); z[:int(a*sr)] = False; z[int(b*sr):] = False; print(t, "voz-música dB", round(20*np.log10(np.sqrt((voz[z]**2).mean()/(mus[z]**2).mean())), 1))
     w = lambda x, p, af: subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f64le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", af, "-c:a", "pcm_s24le", p], input=x.tobytes())

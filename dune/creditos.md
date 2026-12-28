@@ -68,4 +68,4 @@ Por revisar antes del video completo: Jota dice que el documental de Jodorowsky 
 | Comercial de Rice Krispies en el desierto | archive.org |
 | Glosario de los cines | Recreación propia en castellano, no es el papel original |
 
-**Música** (Jamendo, CC BY 3.0; hay que dar crédito en la descripción): Ivan Tregub (BER), *Nordic Ritual* `172295` y *Gullinburste* `177120`; Soundway, *Forgotten Wisdom* `257287`; Rataxes, *Eastern Promises* `113986`; Nerevarin, *Oriental Pulse* `323157` y *Arabic Action* `383003`; MyWay, *Free Epic Orchestral Trailer* `370957`.
+**Música** (Jamendo, CC BY 3.0; hay que dar crédito en la descripción): Ivan Tregub (BER), *Gullinburste* `177120` (pistas 3 y 5), *Idavoll is lost, side B* `174613` (pista X) y *Ljosalfheimr* `175274` (pista I).
