@@ -246,7 +246,7 @@ def audio():
            (V(434.35), V(472.6), "accion", 18, 1), (V(472.75), V(488.2), "wisdom", 170, 1), (V(488.45), V(532.2), "ritual_3", 130, 1), (V(532.6), V(562.5), "gullin_2", 170, 1), (V(562.75), V(611.8), "ritual_5", 170, 1),
            (V(612.1), V(653.35), "pulso", 72, .5), (V(653.95), V(692.7), "promesas", 170, 1), (V(692.95), V(715.45), "ritual_4", 130, 1), (V(715.95), TS+1.3, "wisdom", 215, 1.5))
     SECO = [V(q) for q in (336.8, 488.45, 653.95, 715.95)]      # remates: la música para en seco antes de estas frases
-    MUS = [(a, MUS[i+1][0]-.12 if 3 < i+1 < len(MUS) and .12 < MUS[i+1][0]-b < 2.5 and min(abs(MUS[i+1][0]-q) for q in SECO) > .01 else b, k, ss, dB) for i, (a, b, k, ss, dB) in enumerate(MUS)]
+    MUS = [(a, MUS[i+1][0]-(.12 if min(abs(MUS[i+1][0]-q) for q in SECO) > .01 else .42) if 3 < i+1 < len(MUS) and .12 < MUS[i+1][0]-b < 2.5 else b, k, ss, dB) for i, (a, b, k, ss, dB) in enumerate(MUS)]
     for a, b, k, ss, dB in MUS:
         x = S.leer(S.MU+k+".mp3", ss, b-a+.2)[:int((b-a)*sr)]; x = x*S.db(-20+dB)/np.sqrt((x**2).mean()); g = int(.05*sr); x[:g] *= np.linspace(0, 1, g); x[-g:] *= np.linspace(1, 0, g); S.add(mus, a, x)
     ve = np.repeat(e > e.max()*.05, 480)[:n].astype(float); ve = np.pad(ve, (0, n-len(ve))); q = int(.3*sr); ve = np.convolve(ve[::48], np.ones(q//48)/(q//48), "same").repeat(48)[:n]; ve = np.pad(ve, (0, n-len(ve)), "edge"); mus *= S.db(-22)*(1+.8*(1-ve))
