@@ -56,6 +56,7 @@ El largo se acuerda por película: *El cisne negro* se pidió de 12 a 15 minutos
 | **Spoilers** | 4:50 | Tarjeta de aviso con tiempo para pausar |
 | **El final y las pistas** | 5:00–9:20 | "Rebobinemos": 3 a 5 pistas, cada una con prueba en pantalla |
 | **Datos** | 9:20–13:20 | De menor a mayor. **El último paga la promesa del gancho** |
+| **Para llevar** | justo antes del cierre | **Obligatoria.** Una película recomendada para ver después y por qué conversa con esta (en *El cisne negro*: *El luchador*). 10 a 15 segundos. Revisar que esté en el guion **antes** de que Jota grabe: en Dune faltó |
 | **Cierre de marca** | 13:30 al final | Siempre igual (sección 8) |
 
 - Español neutro: dinero, cuarto, camerino.
@@ -163,6 +164,7 @@ Cada película tiene cuatro colores: fondo, texto, acento y apoyo. Salen **de la
 ## 8. Marca
 
 - **Logo**: después del gancho (`scripts/logo.py`) y al decir "joyitas del cine".
+- **"Rebobinemos" es fijo en todos los videos** (aprobado por Jota en Dune: "está perfecto, me encantó"). Dura unos 3 segundos y siempre lleva el mismo efecto de VHS: clac del botón, 5 o 6 escenas ya vistas corriendo hacia atrás, franjas de ruido, "◀◀ REW", contador en reversa, motor de cinta con el audio del propio video al revés, y clac final. Solo cambian las escenas y el color de la palabra. Código: `rebobina()` en `dune/scripts/video.py` y `rebobinado()` en `dune/scripts/sonido.py`.
 - **Cierre obligatorio e idéntico en todos los videos** (`scripts/marca.py`, `scripts/groove.py`): la música se frena como cassette, entra el groove de la marca, "AHORA TE TOCA A TI", pregunta, cassettes, suscribirse, repisa y pantalla final con dos recuadros para otros videos. Solo cambian la pregunta, el comentario y el nombre en la repisa.
 
 ## 9. Voz
@@ -199,7 +201,6 @@ Cada película tiene cuatro colores: fondo, texto, acento y apoyo. Salen **de la
 ## 12. Entregables
 
 1. **Video en 2K** (2560×1440, 30 fps, H.265): YouTube lo comprime mejor que el 1080p. Se monta en 1080p y se exporta con `dune/scripts/exportar_2k.sh`. El chat acepta hasta 400 MiB y el conector de Drive solo 7 MB: si se pasa, recomprimir los tramos más pesados con crf 21,7 y audio a 256k.
-   - **"Rebobinemos"** lleva siempre rebobinado de VHS: `rebobina()` en `dune/scripts/video.py` y `rebobinado()` en `sonido.py`.
 2. **Miniatura**, 3 opciones. Estilo de *Whiplash* y *El pianista*: fotograma oscuro a pantalla completa, sombra, letra grande con borde negro (blanco y rojo o amarillo), bajada chica, logo abajo a la derecha. Sin bloques de color ni fondos claros. Una pregunta que parezca demasiado buena para ser real **y que el video responda**. Elegida en El cisne negro: "¿GANÓ EL OSCAR SIN BAILAR?".
 3. **Título** a juego con la miniatura.
 4. **Página de publicación** en HTML: descripción, capítulos, créditos, etiquetas y comentario fijado (`scripts/publicacion.py`).
@@ -237,4 +238,4 @@ Cada película tiene cuatro colores: fondo, texto, acento y apoyo. Salen **de la
 
 - **El cisne negro**: video largo, miniatura A y Short entregados y aprobados. Falta publicar. `cisne_negro/`.
 - **Whiplash**: preview v9 aprobada el 24-12-2026. En esa fecha faltaban el render final y las fotos de Commons pendientes (Parker 1947, Miles Teller 2014, Chazelle). Está en la rama `claude/adoring-darwin-18a8tx`.
-- **Dune 1 y 2**: video largo en 2K, 3 miniaturas y textos entregados el 28-12-2026. Falta publicar y, si Jota lo pide, el Short. `dune/`.
+- **Dune 1 y 2**: video largo en 2K, 3 miniaturas y textos entregados el 28-12-2026. Se recomendó publicarlo antes que *El cisne negro*, porque la tercera está en cines. Si Jota lo pide, el Short. `dune/`.

@@ -33,6 +33,9 @@ En este video repaso Dune partes 1 y 2 de Denis Villeneuve antes de ver la terce
 
 💬 ¿Paul es héroe o villano? ¿Y qué versión te habría gustado ver: la de Jodorowsky, la de Lynch o te quedas con las de Villeneuve? Déjamelo en los comentarios, los leo todos. Sin spoilers de la tercera, por favor.
 
+🎬 PARA LLEVAR
+Jodorowsky's Dune (2013), el documental sobre la Dune que nunca se filmó. Vela después de este video y vas a entender de dónde salió media ciencia ficción.
+
 📼 Si te gustan estos videos para ver mientras almuerzas, trabajas o haces cualquier cosa, suscríbete a Videoclub 64. Cada semana, una película distinta.
 
 ━━━━━━━━━━━━━━━━━━━━
@@ -61,10 +64,12 @@ Tipografías: Archivo, Inter y Crimson Text (SIL Open Font License).
 ETIQUETAS = "dune, dune explicada, dune parte 1, dune parte 2, dune resumen, dune final explicado, dune analisis, paul atreides villano, denis villeneuve, david lynch dune, dune 1984, jodorowsky dune, frank herbert, timothee chalamet, zendaya, arrakis, final explicado, analisis de peliculas, videoclub 64"
 FIJADO = """¿Paul es héroe o villano? 🏜️ ¿Y qué versión te habría gustado ver: la de Jodorowsky, la de Lynch o te quedas con Villeneuve?
 
+🎬 Para llevar: Jodorowsky's Dune (2013), el documental sobre la película que nunca se filmó.
+
 Los leo todos. Pero ojo: todavía no veo la tercera, así que sin spoilers, por favor 🙏"""
 PENDIENTE = """<li><b>Derechos:</b> el video usa muchos clips de tráilers. Súbelo primero como <b>No listado</b> y mira si aparece un reclamo de Content ID antes de hacerlo público. Que no aparezca no garantiza que no llegue después.</li>
 <li><b>Calidad:</b> espera a que aparezca la opción <b>1440p</b> antes de publicarlo.</li>
-<li><b>Pantalla final:</b> desde el <b>13:31</b> están los recuadros. En YouTube Studio, Pantalla final, pon ahí dos videos (por ejemplo El cisne negro y Whiplash).</li>
+<li><b>Pantalla final:</b> desde el <b>13:31</b> están los recuadros. En YouTube Studio, Pantalla final, pon ahí dos videos que ya estén publicados (por ejemplo Whiplash y El pianista). Cuando salga El cisne negro, cambia uno por ese.</li>
 <li><b>Capítulos:</b> YouTube los detecta solo desde la descripción.</li>
 <li><b>Miniatura:</b> si tu canal tiene «Probar y comparar», sube las tres.</li>"""
 
