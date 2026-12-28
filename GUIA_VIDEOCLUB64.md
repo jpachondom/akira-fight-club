@@ -5,6 +5,7 @@ Versión 3 (28-12-2026). Junta lo aprendido con *El pianista*, *Whiplash*, *El c
 Los Shorts tienen su propia guía: `reels-cine/GUIA_VIRAL.md` y `reels-cine/GUIA_3D.md`. Aquí, la sección 13.
 
 **Las 5 reglas que no se rompen**
+
 1. Lo que se dice es lo que se ve.
 2. Mucho video, mucha foto, poco texto. El texto va **sobre** la imagen, casi nunca en su lugar.
 3. Ningún plano se repite y ninguno dura milisegundos.
@@ -104,6 +105,7 @@ Medido con `scripts/medir.py`:
 | Marca y cierre | 7 % | 6 % | 7 % |
 
 **Cómo se llega**
+
 - **El texto se monta encima del plano.** Donde antes iba una tarjeta negra con una frase, va un clip que siga corriendo y la frase encima.
 - **Tarjeta solo texto, únicamente para:** título, aviso de spoilers, inicio de sección y una o dos frases de remate. Incluso ahí, con un plano oscurecido detrás (`bg=` en `X(...)`).
 - **Nada de medio cuadro negro.** Una foto vertical no se deja sola a un lado del fondo gris: va grande, con su propia versión desenfocada detrás, o en pareja con otra foto o clip.
@@ -129,6 +131,7 @@ Medido con `scripts/medir.py`:
 - Planos oscuros: se levanta la luz (`niv()`), no el color.
 
 **De dónde sale, en orden**
+
 1. **Tráilers oficiales en alta calidad** y videos oficiales de rodaje, en archive.org. Clips cortos, sin su audio. Detectar los cortes internos y evitar tarjetas de críticos.
 2. **Entrevistas** (Charlie Rose, festivales, alfombra roja), en archive.org.
 3. **Fotogramas** sacados de esos tráilers. TMDB sirvió antes, pero el 27-12-2026 respondió con un bloqueo a robots: no contar con él; si hace falta, que Jota baje las imágenes.
@@ -156,6 +159,7 @@ Aprobada en *El cisne negro*. Es la letra fija de los videos largos: gruesa, anc
 **Prohibido:** serifas finas de revista (Bodoni le pareció "espantosa").
 
 **Cómo entra el texto**
+
 - Palabra por palabra, sincronizada con la voz, subiendo desde una máscara en 0,2 s.
 - De 1 a 4 palabras. La clave, en color de acento.
 - Escribir solo lo que suma: preguntas, remates, fechas, cifras y nombres. Nunca lo que ya se ve o se oye igual.
@@ -254,6 +258,7 @@ Cada película tiene cuatro colores: fondo, texto, acento y apoyo. Salen **de la
 5. **Short** en 3D N64 que lleve al video largo (sección 13).
 
 **Para publicar**
+
 1. Subir como **No listado**. Esperar la opción 1440p y ver si aparece un reclamo de derechos.
 2. Revisar ese día que la plataforma siga teniendo la película en Chile y México.
 3. Poner dos videos **ya publicados** en los recuadros de la pantalla final.
