@@ -1,27 +1,26 @@
-"""Dune 1 y 2: video real y cada plano muestra lo que dice la voz. Por ahora, el preview de un minuto.
+"""Dune 1 y 2: video real y cada plano muestra lo que dice la voz. El primer minuto está aquí (P); el resto, en resto_1.py … resto_5.py.
 Uso: video.py --hoja i n salida.jpg | --ver salida.jpg seg... | --tramo i n | --audio | --chequeo"""
 import sys, os, subprocess, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 from functools import lru_cache
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from plan import GAPS, CORTES, LV, V, R, DUR, _x
+from plan import GAPS, CORTES, LV, V, R, DUR, TS
 from logo import logo_frame
+import marca, groove, fuentes
 cv2.setNumThreads(1)
 W, H, FPS = 1920, 1080, 30; BL, RO = (246, 235, 214), (240, 138, 44); FINV = LV
-VD = {"a1": "a1.mkv", "a2": "a2.mkv", "b3": "b3p.mkv", "fu": "futuro.webm", "ar": "arrakis.webm", "ca": "casas.webm", "bt": "bts1.webm", "ly": "l_lynch.webm", "j2": "j2.m4v", "sala": "mk25478.mp4", "pub": "mkpub.mp4"}
-SC = "crop=1834:804:43:138,scale=1920:842:flags=lanczos,unsharp=5:5:.4"; LL = "crop=1240:698:20:10,scale=1920:1080:flags=lanczos,unsharp=5:5:.6"
-VF = {"a1": SC, "a2": SC, "fu": SC, "ar": SC, "ca": SC, "b3": "crop=1796:1010:62:35,scale=1920:1080:flags=lanczos,unsharp=5:5:.4",
-      "ly": "crop=1248:547:16:91,scale=1920:842:flags=lanczos,unsharp=5:5:.6", "j2": "crop=1500:844:210:0,scale=1920:1080:flags=lanczos,unsharp=5:5:.5", "bt": "scale=1920:1080", "sala": "scale=1920:1080:flags=lanczos", "pub": "scale=1920:1080:flags=lanczos,unsharp=5:5:.4"}
+from fuentes import VD, VF, NC, SC, LL, SB, FO
 f = lambda t, s, ss, lim, **o: (t, "v", (s, ss, lim), o)
 c = lambda t, k, **o: (t, k, None, o)
+s = lambda t, k, vf=None, **o: (t, "s", (k, vf), o)          # foto: nombre en FO, o "fuente@segundo" para una foto que sale en un documental
 # (tiempo de voz, tipo, fuente, opciones). tx = [(palabra, segundo de voz, color)], cap = rótulo
 P = [
  f(0, "b3", 6.05, 8.75), f(1.05, "a2", 95.05, 97.1, tx=[("VE EL", 1.3, 0), ("FUTURO", 1.62, 1)]),
  f(2.4, "a1", 138.85, 139.45), f(3.2, "a1", 11.95, 13.25, tx=[("GUERRA", 3.44, 0), ("SANTA", 3.72, 1)]), f(4.5, "b3", 40.25, 42.15, tx=[("EN SU", 5.3, 0), ("NOMBRE", 5.56, 1)]),
  c(6.2, "sala", dentro=("b3", 83.2, 86.1)), f(7.85, "pub", 1.0, 9.0),
- f(9.24, "b3", 42.9, 45.5), f(11.0, "a2", 100.45, 101.95, tx=[("¿EL", 11.3, 0), ("VILLANO?", 11.48, 1)]),
+ f(9.24, "b3", 43.43, 44.5), f(10.2, "b3", 129.1, 130.0), f(11.0, "a2", 100.45, 101.95, tx=[("¿EL", 11.3, 0), ("VILLANO?", 11.48, 1)]),
  c(12.16, "tres", a=("j2", 29.7, 31.6, "crop=494:844:800:0"), b=("ly", 76, 80, "crop=410:700:650:8"), c=("bt", 207.5, 216, "crop=632:1080:340:0"), n=("JODOROWSKY", "LYNCH", "VILLENEUVE")),
- f(14.1, "j2", 100.55, 101.5, cap="ALEJANDRO JODOROWSKY", sub="Director chileno"), f(15.2, "j2", 43.25, 44.25),
+ f(14.1, "j1", 65.5, 70, cap="ALEJANDRO JODOROWSKY", sub="Director chileno"),
  f(16.0, "ly", 30.0, 35.0, vf=LL, cap="DAVID LYNCH", sub="Hablando de su Dune, 1985"), f(17.7, "ly", 408.9, 410.7),
  f(18.9, "bt", 180, 190, cap="DENIS VILLENEUVE", sub="En el rodaje de la primera"), f(20.3, "bt", 201.6, 205, vf=SC, tx=[("DESDE", 20.94, 0), ("NIÑO", 21.2, 1)]),
  f(21.95, "j2", 57.3, 58.15), f(23.1, "ly", 410.9, 413.1, tx=[("OTRO", 23.5, 0), ("FINAL", 23.7, 1)]),
@@ -29,20 +28,39 @@ P = [
  f(26.0, "a2", 63.5, 65.4), c(27.25, "tres", a=("j2", 60.4, 63.1, "crop=494:844:640:0"), b=("ly", 413.4, 417.2, "crop=320:547:560:91"), c=("b3", 89.3, 91.6, "crop=592:1010:664:35"), n=None),
  f(29.1, "ca", 53.95, 55.9, vf="scale=1920:1080", tx=[("¿HÉROE", 29.7, 0), ("O VILLANO?", 30.1, 1)]), f((30.85, .05), "a1", 116.4, 118.1),
  c(31.42, "logo"), c(33.5, "titulo"),
- f(34.98, "b3", 12.0, 16.1, tx=[("UNA", 36.1, 0), ("CONFESIÓN", 36.3, 1)]),
- c(37.15, "sala", texto=1), f(38.88, "b3", 37.4, 39.35, tx=[("NO LA", 39.5, 0), ("HE VISTO", 39.9, 1)]),
- f(40.62, "fu", 47.25, 48.45), f(42.0, "fu", 49.0, 53.3, tx=[("CERO", 42.3, 0), ("SPOILERS", 42.6, 1)]),
+ f(34.98, "b3", 12.5, 15.1, tx=[("UNA", 36.1, 0), ("CONFESIÓN", 36.3, 1)]),
+ c(37.15, "sala", texto=1), f(38.88, "b3", 37.4, 38.95, tx=[("NO LA", 39.5, 0), ("HE VISTO", 39.9, 1)]),
+ f(40.62, "fu", 47.25, 48.45), f(42.0, "fu", 51.3, 53.4, tx=[("CERO", 42.3, 0), ("SPOILERS", 42.6, 1)]),
  f(44.7, "a2", 57.45, 59.05), f(46.05, "pub", 9.25, 13.0),
  c(48.35, "vs", a=("a1", 25.25, 26.35, "crop=724:804:800:138"), b=("b3", 47.95, 49.35, "crop=909:1010:420:35"), na="PARTE 1", nb="PARTE 2"),
  f(49.75, "a1", 50.05, 51.05), f(51.1, "j2", 52.75, 53.75, tx=[("LOCOS", 51.64, 1)]), f(52.2, "ly", 320, 330, vf=LL),
- f(53.35, "b3", 81.85, 83.05), f(54.55, "a2", 102.05, 104.2),
+ f(53.35, "b3", 81.85, 83.05), f(54.55, "a2", 101.98, 102.9),
  f(55.62, "ar", 111.08, 111.85, tx=[("NO ME LA", 55.74, 0), ("CUENTES", 56.22, 1)]), f(56.42, "b3", 53.0, 56.3, tx=[("NO ME LA", 55.74, 0), ("CUENTES", 56.22, 1)], sigue=1),
 ]
+for _q in range(1, 6):
+    _p = f"{R}/scripts/resto_{_q}.py"; os.path.exists(_p) and exec(open(_p).read())
 def _tras(t):
     for q, g in GAPS:
         if g > 0 and 0 < q-t < .3: return q+.005
     return t
-P = [(0. if p[0] == 0 else V(p[0][0])+p[0][1] if isinstance(p[0], tuple) else V(_tras(p[0])),)+p[1:] for p in P]; ST = [p[0] for p in P]+[DUR]; TS = DUR
+P = [(0. if p[0] == 0 else V(p[0][0])+p[0][1] if isinstance(p[0], tuple) else V(_tras(p[0])),)+p[1:] for p in P]; ST = [p[0] for p in P]+[DUR]
+def _tomas(q):                                              # tomas reales de cada fuente (de los .cortes.json)
+    import json; p = f"{R}/assets/video/{NC[q]}.cortes.json"; return [tuple(x) for x in json.load(open(p))] if os.path.exists(p) and q not in ("sala", "pub") else []
+def _ajusta(p, d):
+    """Un plano nunca se pasa a la toma siguiente: usa la toma que alcanza, o reparte el tiempo en tomas completas de 0,75 s o más."""
+    if p[1] != "v" or "rev" in p[3]: return [p]
+    t0, _, (q, ss, lim), o = p; S_ = [(max(a, ss-.0)+.05 if a <= ss else a+.05, b-.05) for a, b in _tomas(q) if b > ss+.05 and a < lim-.05]
+    if len(S_) == 1 and lim-ss < .8*d: lim = max(lim, min(S_[0][1], ss+.9*d)); T_ = [a for a, b in _tomas(q) if a < ss+.05 < b]; ss = max(T_[0]+.05, lim-.9*d) if T_ and lim-ss < .8*d else ss
+    if len(S_) <= 1: return [(t0, "v", (q, ss, min(lim, S_[0][1]) if S_ else lim), o)]
+    ov = [(min(b, lim)-max(a, ss), a, b) for a, b in S_]; m = [x for x in ov if x[2]-x[1] >= .8*d and x[0] > .3*(lim-ss)]
+    if m: _, a, b = max(m); return [(t0, "v", (q, round(a, 2), round(b, 2)), o)]
+    L = [(a, b) for a, b in S_ if b-a >= .62]; L = sorted(sorted(L, key=lambda x: x[0]-x[1])[:max(1, int(d/.8))]); 
+    while len(L) > 1 and min(b-a for a, b in L)*d/sum(b-a for a, b in L) < .74: L.remove(min(L, key=lambda x: x[1]-x[0]))
+    tot = sum(b-a for a, b in L); out = []; t = t0
+    for j, (a, b) in enumerate(L):
+        dj = d*(b-a)/tot; e = dict(o); j and e.update(sigue=1, c0=t0); out.append((t, "v", (q, round(a, 2), round(b, 2)), e)); t += dj
+    return out
+P = [y for i, p in enumerate(P) for y in _ajusta(p, ST[i+1]-ST[i])]; ST = [p[0] for p in P]+[DUR]
 FT = R+"/assets/fonts/"; ESP = .025                          # Dune: Archivo 800, ancho 125 y más aire entre letras
 @lru_cache(None)
 def arc(z, w=800, wd=125):
@@ -62,6 +80,7 @@ def poner(im, L, x, y, rev=1.):
     q = (slice(Y0-y0, Y1-y0), slice(X0-x0, X1-x0)); r = im[Y0:Y1, X0:X1].astype(np.float32)*(1-so[q]); im[Y0:Y1, X0:X1] = np.clip(r*(1-a[q])+col*a[q], 0, 255).astype(np.uint8)
 ea = lambda p: 1-(1-min(max(p, 0), 1))**4
 def frase(im, tx, tn, y=965, z=170):
+
     """palabras que entran una a una con la voz"""
     an_ = lambda z: sum(lar(t, z) for t, _, _ in tx)+z*.3*(len(tx)-1)
     while an_(z) > W-200: z -= 4
@@ -87,7 +106,39 @@ def niv(a, piso=.62):                                       # planos oscuros: le
     return out
 @lru_cache(2)
 def clip(i):
-    t0, _, (src, ss, lim), o = P[i]; n = int(round((ST[i+1]-t0)*FPS))+2; vf = o.get("vf", VF[src]); return niv(_lee(src, ss, n, lim-ss, 1920, 842 if ":842" in vf else 1080, vf))
+    t0, _, (src, ss, lim), o = P[i]; n = int(round((ST[i+1]-t0)*FPS))+2; vf = o.get("vf", VF[src]); a = niv(_lee(src, ss, n, lim-ss, 1920, 842 if ":842" in vf else 1080, vf)); return a[::-1] if "rev" in o else a
+@lru_cache(3)
+def foto(i):
+    """imagen de 2016x1134 (5 % más grande que la pantalla) lista para el zoom lento"""
+    k, vf = P[i][2]; w_, h_ = 2016, 1134
+    if "@" in k:
+        q, t = k.split("@"); r_ = subprocess.run(["ffmpeg", "-v", "error", "-ss", t, "-i", f"{R}/assets/video/{VD[q]}", "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True).stdout
+        a = cv2.imdecode(np.frombuffer(r_, np.uint8), 1)[..., ::-1]
+        if vf: x, y, w, h = vf; a = a[y:y+h, x:x+w]
+    else:
+        a = cv2.imread(R+"/"+FO[k])[..., ::-1]; H_, W_ = a.shape[:2]
+        if vf: x, y, w, h = vf; a = a[int(y*H_):int((y+h)*H_), int(x*W_):int((x+w)*W_)]
+    h, w = a.shape[:2]; it = cv2.INTER_AREA if w > w_ else cv2.INTER_LANCZOS4
+    if w/h > 1.5 and w/h < 2.2: k_ = max(w_/w, h_/h); b = cv2.resize(a, (int(np.ceil(w*k_)), int(np.ceil(h*k_))), interpolation=it); y0, x0 = (b.shape[0]-h_)//2, (b.shape[1]-w_)//2; b = b[y0:y0+h_, x0:x0+w_]
+    else:                                                   # retratos y páginas: enteros, sobre su propio fondo desenfocado
+        k_ = max(w_/w, h_/h); b = cv2.resize(a, (int(np.ceil(w*k_)), int(np.ceil(h*k_)))); b = cv2.GaussianBlur(b[(b.shape[0]-h_)//2:][:h_, (b.shape[1]-w_)//2:][:, :w_], (0, 0), 40)*.38
+        k_ = min(1050/h, 1860/w); c_ = cv2.resize(a, (int(w*k_), int(h*k_)), interpolation=cv2.INTER_AREA if k_ < 1 else cv2.INTER_LANCZOS4); y0, x0 = (h_-c_.shape[0])//2, (w_-c_.shape[1])//2; b = b.astype(np.uint8); b[y0:y0+c_.shape[0], x0:x0+c_.shape[1]] = c_
+    b = b.astype(np.uint8); g = cv2.GaussianBlur(b, (0, 0), 2); b = cv2.addWeighted(b, 1.35, g, -.35, 0) if w < 1400 else b
+    return niv(b[None].copy())[0]
+def zoom(i, tl, d, o):                                      # 3 % de zoom muy lento, alternando si acerca o aleja
+    p = min(max(tl/d, 0), 1); p = 1-p if i % 2 else p; z = .9535*(1+.03*p); M_ = np.float32([[z, 0, W/2-1008*z], [0, z, H/2-567*z]]); return cv2.warpAffine(foto(i), M_, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+GLOS = (("ARRAKIS", "el planeta desierto. También le dicen Dune."), ("ESPECIA", "la droga que permite viajar entre las estrellas."), ("FREMEN", "la gente que vive en ese desierto."), ("MUAD'DIB", "el nombre que toma Paul."), ("GOM JABBAR", "una aguja con veneno. No pregunte más."))
+@lru_cache(1)
+def hoja_glosario():                                        # recreación en papel, en castellano
+    g = np.random.default_rng(3); a = np.full((1400, 1100, 3), (236, 226, 202), np.float32)+cv2.GaussianBlur(g.normal(0, 1, (1400, 1100)).astype(np.float32), (0, 0), 2)[..., None]*14; im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+    d.text((550, 130), "DUNE", font=arc(120), fill=(40, 30, 22), anchor="mm"); d.text((550, 235), "PALABRAS QUE VAS A NECESITAR", font=arc(38, 600, 110), fill=(150, 78, 20), anchor="mm"); d.line((110, 290, 990, 290), fill=(40, 30, 22), width=4)
+    for j, (p_, q_) in enumerate(GLOS):
+        y = 350+j*195; d.text((110, y), p_, font=arc(54), fill=(40, 30, 22)); l_ = [""]
+        for w_ in q_.split():
+            if arc(40, 450, 100).getlength(l_[-1]+w_) > 860: l_.append("")
+            l_[-1] += w_+" "
+        for n_, x_ in enumerate(l_): d.text((110, y+72+n_*48), x_, font=arc(40, 450, 100), fill=(70, 56, 44))
+    return np.asarray(im)
 @lru_cache(8)
 def lado(i, k, w, h):
     src, ss, lim, cr = P[i][3][k]; n = int(round((ST[i+1]-ST[i])*FPS))+2; return niv(_lee(src, ss, n, lim-ss, w, h, f"{cr},scale={w}:{h}:flags=lanczos,unsharp=5:5:.4"))
@@ -105,7 +156,7 @@ def en_sala(i, n, tn, o):
     if "dentro" in o: d = DENTRO(i); pr[70:802, 298:1598] = d[min(n, len(d)-1)]
     else:
         q = np.zeros((H, W, 3), np.uint8); q[:] = (30, 19, 11)
-        for t, z, y, t0, col in (("DUNE", 250, 455, 37.2, BL), ("PARTE TRES", 92, 610, 37.45, RO)):
+        for t, z, y, t0, col in (("DUNE", 250, 455, o.get("t1", 37.2), BL), ("PARTE TRES", 92, 610, o.get("t2", 37.45), RO)):
             if tn >= V(t0): poner(q, capa(t, z, col), 948-lar(t, z)/2, y, ea((tn-V(t0))/.25+.1))
         pr = q.astype(np.float32)
     m = np.zeros((H, W, 1), np.float32); m[60:810, 290:1606] = np.clip((a[60:810, 290:1606].min(-1, keepdims=True)-120)/110, 0, 1)
@@ -120,7 +171,7 @@ def cuadro(tn):
         for j, q in enumerate(("na", "nb")):
             if tl > .12: poner(im, capa(o[q], 74, (BL, RO)[j]), (60, 1026)[j], 130, ea((tl-.12)/.25))
     elif k == "tres":
-        T_ = [V(q) for q in ((12.16, 12.55, 12.95) if o["n"] else (27.25, 27.8, 28.2))]
+        T_ = [V(q) for q in o.get("ts") or ((12.16, 12.55, 12.95) if o["n"] else (27.25, 27.8, 28.2))]
         for j, q in enumerate("abc"):
             e = 1. if j == 0 else ea((tn-T_[j])/.3)
             if e <= 0: continue
@@ -128,30 +179,46 @@ def cuadro(tn):
             if o["n"]: a[760:] = (a[760:]*np.linspace(1, .12, 320)[:, None, None]).astype(np.uint8)
             y = int((1-e)*H); im[y:, X:X+632] = a[:H-y]
             if o["n"] and tn > T_[j]+.1: z = 62; poner(im, capa(o["n"][j], z, BL), X+316-lar(o["n"][j], z)/2, 1000, ea((tn-T_[j]-.1)/.25))
+    elif k == "s": im = zoom(i, tl, ST[i+1]-t0, o)
+    elif k == "hoja":
+        a = hoja_glosario(); z = 1.22+.05*min(tl/(ST[i+1]-t0), 1); y0 = 40; M_ = np.float32([[z, .035, W/2-550*z-25], [-.035, z, y0+(1-ea(tl/.45))*900]]); b = SALA_B(); im = cv2.warpAffine(a, M_, (W, H), dst=b.copy(), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_TRANSPARENT)
     elif k == "logo": im = (np.clip(logo_frame(tl, ST[i+1]-t0), 0, 1)*255).astype(np.uint8)
     elif k == "titulo":
         a = TITV(i); a = a[min(n, len(a)-1)]; im[119:961] = (a*(1-.42*min(1, tl/.5))).astype(np.uint8)
         for t, z, y, q0, col in (("DUNE", 430, 640, 34.32, RO), ("PARTES 1 Y 2", 110, 815, 34.6, BL)):
             if tn >= V(q0): poner(im, capa(t, z, col), (W-lar(t, z))/2, y, ea((tn-V(q0))/.25+.1))
-    if "cap" in o: rotulo(im, o["cap"], o.get("sub"), tl)
-    if "tx" in o: frase(im, o["tx"], tn)
-    return (im*max(0., (DUR-tn)/.6)).astype(np.uint8) if tn > DUR-.6 else im
+    if k in marca.BRAND: return cierre(k, tn, t0, ST[i+1], tl)
+    if "rev" in o: im = marca.vhs(im.astype(np.float32)/255, (tl*2) % 1); im = (np.clip(im, 0, 1)*255).astype(np.uint8)
+    if "cap" in o: rotulo(im, o["cap"], o.get("sub"), tn-V(o["ct"]) if "ct" in o else tn-o.get("c0", t0))
+    if "tx" in o: frase(im, o["tx"], tn, y=o.get("ty", 965), z=o.get("z", 170))
+    return im
+marca.TS = TS; marca.T.update(a_ti=V(747.3), p2=V(750.2), tipea=V(752.3), leo=V(756.7), mientras=V(761.2), c1=V(762.1), c2=V(763.1), c3=V(764.0), clic_sub=V(765.0), clic_like=V(766.9), sube=V(769.2), distinta=V(769.6),
+    peli="DUNE", pregunta="¿Paul es héroe o villano?", pregunta2="¿Qué versión te habría gustado ver?", comentario="La de Jodorowsky. Imagínate a Dalí...")
+def cierre(k, tn, t0, t1, tl):                              # el mismo cierre de El cisne negro (marca.py)
+    rgb, its = marca.marca_frame(k, tn, t0, t1, tl, int(tn*FPS)); L = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(L)
+    for s_, f_, c_, x, y, al, an in its:
+        if al > 0: d.text((x+3, y+4), s_, font=f_, fill=(0, 0, 0, int(170*al)), anchor=an); d.text((x, y), s_, font=f_, fill=c_+(int(255*al),), anchor=an)
+    a = marca.vhs(marca.sobre(rgb, np.asarray(L, np.float32)/255), tl); a = a+np.repeat(np.repeat(marca.grains[int(tn*FPS) % 4], 2, 0), 2, 1)[..., None]*.026
+    return (np.clip(a*min(1, max(0, DUR-.8-tn)/1.5), 0, 1)*255).astype(np.uint8)
+@lru_cache(1)
+def SALA_B(): a = _lee("pub", 9.4, 1, .1, 1920, 1080, VF["pub"])[0]; return (cv2.GaussianBlur(a, (0, 0), 22)*.45).astype(np.uint8)
 @lru_cache(1)
 def TITV(i): return _lee("a2", 6.9, int(round((ST[i+1]-ST[i])*FPS))+2, 2.75, 1920, 842, SC)
 def chequeo():
     vs = []
     for i, p in enumerate(P):
-        d = ST[i+1]-p[0]; L = [p[2]] if p[1] == "v" else [p[3][q][:3] for q in ("a", "b", "c", "dentro") if q in p[3]]; vs += L
+        d = ST[i+1]-p[0]; L = [p[2]] if p[1] == "v" else [] if p[1] in ("s", "hoja") else [p[3][q][:3] for q in ("a", "b", "c", "dentro") if q in p[3]]; vs += L
         if d < .6: print("CORTO", i, round(d, 2))
         for q in L:
             if (q[2]-q[1])/d < .75: print("LENTO", i, q, round(d, 2), round((q[2]-q[1])/d, 2))
-    vs = sorted(vs); [print("SE PISAN", a, b) for a, b in zip(vs, vs[1:]) if a[0] == b[0] and b[1] < min(a[2], a[1]+3)-.02]
+    vs = sorted(q[:3] for q in vs); [print("SE PISAN", a, b) for a, b in zip(vs, vs[1:]) if a[0] == b[0] and b[1] < min(a[2], a[1]+3)-.02]
     import json, statistics as st; D = [b-a for a, b in zip(ST, ST[1:])]; print("planos", len(P), "mediana", round(st.median(D), 2), "dur", round(DUR, 2), "gancho", round(st.mean([d for d, t in zip(D, ST) if t < 30]), 2))
-    N_ = {"a1": "a1", "a2": "a2", "b3": "b3p", "fu": "futuro", "ar": "arrakis", "ca": "casas", "bt": "bts1", "ly": "l_lynch", "j2": "j2"}
     for q in vs:
-        if q[0] in N_:
-            for a, b in json.load(open(f"{R}/assets/video/{N_[q[0]]}.cortes.json")):
-                if q[1]+.1 < a < q[2]-.1: print("CRUZA CORTE", q, a)
+        p = f"{R}/assets/video/{NC[q[0]]}.cortes.json"
+        if q[0] in ("sala", "pub"): continue
+        if not os.path.exists(p): print("SIN CORTES", q[0]); continue
+        for a, b in json.load(open(p)):
+            if q[1]+.04 < a < q[2]-.04: print("CRUZA CORTE", q, a)
 def sin_aire(v, h=480):
     """Apaga respiraciones y aire entre frases: solo pasa lo que supera -49 dB, con margen para no cortar consonantes."""
     e = np.sqrt((v[:len(v)//h*h].reshape(-1, h)**2).mean(1)); q = 20*np.log10(np.convolve(e, np.ones(3)/3, "same")+1e-9); on = q > -49; i = 0
@@ -171,40 +238,53 @@ def audio():
     import sonido as S; sr = S.SR; n = int(DUR*sr); voz = np.zeros(n); vz = sin_aire(S.leer(R+"/audio/voz.wav")); cs = [0]+[q for q, g in GAPS if q < FINV]+[FINV]
     for a, b in zip(cs[:-1], cs[1:]): S.add(voz, V(a), vz[int(a*sr):int(b*sr)])
     e = np.sqrt(np.convolve(voz**2, np.ones(4800)/4800, "same")[::480]); voz *= S.db(-18)/np.sqrt((e[e > e.max()*.08]**2).mean())
-    mus = np.zeros(n); tl_ = V(31.42); tt = V(33.5); cf = V(34.98)
+    ct, cl = S.claqueta(), S.clic(); mus = np.zeros(n); tl_ = V(31.42); tt = V(33.5); cf = V(34.98)
     # (inicio, fin, pista, desde, dB sobre el nivel base): el gancho va ~15 dB bajo la voz; el resto, ~22. Corte en seco en "¿el villano?"
-    MUS = ((0, V(11.95)+.1, "gullin_3", 60, 7), (V(12.16), tl_-.1, "gullin_5", 40, 7), (tt, cf-.1, "gullin_5", 14, 5), (cf, DUR, "wisdom", 62, 1))
+    MUS = ((0, V(11.95)+.1, "gullin_3", 60, 7), (V(12.16), tl_-.1, "gullin_5", 40, 7), (tt, cf-.1, "gullin_5", 14, 5), (cf, V(57.2), "wisdom", 62, 1),
+           (V(57.5), V(120.2), "promesas", 40, 1), (V(120.4), V(152.4), "pulso", 12, .5), (V(152.65), V(194.9), "ritual_1", 45, 1), (V(195.05), V(235.2), "ritual_2", 30, 1), (V(235.45), V(256.0), "gullin_2", 60, 1),
+           (V(256.3), V(301.5), "ritual_5", 60, 1), (V(301.65), V(336.35), "ritual_3", 40, 1), (V(336.8), V(355.7), "gullin_1", 90, 1), (V(355.95), V(401.3), "ritual_4", 40, 1), (V(401.5), V(434.1), "epica", 30, 1.5),
+           (V(434.35), V(472.6), "accion", 18, 1), (V(472.75), V(488.2), "wisdom", 170, 1), (V(488.45), V(532.2), "ritual_3", 130, 1), (V(532.6), V(562.5), "gullin_2", 170, 1), (V(562.75), V(611.8), "ritual_5", 170, 1),
+           (V(612.1), V(653.35), "pulso", 72, .5), (V(653.95), V(692.7), "promesas", 170, 1), (V(692.95), V(715.45), "ritual_4", 130, 1), (V(715.95), TS+1.3, "wisdom", 215, 1.5))
+    SECO = [V(q) for q in (336.8, 488.45, 653.95, 715.95)]      # remates: la música para en seco antes de estas frases
+    MUS = [(a, MUS[i+1][0]-.12 if 3 < i+1 < len(MUS) and .12 < MUS[i+1][0]-b < 2.5 and min(abs(MUS[i+1][0]-q) for q in SECO) > .01 else b, k, ss, dB) for i, (a, b, k, ss, dB) in enumerate(MUS)]
     for a, b, k, ss, dB in MUS:
         x = S.leer(S.MU+k+".mp3", ss, b-a+.2)[:int((b-a)*sr)]; x = x*S.db(-20+dB)/np.sqrt((x**2).mean()); g = int(.05*sr); x[:g] *= np.linspace(0, 1, g); x[-g:] *= np.linspace(1, 0, g); S.add(mus, a, x)
     ve = np.repeat(e > e.max()*.05, 480)[:n].astype(float); ve = np.pad(ve, (0, n-len(ve))); q = int(.3*sr); ve = np.convolve(ve[::48], np.ones(q//48)/(q//48), "same").repeat(48)[:n]; ve = np.pad(ve, (0, n-len(ve)), "edge"); mus *= S.db(-22)*(1+.8*(1-ve))
-    fx = np.zeros(n); ct = S.claqueta()
+    fx = np.zeros(n)
     for t, k, d, o in P:
         for w, q, _ in ([] if "sigue" in o else o.get("tx", [])): S.add(fx, V(q), ct)
-        if "cap" in o: S.add(fx, t+.1, ct, .6)
+        if "cap" in o and "sigue" not in o: S.add(fx, t+.1, ct, .6)
+        if k == "s": S.add(fx, t, cl, 1.6)
+        if k == "hoja": S.add(fx, t, S.pluma(.42, -27))
         if k == "vs": S.add(fx, t, S.pluma(.3, -29))
-        if k == "tres": [S.add(fx, V(q), S.pluma(.3, -29)) for q in ((12.16, 12.55, 12.95) if o["n"] else (27.25, 27.8, 28.2))]
+        if k == "tres": [S.add(fx, V(q), S.pluma(.3, -29)) for q in o.get("ts") or ((12.16, 12.55, 12.95) if o["n"] else (27.25, 27.8, 28.2))]
         if k == "logo": S.add(fx, t-.05, S.sfx_vhs(sr), 1.)
         if k == "titulo": S.add(fx, V(34.32)-1.3, S.riser(1.3)); S.add(fx, V(34.32), S.grave(-16)); S.add(fx, V(34.6), ct)
     for q in (37.2, 37.45): S.add(fx, V(q), ct)
     for q, g in ((.02, -17), (3.72, -16), (11.48, -14), (12.16, -17), (24.55, -18), (30.1, -16)): S.add(fx, V(q), S.grave(g))
     S.add(fx, tl_-1.5, S.riser(1.5), 1.8)
-    m = voz+mus+fx; k = int(1.3*sr); m[-k:] *= np.linspace(1, 0, k); act = ve > .8
-    for a, b, t in ((0, tl_, "gancho"), (cf, DUR-1.5, "confesión")): z = act.copy(); z[:int(a*sr)] = False; z[int(b*sr):] = False; print(t, "voz-música dB", round(20*np.log10(np.sqrt((voz[z]**2).mean()/(mus[z]**2).mean())), 1))
+    [S.add(fx, V(q)-1.3, S.riser(1.3), .8) for q in (57.5, 152.65, 256.3, 355.95, 612.1, 653.95)]; [S.add(fx, V(q), S.grave(-20)) for q in (57.5, 120.35, 152.65, 256.3, 336.8, 355.95, 401.5, 434.35, 508.25, 532.6, 543.9, 562.75, 585.0, 612.1, 653.95, 692.95, 711.0, 734.1)]
+    S.add(fx, V(488.45), S.rebob()); [S.add(fx, V(q), ct) for q in (734.9, 735.9)]
+    mus = groove.tape_stop(mus, TS-.05); gr = groove.groove_marca(DUR-TS); gr *= S.db(-18-13)/np.sqrt((gr[:int(15*sr)]**2).mean()); fi_ = np.interp(np.arange(len(gr))/sr+TS, [V(FINV)-.2, V(FINV)+.8], [1, S.db(6)]); S.add(mus, TS, gr*fi_)      # cierre: cassette que se frena y groove de la marca
+    S.add(fx, TS-.08, S.sfx_vhs(sr), 1.); [S.add(fx, marca.T[q], S.clic(), 2.) for q in ("clic_sub", "clic_like")]
+    m = voz+mus+fx; m[-int(1.5*sr):] *= np.linspace(1, 0, int(1.5*sr)); act = ve > .8
+    for a, b, t in ((0, tl_, "gancho"), (cf, TS, "resto"), (TS, V(FINV), "cierre")): z = act.copy(); z[:int(a*sr)] = False; z[int(b*sr):] = False; print(t, "voz-música dB", round(20*np.log10(np.sqrt((voz[z]**2).mean()/(mus[z]**2).mean())), 1))
     w = lambda x, p, af: subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f64le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", af, "-c:a", "pcm_s24le", p], input=x.tobytes())
     os.makedirs(R+"/render", exist_ok=True); w(m, R+"/render/mix0.wav", "anull"); L = subprocess.run(["ffmpeg", "-hide_banner", "-i", R+"/render/mix0.wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
     I = float([l for l in L.splitlines() if " I:" in l][-1].split()[1]); w(m, R+"/render/mix.wav", f"volume={-14.0-I:.2f}dB,aresample=192000,alimiter=limit=0.82:attack=4:release=70:level=false,aresample=48000")
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--hoja":
-        j, m = int(a[1]), int(a[2]); q = [cv2.resize(cuadro(ST[i]+(ST[i+1]-ST[i])*.8), (480, 270), interpolation=cv2.INTER_AREA) for i in range(len(P)) if i*m//len(P) == j]
-        while len(q) % 4: q.append(np.zeros((270, 480, 3), np.uint8))
-        cv2.imwrite(a[3], np.vstack([np.hstack(q[i:i+4]) for i in range(0, len(q), 4)])[..., ::-1])
+        j, m = int(a[1]), int(a[2]); q = [cv2.resize(cuadro(ST[i]+(ST[i+1]-ST[i])*.8), (336, 189), interpolation=cv2.INTER_AREA) for i in range(len(P)) if i*m//len(P) == j]
+        while len(q) % 7: q.append(np.zeros((189, 336, 3), np.uint8))
+        [cv2.putText(q_, f"{i} {P[i][0]:.0f} {P[i][2][0] if P[i][2] else P[i][1]}", (6, 24), 0, .75, (255, 255, 0), 2) for q_, i in zip(q, [i for i in range(len(P)) if i*m//len(P) == j])]
+        cv2.imwrite(a[3], np.vstack([np.hstack(q[i:i+7]) for i in range(0, len(q), 7)])[..., ::-1])
     if a[0] == "--ver":                                      # --ver salida.jpg seg seg ... (segundos de voz)
         q = [cv2.resize(cuadro(V(float(t))), (640, 360), interpolation=cv2.INTER_AREA) for t in a[2:]]; q += [q[0]*0]*(-len(q) % 3); cv2.imwrite(a[1], np.vstack([np.hstack(q[i:i+3]) for i in range(0, len(q), 3)])[..., ::-1])
     if a[0] == "--audio": audio()
     if a[0] == "--chequeo": chequeo()
     if a[0] == "--tramo":
         j, m = int(a[1]), int(a[2]); N = int(DUR*FPS); r = range(N*j//m, N*(j+1)//m)
-        pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-threads", "1", f"{R}/render/v{j:02d}.mp4"], stdin=subprocess.PIPE)
+        pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20" if (N*j//m)/FPS < TS-30 else "25", "-pix_fmt", "yuv420p", "-threads", "1", f"{R}/render/v{j:02d}.mp4"], stdin=subprocess.PIPE)
         for i in r: pr.stdin.write(cuadro(i/FPS).tobytes())
         pr.stdin.close(); pr.wait(); print("ok", j)
