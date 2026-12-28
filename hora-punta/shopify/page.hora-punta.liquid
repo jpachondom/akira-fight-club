@@ -1,0 +1,62 @@
+{% layout none %}<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Hora punta | We Are Four</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="¿Aguantas la barra de WR4? Muele, saca el shot y dibuja tu latte art.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://www.wearefour.cl/pages/hora-punta">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="We Are Four">
+<meta property="og:title" content="Hora punta: ¿aguantas la barra de WR4?">
+<meta property="og:description" content="Muele, saca el shot y dibuja tu latte art antes de que el cliente se aburra.">
+<meta property="og:url" content="https://www.wearefour.cl/pages/hora-punta">
+<meta property="og:image" content="https:{{ 'hora-punta-share.jpg' | file_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{% if settings.favicon != blank %}<link rel="icon" href="{{ settings.favicon | image_url: width: 48 }}">{% endif %}
+<link rel="stylesheet" href="{{ 'hora-punta.css' | file_url }}">
+</head>
+<body>
+<div id="app">
+<div id="top"><header>
+  <img class="wr" src="https://cdn.shopify.com/s/files/1/0501/0184/6170/files/Logo_blanco.png?v=1702828863&width=300" alt="We Are Four Coffee Roasters">
+  <div class="stat"><span>Puntos</span><b id="score">0</b></div>
+  <div class="stat"><span>Segundos</span><b id="time">120</b></div>
+  <button id="mute" aria-label="Sonido" aria-pressed="true"></button>
+</header></div>
+<main id="scene">
+  <svg id="svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
+  <div id="title"><h1>Hora<br>punta</h1><p>Son las 8:30 en el MUT, la fila crece y la barra es tuya.</p></div>
+  <div id="bub" hidden><img id="foto" alt=""><h2 id="drink"></h2><div id="bean"><span></span></div><p id="line"></p><div id="pat"><i></i></div></div>
+</main>
+<section id="ctl"><div>
+  <p id="say" hidden></p>
+  <ol id="how">
+    <li><svg viewBox="0 0 44 44"><path d="M10 4h24l-4 14H14z" fill="#FAB513"/><path d="M12 18h20v14H12z" fill="#fff"/><path d="M6 36h32v5H6z" fill="#48B592"/></svg><b>Muele</b>18,5 g justos</li>
+    <li><svg viewBox="0 0 44 44"><circle cx="22" cy="17" r="14" fill="#fff"/><path d="M22 17V8M22 17l6 4" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><path d="M20 33h4v9h-4z" fill="#FAB513"/></svg><b>Saca el shot</b>corta en lo verde</li>
+    <li><svg viewBox="0 0 44 44"><path d="M9 8h22l5 30H8z" fill="#fff"/><path d="M9 18h24l1 7H9z" fill="#48B592"/><path d="M33 12c11 2 10 18 3 18" fill="none" stroke="#fff" stroke-width="4"/></svg><b>Vaporiza</b>crema gruesa o delgada</li>
+    <li><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="22" cy="22" r="16" fill="#8A4B22"/><path d="M22 33C8 23 13 12 22 18C31 12 36 23 22 33Z" fill="#fff"/></svg><b>Dibuja</b>tu latte art con el dedo</li>
+  </ol>
+  <div id="bags" hidden></div>
+  <div id="gau" hidden><i class="ok"></i><i class="top"></i><i id="mark"></i><b id="num"></b></div>
+  <button id="hold" class="big" hidden>Mantén apretado</button>
+  <button id="go" class="big">Abrir la barra</button>
+</div></section>
+<section id="art" hidden><p id="tip"></p><canvas id="cv" aria-label="Taza vista desde arriba para dibujar con el dedo"></canvas></section>
+<div id="pop" role="status"></div>
+<section id="end" hidden><div>
+  <img class="wr" src="https://cdn.shopify.com/s/files/1/0501/0184/6170/files/Logo_blanco.png?v=1702828863&width=300" alt="We Are Four Coffee Roasters">
+  <div><p id="rec"></p><div id="pts"></div></div>
+  <div id="sum"></div>
+  <div id="cup1"><canvas width="300" height="300"></canvas><div><h2>Tu mejor taza</h2><p id="best"></p></div></div>
+  <div id="you"></div>
+  <div id="acts"><button class="big" id="again">Otro turno</button>
+  <div class="two"><button class="alt" id="copy">Copiar resultado</button><a class="alt" id="buy" href="https://www.wearefour.cl" target="_blank" rel="noopener">Comprar</a></div></div>
+</div></section>
+</div>
+<script src="{{ 'hora-punta.js' | file_url }}"></script>
+</body>
+</html>

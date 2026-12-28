@@ -523,7 +523,10 @@ function end(){
  [523,659,784].forEach((f,i)=>tone(f,i*.12,.25));
 }
 $('go').onclick=$('again').onclick=start;
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(share);$('copy').textContent='¡Copiado!'}catch{$('copy').textContent='No se pudo copiar'}};
+const HOME=/(^|\.)wearefour\.cl$/.test(location.hostname)?'https://www.wearefour.cl/pages/hora-punta':'';
+$('copy').onclick=async()=>{const text=share+(HOME?' '+HOME:'');
+ if(HOME&&navigator.share){try{await navigator.share({text});return}catch(e){if(e.name=='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);$('copy').textContent='¡Copiado!'}catch{$('copy').textContent='No se pudo copiar'}};
 $('bags').onclick=e=>{const b=e.target.closest('button');if(b)bagTap(+b.dataset.i)};
 const H=$('hold');
 H.onpointerdown=e=>{e.preventDefault();try{H.setPointerCapture(e.pointerId)}catch{}press()};
