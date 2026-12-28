@@ -1,0 +1,14 @@
+"""Pausas narrativas del preview. Tiempos en segundos de audio/voz.wav."""
+import json, os, subprocess, numpy as np
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SR = 48000
+_x = np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",R+"/audio/voz.wav","-f","f32le","-ar",str(SR),"-"],capture_output=True).stdout, np.float32)
+LV = len(_x)/SR
+_e = np.sqrt((_x[:len(_x)//480*480].reshape(-1,480)**2).mean(1)); _e = np.convolve(_e, np.ones(7)/7, "same")
+def snap(t):                      # la pausa cae siempre en el silencio más cercano, nunca dentro de una palabra
+    a = max(0, int((t-.4)*100)); s = _e[a:int((t+.4)*100)]; q = np.where(s <= s.min()*1.5+1e-6)[0]
+    c = q[np.argmin(np.abs(q+a-t*100))]; return (a+c)/100
+_G = [(2.08,.2),(6.0,.3),(11.95,.7),(25.8,.25),(31.1,1.0),(34.85,1.1),(36.88,.45),(40.4,.25),(45.85,.35),(53.1,.35),(55.45,.25)]
+CORTES = []
+GAPS = sorted([(snap(t), g) for t, g in _G]+[(a, .0) for a, b, p in CORTES]+[(b, a-b+p) for a, b, p in CORTES]); T0 = 0.12
+def V(t): return T0 + t + sum(g for c, g in GAPS if t >= c)
+FIN = V(LV); DUR = FIN + 1.6

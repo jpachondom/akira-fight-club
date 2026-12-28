@@ -1,0 +1,210 @@
+"""Dune 1 y 2: video real y cada plano muestra lo que dice la voz. Por ahora, el preview de un minuto.
+Uso: video.py --hoja i n salida.jpg | --ver salida.jpg seg... | --tramo i n | --audio | --chequeo"""
+import sys, os, subprocess, numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont
+from functools import lru_cache
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from plan import GAPS, CORTES, LV, V, R, DUR, _x
+from logo import logo_frame
+cv2.setNumThreads(1)
+W, H, FPS = 1920, 1080, 30; BL, RO = (246, 235, 214), (240, 138, 44); FINV = LV
+VD = {"a1": "a1.mkv", "a2": "a2.mkv", "b3": "b3p.mkv", "fu": "futuro.webm", "ar": "arrakis.webm", "ca": "casas.webm", "bt": "bts1.webm", "ly": "l_lynch.webm", "j2": "j2.m4v", "sala": "mk25478.mp4", "pub": "mkpub.mp4"}
+SC = "crop=1834:804:43:138,scale=1920:842:flags=lanczos,unsharp=5:5:.4"; LL = "crop=1240:698:20:10,scale=1920:1080:flags=lanczos,unsharp=5:5:.6"
+VF = {"a1": SC, "a2": SC, "fu": SC, "ar": SC, "ca": SC, "b3": "crop=1796:1010:62:35,scale=1920:1080:flags=lanczos,unsharp=5:5:.4",
+      "ly": "crop=1248:547:16:91,scale=1920:842:flags=lanczos,unsharp=5:5:.6", "j2": "crop=1500:844:210:0,scale=1920:1080:flags=lanczos,unsharp=5:5:.5", "bt": "scale=1920:1080", "sala": "scale=1920:1080:flags=lanczos", "pub": "scale=1920:1080:flags=lanczos,unsharp=5:5:.4"}
+f = lambda t, s, ss, lim, **o: (t, "v", (s, ss, lim), o)
+c = lambda t, k, **o: (t, k, None, o)
+# (tiempo de voz, tipo, fuente, opciones). tx = [(palabra, segundo de voz, color)], cap = rótulo
+P = [
+ f(0, "b3", 6.05, 8.75), f(1.05, "a2", 95.05, 97.1, tx=[("VE EL", 1.3, 0), ("FUTURO", 1.62, 1)]),
+ f(2.4, "a1", 138.85, 139.45), f(3.2, "a1", 11.95, 13.25, tx=[("GUERRA", 3.44, 0), ("SANTA", 3.72, 1)]), f(4.5, "b3", 40.25, 42.15, tx=[("EN SU", 5.3, 0), ("NOMBRE", 5.56, 1)]),
+ c(6.2, "sala", dentro=("b3", 83.2, 86.1)), f(7.85, "pub", 1.0, 9.0),
+ f(9.24, "b3", 42.9, 45.5), f(11.0, "a2", 100.45, 101.95, tx=[("¿EL", 11.3, 0), ("VILLANO?", 11.48, 1)]),
+ c(12.16, "tres", a=("j2", 29.7, 31.6, "crop=494:844:800:0"), b=("ly", 76, 80, "crop=410:700:650:8"), c=("bt", 207.5, 216, "crop=632:1080:340:0"), n=("JODOROWSKY", "LYNCH", "VILLENEUVE")),
+ f(14.1, "j2", 100.55, 101.5, cap="ALEJANDRO JODOROWSKY", sub="Director chileno"), f(15.2, "j2", 43.25, 44.25),
+ f(16.0, "ly", 30.0, 35.0, vf=LL, cap="DAVID LYNCH", sub="Hablando de su Dune, 1985"), f(17.7, "ly", 408.9, 410.7),
+ f(18.9, "bt", 180, 190, cap="DENIS VILLENEUVE", sub="En el rodaje de la primera"), f(20.3, "bt", 201.6, 205, vf=SC, tx=[("DESDE", 20.94, 0), ("NIÑO", 21.2, 1)]),
+ f(21.95, "j2", 57.3, 58.15), f(23.1, "ly", 410.9, 413.1, tx=[("OTRO", 23.5, 0), ("FINAL", 23.7, 1)]),
+ c(24.55, "vs", a=("ly", 215.8, 218.0, "crop=492:547:215:91"), b=("a1", 63.9, 66.0, "crop=724:804:790:138"), na="1984", nb="2021"),
+ f(26.0, "a2", 63.5, 65.4), c(27.25, "tres", a=("j2", 60.4, 63.1, "crop=494:844:640:0"), b=("ly", 413.4, 417.2, "crop=320:547:560:91"), c=("b3", 89.3, 91.6, "crop=592:1010:664:35"), n=None),
+ f(29.1, "ca", 53.95, 55.9, vf="scale=1920:1080", tx=[("¿HÉROE", 29.7, 0), ("O VILLANO?", 30.1, 1)]), f((30.85, .05), "a1", 116.4, 118.1),
+ c(31.42, "logo"), c(33.5, "titulo"),
+ f(34.98, "b3", 12.0, 16.1, tx=[("UNA", 36.1, 0), ("CONFESIÓN", 36.3, 1)]),
+ c(37.15, "sala", texto=1), f(38.88, "b3", 37.4, 39.35, tx=[("NO LA", 39.5, 0), ("HE VISTO", 39.9, 1)]),
+ f(40.62, "fu", 47.25, 48.45), f(42.0, "fu", 49.0, 53.3, tx=[("CERO", 42.3, 0), ("SPOILERS", 42.6, 1)]),
+ f(44.7, "a2", 57.45, 59.05), f(46.05, "pub", 9.25, 13.0),
+ c(48.35, "vs", a=("a1", 25.25, 26.35, "crop=724:804:800:138"), b=("b3", 47.95, 49.35, "crop=909:1010:420:35"), na="PARTE 1", nb="PARTE 2"),
+ f(49.75, "a1", 50.05, 51.05), f(51.1, "j2", 52.75, 53.75, tx=[("LOCOS", 51.64, 1)]), f(52.2, "ly", 320, 330, vf=LL),
+ f(53.35, "b3", 81.85, 83.05), f(54.55, "a2", 102.05, 104.2),
+ f(55.62, "ar", 111.08, 111.85, tx=[("NO ME LA", 55.74, 0), ("CUENTES", 56.22, 1)]), f(56.42, "b3", 53.0, 56.3, tx=[("NO ME LA", 55.74, 0), ("CUENTES", 56.22, 1)], sigue=1),
+]
+def _tras(t):
+    for q, g in GAPS:
+        if g > 0 and 0 < q-t < .3: return q+.005
+    return t
+P = [(0. if p[0] == 0 else V(p[0][0])+p[0][1] if isinstance(p[0], tuple) else V(_tras(p[0])),)+p[1:] for p in P]; ST = [p[0] for p in P]+[DUR]; TS = DUR
+FT = R+"/assets/fonts/"; ESP = .025                          # Dune: Archivo 800, ancho 125 y más aire entre letras
+@lru_cache(None)
+def arc(z, w=800, wd=125):
+    q = ImageFont.truetype(FT+"Archivo.ttf", z); q.set_variation_by_axes([w if b"eight" in a["name"] else wd for a in q.get_variation_axes()]); return q
+def lar(t, z, w=800, wd=125): return arc(z, w, wd).getlength(t)+ESP*z*(len(t)-1)
+@lru_cache(200)
+def capa(t, z, col, w=800, wd=125):
+    q = arc(z, w, wd); n = int(lar(t, z, w, wd))+60; m = Image.new("L", (n, int(z*1.5)+20)); d = ImageDraw.Draw(m)
+    for i, ch in enumerate(t): d.text((30+q.getlength(t[:i+1])-q.getlength(ch)+ESP*z*i, int(z*1.15)), ch, font=q, fill=255, anchor="ls")
+    a = np.asarray(m, np.float32)[..., None]/255; so = cv2.GaussianBlur(a, (0, 0), 14)[..., None]*.6; return a, so, np.array(col, np.float32), int(z*1.15)
+def poner(im, L, x, y, rev=1.):
+    """x = borde izquierdo del texto, y = línea base; entra subiendo desde una máscara"""
+    a, so, col, asc = L; h, w = a.shape[:2]; d = int((1-rev)*asc); x0, y0 = int(x)-30, int(y)-asc
+    if d: a = np.roll(a, d, 0).copy(); a[:d] = 0; a[asc+int(asc*.22):] = 0; so = so*rev
+    X0, Y0, X1, Y1 = max(x0, 0), max(y0, 0), min(x0+w, W), min(y0+h, H)
+    if X1 <= X0 or Y1 <= Y0: return
+    q = (slice(Y0-y0, Y1-y0), slice(X0-x0, X1-x0)); r = im[Y0:Y1, X0:X1].astype(np.float32)*(1-so[q]); im[Y0:Y1, X0:X1] = np.clip(r*(1-a[q])+col*a[q], 0, 255).astype(np.uint8)
+ea = lambda p: 1-(1-min(max(p, 0), 1))**4
+def frase(im, tx, tn, y=965, z=170):
+    """palabras que entran una a una con la voz"""
+    an_ = lambda z: sum(lar(t, z) for t, _, _ in tx)+z*.3*(len(tx)-1)
+    while an_(z) > W-200: z -= 4
+    x = (W-an_(z))/2
+    for t, q, k in tx:
+        if tn >= V(q): poner(im, capa(t, z, RO if k else BL), x, y, ea((tn-V(q))/.2+.12))
+        x += lar(t, z)+z*.3
+def rotulo(im, cap, sub, tl):
+    if tl < .08: return
+    p = ea((tl-.08)/.25); w = int((max(lar(cap, 50), lar(sub or "", 30, 500, 100))+60)*p); h = 122 if sub else 78; y = 1010-h
+    im[y:y+h, 90:90+w] = (im[y:y+h, 90:90+w]*.12).astype(np.uint8); im[y:y+h, 90:98] = RO
+    if tl > .2: poner(im, capa(cap, 50, BL), 122, y+58, ea((tl-.2)/.2)); sub and poner(im, capa(sub, 30, (214, 204, 186), 500, 100), 122, y+100, ea((tl-.26)/.2))
+def _lee(src, ss, n, disp, w, h, vf):
+    """n cuadros; si el plano real es más corto se ralentiza lo justo"""
+    v = min(1., disp/(n/FPS)); r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-t", f"{disp+.1:.3f}", "-i", f"{R}/assets/video/{VD[src]}", "-an", "-vf", f"{vf},setpts=(PTS-STARTPTS)/{v:.4f},{'framerate' if v < .95 else 'fps'}=fps={FPS}", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    a = np.frombuffer(r, np.uint8).reshape(-1, h, w, 3); return a if len(a) >= n else np.concatenate([a, np.repeat(a[-1:], n-len(a), 0)])
+def niv(a, piso=.62):                                       # planos oscuros: levanta solo la luz, sin ensuciar el color
+    m = np.percentile(a[::7, ::9, ::9].max(-1), 88)/255; g = 1. if m > .6 else max(piso, np.log(.62)/np.log(max(m, .05)))
+    if g >= 1: return a
+    L = (np.linspace(0, 1, 256)**g*255).astype(np.uint8); out = np.empty_like(a)
+    for k, q in enumerate(a):
+        y = cv2.cvtColor(q, cv2.COLOR_RGB2YCrCb); y[..., 0] = cv2.LUT(y[..., 0], L); out[k] = cv2.cvtColor(y, cv2.COLOR_YCrCb2RGB)
+    return out
+@lru_cache(2)
+def clip(i):
+    t0, _, (src, ss, lim), o = P[i]; n = int(round((ST[i+1]-t0)*FPS))+2; vf = o.get("vf", VF[src]); return niv(_lee(src, ss, n, lim-ss, 1920, 842 if ":842" in vf else 1080, vf))
+@lru_cache(8)
+def lado(i, k, w, h):
+    src, ss, lim, cr = P[i][3][k]; n = int(round((ST[i+1]-ST[i])*FPS))+2; return niv(_lee(src, ss, n, lim-ss, w, h, f"{cr},scale={w}:{h}:flags=lanczos,unsharp=5:5:.4"))
+@lru_cache(2)
+def fondo():
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32); d = np.clip(1-np.hypot((x-W/2)/W, (y-H/2)/H)*1.1, 0, 1)[..., None]; return (np.array((62, 42, 26), np.float32)*(.38+.62*d)).astype(np.uint8)
+@lru_cache(2)
+def SALA(i):                                                # sala real (Mixkit), pantalla en blanco: ahí se proyecta la película
+    n = int(round((ST[i+1]-ST[i])*FPS))+2; return _lee("sala", 1 if "dentro" in P[i][3] else 7, n, 7, 1920, 1080, VF["sala"])
+@lru_cache(2)
+def DENTRO(i):
+    s, ss, lim = P[i][3]["dentro"]; n = int(round((ST[i+1]-ST[i])*FPS))+2; return niv(_lee(s, ss, n, lim-ss, 1300, 732, "crop=1796:1010:62:35,scale=1300:732:flags=lanczos"))
+def en_sala(i, n, tn, o):
+    a = SALA(i); a = a[min(n, len(a)-1)].astype(np.float32); pr = np.zeros((H, W, 3), np.float32); pr[:] = (16, 11, 8)
+    if "dentro" in o: d = DENTRO(i); pr[70:802, 298:1598] = d[min(n, len(d)-1)]
+    else:
+        q = np.zeros((H, W, 3), np.uint8); q[:] = (30, 19, 11)
+        for t, z, y, t0, col in (("DUNE", 250, 455, 37.2, BL), ("PARTE TRES", 92, 610, 37.45, RO)):
+            if tn >= V(t0): poner(q, capa(t, z, col), 948-lar(t, z)/2, y, ea((tn-V(t0))/.25+.1))
+        pr = q.astype(np.float32)
+    m = np.zeros((H, W, 1), np.float32); m[60:810, 290:1606] = np.clip((a[60:810, 290:1606].min(-1, keepdims=True)-120)/110, 0, 1)
+    return np.clip(a*(1-m)*1.15+pr*m, 0, 255).astype(np.uint8)
+def cuadro(tn):
+    i = max(k for k in range(len(P)) if ST[k] <= tn+1e-6); t0, k, d, o = P[i]; tl = tn-t0; n = int(round(tl*FPS)); im = np.zeros((H, W, 3), np.uint8)
+    if k == "v":
+        a = clip(i); a = a[min(n, len(a)-1)]; im[(H-a.shape[0])//2:(H+a.shape[0])//2] = a
+    elif k == "sala": im = en_sala(i, n, tn, o)
+    elif k == "vs":
+        for j, q in enumerate("ab"): a = lado(i, q, 954, 1060); im[10:1070, (0, 966)[j]:(954, 1920)[j]] = a[min(n, len(a)-1)]
+        for j, q in enumerate(("na", "nb")):
+            if tl > .12: poner(im, capa(o[q], 74, (BL, RO)[j]), (60, 1026)[j], 130, ea((tl-.12)/.25))
+    elif k == "tres":
+        T_ = [V(q) for q in ((12.16, 12.55, 12.95) if o["n"] else (27.25, 27.8, 28.2))]
+        for j, q in enumerate("abc"):
+            e = 1. if j == 0 else ea((tn-T_[j])/.3)
+            if e <= 0: continue
+            a = lado(i, q, 632, 1080); a = a[min(n, len(a)-1)].copy(); X = j*644
+            if o["n"]: a[760:] = (a[760:]*np.linspace(1, .12, 320)[:, None, None]).astype(np.uint8)
+            y = int((1-e)*H); im[y:, X:X+632] = a[:H-y]
+            if o["n"] and tn > T_[j]+.1: z = 62; poner(im, capa(o["n"][j], z, BL), X+316-lar(o["n"][j], z)/2, 1000, ea((tn-T_[j]-.1)/.25))
+    elif k == "logo": im = (np.clip(logo_frame(tl, ST[i+1]-t0), 0, 1)*255).astype(np.uint8)
+    elif k == "titulo":
+        a = TITV(i); a = a[min(n, len(a)-1)]; im[119:961] = (a*(1-.42*min(1, tl/.5))).astype(np.uint8)
+        for t, z, y, q0, col in (("DUNE", 430, 640, 34.32, RO), ("PARTES 1 Y 2", 110, 815, 34.6, BL)):
+            if tn >= V(q0): poner(im, capa(t, z, col), (W-lar(t, z))/2, y, ea((tn-V(q0))/.25+.1))
+    if "cap" in o: rotulo(im, o["cap"], o.get("sub"), tl)
+    if "tx" in o: frase(im, o["tx"], tn)
+    return (im*max(0., (DUR-tn)/.6)).astype(np.uint8) if tn > DUR-.6 else im
+@lru_cache(1)
+def TITV(i): return _lee("a2", 6.9, int(round((ST[i+1]-ST[i])*FPS))+2, 2.75, 1920, 842, SC)
+def chequeo():
+    vs = []
+    for i, p in enumerate(P):
+        d = ST[i+1]-p[0]; L = [p[2]] if p[1] == "v" else [p[3][q][:3] for q in ("a", "b", "c", "dentro") if q in p[3]]; vs += L
+        if d < .6: print("CORTO", i, round(d, 2))
+        for q in L:
+            if (q[2]-q[1])/d < .75: print("LENTO", i, q, round(d, 2), round((q[2]-q[1])/d, 2))
+    vs = sorted(vs); [print("SE PISAN", a, b) for a, b in zip(vs, vs[1:]) if a[0] == b[0] and b[1] < min(a[2], a[1]+3)-.02]
+    import json, statistics as st; D = [b-a for a, b in zip(ST, ST[1:])]; print("planos", len(P), "mediana", round(st.median(D), 2), "dur", round(DUR, 2), "gancho", round(st.mean([d for d, t in zip(D, ST) if t < 30]), 2))
+    N_ = {"a1": "a1", "a2": "a2", "b3": "b3p", "fu": "futuro", "ar": "arrakis", "ca": "casas", "bt": "bts1", "ly": "l_lynch", "j2": "j2"}
+    for q in vs:
+        if q[0] in N_:
+            for a, b in json.load(open(f"{R}/assets/video/{N_[q[0]]}.cortes.json")):
+                if q[1]+.1 < a < q[2]-.1: print("CRUZA CORTE", q, a)
+def sin_aire(v, h=480):
+    """Apaga respiraciones y aire entre frases: solo pasa lo que supera -49 dB, con margen para no cortar consonantes."""
+    e = np.sqrt((v[:len(v)//h*h].reshape(-1, h)**2).mean(1)); q = 20*np.log10(np.convolve(e, np.ones(3)/3, "same")+1e-9); on = q > -49; i = 0
+    while i < len(on):                                       # chasquidos sueltos de menos de 50 ms
+        j = i
+        while j < len(on) and on[j] == on[i]: j += 1
+        if on[i] and j-i < 5: on[i:j] = False
+        i = j
+    for r in (range(1, len(on)), range(len(on)-2, -1, -1)):  # finales suaves de palabra: siguen mientras no bajen de -56 dB
+        d = 1 if r.step == 1 else -1
+        for k in r: on[k] |= on[k-d] and q[k] > -56
+    m = on.copy()
+    for d in range(1, 9): m[d:] |= on[:-d]                   # 80 ms de cola
+    for d in range(1, 6): m[:-d] |= on[d:]                   # 50 ms de entrada
+    g = np.convolve(np.where(m, 1., .02), np.ones(4)/4, "same"); return v*np.interp(np.arange(len(v)), np.arange(len(g))*h+h/2, g)
+def audio():
+    import sonido as S; sr = S.SR; n = int(DUR*sr); voz = np.zeros(n); vz = sin_aire(S.leer(R+"/audio/voz.wav")); cs = [0]+[q for q, g in GAPS if q < FINV]+[FINV]
+    for a, b in zip(cs[:-1], cs[1:]): S.add(voz, V(a), vz[int(a*sr):int(b*sr)])
+    e = np.sqrt(np.convolve(voz**2, np.ones(4800)/4800, "same")[::480]); voz *= S.db(-18)/np.sqrt((e[e > e.max()*.08]**2).mean())
+    mus = np.zeros(n); tl_ = V(31.42); tt = V(33.5); cf = V(34.98)
+    # (inicio, fin, pista, desde, dB sobre el nivel base): el gancho va ~15 dB bajo la voz; el resto, ~22. Corte en seco en "¿el villano?"
+    MUS = ((0, V(11.95)+.1, "gullin_3", 60, 7), (V(12.16), tl_-.1, "gullin_5", 40, 7), (tt, cf-.1, "gullin_5", 14, 5), (cf, DUR, "wisdom", 62, 1))
+    for a, b, k, ss, dB in MUS:
+        x = S.leer(S.MU+k+".mp3", ss, b-a+.2)[:int((b-a)*sr)]; x = x*S.db(-20+dB)/np.sqrt((x**2).mean()); g = int(.05*sr); x[:g] *= np.linspace(0, 1, g); x[-g:] *= np.linspace(1, 0, g); S.add(mus, a, x)
+    ve = np.repeat(e > e.max()*.05, 480)[:n].astype(float); ve = np.pad(ve, (0, n-len(ve))); q = int(.3*sr); ve = np.convolve(ve[::48], np.ones(q//48)/(q//48), "same").repeat(48)[:n]; ve = np.pad(ve, (0, n-len(ve)), "edge"); mus *= S.db(-22)*(1+.8*(1-ve))
+    fx = np.zeros(n); ct = S.claqueta()
+    for t, k, d, o in P:
+        for w, q, _ in ([] if "sigue" in o else o.get("tx", [])): S.add(fx, V(q), ct)
+        if "cap" in o: S.add(fx, t+.1, ct, .6)
+        if k == "vs": S.add(fx, t, S.pluma(.3, -29))
+        if k == "tres": [S.add(fx, V(q), S.pluma(.3, -29)) for q in ((12.16, 12.55, 12.95) if o["n"] else (27.25, 27.8, 28.2))]
+        if k == "logo": S.add(fx, t-.05, S.sfx_vhs(sr), 1.)
+        if k == "titulo": S.add(fx, V(34.32)-1.3, S.riser(1.3)); S.add(fx, V(34.32), S.grave(-16)); S.add(fx, V(34.6), ct)
+    for q in (37.2, 37.45): S.add(fx, V(q), ct)
+    for q, g in ((.02, -17), (3.72, -16), (11.48, -14), (12.16, -17), (24.55, -18), (30.1, -16)): S.add(fx, V(q), S.grave(g))
+    S.add(fx, tl_-1.5, S.riser(1.5), 1.8)
+    m = voz+mus+fx; k = int(1.3*sr); m[-k:] *= np.linspace(1, 0, k); act = ve > .8
+    for a, b, t in ((0, tl_, "gancho"), (cf, DUR-1.5, "confesión")): z = act.copy(); z[:int(a*sr)] = False; z[int(b*sr):] = False; print(t, "voz-música dB", round(20*np.log10(np.sqrt((voz[z]**2).mean()/(mus[z]**2).mean())), 1))
+    w = lambda x, p, af: subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f64le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", af, "-c:a", "pcm_s24le", p], input=x.tobytes())
+    os.makedirs(R+"/render", exist_ok=True); w(m, R+"/render/mix0.wav", "anull"); L = subprocess.run(["ffmpeg", "-hide_banner", "-i", R+"/render/mix0.wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    I = float([l for l in L.splitlines() if " I:" in l][-1].split()[1]); w(m, R+"/render/mix.wav", f"volume={-14.0-I:.2f}dB,aresample=192000,alimiter=limit=0.82:attack=4:release=70:level=false,aresample=48000")
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a[0] == "--hoja":
+        j, m = int(a[1]), int(a[2]); q = [cv2.resize(cuadro(ST[i]+(ST[i+1]-ST[i])*.8), (480, 270), interpolation=cv2.INTER_AREA) for i in range(len(P)) if i*m//len(P) == j]
+        while len(q) % 4: q.append(np.zeros((270, 480, 3), np.uint8))
+        cv2.imwrite(a[3], np.vstack([np.hstack(q[i:i+4]) for i in range(0, len(q), 4)])[..., ::-1])
+    if a[0] == "--ver":                                      # --ver salida.jpg seg seg ... (segundos de voz)
+        q = [cv2.resize(cuadro(V(float(t))), (640, 360), interpolation=cv2.INTER_AREA) for t in a[2:]]; q += [q[0]*0]*(-len(q) % 3); cv2.imwrite(a[1], np.vstack([np.hstack(q[i:i+3]) for i in range(0, len(q), 3)])[..., ::-1])
+    if a[0] == "--audio": audio()
+    if a[0] == "--chequeo": chequeo()
+    if a[0] == "--tramo":
+        j, m = int(a[1]), int(a[2]); N = int(DUR*FPS); r = range(N*j//m, N*(j+1)//m)
+        pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-threads", "1", f"{R}/render/v{j:02d}.mp4"], stdin=subprocess.PIPE)
+        for i in r: pr.stdin.write(cuadro(i/FPS).tobytes())
+        pr.stdin.close(); pr.wait(); print("ok", j)

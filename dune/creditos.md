@@ -36,3 +36,18 @@ Consultadas con el buscador: se leyeron extractos, no las páginas completas (la
 | HBO Max, las dos | eCartelera (Chile), SensaCine (México) | Confirmar en la app al publicar |
 
 **Fuera del guion:** «beware of heroes» (1979). No se encontró la entrevista original.
+
+## Preview del primer minuto: material usado
+
+| Qué | Fuente (archive.org salvo aviso) |
+|---|---|
+| Tráilers de Dune (2021) | `youtube-LiK4DDCE7Jc`, `youtube-9I0BogrOYe8` |
+| Tráiler 3 IMAX de Dune 2 (2024) | `dune-part-two-trailer-3-imax-1080p-x264` |
+| Videos oficiales de rodaje de Dune (2021) | `youtube-SywLcWvEToY`, `youtube-y8DaPQ5lvCE`, `youtube-lk5naPY2-sY`, `youtube-lqKx-4q-4kQ` |
+| Entrevista a David Lynch, 1985 | `youtube-f6Z2ftzm4CU` |
+| Tráiler de *Jodorowsky's Dune* (2013) | `turner_video_103869` |
+| Sala con pantalla y público | Mixkit, licencia gratuita: videos 25478 y 100280 |
+| Música del gancho y título | Ivan Tregub (BER), *Gullinburste*, CC BY 3.0, `jamendo-177120` |
+| Música de la confesión | Soundway, *Forgotten Wisdom*, CC BY 3.0, `jamendo-257287` |
+
+Por revisar antes del video completo: Jota dice que el documental de Jodorowsky está entero en YouTube; falta confirmar si es una subida oficial.
