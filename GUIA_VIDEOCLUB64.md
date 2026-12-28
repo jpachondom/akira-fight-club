@@ -198,7 +198,7 @@ Cada película tiene cuatro colores: fondo, texto, acento y apoyo. Salen **de la
 
 ## 12. Entregables
 
-1. **Video** 1080p a 30 fps, menos de 400 MB.
+1. **Video en 2K** (2560×1440, 30 fps, H.265): YouTube lo comprime mejor que el 1080p. Se monta en 1080p y se exporta con `dune/scripts/exportar_2k.sh`. Si pasa de 400 MB, va al Drive de Jota.
 2. **Miniatura**, 3 opciones. Estilo de *Whiplash* y *El pianista*: fotograma oscuro a pantalla completa, sombra, letra grande con borde negro (blanco y rojo o amarillo), bajada chica, logo abajo a la derecha. Sin bloques de color ni fondos claros. Una pregunta que parezca demasiado buena para ser real **y que el video responda**. Elegida en El cisne negro: "¿GANÓ EL OSCAR SIN BAILAR?".
 3. **Título** a juego con la miniatura.
 4. **Página de publicación** en HTML: descripción, capítulos, créditos, etiquetas y comentario fijado (`scripts/publicacion.py`).

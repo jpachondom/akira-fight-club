@@ -36,3 +36,11 @@ def latido():
 def rebob(): m = int(1.5*SR); t = np.arange(m)/SR; return norm((M.bp(rg(17).standard_normal(m), 1500, 5000)*.4+np.sin(2*np.pi*np.cumsum(900+500*np.sin(2*np.pi*11*t)+400*t)/SR)*.25)*np.minimum(1, t/.05)*np.minimum(1, (1.5-t)/.4), -29)
 GF = lambda t: min((c for c, g in GAPS), key=lambda c: abs(c-t))
 MU = R+"/assets/musica/"
+def rebobinado(d, mix):                                   # casete de video: botón, motor que acelera, el propio audio al revés y rápido, y freno
+    m = int(d*SR); t = np.arange(m)/SR; u = np.minimum(1, t/.5)*np.minimum(1, (d-t)/.35); g = rg(23)
+    mot = np.sin(2*np.pi*np.cumsum(180+520*u)/SR)*.35+np.sin(2*np.pi*np.cumsum(361+1040*u)/SR)*.18+M.bp(g.standard_normal(m), 1200, 5200)*(.55+.25*np.sin(2*np.pi*np.cumsum(9+9*u)/SR))
+    al = mix[::-1]; al = np.interp((np.cumsum(.6+4.6*u)) % (len(al)-1), np.arange(len(al)), al); al = M.bp(al, 400, 6500)
+    y = mot/np.sqrt((mot**2).mean())*db(-33)+al/np.sqrt((al**2).mean())*db(-31); y *= u**.5*np.interp(t, [0, .55, .8, d], [1.9, 1.9, 1., 1.])
+    for q in (0, d-.09):                                  # clac del botón al partir y al parar
+        k = int(.07*SR); c = M.bp(g.standard_normal(k), 300, 4000)*np.exp(-np.arange(k)/(.011*SR)); a = int(q*SR); y[a:a+k] += norm(c, -17)[:max(0, m-a)]
+    return y

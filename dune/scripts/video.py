@@ -169,6 +169,20 @@ def en_sala(i, n, tn, o):
         pr = q.astype(np.float32)
     m = np.zeros((H, W, 1), np.float32); m[60:810, 290:1606] = np.clip((a[60:810, 290:1606].min(-1, keepdims=True)-120)/110, 0, 1)
     return np.clip(a*(1-m)*1.15+pr*m, 0, 255).astype(np.uint8)
+def rebobina(tl, d):
+    """Rebobinado de VHS: seis momentos ya vistos corren hacia atrás a 3x, con franjas de ruido, líneas corridas, color desfasado y contador en reversa."""
+    m = max(1, round(d/.6)); j = min(m-1, int(tl/d*m)); u = tl-j*d/m; ks = [max(k for k in range(len(P)) if ST[k] <= V(q)+1e-6) for q in (466.6, 459.8, 438.3, 424.5, 413.0, 408.0-49)][:m]
+    a = clip(ks[min(j, len(ks)-1)]); n = max(0, len(a)-1-int(u*FPS*2)); im = np.zeros((H, W, 3), np.uint8); a = a[n]; im[(H-a.shape[0])//2:(H+a.shape[0])//2] = a
+    f = int(tl*FPS); g = np.random.default_rng(1000+f); x = im.astype(np.float32); y = np.arange(H); gris = x.mean(2, keepdims=True); x = (gris+(x-gris)*.6)*np.float32([.92, 1., 1.1])+8
+    if u < .14 and j: x = np.roll(x, int((1-u/.14)*H*.35), 0)                       # la imagen rueda al saltar de un momento a otro
+    des = 5*np.sin(y/47+tl*23)+3*np.sin(y/11+tl*41); fr = [((-tl*.75+q) % 1)*(H+260)-130 for q in (0., .47)]; peso = np.zeros(H)
+    for c_, an in zip(fr, (70, 42)): peso = np.maximum(peso, np.clip(1-np.abs(y-c_)/an, 0, 1))
+    des = (des+peso*(70+60*np.sin(y/5+f))).astype(int); ix = (np.arange(W)[None]-des[:, None]) % W; r = y[:, None]
+    x = np.stack([x[r, (ix-7) % W, 0], x[r, ix, 1], x[r, (ix+7) % W, 2]], 2)
+    ru = np.repeat(g.random((H//3, W//24)) > .62, 3, 0).repeat(24, 1); ru = np.pad(ru, ((0, H-ru.shape[0]), (0, W-ru.shape[1])), "edge"); w_ = (ru*peso[:, None]**.6*.85)[..., None]; x = x*(1-w_)+235*w_
+    x[::3] *= .88; im = np.clip(x, 0, 255).astype(np.uint8); L = Image.fromarray(im); dr = ImageDraw.Draw(L); seg = int(max(0, 516-tl*130)); F_ = marca.mono(54)
+    if int(tl*5) % 5: dr.text((92, 78), "\u25c0\u25c0 REW", font=F_, fill=(250, 250, 250), stroke_width=3, stroke_fill=(0, 0, 0))
+    dr.text((W-92, 78), f"SP 0:{seg//60:02d}:{seg%60:02d}", font=F_, fill=(250, 250, 250), anchor="ra", stroke_width=3, stroke_fill=(0, 0, 0)); return np.array(L)
 def cuadro(tn):
     i = max(k for k in range(len(P)) if ST[k] <= tn+1e-6); t0, k, d, o = P[i]; tl = tn-t0; n = int(round(tl*FPS)); im = np.zeros((H, W, 3), np.uint8)
     if k == "v":
@@ -190,13 +204,13 @@ def cuadro(tn):
     elif k == "s": im = zoom(i, tl, ST[i+1]-t0, o)
     elif k == "hoja":
         a = hoja_glosario(); z = 1.22+.05*min(tl/(ST[i+1]-t0), 1); y0 = 40; M_ = np.float32([[z, .035, W/2-550*z-25], [-.035, z, y0+(1-ea(tl/.45))*900]]); b = SALA_B(); im = cv2.warpAffine(a, M_, (W, H), dst=b.copy(), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_TRANSPARENT)
+    elif k == "rebob": im = rebobina(tl, ST[i+1]-t0)
     elif k == "logo": im = (np.clip(logo_frame(tl, ST[i+1]-t0), 0, 1)*255).astype(np.uint8)
     elif k == "titulo":
         a = TITV(i); a = a[min(n, len(a)-1)]; im[119:961] = (a*(1-.42*min(1, tl/.5))).astype(np.uint8)
         for t, z, y, q0, col in (("DUNE", 430, 640, 34.32, RO), ("PARTES 1 Y 2", 110, 815, 34.6, BL)):
             if tn >= V(q0): poner(im, capa(t, z, col), (W-lar(t, z))/2, y, ea((tn-V(q0))/.25+.1))
     if k in marca.BRAND: return cierre(k, tn, t0, ST[i+1], tl)
-    if "rev" in o: im = marca.vhs(im.astype(np.float32)/255, (tl*2) % 1); im = (np.clip(im, 0, 1)*255).astype(np.uint8)
     if "cap" in o: rotulo(im, o["cap"], o.get("sub"), tn-V(o["ct"]) if "ct" in o else tn-o.get("c0", t0))
     if "tx" in o: frase(im, o["tx"], tn, y=o.get("ty", 965), z=o.get("z", 170))
     return im
@@ -218,7 +232,7 @@ def TITV(i): return _lee("a2", 6.9, int(round((ST[i+1]-ST[i])*FPS))+2, 2.75, 192
 def chequeo():
     vs = []
     for i, p in enumerate(P):
-        d = ST[i+1]-p[0]; L = [p[2]] if p[1] == "v" else [] if p[1] in ("s", "hoja") else [p[3][q][:3] for q in ("a", "b", "c", "dentro") if q in p[3]]; vs += L
+        d = ST[i+1]-p[0]; L = [p[2]] if p[1] == "v" else [] if p[1] in ("s", "hoja", "rebob") else [p[3][q][:3] for q in ("a", "b", "c", "dentro") if q in p[3]]; vs += L
         if d < .6: print("CORTO", i, round(d, 2))
         for q in L:
             if (q[2]-q[1])/d < .75: print("LENTO", i, q, round(d, 2), round((q[2]-q[1])/d, 2))
@@ -288,7 +302,7 @@ def audio():
     for q, g in ((.02, -17), (3.72, -16), (11.48, -14), (12.16, -17), (24.55, -18), (30.1, -16)): S.add(fx, V(q), S.grave(g))
     S.add(fx, tl_-1.5, S.riser(1.5), 1.8)
     [S.add(fx, V(q)-1.3, S.riser(1.3), .8) for q in (57.5, 152.65, 256.3, 355.95, 612.1, 653.95)]; [S.add(fx, V(q), S.grave(-20)) for q in (57.5, 120.35, 152.65, 256.3, 336.8, 355.95, 401.5, 434.35, 508.25, 532.6, 543.9, 562.75, 585.0, 612.1, 653.95, 692.95, 711.0, 734.1)]
-    S.add(fx, V(488.45), S.rebob()); [S.add(fx, V(q), ct) for q in (734.9, 735.9)]
+    rb = S.rebobinado(V(491.15)-V(488.45)+.6, (voz+mus)[int(V(470)*sr):int(V(487.5)*sr)]); S.add(fx, V(488.45)-.6, rb); [S.add(fx, V(q), ct) for q in (734.9, 735.9)]
     mus = groove.tape_stop(mus, TS-.05); gr = groove.groove_marca(DUR-TS); gr *= S.db(-18-13)/np.sqrt((gr[:int(15*sr)]**2).mean()); fi_ = np.interp(np.arange(len(gr))/sr+TS, [V(FINV)-.2, V(FINV)+.8], [1, S.db(6)]); S.add(mus, TS, gr*fi_)      # cierre: cassette que se frena y groove de la marca
     S.add(fx, TS-.08, S.sfx_vhs(sr), 1.); [S.add(fx, marca.T[q], S.clic(), 2.) for q in ("clic_sub", "clic_like")]
     S.add(fx, CLIC1['clic_sub'], S.clic(), 2.); S.add(fx, CLIC1['clic_like'], S.clic(), 2.); fx += pit

@@ -1,4 +1,4 @@
-"""Miniaturas de YouTube (1280x720) para El cisne negro. Uso: python3 miniatura.py -> publicacion/miniatura_A.jpg, _B.jpg y _C.jpg
+"""Miniaturas de YouTube (1280x720) para Dune 1 y 2. Uso: python3 miniatura.py -> publicacion/miniatura_A.jpg, _B.jpg y _C.jpg
 Mismo estilo que Whiplash y El pianista: fotograma a pantalla completa, sombra y letra con borde; Anton/Bebas Neue, negro + ámbar + rojo sangre, contraste duro."""
 import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
@@ -29,33 +29,35 @@ def logo(im, ancho=170):
     im.paste(lg, (W - ancho - 24, H - lg.height - 18), lg)
 
 
-def encuadre(k, ancho, x, y):                    # ancho de la foto y esquina del recorte
-    a = Image.open(A("assets", "film", k + ".jpg")).convert("RGB"); a = a.resize((ancho, round(a.height * ancho / a.width)), Image.LANCZOS)
+import subprocess
+def cuadro(v, t, vf, ancho, x, y):                # fotograma de assets/video, ancho final y esquina del recorte
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", A("assets", "video", v), "-frames:v", "1", "-vf", vf, "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True).stdout
+    import io; a = Image.open(io.BytesIO(r)).convert("RGB"); a = a.resize((ancho, round(a.height * ancho / a.width)), Image.LANCZOS)
     return a.crop((x, y, x + W, y + H))
 def ajusta(d, xy, s, z, col, anchor, ancho, f=anton, borde=8):
     while f(z).getlength(s) > ancho: z -= 2
     texto(d, xy, s, f(z), col, anchor, borde)
 
-# A: los ojos rojos + la polémica del Oscar, como pregunta
-im = gradar(encuadre("125", 1450, 285, 20), (1.04, 1.0, 0.95), 1.05, 1.2)
-im = sombra(im, "der", 0.68, 1.0); im = sombra(im, "der", 0.6, 0.75); im = vineta(im, 0.35); d = ImageDraw.Draw(im)
-ajusta(d, (W - 40, 250), "¿GANÓ EL OSCAR", 130, BLANCO, "rs", 640)
-ajusta(d, (W - 40, 450), "SIN BAILAR?", 210, ROJO, "rs", 640, borde=10)
-ajusta(d, (W - 42, 525), "su doble de baile habló", 58, AMBAR, "rs", 640, bebas, 4)
+# A: Paul encapuchado, con los ojos azules
+im = gradar(cuadro("b3.mkv", 103.0, "crop=1920:1010:0:35", 1560, 0, 0), (1.08, 1.0, 0.88), 1.05, 1.22)
+im = sombra(im, "izq", 0.5, 0.95); im = vineta(im, 0.35); d = ImageDraw.Draw(im)
+ajusta(d, (40, 260), "¿Y SI EL HÉROE", 130, BLANCO, "ls", 540)
+ajusta(d, (40, 455), "ES EL VILLANO?", 200, ROJO, "ls", 575, borde=10)
+ajusta(d, (44, 530), "Dune te lo avisó desde el minuto uno", 52, AMBAR, "ls", 575, bebas, 4)
 logo(im); im.save(A("publicacion", "miniatura_A.jpg"), quality=92)
 
-# B: reemplazo digital de cara (dato confirmado por el equipo de efectos)
-im = gradar(encuadre("000", 1600, 90, 0), (1.05, 1.0, 0.92), 0.95, 1.2)
-im = sombra(im, "izq", 0.55, 0.8); im = vineta(im, 0.35); d = ImageDraw.Draw(im)
-ajusta(d, (40, 300), "ES SU CARA", 140, BLANCO, "ls", 560)
-ajusta(d, (40, 490), "¿Y EL CUERPO?", 180, ROJO, "ls", 620, borde=9)
-ajusta(d, (44, 562), "a una bailarina le pusieron su cara", 56, AMBAR, "ls", 600, bebas, 4)
+# B: Jodorowsky y la película que nunca se filmó
+im = gradar(cuadro("j2.m4v", 52.75, "crop=1500:844:210:0", 1280, 0, 0), (1.06, 1.0, 0.9), 1.0, 1.2)
+im = sombra(im, "izq", 0.5, 0.95); im = vineta(im, 0.35); d = ImageDraw.Draw(im)
+ajusta(d, (40, 260), "10 HORAS DE DUNE", 130, BLANCO, "ls", 600)
+ajusta(d, (40, 455), "JAMÁS FILMADAS", 200, ROJO, "ls", 640, borde=10)
+ajusta(d, (44, 530), "con Dalí, Mick Jagger y Pink Floyd", 56, AMBAR, "ls", 640, bebas, 4)
 logo(im); im.save(A("publicacion", "miniatura_B.jpg"), quality=92)
 
-# C: el final
-im = gradar(encuadre("036", 1500, 400, 0), (1.05, 1.0, 0.92), 1.0, 1.3)
-im = sombra(im, "der", 0.5, 0.85); im = vineta(im, 0.3); d = ImageDraw.Draw(im)
-ajusta(d, (W - 40, 290), "NO VISTE", 160, BLANCO, "rs", 560)
-ajusta(d, (W - 40, 480), "EL FINAL", 200, ROJO, "rs", 560, borde=9)
-ajusta(d, (W - 42, 552), "viste lo que Nina creyó ver", 56, AMBAR, "rs", 600, bebas, 4)
+# C: lo que dijo Herbert
+im = gradar(cuadro("b3.mkv", 7.0, "crop=1920:1010:0:35", 1560, 0, 40), (1.08, 0.98, 0.85), 1.05, 1.2)
+im = sombra(im, "izq", 0.5, 0.95); im = vineta(im, 0.35); d = ImageDraw.Draw(im)
+ajusta(d, (40, 260), "TODOS VIERON", 130, BLANCO, "ls", 560)
+ajusta(d, (40, 455), "MAL DUNE", 220, ROJO, "ls", 600, borde=10)
+ajusta(d, (44, 530), "y su autor quedó decepcionado", 56, AMBAR, "ls", 600, bebas, 4)
 logo(im); im.save(A("publicacion", "miniatura_C.jpg"), quality=92)

@@ -1,6 +1,6 @@
 # 488-772: las seis pistas, los tres datos, los tres finales y el cierre
 P += [
- f(488.45, "ct", 145.8, 147.7, rev=1, tx=[("REBOBINEMOS", 488.8, 1)]), f(491.15, "a1", 7.45, 8.65, cap="PISTA 1", sub="La primera voz"), f(492.75, "ca", 224.5, 227.0),
+ c((488.45, -.6), "rebob", tx=[("REBOBINEMOS", 488.8, 1)]), f(491.15, "a1", 7.45, 8.65, cap="PISTA 1", sub="La primera voz"), f(492.75, "ca", 224.5, 227.0),
  f(494.9, "a1", 41.0, 43.0, tx=[("LA ABRE", 495.2, 0), ("CHANI", 495.75, 1)]), f(496.5, "so", 84.0, 87.0), f(498.6, "ca", 239.6, 241.6),
  f(500.45, "ca", 233.0, 236.5, tx=[("¿QUIÉNES SERÁN NUESTROS", 500.6, 0), ("NUEVOS OPRESORES?", 501.7, 1)], z=110), f(503.35, "ve", 47.8, 50.4, cap="PAUL"), f(505.95, "ca", 56.0, 57.15), f(507.05, "ve", 41.75, 43.9),
  f(508.25, "fu", 48.6, 51.2, cap="PISTA 2", sub="La profecía"), f(510.4, "ve", 133.8, 136.8, tx=[("PLANTADA", 511.5, 1)]), f(512.4, "ve", 153.7, 157.5, cap="LAS BENE GESSERIT", sub="La orden de Jessica"),
