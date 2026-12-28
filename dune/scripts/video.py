@@ -61,6 +61,14 @@ def _ajusta(p, d):
         dj = d*(b-a)/tot; e = dict(o); j and e.update(sigue=1, c0=t0); out.append((t, "v", (q, round(a, 2), round(b, 2)), e)); t += dj
     return out
 P = [y for i, p in enumerate(P) for y in _ajusta(p, ST[i+1]-ST[i])]; ST = [p[0] for p in P]+[DUR]
+# entradas y salidas corridas a mano: el fundido a negro o el cambio de toma venía dentro del clip
+RECORTE = {("a2", 107.75): (107.95, 108.62), ("cu", 6.95): (7.25, 8.57), ("ca", 104.2): (104.55, 106.6), ("fu", 118.7): (118.98, 120.7), ("ka", 95.2): (95.2, 97.6), ("ti", 5.7): (7.45, 10.0), ("ti", 13.0): (12.2, 14.5), ("lm", 90.2): (92.4, 94.0),
+    ("ka", 221.7): (221.95, 224.0), ("ld", 54.0): (54.45, 57.0), ("lt", 95.85): (95.85, 97.1), ("lt", .6): (1.8, 4.5), ("lb", 170.5): (174.2, 177.0), ("mu", 87.0): (87.9, 90.5), ("ld", 20.5): (20.65, 21.9), ("b2", 19.15): (19.65, 21.25), ("b3", 141.1): (141.6, 143.7),
+    ("b3", 73.05): (73.3, 74.49), ("b3", 74.59): (74.59, 75.75), ("ca", 19.65): (19.95, 21.74), ("de", 38.67): (38.95, 41.24), ("ve", 25.3): (25.55, 26.95), ("a1", 20.05): (20.22, 21.2), ("a2", 128.13): (128.4, 129.99), ("b3", 32.1): (32.1, 34.25), ("b3", 131.1): (131.35, 132.55),
+    ("b2", 51.75): (52.0, 53.12), ("b1", 27.7): (28.1, 30.45), ("de", 6.47): (6.47, 7.35), ("ca", 70.9): (71.05, 73.1), ("ca", 82.9): (83.05, 85.4), ("in", 257.01): (257.3, 260.33), ("ca", 224.55): (224.85, 226.87), ("ca", 235.59): (235.85, 238.16), ("fu", 70.95): (71.15, 72.65),
+    ("ct", 43.13): (43.4, 44.57), ("fu", 59.9): (61.1, 62.9), ("b2", 27.3): (27.7, 28.99), ("in", 127.4): (127.4, 129.75), ("b2", 22.84): (23.0, 23.87), ("b1", 40.5): (41.1, 43.35), ("b1", 22.9): (23.7, 26.3)}
+P = [(t, k, (d[0],)+RECORTE.pop((d[0], round(d[1], 2)), d[1:]), o) if k == "v" else (t, k, d, o) for t, k, d, o in P]
+if RECORTE: print("RECORTE SIN USAR", RECORTE)
 FT = R+"/assets/fonts/"; ESP = .025                          # Dune: Archivo 800, ancho 125 y más aire entre letras
 @lru_cache(None)
 def arc(z, w=800, wd=125):
@@ -283,6 +291,10 @@ if __name__ == "__main__":
         q = [cv2.resize(cuadro(V(float(t))), (640, 360), interpolation=cv2.INTER_AREA) for t in a[2:]]; q += [q[0]*0]*(-len(q) % 3); cv2.imwrite(a[1], np.vstack([np.hstack(q[i:i+3]) for i in range(0, len(q), 3)])[..., ::-1])
     if a[0] == "--audio": audio()
     if a[0] == "--chequeo": chequeo()
+    if a[0] == "--rango":                                    # --rango salida.mp4 cuadro_ini cuadro_fin
+        pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-threads", "1", a[1]], stdin=subprocess.PIPE)
+        for i in range(int(a[2]), int(a[3])): pr.stdin.write(cuadro(i/FPS).tobytes())
+        pr.stdin.close(); pr.wait(); print("ok", a[2])
     if a[0] == "--tramo":
         j, m = int(a[1]), int(a[2]); N = int(DUR*FPS); r = range(N*j//m, N*(j+1)//m)
         pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20" if (N*j//m)/FPS < TS-30 else "25", "-pix_fmt", "yuv420p", "-threads", "1", f"{R}/render/v{j:02d}.mp4"], stdin=subprocess.PIPE)
