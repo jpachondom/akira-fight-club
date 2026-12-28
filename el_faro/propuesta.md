@@ -9,8 +9,9 @@
 
 ## Dónde verla
 - **MUBI**, desde el 15-12-2026, en un especial de Robert Eggers junto a *La bruja* (micropsiacine.com, cinepremiere.com.mx).
-- **Chile:** aparece destacada en la cartelera de MUBI Chile (mubi.com/es/cl/showing), leída en un resultado de búsqueda. **Falta abrir la ficha chilena o verla en la app.**
-- **México:** Cine Premiere, guía mexicana, la da en MUBI desde el 15-12-2026. También Prime Video (eCartelera México, comprobado el 9-11-2026).
+- **Chile:** destacada en la cartelera de MUBI Chile (mubi.com/es/cl/showing), leída a través del buscador.
+- **México:** destacada en la cartelera de MUBI México (mubi.com/es/mx/showing), igual. También Prime Video (eCartelera México, comprobado el 9-11-2026).
+- No se pudo abrir la ficha chilena: MUBI redirige este servidor a la versión de Estados Unidos. **Falta que Jota le dé play en su app.**
 - Volver a revisar el día de publicar.
 
 ## El ángulo
