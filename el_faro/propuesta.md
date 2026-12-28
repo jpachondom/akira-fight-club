@@ -8,9 +8,10 @@
 - De *Werwulf* no se cuenta nada de la trama. Si Jota no la ha visto, se dice.
 
 ## Dónde verla
-- **México:** Prime Video, con suscripción. Fuentes: eCartelera México (comprobado el 9-11-2026) y SensaCine México.
-- **Chile: SIN CONFIRMAR.** Los buscadores apuntan a Prime Video, pero la ficha de eCartelera muestra precios en euros: parece ser la de España. Las páginas están bloqueadas desde el contenedor.
-- **Según la regla del canal, no se graba hasta que Jota la vea en su app en Chile.**
+- **MUBI**, desde el 15-12-2026, en un especial de Robert Eggers junto a *La bruja* (micropsiacine.com, cinepremiere.com.mx).
+- **Chile:** aparece destacada en la cartelera de MUBI Chile (mubi.com/es/cl/showing), leída en un resultado de búsqueda. **Falta abrir la ficha chilena o verla en la app.**
+- **México:** Cine Premiere, guía mexicana, la da en MUBI desde el 15-12-2026. También Prime Video (eCartelera México, comprobado el 9-11-2026).
+- Volver a revisar el día de publicar.
 
 ## El ángulo
 **¿Qué hay en la luz?** La película nunca lo muestra y Eggers no lo contesta.
@@ -40,7 +41,7 @@
 
 **Pistas:** (1) los dos se llaman Thomas; (2) la gaviota tuerta; (3) la maldición de Wake, que anuncia el final; (4) el cuadro *Hipnosis*; (5) Prometeo y Proteo.
 
-**Para llevar:** *La bruja*, del mismo director. Falta verificar su plataforma en ambos países.
+**Para llevar:** *La bruja*, del mismo director. Está en el mismo especial de MUBI; confirmar en la app de Chile y México.
 
 ## Datos encontrados
 Leídos en resultados de búsqueda, no en la página original. **Cada uno se confirma antes de entrar al guion.**
