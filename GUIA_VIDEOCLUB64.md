@@ -201,7 +201,7 @@ Cada película tiene cuatro colores: fondo, texto, acento y apoyo. Salen **de la
 - Pausas de 0,4 s como máximo, más los silencios narrativos puestos a propósito (`_G` en `plan.py`). Una pausa **nunca** cae dentro de una palabra (`snap()` la lleva al silencio más cercano).
 - Quitar respiraciones entre frases, suspiros, tos, saliva y frases que parten y se abandonan (`CORTES` en `plan.py`). No cortar los finales suaves.
 - Revisar **cada corte** contra el audio original: un corte mal puesto se comió el "noventa y uno" de "10191".
-- **Censura suave de la violencia, porque YouTube la penaliza:** en "mata", "muere", "muerte", "matar" y parecidas, un pitido corto y bajo (900 Hz, unos 25 dB abajo) tapa solo la vocal. En pantalla se escribe con asterisco: "LO M*TA", "MU*RE". Lista `CENSURA` en `video.py`.
+- **Censura suave de la violencia, porque YouTube la penaliza:** en "mata", "muere", "muerte", "matar" y parecidas, un pitido corto y bajo (900 Hz, unos 25 dB abajo) tapa solo la vocal. En pantalla se escribe con asterisco: `LO M*TA`, `MU*RE`. Lista `CENSURA` en `video.py`.
 - Prohibido limpiar con IA, loudnorm dinámico y agregar "aire" o ruido: suena a radio antigua.
 - Permitido: EQ fija, ganancia fija, limitador; WPE (`dereverb.py`) si la sala tiene eco.
 - Mezcla final a unos −15 LUFS. **Transcribir la mezcla completa antes de entregar.**
@@ -255,6 +255,7 @@ Cada película tiene cuatro colores: fondo, texto, acento y apoyo. Salen **de la
    8. Hashtags, 5 o 6.
 
    Aparte: etiquetas, comentario fijado con pregunta y "Para llevar", y lista de lo que falta revisar.
+
 5. **Short** en 3D N64 que lleve al video largo (sección 13).
 
 **Para publicar**
