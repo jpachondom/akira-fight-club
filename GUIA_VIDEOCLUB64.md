@@ -198,7 +198,8 @@ Cada película tiene cuatro colores: fondo, texto, acento y apoyo. Salen **de la
 
 ## 12. Entregables
 
-1. **Video en 2K** (2560×1440, 30 fps, H.265): YouTube lo comprime mejor que el 1080p. Se monta en 1080p y se exporta con `dune/scripts/exportar_2k.sh`. Si pasa de 400 MB, va al Drive de Jota.
+1. **Video en 2K** (2560×1440, 30 fps, H.265): YouTube lo comprime mejor que el 1080p. Se monta en 1080p y se exporta con `dune/scripts/exportar_2k.sh`. El chat acepta hasta 400 MiB y el conector de Drive solo 7 MB: si se pasa, recomprimir los tramos más pesados con crf 21,7 y audio a 256k.
+   - **"Rebobinemos"** lleva siempre rebobinado de VHS: `rebobina()` en `dune/scripts/video.py` y `rebobinado()` en `sonido.py`.
 2. **Miniatura**, 3 opciones. Estilo de *Whiplash* y *El pianista*: fotograma oscuro a pantalla completa, sombra, letra grande con borde negro (blanco y rojo o amarillo), bajada chica, logo abajo a la derecha. Sin bloques de color ni fondos claros. Una pregunta que parezca demasiado buena para ser real **y que el video responda**. Elegida en El cisne negro: "¿GANÓ EL OSCAR SIN BAILAR?".
 3. **Título** a juego con la miniatura.
 4. **Página de publicación** en HTML: descripción, capítulos, créditos, etiquetas y comentario fijado (`scripts/publicacion.py`).
@@ -236,4 +237,4 @@ Cada película tiene cuatro colores: fondo, texto, acento y apoyo. Salen **de la
 
 - **El cisne negro**: video largo, miniatura A y Short entregados y aprobados. Falta publicar. `cisne_negro/`.
 - **Whiplash**: preview v9 aprobada el 24-12-2026. En esa fecha faltaban el render final y las fotos de Commons pendientes (Parker 1947, Miles Teller 2014, Chazelle). Está en la rama `claude/adoring-darwin-18a8tx`.
-- **Dune**: propuesta en `dune/propuesta.md`, por aprobar.
+- **Dune 1 y 2**: video largo en 2K, 3 miniaturas y textos entregados el 28-12-2026. Falta publicar y, si Jota lo pide, el Short. `dune/`.
