@@ -243,7 +243,7 @@ Cada película tiene cuatro colores: fondo, texto, acento y apoyo. Salen **de la
 
 1. **Video en 2K** (2560×1440, 30 fps, H.265): YouTube lo comprime mejor que el 1080p. Se monta en 1080p y se exporta con `dune/scripts/exportar_2k.sh`. El chat acepta hasta 400 MiB y el conector de Drive solo 7 MB: si se pasa, recomprimir los tramos más pesados con crf 21,7 y audio a 256k.
 2. **Miniatura**, 3 opciones (1280×720). Fotograma oscuro a pantalla completa, sombra al lado del texto, dos líneas grandes en Anton con borde negro (la primera blanca, la segunda roja), bajada chica en ámbar y logo abajo a la derecha. La cara y los ojos quedan despejados. Sin bloques de color ni fondos claros. Una pregunta que parezca demasiado buena para ser real **y que el video responda**. Ejemplos: "¿GANÓ EL OSCAR SIN BAILAR?", "¿Y SI EL HÉROE ES EL VILLANO?".
-3. **Título**, 3 opciones, cada una a juego con su miniatura. Máximo 60 caracteres.
+3. **Título**, 3 opciones, cada una a juego con su miniatura. Máximo 60 caracteres. **El título nunca repite el texto de la miniatura:** la miniatura abre la duda y el título suma algo nuevo (Dune: miniatura "¿Y si el héroe es el villano?", título "Dune 1 y 2 explicadas: 6 pistas que se te pasaron").
 4. **Página de publicación** en HTML para copiar y pegar (`scripts/publicacion.py`), con este orden en la descripción:
    1. Gancho en dos líneas y de qué trata el video.
    2. Aviso de spoilers con el minuto exacto.

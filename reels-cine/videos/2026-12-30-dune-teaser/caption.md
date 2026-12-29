@@ -15,7 +15,7 @@ Todos esperan a un héroe. ¿Y si el héroe es el villano?
 🎬 Dune (2021) y Dune: Parte Dos (2024) · 📺 HBO Max
 #shorts #Dune #CienciaFiccion
 
-**Video relacionado:** Dune: ¿y si el héroe es el villano? Partes 1 y 2 explicadas (YouTube Studio → detalles del Short → "Video relacionado")
+**Video relacionado:** Dune 1 y 2 explicadas: 6 pistas que se te pasaron (YouTube Studio → detalles del Short → "Video relacionado")
 
 **Comentario fijado:** ¿Paul es héroe o villano? 👇 Las seis pistas están en el video largo: [PEGAR ENLACE]
 

@@ -4,9 +4,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *p: os.path.join(ROOT, *p)
 b64 = lambda f: base64.b64encode(open(P("publicacion", f), "rb").read()).decode()
 TITULOS = [
-    ("Dune: ¿y si el héroe es el villano? Partes 1 y 2 explicadas", "Recomendado: va con la miniatura A"),
-    ("La Dune de 10 horas que nadie filmó (y las que sí)", "Alternativa: va con la miniatura B"),
-    ("Todos entendimos mal Dune, y su autor lo sabía", "Alternativa: va con la miniatura C"),
+    ("Dune 1 y 2 explicadas: 6 pistas que se te pasaron", "Recomendado: va con la miniatura A"),
+    ("Dune: la historia completa, de Jodorowsky a Villeneuve", "Alternativa: va con la miniatura B"),
+    ("Dune 1 y 2 explicadas antes de ver la tercera", "Alternativa: va con la miniatura C"),
 ]
 DESC = """Paul Atreides puede ver el futuro, y lo que ve es una guerra santa peleada en su nombre. Igual queremos que gane. ¿Y si el héroe de Dune es el villano?
 
