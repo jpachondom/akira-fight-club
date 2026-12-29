@@ -1,21 +1,26 @@
-// Personajes ORIGINALES de Videoclub64 (no son de ninguna película): Beto, el dependiente; Lila, la clienta; Don Carrete, el casete gigante.
-import { THREE, KINDS, mat, tex, persona, box } from "/estilo3d/n64.js";
+// Personajes ORIGINALES (no son de ninguna película): Ilán, el viajero; Nur, la cartógrafa; la Manta de piedra.
+import { THREE, KINDS, mat, tex, persona, loft } from "/estilo3d/n64.js";
 import { RASGOS } from "/estilo3d/rasgos.js";
-import { bloque, hormigon } from "/estilo3d/texturas.js";
+import { roca } from "/estilo3d/texturas.js";
 export const pintado = (w, h, f) => { const t = tex(w, f, h); t.colorSpace = THREE.NoColorSpace; return t; };
-KINDS.v64_beto = { h: 1, coat: "#f0c02c", pants: "#3c4a72", hair: "#7a3a1c", skin: "#d99a70", eye: "#3a2a1e", brow: "#5a2812" };
-RASGOS.v64_beto = { tipo: "flaco", ropa: "camisa", capas: [{ color: "#6a3aa0", cuello: "#6a3aa0", largo: .78, solapa: "#55298a" }], manga: "#f0c02c", zapato: "#e8e2d6", glasses: "redondo", pelo: { estilo: "rizos", g: .075, alto: .07, ruido: .034 }, bigoteTam: 1.1, mustache: "#7a3a1c", cara: { nariz: 1.3, ojo: 1.1, gesto: 1 } };
-KINDS.v64_lila = { h: .93, long: true, coat: "#e8648c", pants: "#2e6a70", hair: "#1e2a4a", skin: "#a86c4a", eye: "#2a1a10", brow: "#161c30" };
-RASGOS.v64_lila = { tipo: "mujer", ropa: "liso", manga: "#e8648c", zapato: "#f0c02c", lip: "#b04050", pelo: { estilo: "flequillo", g: .05 }, capas: [{ color: "#e8648c", cuello: "#f6e4d0", largo: .6 }] };
-// casete gigante con carretes de ojos: abre(k) = párpados 0..1, gira(t)
-export function carrete(padre, k = 1) {
-  const g = new THREE.Group(); padre.add(g); g.scale.setScalar(k); const negro = mat(0xffffff, { map: hormigon("#5a5470") }), osc = mat(0x2a2636);
-  bloque(g, 6, 3.7, 1, negro, 0, 1.85, 0, 2); bloque(g, 5.2, 2.7, .12, osc, 0, 2.05, .5, 1);
-  const et = pintado(256, 64, c => { c.fillStyle = "#f7d22c"; c.fillRect(0, 0, 256, 64); c.fillStyle = "#6a3aa0"; c.fillRect(0, 50, 256, 14); c.font = "900 38px Titular"; c.textAlign = "center"; c.fillStyle = "#1a1620"; c.fillText("VIDEOCLUB 64", 128, 41, 240); });
-  const p = new THREE.Mesh(new THREE.PlaneGeometry(4.6, .85), new THREE.MeshBasicMaterial({ map: et, fog: false })); p.position.set(0, 2.88, .58); g.add(p);
-  const ojos = [-1, 1].map(s => { const o = new THREE.Group(); o.position.set(s * 1.25, 1.65, .58); g.add(o); const d = (r, m, z) => { const x = new THREE.Mesh(new THREE.CylinderGeometry(r, r, .08, 16), m); x.rotation.x = Math.PI / 2; x.position.z = z; o.add(x); return x; };
-    const bl = new THREE.MeshBasicMaterial({ color: 0xfdf6e0, fog: false }), rueda = new THREE.Group(); d(.78, bl, 0); o.add(rueda); for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; box(rueda, .16, .24, .1, osc, Math.sin(a) * .62, Math.cos(a) * .62, .05).rotation.z = -a; } d(.30, new THREE.MeshBasicMaterial({ color: 0xc02434, fog: false }), .07); d(.15, new THREE.MeshBasicMaterial({ color: 0x140a10, fog: false }), .1); return { o, rueda }; });
-  const boca = new THREE.Group(); boca.position.set(0, .62, .6); g.add(boca); bloque(boca, 4.6, .5, .14, mat(0x8a82a4), 0, -.2, 0, 1); for (let i = 0; i < 9; i++) box(boca, .2, .2, .1, mat(0xf4eee0), -1.8 + i * .45, -.52, 0);
-  g.userData = { abre: q => ojos.forEach(e => { e.o.scale.y = Math.max(.04, q); }), gira: t => ojos.forEach((e, i) => { e.rueda.rotation.z = t * (i ? 2 : -2); }), boca: q => { boca.rotation.x = -q * .9; boca.position.y = .62 + q * .2; } }; return g;
+const cara = { nariz: 1.2, ojo: 1.25, gesto: -.6 };
+KINDS.v64_ilan = { h: 1, coat: "#2f7a78", pants: "#5a4030", hair: "#6a3418", skin: "#b87a50", eye: "#ffb81c", brow: "#4a2210" };
+RASGOS.v64_ilan = { tipo: "hombre", ropa: "liso", manga: "#2f7a78", bota: true, zapato: "#3a241a", faja: "#c8402c", capas: [{ color: "#d8ac68", cuello: "#c8402c", largo: .40, grosor: .03, solapa: "#b88848" }], pelo: { estilo: "corto" }, cara };
+KINDS.v64_nur = { h: .94, long: true, coat: "#8a3a5a", pants: "#4a3a5a", hair: "#2a1a14", skin: "#8a5638", eye: "#2a1a10", brow: "#1a100c" };
+RASGOS.v64_nur = { tipo: "mujer", ropa: "liso", manga: "#8a3a5a", bota: true, zapato: "#3a241a", lip: "#a04848", pelo: { estilo: "melena" }, capas: [{ color: "#e8d4a8", cuello: "#3a8a8a", largo: .42, grosor: .028 }] };
+const turbante = (p, c, c2) => { const h = p.userData.head, m = mat(new THREE.Color(c), { vc: true, rim: .3 }), m2 = mat(new THREE.Color(c2), { vc: true, rim: .3 }); [[.285, .215, 0, .10], [.345, .222, .012, -.12], [.40, .20, 0, .14]].forEach(([y, r, z, a], i) => { const o = loft(h, [[-.035, r * .9, r * .95], [0, r, r * 1.06], [.04, r * .97, r * 1.02], [.065, r * .8, r * .85]], i % 2 ? m2 : m, { lados: 12 }); o.position.set(0, y, z); o.rotation.z = a; }); loft(h, [[.42, .17, .18], [.49, .11, .12], [.52, .02, .02]], m, { lados: 12 }); const t = loft(h, [[-.42, .03, .012], [-.2, .06, .02], [0, .035, .02]], m2, { lados: 6 }); t.position.set(.17, .30, -.12); t.rotation.z = .12; };
+// velo que cubre boca, mandíbula y cuello, unido al turbante por los lados
+const velo = (p, c, c2) => { const h = p.userData.head, m = mat(new THREE.Color(c), { vc: true, rim: .3, side: THREE.DoubleSide }), m2 = mat(new THREE.Color(c2), { vc: true, rim: .3 }); loft(h, [[-.10, .15, .15], [-.03, .19, .20], [.05, .212, .228], [.12, .216, .236], [.150, .208, .226]], m, { lados: 14, tapaA: false, tapaB: false }); loft(h, [[-.13, .17, .17], [-.09, .20, .20], [-.04, .19, .195]], m2, { lados: 12 }); loft(h, [[.14, .205, .06, .225], [.22, .212, .02, .23], [.30, .214, .02, .23]], m2, { lados: 14, tapaA: false, tapaB: false, salta: (i, j) => j < 3 || j > 10 }); };
+// Manta de piedra: raya gigante que nada bajo la arena. aleteo(f) mueve las alas; abre(k) enciende los ojos.
+export function manta(padre, k = 1) {
+  const g = new THREE.Group(); padre.add(g); g.scale.setScalar(k); const NU = 18, NV = 7, P = [], U = [], I = [], W = 2 * (NV + 1);
+  for (let i = 0; i <= NU; i++) { const u = i / NU * 2 - 1, a = Math.abs(u), fr = 2.0 * (1 - a ** 2.2) - .5 * a, at = -2.1 * (1 - a) ** .8 - .5 * a; for (const s of [1, -1]) for (let j = 0; j <= NV; j++) { const v = j / NV; P.push(u * 5, s * (s > 0 ? .85 : .5) * (1 - a) ** .7 * Math.sin(Math.PI * Math.min(1, v * .9 + .05)) + .02 * s, fr + (at - fr) * v); U.push(u * 2.5, v * 1.5); } }
+  for (let i = 0; i < NU; i++) for (const s of [0, 1]) for (let j = 0; j < NV; j++) { const a = i * W + s * (NV + 1) + j, b = a + W; s ? I.push(a, a + 1, b, b, a + 1, b + 1) : I.push(a, b, a + 1, b, b + 1, a + 1); }
+  const G = new THREE.BufferGeometry(); G.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); G.setAttribute("uv", new THREE.Float32BufferAttribute(U, 2)); G.setIndex(I); G.computeVertexNormals(); const pi = mat(0xffffff, { map: roca("#a89078", "#5a4a50"), side: THREE.DoubleSide, rim: .4 }); g.add(new THREE.Mesh(G, pi));
+  const cola = new THREE.Mesh(new THREE.ConeGeometry(.22, 4.5, 6), pi); cola.rotation.x = -Math.PI / 2; cola.position.set(0, 0, -4); g.add(cola);
+  const luzM = new THREE.MeshBasicMaterial({ color: 0x5ff0d8, fog: false }), ojos = [-1, 1].map(s => { const o = new THREE.Mesh(new THREE.SphereGeometry(.2, 8, 6), luzM); o.position.set(s * 1.05, .30, 1.72); g.add(o); const c = new THREE.Mesh(new THREE.ConeGeometry(.2, 1.1, 6), pi); c.rotation.x = Math.PI / 2; c.position.set(s * .7, -.05, 2.3); g.add(c); return o; });
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const r = new THREE.Mesh(new THREE.SphereGeometry(.13 - i * .015, 6, 5), luzM); r.position.set(s * (.5 + i * .55), .86 - i * .10, .2 - i * .15); r.scale.y = .5; g.add(r); }
+  const y0 = P.filter((_, i) => i % 3 === 1);
+  g.userData = { abre: q => ojos.forEach(o => o.scale.set(1, Math.max(.05, q), 1)), aleteo: f => { const p = G.attributes.position; for (let i = 0; i < p.count; i++) { const a = Math.abs(p.getX(i)) / 5; p.setY(i, y0[i] + 1.5 * a * a * Math.sin(f - a * 1.2)); } p.needsUpdate = true; G.computeVertexNormals(); } }; return g;
 }
-export const crear = { beto: () => persona("v64_beto"), lila: () => persona("v64_lila") };
+export const crear = { ilan: () => { const p = persona("v64_ilan"); turbante(p, "#c8402c", "#a83224"); velo(p, "#c8402c", "#a83224"); return p; }, nur: () => { const p = persona("v64_nur"); turbante(p, "#3a8a8a", "#2c7072"); return p; } };
