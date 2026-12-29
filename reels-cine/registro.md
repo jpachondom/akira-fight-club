@@ -20,3 +20,4 @@
 | 2026-12-24 | Klaus (2019) | VIDEOCLUB64 v3 (N64) | "NADIE ESCRIBE CARTAS AQUÍ" (situación, joyita navideña; Netflix CL y MX verificado en fichas oficiales) | 42,9 s | | | | |
 | 2026-12-25 | Whiplash (2014) | VIDEOCLUB64 v3 (N64) | "NO PARES DE TOCAR" (orden, con llamado al video largo del canal; Prime Video + canal Sony One CL y MX) | 53,3 s | | | | |
 | 2026-12-31 | El cisne negro (2010) | VIDEOCLUB64 v3 (N64) | "NO LE DES LA ESPALDA" (orden, con llamado al video largo del canal; Disney+ CL y MX por confirmar al publicar) | 58,0 s | | | | |
+| 2026-12-30 | Dune (2021 y 2024) | VIDEOCLUB64 v3 (N64) | "NO CAMINES CON RITMO" (orden, con llamado al video largo del canal; personajes originales; HBO Max CL y MX por confirmar al publicar) | 51,6 s | | | | |

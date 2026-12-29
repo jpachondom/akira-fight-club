@@ -309,4 +309,4 @@ Cada película tiene cuatro colores: fondo, texto, acento y apoyo. Salen **de la
 
 - **El cisne negro**: video largo, miniatura A y Short entregados y aprobados. Falta publicar. `cisne_negro/`.
 - **Whiplash**: preview v9 aprobada el 24-12-2026. En esa fecha faltaban el render final y las fotos de Commons pendientes (Parker 1947, Miles Teller 2014, Chazelle). Está en la rama `claude/adoring-darwin-18a8tx`.
-- **Dune 1 y 2**: video largo en 2K, 3 miniaturas y textos entregados el 28-12-2026. Se recomendó publicarlo antes que *El cisne negro*, porque la tercera está en cines. Short: guion y texto para ElevenLabs entregados, **esperando el audio de Jota**. `dune/`.
+- **Dune 1 y 2**: video largo en 2K, 3 miniaturas y textos entregados el 28-12-2026. Se recomendó publicarlo antes que *El cisne negro*, porque la tercera está en cines. Short entregado el 29-12-2026 (`reels-cine/videos/2026-12-30-dune-teaser/`), con personajes originales de Videoclub64: Beto, Lila y Don Carrete. `dune/`.
