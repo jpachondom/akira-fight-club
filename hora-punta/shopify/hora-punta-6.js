@@ -368,7 +368,6 @@ let share='';
 /* ---------- Concurso: solo aparece si la página define window.HP={empresa,lista,bases} ---------- */
 const HP=window.HP;let fin={};
 const mesHoy=()=>{const m=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit'}).format(new Date()).slice(0,7);return m<'2027-01'?'2027-01':m};
-const mesTxt=m=>['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m.slice(5)-1];
 const memo=v=>{try{if(v)localStorage.wr4club=JSON.stringify(v);return JSON.parse(localStorage.wr4club||'null')}catch{return v||null}};
 const klav=(ruta,data)=>fetch(`https://a.klaviyo.com/client/${ruta}/?company_id=${HP.empresa}`,{method:'POST',headers:{'Content-Type':'application/json',revision:'2025-10-15'},body:JSON.stringify({data})}).then(x=>{if(!x.ok)throw Error(x.status)});
 const suscribe=(n,e)=>klav('subscriptions',{type:'subscription',attributes:{custom_source:'Juego Hora Punta',profile:{data:{type:'profile',attributes:{email:e,first_name:n,
@@ -379,19 +378,17 @@ function club(){
  if(!HP)return;
  const m=memo(),ya=m&&m.mes==mesHoy();
  $('club').hidden=!!ya;$('in').hidden=!ya;$('ferr').hidden=true;
- document.querySelector('#club .mes').textContent=mesTxt(mesHoy());
  if(m){$('fn').value=m.n;$('fe').value=m.e}
  if(ya)dentro(m,'Ya estás en el sorteo',fin.puntaje>m.p);
 }
 function dentro(m,t,mas){$('club').hidden=true;$('in').hidden=false;$('in').children[0].textContent=t;
- $('in').children[1].textContent=mas?`Este turno superó los ${m.p} puntos que tenías guardados.`:`Tu puntaje guardado es ${m.p}. Participas por el año de café de ${mesTxt(m.mes)}. Si ganas, te escribimos a ${m.e}.`;$('more').hidden=!mas}
+ $('in').children[1].textContent=mas?`Este turno superó los ${m.p} puntos que tenías guardados.`:`Si ganas, te escribimos a ${m.e}.`;$('more').hidden=!mas}
 const falla=(t,i)=>{$('ferr').textContent=t;$('ferr').hidden=false;if(i)$(i).focus()};
 $('club').onsubmit=async ev=>{ev.preventDefault();
  const n=$('fn').value.trim().replace(/\s+/g,' '),e=$('fe').value.trim().toLowerCase();
  if(n.length<2)return falla('Nos falta tu nombre.','fn');
  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(e))return falla('Revisa tu correo, parece que le falta algo.','fe');
- if(!$('fm').checked)return falla('Para participar tienes que aceptar los correos de We Are Four.','fm');
- if(!$('fb').checked)return falla('Falta aceptar las bases y confirmar que tienes 18 años o más.','fb');
+ if(!$('fb').checked)return falla('Falta aceptar las bases y los correos.','fb');
  if($('fw').value)return;
  $('ferr').hidden=true;$('fgo').disabled=true;$('fgo').textContent='Guardando';
  try{await suscribe(n,e);await anota(e).catch(()=>{});dentro(memo({n,e,p:fin.puntaje,mes:mesHoy()}),'¡Listo, estás dentro!');$('in').scrollIntoView({block:'nearest'})}
@@ -400,7 +397,7 @@ $('club').onsubmit=async ev=>{ev.preventDefault();
 $('more').onclick=async()=>{const m=memo();$('more').disabled=true;
  try{await anota(m.e);dentro(memo({...m,p:fin.puntaje}),'¡Puntaje guardado!')}catch{$('in').children[1].textContent='No pudimos guardarlo. Inténtalo de nuevo.'}
  $('more').disabled=false};
-if(HP){$('lead').innerHTML='Atiende la fila del MUT y participa por un año de café gratis. <a class="bases" target="_blank" rel="noopener">Bases</a>';document.querySelectorAll('.bases').forEach(a=>a.href=HP.bases)}
+if(HP){$('lead').innerHTML='Gana un año de café gratis. <a class="bases" target="_blank" rel="noopener">Revisa las bases</a>';document.querySelectorAll('.bases').forEach(a=>a.href=HP.bases)}
 function end(){
  S.on=false;S.hold=false;noise(false);$('pop').innerHTML='';$('art').hidden=true;
  const n=S.reg||0,fast=n?S.speed/n:0,b=BEANS[n&&S.perfect/n>=.5?2:n>=5&&fast>=.4?0:S.bad+S.gone>=3?3:1];
