@@ -370,9 +370,10 @@ const HP=window.HP;let fin={};
 const mesHoy=()=>{const m=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit'}).format(new Date()).slice(0,7);return m<'2027-01'?'2027-01':m};
 const memo=v=>{try{if(v)localStorage.wr4club=JSON.stringify(v);return JSON.parse(localStorage.wr4club||'null')}catch{return v||null}};
 const klav=(ruta,data)=>fetch(`https://a.klaviyo.com/client/${ruta}/?company_id=${HP.empresa}`,{method:'POST',headers:{'Content-Type':'application/json',revision:'2025-10-15'},body:JSON.stringify({data})}).then(x=>{if(!x.ok)throw Error(x.status)});
+const ficha=()=>({'Hora Punta mes':mesHoy(),'Hora Punta puntaje':fin.puntaje,'Hora Punta café':fin.cafe,'Hora Punta último ingreso':new Date().toISOString()});
 const suscribe=(n,e)=>klav('subscriptions',{type:'subscription',attributes:{custom_source:'Juego Hora Punta',profile:{data:{type:'profile',attributes:{email:e,first_name:n,
- subscriptions:{email:{marketing:{consent:'SUBSCRIBED'}}},properties:{'Hora Punta mes':mesHoy(),'Hora Punta puntaje':fin.puntaje,'Hora Punta café':fin.cafe,'Hora Punta acepta bases':new Date().toISOString()}}}}},relationships:{list:{data:{type:'list',id:HP.lista}}}});
-const anota=e=>klav('events',{type:'event',attributes:{metric:{data:{type:'metric',attributes:{name:'Hora Punta: guardó puntaje'}}},profile:{data:{type:'profile',attributes:{email:e}}},
+ subscriptions:{email:{marketing:{consent:'SUBSCRIBED'}}},properties:{...ficha(),'Hora Punta acepta bases':new Date().toISOString()}}}}},relationships:{list:{data:{type:'list',id:HP.lista}}}});
+const anota=e=>klav('events',{type:'event',attributes:{metric:{data:{type:'metric',attributes:{name:'Hora Punta: guardó puntaje'}}},profile:{data:{type:'profile',attributes:{email:e,properties:ficha()}}},
  properties:{...fin,mes:mesHoy()},unique_id:fin.id}});
 function club(){
  if(!HP)return;
