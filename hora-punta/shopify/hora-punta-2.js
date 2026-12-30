@@ -363,6 +363,42 @@ function tick(now){
  raf=requestAnimationFrame(tick);
 }
 let share='';
+/* ---------- Concurso: solo aparece si la página define window.HP={empresa,lista,bases} ---------- */
+const HP=window.HP;let fin={};
+const mesHoy=()=>{const m=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit'}).format(new Date()).slice(0,7);return m<'2027-01'?'2027-01':m};
+const mesTxt=m=>['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m.slice(5)-1];
+const memo=v=>{try{if(v)localStorage.wr4club=JSON.stringify(v);return JSON.parse(localStorage.wr4club||'null')}catch{return v||null}};
+const klav=(ruta,data)=>fetch(`https://a.klaviyo.com/client/${ruta}/?company_id=${HP.empresa}`,{method:'POST',headers:{'Content-Type':'application/json',revision:'2024-10-15'},body:JSON.stringify({data})}).then(x=>{if(!x.ok)throw Error(x.status)});
+const suscribe=(n,e)=>klav('subscriptions',{type:'subscription',attributes:{custom_source:'Juego Hora Punta',profile:{data:{type:'profile',attributes:{email:e,first_name:n,
+ subscriptions:{email:{marketing:{consent:'SUBSCRIBED'}}},properties:{'Hora Punta mes':mesHoy(),'Hora Punta puntaje':fin.puntaje,'Hora Punta café':fin.cafe,'Hora Punta acepta bases':new Date().toISOString()}}}}},relationships:{list:{data:{type:'list',id:HP.lista}}}});
+const anota=e=>klav('events',{type:'event',attributes:{metric:{data:{type:'metric',attributes:{name:'Hora Punta: guardó puntaje'}}},profile:{data:{type:'profile',attributes:{email:e}}},
+ properties:{...fin,mes:mesHoy()},unique_id:fin.id}});
+function club(){
+ if(!HP)return;
+ const m=memo(),ya=m&&m.mes==mesHoy();
+ $('club').hidden=!!ya;$('in').hidden=!ya;$('ferr').hidden=true;
+ document.querySelector('#club .mes').textContent=mesTxt(mesHoy());
+ if(m){$('fn').value=m.n;$('fe').value=m.e}
+ if(ya)dentro(m,'Ya estás en el sorteo',fin.puntaje>m.p);
+}
+function dentro(m,t,mas){$('club').hidden=true;$('in').hidden=false;$('in').children[0].textContent=t;
+ $('in').children[1].textContent=mas?`Este turno superó los ${m.p} puntos que tenías guardados.`:`Tu puntaje guardado es ${m.p}. Participas por el año de café de ${mesTxt(m.mes)}. Si ganas, te escribimos a ${m.e}.`;$('more').hidden=!mas}
+const falla=(t,i)=>{$('ferr').textContent=t;$('ferr').hidden=false;if(i)$(i).focus()};
+$('club').onsubmit=async ev=>{ev.preventDefault();
+ const n=$('fn').value.trim().replace(/\s+/g,' '),e=$('fe').value.trim().toLowerCase();
+ if(n.length<2)return falla('Nos falta tu nombre.','fn');
+ if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(e))return falla('Revisa tu correo, parece que le falta algo.','fe');
+ if(!$('fm').checked)return falla('Para participar tienes que aceptar los correos de We Are Four.','fm');
+ if(!$('fb').checked)return falla('Falta aceptar las bases y confirmar que tienes 18 años o más.','fb');
+ if($('fw').value)return;
+ $('ferr').hidden=true;$('fgo').disabled=true;$('fgo').textContent='Guardando';
+ try{await suscribe(n,e);await anota(e);dentro(memo({n,e,p:fin.puntaje,mes:mesHoy()}),'¡Listo, estás dentro!');$('in').scrollIntoView({block:'nearest'})}
+ catch{falla('No pudimos guardar tu puntaje. Revisa tu conexión e inténtalo de nuevo.')}
+ $('fgo').disabled=false;$('fgo').textContent='Guardar mi puntaje'};
+$('more').onclick=async()=>{const m=memo();$('more').disabled=true;
+ try{await anota(m.e);dentro(memo({...m,p:fin.puntaje}),'¡Puntaje guardado!')}catch{$('in').children[1].textContent='No pudimos guardarlo. Inténtalo de nuevo.'}
+ $('more').disabled=false};
+if(HP){$('lead').innerHTML='Atiende la fila del MUT y participa por un año de café gratis. <a class="bases" target="_blank" rel="noopener">Bases</a>';document.querySelectorAll('.bases').forEach(a=>a.href=HP.bases)}
 function end(){
  S.on=false;S.hold=false;noise(false);$('pop').innerHTML='';$('art').hidden=true;
  const n=S.reg||0,fast=n?S.speed/n:0,b=BEANS[n&&S.perfect/n>=.5?2:n>=5&&fast>=.55?0:S.bad+S.gone>=3?3:1];
@@ -374,6 +410,7 @@ function end(){
  if(S.bestArt){const c=$('cup1').querySelector('canvas'),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,300,300);g.translate(138,140);g.scale(1.12,1.12);cupTop(g,S.bestArt.d);$('best').textContent=`${S.bestArt.n}, ${Math.round(S.bestArt.q*100)} de 100. Sácale pantallazo y súbela a tus historias.`}
  $('you').innerHTML=`<img src="${b.img}" alt="Bolsa de café ${b.id}"><div><p>Lo tuyo es</p><h2>${b.id}</h2><p>${b.t}</p></div>`;
  share=`Hora punta en WR4: ${S.score} puntos y ${S.served} cafés servidos.${S.bestArt?` Mi mejor latte art: ${S.bestArt.n.toLowerCase()}, ${Math.round(S.bestArt.q*100)} de 100.`:''} Lo mío es ${b.id}. ¿Me ganas?`;
+ fin={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),puntaje:S.score,servidos:S.served,perfectos:S.perfect,cafe:b.id};club();
  $('copy').textContent='Copiar resultado';$('end').hidden=false;$('end').scrollTop=0;
  [523,659,784].forEach((f,i)=>tone(f,i*.12,.25));
 }
@@ -388,7 +425,7 @@ H.onpointerdown=e=>{e.preventDefault();try{H.setPointerCapture(e.pointerId)}catc
 H.onpointerup=release;H.onpointercancel=pause;
 const away=()=>{pause();if(S.ptr!=null)lift()};
 addEventListener('blur',away);document.addEventListener('visibilitychange',()=>document.hidden&&away());
-addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('contextmenu',e=>e.target.closest('input,a')||e.preventDefault());
 addEventListener('keydown',e=>{if(!S.on)return;if('1234'.includes(e.key))bagTap(e.key-1);if(e.key==' '&&S.step in HOLD){e.preventDefault();if(!e.repeat)press()}});
 addEventListener('keyup',e=>{if(e.key==' '&&S.hold){e.preventDefault();release()}});
 /* Portada: la fila ya está esperando */

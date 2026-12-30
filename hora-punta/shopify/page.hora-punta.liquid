@@ -10,14 +10,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="We Are Four">
 <meta property="og:title" content="Hora punta: ¿aguantas la barra de WR4?">
-<meta property="og:description" content="Muele, saca el shot y dibuja tu latte art antes de que el cliente se aburra.">
+<meta property="og:description" content="Juega un turno en la barra y participa por un año de café gratis.">
 <meta property="og:url" content="https://www.wearefour.cl/pages/hora-punta">
 <meta property="og:image" content="https:{{ 'hora-punta-share.jpg' | file_url }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {% if settings.favicon != blank %}<link rel="icon" href="{{ settings.favicon | image_url: width: 48 }}">{% endif %}
-<link rel="stylesheet" href="{{ 'hora-punta.css' | file_url }}">
+<link rel="stylesheet" href="{{ 'hora-punta-2.css' | file_url }}">
 </head>
 <body>
 <div id="app">
@@ -29,7 +29,7 @@
 </header></div>
 <main id="scene">
   <svg id="svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
-  <div id="title"><h1>Hora<br>punta</h1><p>Son las 8:30 en el MUT, la fila crece y la barra es tuya.</p></div>
+  <div id="title"><h1>Hora<br>punta</h1><p id="lead">Son las 8:30 en el MUT, la fila crece y la barra es tuya.</p></div>
   <div id="bub" hidden><img id="foto" alt=""><h2 id="drink"></h2><div id="bean"><span></span></div><p id="line"></p><div id="pat"><i></i></div></div>
 </main>
 <section id="ctl"><div>
@@ -51,12 +51,25 @@
   <img class="wr" src="https://cdn.shopify.com/s/files/1/0501/0184/6170/files/Logo_blanco.png?v=1702828863&width=300" alt="We Are Four Coffee Roasters">
   <div><p id="rec"></p><div id="pts"></div></div>
   <div id="sum"></div>
+  <form id="club" hidden novalidate>
+    <h2>Gana un año de café gratis</h2>
+    <p>Guarda tu puntaje y entra al sorteo de <b class="mes"></b>. Son 12 bebidas, una al mes, en nuestros coffee bars.</p>
+    <label>Nombre<input id="fn" name="name" autocomplete="name" maxlength="80" required></label>
+    <label>Correo electrónico<input id="fe" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" required></label>
+    <input id="fw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="chk"><input type="checkbox" id="fm"><span>Quiero recibir correos de We Are Four con novedades y promociones. Me puedo dar de baja cuando quiera.</span></label>
+    <label class="chk"><input type="checkbox" id="fb"><span>Tengo 18 años o más y acepto las <a class="bases" target="_blank" rel="noopener">bases del concurso</a>.</span></label>
+    <p id="ferr" role="alert" hidden></p>
+    <button class="big" id="fgo">Guardar mi puntaje</button>
+  </form>
+  <div id="in" role="status" hidden><h2></h2><p></p><button class="big" id="more" hidden>Guardar este puntaje</button></div>
   <div id="cup1"><canvas width="300" height="300"></canvas><div><h2>Tu mejor taza</h2><p id="best"></p></div></div>
   <div id="you"></div>
   <div id="acts"><button class="big" id="again">Otro turno</button>
   <div class="two"><button class="alt" id="copy">Copiar resultado</button><a class="alt" id="buy" href="https://www.wearefour.cl" target="_blank" rel="noopener">Comprar</a></div></div>
 </div></section>
 </div>
-<script src="{{ 'hora-punta.js' | file_url }}"></script>
+<script>window.HP={empresa:'RXgYqQ',lista:'UZxMG7',bases:'/pages/bases-hora-punta'}</script>
+<script src="{{ 'hora-punta-2.js' | file_url }}"></script>
 </body>
 </html>

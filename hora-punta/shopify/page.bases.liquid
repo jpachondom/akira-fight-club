@@ -1,0 +1,19 @@
+<style>
+@font-face{font-family:'Bw Modelica';font-weight:600;font-display:swap;src:url('{{ 'BwModelicaSS02-Medium.otf' | file_url }}') format('opentype')}
+@font-face{font-family:'Bw Modelica';font-weight:700;font-display:swap;src:url('{{ 'BwModelicaSS02-Bold.otf' | file_url }}') format('opentype')}
+@font-face{font-family:'Bw Modelica';font-weight:900;font-display:swap;src:url('{{ 'Branding_with_Type_-_Bw_Modelica_SS02_Black.otf' | file_url }}') format('opentype')}
+.wr4-bases{background:#fff;color:#111;font:500 16px/1.6 'Bw Modelica',sans-serif;letter-spacing:0}
+.wr4-bases>div{max-width:720px;margin:auto;padding:48px 20px 72px}
+.wr4-bases h1{font:900 clamp(32px,8vw,56px)/1 'Bw Modelica',sans-serif;letter-spacing:-.02em;color:#111;margin:0 0 28px;text-wrap:balance}
+.wr4-bases h2{font:900 22px/1.2 'Bw Modelica',sans-serif;letter-spacing:0;color:#111;margin:36px 0 10px}
+.wr4-bases p,.wr4-bases li{font-size:16px;line-height:1.6;color:#111;margin:0 0 10px}
+.wr4-bases ul{list-style:disc;padding-left:22px;margin:0 0 10px}
+.wr4-bases b,.wr4-bases strong{font-weight:700}
+.wr4-bases a{color:#111;text-decoration:underline;font-weight:700}
+.wr4-bases .resumen{background:#FAB513;border-radius:14px;padding:18px 20px}
+.wr4-bases .resumen p:last-child{margin:0}
+</style>
+<div class="wr4-bases"><div>
+<h1>{{ page.title }}</h1>
+{{ page.content }}
+</div></div>
