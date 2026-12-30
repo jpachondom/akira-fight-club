@@ -567,7 +567,7 @@ $('club').onsubmit=async ev=>{ev.preventDefault();
  if(!$('fb').checked)return falla('Falta aceptar las bases y confirmar que tienes 18 años o más.','fb');
  if($('fw').value)return;
  $('ferr').hidden=true;$('fgo').disabled=true;$('fgo').textContent='Guardando';
- try{await suscribe(n,e);await anota(e);dentro(memo({n,e,p:fin.puntaje,mes:mesHoy()}),'¡Listo, estás dentro!');$('in').scrollIntoView({block:'nearest'})}
+ try{await suscribe(n,e);await anota(e).catch(()=>{});dentro(memo({n,e,p:fin.puntaje,mes:mesHoy()}),'¡Listo, estás dentro!');$('in').scrollIntoView({block:'nearest'})}
  catch{falla('No pudimos guardar tu puntaje. Revisa tu conexión e inténtalo de nuevo.')}
  $('fgo').disabled=false;$('fgo').textContent='Guardar mi puntaje'};
 $('more').onclick=async()=>{const m=memo();$('more').disabled=true;
