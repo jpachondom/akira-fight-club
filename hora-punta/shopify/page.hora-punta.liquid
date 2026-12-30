@@ -17,14 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {% if settings.favicon != blank %}<link rel="icon" href="{{ settings.favicon | image_url: width: 48 }}">{% endif %}
-<link rel="stylesheet" href="{{ 'hora-punta-2.css' | file_url }}">
+<link rel="stylesheet" href="{{ 'hora-punta-4.css' | file_url }}">
 </head>
 <body>
 <div id="app">
 <div id="top"><header>
   <img class="wr" src="https://cdn.shopify.com/s/files/1/0501/0184/6170/files/Logo_blanco.png?v=1702828863&width=300" alt="We Are Four Coffee Roasters">
   <div class="stat"><span>Puntos</span><b id="score">0</b></div>
-  <div class="stat"><span>Segundos</span><b id="time">120</b></div>
+  <div class="stat"><span>Segundos</span><b id="time">65</b></div>
   <button id="mute" aria-label="Sonido" aria-pressed="true"></button>
 </header></div>
 <main id="scene">
@@ -49,7 +49,7 @@
 <div id="pop" role="status"></div>
 <section id="end" hidden><div>
   <img class="wr" src="https://cdn.shopify.com/s/files/1/0501/0184/6170/files/Logo_blanco.png?v=1702828863&width=300" alt="We Are Four Coffee Roasters">
-  <div><p id="rec"></p><div id="pts"></div></div>
+  <div id="fin"><div><p id="rec"></p><div id="pts"></div></div><button class="big" id="otra">Otro turno</button></div>
   <div id="sum"></div>
   <form id="club" hidden novalidate>
     <h2>Gana un año de café gratis</h2>
@@ -70,6 +70,6 @@
 </div></section>
 </div>
 <script>window.HP={empresa:'RXgYqQ',lista:'UZxMG7',bases:'/pages/bases-hora-punta'}</script>
-<script src="{{ 'hora-punta-3.js' | file_url }}"></script>
+<script src="{{ 'hora-punta-4.js' | file_url }}"></script>
 </body>
 </html>

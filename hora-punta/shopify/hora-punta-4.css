@@ -99,6 +99,8 @@ ol svg{width:44px;height:44px;display:block;margin:0 auto 6px}
 #ferr{background:var(--k);color:var(--w);border-radius:8px;padding:9px 11px;font-weight:700}
 #club .big,#in .big{background:var(--k);color:var(--w);font-size:20px}
 #club .big:disabled{opacity:.6}
+#fin{display:flex;gap:14px;align-items:end;justify-content:space-between}
+#fin .big{width:auto;flex:none;font-size:18px;min-height:56px}
 #acts{display:grid;gap:10px}
 #acts .big{background:var(--k);color:var(--w)}
 #acts .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
